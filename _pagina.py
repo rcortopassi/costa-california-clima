@@ -2418,3 +2418,10 @@ CSS += r"""
 .ref .it-menu{flex-basis:100%;font-size:13px;font-weight:650;color:#C2417A;text-decoration:none;margin-top:2px}
 .ref .it-menu::after{content:" ›"}
 """
+
+CSS += r"""
+/* lista por dia da aba Gastos: grade de 2 colunas (outra regra a virava fileira) */
+#aba-gastos ul.g-dias{display:grid;grid-template-columns:1fr 1fr;columns:auto;gap:0 8px}
+#aba-gastos ul.g-dias li{min-width:0}
+#aba-gastos{overflow-wrap:anywhere}
+"""
