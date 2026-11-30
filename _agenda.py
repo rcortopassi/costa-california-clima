@@ -3,6 +3,48 @@
 mesas. A pagina desenha um cartao por item, no estilo do app."""
 
 
+# Comprovantes no Google Drive (pasta Claude/viagem_havai_2026/comprovantes), 30/11/2026.
+# So abre para quem tem acesso a pasta: o site e publico, os vouchers nao.
+def _drive(i):
+    return "https://drive.google.com/file/d/" + i + "/view"
+
+
+_VOOS_INT = _drive("19ufmPTJIt0ieaHCZD3Ae63gJvGpOTlCK")
+COMPROVANTE_VOO = {"CM 204": _VOOS_INT, "UA 1031": _VOOS_INT, "UA 1743": _VOOS_INT,
+                   "UA 491": _VOOS_INT, "UA 1916": _VOOS_INT, "CM 205": _VOOS_INT,
+                   "AA 143": _drive("1aGIhou5hQe1BDr-jezAbnK5lxmBjnT6G")}
+_LAX = _drive("1ApmUPsrbPv1po0daVzExMqrTCk0RSNGw")
+_C_LAX = _drive("1b1T4bNvOOAn-DWQzhFkUr4UmnUWHjbDs")
+_C_HNL = _drive("1DfTSPZhYV_NzTr5i_zm3BopE9tlDfXol")
+_C_BI = _drive("1aTFtrpTV0ozJzsMdBdz3Kndlyg3IbBz7")
+COMPROVANTE = {
+    ("hotel", "Holiday Inn Los Angeles - LAX Airport", "2026-12-21"): _LAX,
+    ("carro", "Retirada do carro", "2026-12-22"): _C_LAX,
+    ("carro", "Devolução do carro", "2026-12-24"): _C_LAX,
+    ("hotel", "Gosby House Inn", ""): _drive("1eNIp4EW6V5c_3Hxb45i1ljEniiqPF8k4"),
+    ("mesa", "La Bicyclette", ""): _drive("1cCOsW1fY_Y2NdXSLT2eJ97-g5Q4upBQX"),
+    ("hotel", "The Ambassador Hotel Waikiki", ""): _drive("12sOqmPOqiYAV0d87FVefLMEdVtrR3Gjt"),
+    ("ingresso", "Diamond Head", ""): _drive("1WaonWc0KZ4U6edcrRL-tQ7REWD_ZWgiy"),
+    ("ingresso", "USS Arizona Memorial", ""): _drive("1uYGVAdGxY1RPnsE5gq32N8n91bMIfgpI"),
+    ("carro", "Retirada do carro", "2026-12-27"): _C_HNL,
+    ("carro", "Devolução do carro", "2026-12-28"): _C_HNL,
+    ("carro", "Retirada do Jeep Wrangler 4x4", ""): _C_BI,
+    ("carro", "Devolução do Jeep", ""): _C_BI,
+    ("hotel", "Hilo Hawaiian Hotel", ""): _drive("1RY4iojyDy4nMT3rrtdgEt28cGVypBN8Q"),
+    ("ingresso", "Passe do Hawaiʻi Volcanoes National Park", ""): _drive("1WMj7Yzm67HQxllIOBKr0JZ6BVgvIbuOb"),
+    ("ingresso", "Hawaii Tropical Botanical Garden", ""): _drive("1qcdci0eBLgAqMvNGmiCZYOcynSdpuFsu"),
+    ("hotel", "Outrigger Kona Resort & Spa", ""): _drive("199rN45JN39_oyFdWQs_mZh1qmp4AXUbZ"),
+    ("mesa", "PIKO, réveillon", ""): _drive("19V6VKSowkz29YqsDuxPAz0Kb2-CdYfME"),
+}
+
+
+def comprovante(i, dia):
+    if i["tipo"] == "voo":
+        return COMPROVANTE_VOO.get(i["num"], "")
+    return (COMPROVANTE.get((i["tipo"], i["titulo"], dia))
+            or COMPROVANTE.get((i["tipo"], i["titulo"], "")) or "")
+
+
 def voo(num, cia, de, de_iata, sai, para, para_iata, chega, dur, mais1=False):
     return {"tipo": "voo", "hora": sai, "num": num, "cia": cia, "de": de, "de_iata": de_iata,
             "sai": sai, "para": para, "para_iata": para_iata, "chega": chega, "dur": dur,
@@ -64,6 +106,13 @@ NOTAS = {
     ("hotel", "Hilo Hawaiian Hotel", ""): [
         "Só quarto, sem café da manhã. Quarto Banyan King com vista para a baía.",
         "Estacionamento: o voucher não traz o valor; conferir no check-in."],
+    ("ingresso", "Passe do Hawaiʻi Volcanoes National Park", ""): [
+        "Passe de carro, US$ 30, já pago. Vale de 28/12 a 03/01: serve também para a passagem "
+        "em 31/12 e para uma ida de Kona se o vulcão acordar.",
+        "Titular: Ana Cecília. O passe vale para o carro em que ela estiver (até 15 pessoas), "
+        "não importa que o Jeep esteja alugado no nome do Rafael. Ela precisa estar no carro, "
+        "com documento com foto; o Rafael sozinho não entra com ele.",
+        "Mostrar na entrada pelo celular: baixar o PDF antes, porque o sinal no parque é fraco."],
     ("ingresso", "Hawaii Tropical Botanical Garden", "08:30"): [
         "Entrada geral, 2 ingressos já pagos (US$ 35 cada).",
         "Trilha íngreme e molhada até a baía de Onomea: tênis com sola boa.",
@@ -130,6 +179,11 @@ AGENDA = {
              "Hilo International Airport, Hilo, HI"),
         item("hotel", "", "Hilo Hawaiian Hotel", "3 noites · 71 Banyan Dr",
              "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI"),
+    ],
+    "2026-12-29": [
+        item("ingresso", "", "Passe do Hawaiʻi Volcanoes National Park",
+             "Vale de 28/12 a 03/01 · titular Ana Cecília",
+             "Kilauea Visitor Center, Hawaii Volcanoes National Park, HI"),
     ],
     "2026-12-30": [
         item("ingresso", "08:30", "Hawaii Tropical Botanical Garden", "Entrada geral, 2 ingressos",

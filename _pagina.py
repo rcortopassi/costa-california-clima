@@ -1181,6 +1181,8 @@ def _item_mesa(r):
                  n=[x for x in (r.get("reserva"), r["nota"], r.get("preco_nota")) if x]
                  + (["O melhor da cidade sem ser caro."] if r.get("bom") else []),
                  q=r["busca"] if r["preco"] else "", f=_fotos.RESTAURANTES.get(r["nome"], ""),
+                 v=__import__("_agenda").COMPROVANTE.get(("mesa", {"Aha ʻAina, réveillon no PIKO":
+                   "PIKO, réveillon"}.get(r["nome"], r["nome"]), ""), ""),
                  l=[["Cardápio" + (" com preços" if r.get("menu_preco") else ""), r["menu"]]]
                  if r.get("menu") else [])
     return ('<li class="ref"' + info + '><span class="ref-q">' + _e(r["ref"]) + "</span>"
@@ -1428,8 +1430,10 @@ def _it_voo(v):
              + ", hora local. Duração " + v["dur"] + "."] + NOTAS_VOO.get(v["num"], [])
     links = [["Status do voo ao vivo", "https://www.flightaware.com/live/flight/"
               + ICAO.get(cia, cia) + num]]
+    import _agenda
     info = _info(t=v["num"] + " · " + v["de"] + " → " + v["para"], k="Voo " + v["cia"],
-                 c=_COR_IT["voo"], h=v["sai"], q=v["de_iata"] + " airport", n=notas, l=links)
+                 c=_COR_IT["voo"], h=v["sai"], q=v["de_iata"] + " airport", n=notas, l=links,
+                 v=_agenda.comprovante(v, ""))
     return ('<div class="it it-voo"' + info + '>'
             '<div class="voo-lin"><div class="voo-p"><span class="cid">' + _e(v["de"]) + "</span>"
             '<b class="iata">' + _e(v["de_iata"]) + '</b><span class="hr">' + _e(v["sai"]) + "</span></div>"
@@ -1445,13 +1449,14 @@ ROT_TIPO = {"voo": "Voo", "carro": "Carro", "hotel": "Hotel", "ingresso": "Ingre
             "mesa": "Restaurante reservado", "missa": "Missa", "parada": "Roteiro", "ref": "Refeição"}
 
 
-def _it(tipo, hora, titulo, sub="", busca="", notas=None, wiki="", links=None, foto=""):
+def _it(tipo, hora, titulo, sub="", busca="", notas=None, wiki="", links=None, foto="", comp=""):
     rota = (_link(_gmaps_rota(busca), "Rota", cls="it-rota", rotulo="Rota até " + titulo)
             if busca else "")
     info = _info(t=titulo, k=ROT_TIPO.get(tipo, ""), c=_COR_IT.get(tipo, ""), h=hora, s=sub,
-                 n=notas or [], q=busca, f=foto,
+                 n=notas or [], q=busca, f=foto, v=comp,
                  w=wiki or (_wiki_de(titulo, busca) if tipo in ("ingresso", "parada") else ""),
                  l=links or [])
+    rota = ('<span class="tem-comp">Comprovante</span>' if comp else "") + rota
     return ('<div class="it"' + info + '>' + _ic(tipo) + '<div class="it-t">'
             + ('<span class="it-h">' + _e(hora) + "</span>" if hora else "")
             + "<b>" + _e(titulo) + "</b>"
@@ -1570,7 +1575,7 @@ def _cartao_dia(x, d):
         itens.append(_it_voo(i) if i["tipo"] == "voo" else
                      _it(i["tipo"], i["hora"], i["titulo"], i["sub"], i["busca"], i.get("notas"),
                          _fotos.CARROS.get((dia, i["hora"]), "") if i["tipo"] == "carro" else "",
-                         foto=_foto_item(i)))
+                         foto=_foto_item(i), comp=_agenda.comprovante(i, dia)))
     if not colocou:
         itens.append(missa)
     resumo = ('<p class="dia-res">' + _e(e["resumo"]) + "</p>") if e else ""
@@ -2495,6 +2500,8 @@ JS += r"""
         + '<a class="sec" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='
         + encodeURIComponent(d.q) + '">Abrir no Maps</a>');
     } else { mapa.hidden = true; fr.removeAttribute("src"); }
+    if (d.v) bts.insertAdjacentHTML("afterbegin", '<a class="comp" target="_blank" rel="noopener" href="'
+      + d.v + '">Abrir comprovante (PDF)</a>');
     (d.l || []).forEach(function(l){
       const a = document.createElement("a"); a.className = "sec"; a.target = "_blank"; a.rel = "noopener";
       a.href = l[1]; a.textContent = l[0]; bts.appendChild(a);
@@ -2546,4 +2553,9 @@ a.d.passado{opacity:.45}
 .bt-passados{display:block;width:100%;margin:10px 0;padding:10px;border-radius:12px;border:1px dashed var(--linha);
 background:transparent;color:var(--tinta2);font-size:14px;cursor:pointer}
 .bt-passados[hidden]{display:none}
+"""
+
+CSS += r"""
+.fi-bts a.comp{flex-basis:100%;background:#0E8F6E}
+.it .tem-comp{font-size:11px;font-weight:700;color:#0E8F6E;border:1px solid #0E8F6E;border-radius:999px;padding:1px 7px;white-space:nowrap}
 """

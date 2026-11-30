@@ -62,8 +62,6 @@ FIXOS = [
     g("2026-12-23", "Ingressos e passeios", "Point Lobos", 10, nota="Por carro."),
     g("2026-12-27", "Ingressos e passeios", "Hanauma Bay, 2 ingressos", 50,
       nota="Autorizado à agência em 27/11; ainda não cobrado."),
-    g("2026-12-29", "Ingressos e passeios", "Hawaiʻi Volcanoes National Park", 30,
-      nota="Passe por carro, vale 7 dias. Autorizado à agência em 27/11."),
     # ---- transporte sem carro
     g("2026-12-26", "Transporte local", "Aplicativo: Diamond Head e Pearl Harbor", 90, "estimado",
       "Ida e volta ao Diamond Head (US$ 15 cada) e ida e volta a Pearl Harbor com o almoço em Kalihi."),
