@@ -1064,35 +1064,32 @@ def _bloco_o_dia(x):
     return ""
 
 
+ORDEM_REF = {"Café da manhã": 0, "Café": 0, "Almoço": 1, "Lanche": 2, "Jantar": 3}
+
+
 def _item_mesa(r):
-    cab = r["ref"] + (" " + r["hora"] if r["hora"] else "")
-    return ('<li class="op"><div class="op-txt"><span class="op-h">' + _e(cab) + "</span>"
-            '<span class="op-n">' + _e(r["nome"]) + '</span><span class="op-l">' + _e(r["onde"])
-            + " · cerca de US$ " + str(r["preco"]) + " para os dois</span>"
-            + ('<span class="op-nota">' + _e(r["nota"]) + "</span>" if r["nota"] else "")
-            + "</div>" + _link(_gmaps_rota(r["busca"]), "Rota", rotulo="Rota até " + r["nome"])
-            + "</li>")
+    preco = ("incluído" if not r["preco"] else "cerca de US$ " + str(r["preco"]) + " para os dois")
+    selos = (('<span class="sel s-res">Reservado' + (" · " + _e(r["hora"]) if r["hora"] else "")
+              + "</span>") if r.get("reserva") else
+             ('<span class="sel s-plano">Decidido</span>' if r["plano"] else ""))
+    selos += '<span class="sel s-bom">O bom da cidade</span>' if r.get("bom") else ""
+    rota = (_link(_gmaps_rota(r["busca"]), "Rota", cls="it-rota", rotulo="Rota até " + r["nome"])
+            if r["preco"] else "")
+    return ('<li class="ref"><span class="ref-q">' + _e(r["ref"]) + "</span>"
+            '<div class="ref-t"><b>' + _e(r["nome"]) + "</b>" + selos
+            + '<span class="ref-l">' + _e(r["onde"]) + " · " + preco + "</span>"
+            + ('<span class="ref-res">' + _e(r["reserva"]) + "</span>" if r.get("reserva") else "")
+            + ('<span class="ref-n">' + _e(r["nota"]) + "</span>" if r["nota"] else "")
+            + "</div>" + rota + "</li>")
 
 
 def _bloco_mesa(x, d):
     rs = [r for r in d.get("refeicoes", []) if r["dia"] == x["dia"]]
     if not rs:
         return ""
-    plano = [r for r in rs if r["plano"]]
-    sug = [r for r in rs if not r["plano"]]
-    h = ['<section class="bl bl-mesa"><div class="rot-linha"><h3 class="rot">Comer</h3>'
-         + ('<span class="tag t-plano">plano</span>' if plano else "") + "</div>"]
-    if plano:
-        h.append('<ul class="opcoes">' + "".join(_item_mesa(r) for r in plano) + "</ul>")
-    if sug:
-        corpo = '<ul class="opcoes">' + "".join(_item_mesa(r) for r in sug) + "</ul>"
-        if plano:
-            h.append('<details class="mais-info"><summary>Sugestões (' + str(len(sug))
-                     + ')</summary><div class="info">' + corpo + "</div></details>")
-        else:
-            h.append('<p class="extra-rot">Sugestões, ainda não decididas</p>' + corpo)
-    h.append("</section>")
-    return "".join(h)
+    rs.sort(key=lambda r: ORDEM_REF.get(r["ref"], 9))
+    return ('<section class="comer"><h3>Onde comer</h3><ul>'
+            + "".join(_item_mesa(r) for r in rs) + "</ul></section>")
 
 
 def _item_reserva(r, com_dia=True):
@@ -1393,7 +1390,7 @@ def _cartao_dia(x, d):
         itens.append(missa)
     resumo = ('<p class="dia-res">' + _e(e["resumo"]) + "</p>") if e else ""
     detalhes = (_bloco_missa(x, d["igrejas"]) + _bloco_o_dia(x) + _bloco_reservar(x, d)
-                + _bloco_mesa(x, d) + _bloco_hotel(x, d) + _bloco_tempo(x, d)
+                + _bloco_hotel(x, d) + _bloco_tempo(x, d)
                 + _bloco_atencao(x, d) + _bloco_links(x))
     return ('<article class="dia" id="d-' + dia + '" data-dia="' + dia + '" data-reg="' + x["reg"] + '">'
             '<header class="dia-cab r-' + x["reg"] + '"><div><p class="dia-data">'
@@ -1403,6 +1400,7 @@ def _cartao_dia(x, d):
             + ('<h2 class="dia-tit">' + _e(titulo) + "</h2>" if titulo else "")
             + resumo + _bloco_mudancas(x, d)
             + ('<div class="tl">' + "".join(itens) + "</div>" if itens else "")
+            + _bloco_mesa(x, d)
             + '<details class="dia-mais"><summary>Detalhes do dia</summary>' + detalhes
             + "</details></article>")
 
@@ -1810,6 +1808,21 @@ article.dia{background:none;border:0;box-shadow:none;padding:0;margin:0 0 22px;s
 .dia-tit{margin:12px 4px 2px;font-size:18px;font-weight:650}
 .dia-res{margin:0 4px 10px;font-size:14px;color:var(--tinta2);line-height:1.45}
 .tl{display:grid;gap:8px}
+.comer{margin:14px 0 4px}.comer h3{font-size:13px;font-weight:700;text-transform:uppercase;
+letter-spacing:.04em;color:var(--sub,#667);margin:0 0 6px}
+.comer ul{list-style:none;margin:0;padding:0;border:1px solid var(--linha);border-radius:14px;
+background:var(--cartao);overflow:hidden}
+.ref{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-top:1px solid var(--linha)}
+.ref:first-child{border-top:0}
+.ref-q{flex:0 0 74px;font-size:12px;font-weight:700;color:#C2417A;padding-top:2px}
+.ref-t{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;line-height:1.35}
+.ref-t b{font-size:15px}
+.ref-l,.ref-n,.ref-res{flex-basis:100%;font-size:13px;color:var(--sub,#667)}
+.ref-res{color:#9B1C1C;font-weight:600}
+.sel{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}
+.s-res{background:#FDE2E4;color:#9B1C1C}.s-plano{background:#E6F4EA;color:#1E6B3A}
+.s-bom{background:#FFF1D6;color:#8A5A00}
+.ref .it-rota{align-self:center}
 .it{display:flex;align-items:center;gap:12px;background:var(--cartao);border:1px solid var(--linha);
   border-radius:14px;padding:11px 14px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
 .ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;

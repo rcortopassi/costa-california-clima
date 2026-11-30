@@ -562,103 +562,170 @@ RESERVAS = [
 ]
 
 # ---------------------------------------------------------------- refeicoes
-# 19/10/2026. "plano" = salvo na lista "Honeymoon" do Google Maps ou decidido por
-# eles (Chipotle, Aha 'Aina, Big Kahuna); o resto e sugestao. Preco em USD para os
-# dois, com taxa e gorjeta. Nada de sopa (regra de saude): fora o pea soup de
-# Buellton e o udon de Waikiki; no Aha 'Aina, pedir troca da chowder.
-def _r(dia, ref, nome, onde, busca, preco, nota="", plano=False, hora=""):
+# Revisto em 30/11/2026 a pedido do Rafael: cafe, almoco e jantar em todos os
+# dias; em Waikiki e Hilo os hoteis nao tem cafe (Waikiki: a pe do Ambassador,
+# 2040 Kuhio Ave; Hilo: de carro). Lugares dos locais e baratos primeiro; um
+# "bom da cidade" por cidade (bom=True). "plano" = reservado ou decidido por eles.
+# Preco em USD para os dois, com taxa e gorjeta. Nada de sopa (regra de saude):
+# no Aha 'Aina, pedir troca da chowder.
+def _r(dia, ref, nome, onde, busca, preco, nota="", plano=False, hora="", bom=False,
+       reserva=""):
     return {"dia": dia, "ref": ref, "nome": nome, "onde": onde, "busca": busca,
-            "preco": preco, "nota": nota, "plano": plano, "hora": hora}
+            "preco": preco, "nota": nota, "plano": plano, "hora": hora, "bom": bom,
+            "reserva": reserva}
 
 
 REFEICOES = [
+    # 21/12, chegada a LA
+    _r("2026-12-21", "Almoço", "Aeroporto de Houston (IAH)", "Na conexão para o UA 1743",
+       "George Bush Intercontinental Airport, Houston, TX", 40,
+       "Conexão de 1h25 com imigração em Houston: comer perto do portão, sem sair da área."),
     _r("2026-12-21", "Jantar", "Chipotle", "La Tijera Blvd, a 3 km do hotel",
        "Chipotle, 6719 La Tijera Blvd, Los Angeles, CA 90045", 35,
-       "Aberto até 23h. Faz entrega no hotel, se chegarem cansados.", plano=True),
+       "Aberto até 23h. Faz entrega no hotel, se chegarem cansados. Alternativa dos locais: "
+       "In-N-Out da Sepulveda Blvd, o hambúrguer da Califórnia, a 4 km.", plano=True),
+    # 22/12
+    _r("2026-12-22", "Café da manhã", "Randy's Donuts", "Inglewood, a 3 km da Alamo",
+       "Randy's Donuts, 805 W Manchester Blvd, Inglewood, CA", 15,
+       "O donut gigante de Los Angeles, aberto 24h. Logo depois de pegar o carro às 9h."),
     _r("2026-12-22", "Almoço", "Brophy Bros", "Santa Barbara Harbor",
-       "Brophy Bros, 119 Harbor Way, Santa Barbara, CA", 80, "Frutos do mar no Santa Barbara Harbor.",
+       "Brophy Bros, 119 Harbor Way, Santa Barbara, CA", 80, "Frutos do mar no porto.",
        plano=True),
-    _r("2026-12-22", "Jantar", "Passionfish", "Pacific Grove",
+    _r("2026-12-22", "Jantar", "Passionfish", "Pacific Grove, a uma quadra da Gosby House",
        "Passionfish, 701 Lighthouse Ave, Pacific Grove, CA", 140,
-       "A uma quadra da Gosby House: chega, larga o carro e vai a pé."),
+       "Chega, larga o carro e vai a pé. O mexicano barato dos locais (Peppers) fecha às terças."),
+    # 23/12
+    _r("2026-12-23", "Café da manhã", "Na Gosby House", "Pacific Grove",
+       "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA", 0),
     _r("2026-12-23", "Almoço", "Monterey's Fish House", "Monterey",
        "Monterey's Fish House, 2114 Del Monte Ave, Monterey, CA", 70,
        "Peixe dos pescadores locais, a 5 minutos de carro do aquário."),
     _r("2026-12-23", "Jantar", "La Bicyclette", "Carmel-by-the-Sea",
        "La Bicyclette, Dolores St and 7th Ave, Carmel-by-the-Sea, CA", 200,
-       "Mesa para 2, confirmação OpenTable 43012. Tolerância de 15 minutos; cancelar com "
-       "menos de 24h custa US$ 30 por pessoa. No dia 24 a saída é às 5h: não esticar a noite.",
-       plano=True, hora="20h15"),
-    _r("2026-12-24", "Café", "Café para viagem em Paso Robles", "Parada curta das 7h05",
-       "coffee shop near US-101, Paso Robles, CA", 20),
+       "No dia 24 a saída é às 5h: não esticar a noite.",
+       plano=True, hora="20h15", bom=True,
+       reserva="Mesa para 2, OpenTable 43012. Tolerância de 15 min; faltar ou cancelar com "
+               "menos de 24h custa US$ 30 por pessoa."),
+    # 24/12
     _r("2026-12-24", "Café da manhã", "Mortensen's Danish Bakery", "Solvang, a 5 min de Buellton",
        "Mortensen's Danish Bakery, 1588 Mission Dr, Solvang, CA", 30,
-       "Solvang está salvo no mapa de vocês. Cabe nos 30 minutos da parada das 8h50."),
-    _r("2026-12-24", "Café da manhã", "Ellen's Danish Pancake House", "Buellton",
-       "Ellen's Danish Pancake House, 272 Avenue of the Flags, Buellton, CA", 45,
-       "Alternativa a Solvang, sem sair da 101."),
-    _r("2026-12-24", "Almoço", "No LAX antes do voo", "Terminal", "Los Angeles International Airport",
-       50, "Voo às 15h18 e pouso em Honolulu às 19h22: almoçar no terminal e jantar em Waikiki."),
-    _r("2026-12-25", "Café", "Eggs 'n Things", "Saratoga Rd, Waikiki",
-       "Eggs 'n Things, 343 Saratoga Rd, Honolulu, HI", 50, "Panquecas, clássico de Waikiki."),
-    _r("2026-12-25", "Jantar", "Duke's Waikiki, Barefoot Bar", "Waikiki Beach",
+       "Café para viagem em Paso Robles na parada das 7h05; o café de verdade na parada "
+       "das 8h50. Alternativa sem sair da 101: Ellen's Danish Pancake House, em Buellton."),
+    _r("2026-12-24", "Almoço", "No LAX antes do voo", "Terminal da American",
+       "Los Angeles International Airport", 50, "Voo às 15h18: almoçar já no terminal."),
+    _r("2026-12-24", "Jantar", "Musubi Cafe Iyasume", "Kūhiō Ave, 12 min a pé do hotel",
+       "Musubi Cafe Iyasume, 2427 Kuhio Ave, Honolulu, HI", 25,
+       "Chegada ao hotel perto de 20h30. Musubi e onigiri dos locais, só dinheiro. Se já "
+       "tiver fechado: a Cheesecake Factory do Royal Hawaiian Center abre até 23h. Missa do "
+       "Galo à meia-noite."),
+    # 25/12, Natal em Waikiki
+    _r("2026-12-25", "Café da manhã", "Eggs 'n Things", "Saratoga Rd, 8 min a pé",
+       "Eggs 'n Things, 343 Saratoga Rd, Honolulu, HI", 50,
+       "Panquecas, clássico de Waikiki, abre às 6h. Fila no Natal: chegar antes das 8h."),
+    _r("2026-12-25", "Almoço", "Liliha Bakery", "International Market Place, 11 min a pé",
+       "Liliha Bakery, International Market Place, 2330 Kalakaua Ave, Honolulu, HI", 45,
+       "Padaria e lanchonete de 1950 que os locais adoram: loco moco e coco puffs. "
+       "Horário de Natal a confirmar."),
+    _r("2026-12-25", "Jantar", "Duke's Waikiki, Barefoot Bar", "Na areia, 12 min a pé",
        "Duke's Waikiki, 2335 Kalakaua Ave, Honolulu, HI", 95,
-       "Na areia, música havaiana ao vivo, sem couvert. O bar não reserva: chegar umas 17h, "
-       "antes do poente. Horário de Natal a confirmar: (808) 922-2268.", plano=True),
-    _r("2026-12-26", "Café", "Leonard's Bakery", "Kapahulu, a caminho do Diamond Head",
-       "Leonard's Bakery, 933 Kapahulu Ave, Honolulu, HI", 25, "Malasadas."),
+       "Música havaiana ao vivo, sem couvert. O bar não reserva: chegar umas 17h, antes do "
+       "poente. Horário de Natal a confirmar: (808) 922-2268.", plano=True, bom=True),
+    # 26/12
+    _r("2026-12-26", "Café da manhã", "Leonard's Bakery", "Kapahulu, a caminho do Diamond Head",
+       "Leonard's Bakery, 933 Kapahulu Ave, Honolulu, HI", 25,
+       "Malasadas; abre às 5h30. Não dá a pé (2,5 km): aplicativo até lá e de lá ao Diamond "
+       "Head. A pé, perto do hotel: onigiri do Musubi Cafe Iyasume, que abre às 6h30."),
     _r("2026-12-26", "Almoço", "Alicia's Market", "Kalihi, 15 min de Pearl Harbor",
        "Alicia's Market, 267 Mokauea St, Honolulu, HI", 40,
-       "Poke e assados. Sábado das 8h às 18h; fecha aos domingos. De aplicativo.", plano=True),
-    _r("2026-12-26", "Jantar", "Heavenly Island Lifestyle", "Waikiki",
-       "Heavenly Island Lifestyle, 342 Seaside Ave, Honolulu, HI", 70),
-    _r("2026-12-27", "Café", "Island Vintage Coffee", "Royal Hawaiian Center",
-       "Island Vintage Coffee, Royal Hawaiian Center, Honolulu, HI", 35, "Antes do carro às 10h."),
+       "Poke e assados. Sábado das 8h às 18h. De aplicativo.", plano=True),
+    _r("2026-12-26", "Jantar", "Heavenly Island Lifestyle", "Seaside Ave, 10 min a pé",
+       "Heavenly Island Lifestyle, 342 Seaside Ave, Honolulu, HI", 70,
+       "Comida havaiana com produtos locais."),
+    # 27/12, dia com carro
+    _r("2026-12-27", "Café da manhã", "Island Vintage Coffee", "Royal Hawaiian Center, 10 min a pé",
+       "Island Vintage Coffee, Royal Hawaiian Center, Honolulu, HI", 35,
+       "Açaí e café de Kona. Antes do carro às 10h."),
     _r("2026-12-27", "Almoço", "Kalapawai Market", "Kailua",
        "Kalapawai Market, 306 S Kalaheo Ave, Kailua, HI", 40, "Sanduíches, ao lado da praia."),
-    _r("2026-12-27", "Fim de tarde", "Giovanni's Shrimp Truck", "Kahuku, entre Kualoa e Sunset Beach",
+    _r("2026-12-27", "Lanche", "Giovanni's Shrimp Truck", "Kahuku, entre Kualoa e Sunset Beach",
        "Giovanni's Shrimp Truck, 56-505 Kamehameha Hwy, Kahuku, HI", 40,
-       "O camarão no alho do North Shore, por volta das 16h, no caminho. O de Kahuku fica "
-       "aberto até 18h30; o de Haleʻiwa fecha às 17h, antes do poente. Conferir o horário no dia."),
-    _r("2026-12-28", "Almoço", "Daniel K. Inouye International Airport (HNL)", "Antes do voo das 14h25",
+       "O camarão no alho do North Shore, por volta das 16h. O de Kahuku fica aberto até "
+       "18h30; o de Haleʻiwa fecha às 17h. Conferir no dia."),
+    _r("2026-12-27", "Jantar", "Rainbow Drive-In", "Kapahulu, na volta, de carro",
+       "Rainbow Drive-In, 3308 Kanaina Ave, Honolulu, HI", 30,
+       "O plate lunch mais tradicional de Honolulu: loco moco e mixed plate. Aberto até 21h; "
+       "estacionamento próprio."),
+    # 28/12
+    _r("2026-12-28", "Café da manhã", "Liliha Bakery", "International Market Place, 11 min a pé",
+       "Liliha Bakery, International Market Place, 2330 Kalakaua Ave, Honolulu, HI", 35,
+       "Cedo, antes de levar o carro ao aeroporto às 10h. Se preferirem outro: Eggs 'n Things."),
+    _r("2026-12-28", "Almoço", "Aeroporto HNL", "Antes do voo das 14h25",
        "Daniel K. Inouye International Airport, Honolulu, HI", 40),
-    _r("2026-12-28", "Jantar", "Hilo Bay Cafe", "Hilo Bay",
-       "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI", 80),
+    _r("2026-12-28", "Jantar", "Hilo Bay Cafe", "Hilo Bay, 5 min de carro do hotel",
+       "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI", 80,
+       "O melhor de Hilo sem ser caro: peixe local e sushi, de frente para a baía.", bom=True),
+    # 29/12, parque do vulcao
+    _r("2026-12-29", "Café da manhã", "Ken's House of Pancakes", "Hilo, 5 min de carro",
+       "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 35,
+       "Instituição de Hilo, abre cedo. De lá, 45 min até o parque."),
     _r("2026-12-29", "Almoço", "Kilauea General Store", "Volcano",
        "Kilauea General Store, Volcano, HI", 40, "Lanche rápido para o dia no parque."),
     _r("2026-12-29", "Jantar", "The Rim, na Volcano House", "Hawaiʻi Volcanoes National Park",
        "The Rim at Volcano House, Hawaii Volcanoes National Park, HI", 130,
-       "Só se der, como na nota de vocês. Janta e espera o brilho da cratera ali, sem "
-       "voltar a Hilo. Jantar das 17h às 20h30; reserva pelo (808) 930-6910.", plano=True),
-    _r("2026-12-30", "Café", "Ken's House of Pancakes", "Hilo",
-       "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 35),
+       "Janta e espera o brilho da cratera ali, sem voltar a Hilo. Jantar das 17h às 20h30; "
+       "reserva pelo (808) 930-6910.", plano=True),
+    # 30/12, Hamakua e Mauna Kea
+    _r("2026-12-30", "Café da manhã", "Hawaiian Style Cafe", "Hilo, Manono St, 5 min de carro",
+       "Hawaiian Style Cafe, 681 Manono St, Hilo, HI", 35,
+       "Panquecas enormes e kalua hash, onde os locais tomam café. Jardim às 8h30, a 15 min."),
     _r("2026-12-30", "Almoço", "Big Island Brewhaus", "Waimea",
        "Big Island Brewhaus, 64-1066 Mamalahoa Hwy, Waimea, HI", 50,
        "Rápido. Comprar lanche e água no Foodland de Waimea para o cume."),
     _r("2026-12-30", "Jantar", "Ken's House of Pancakes", "Hilo, na volta do Mauna Kea",
        "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 45,
-       "Volta por volta de 21h: confirmar se ainda está aberto."),
-    _r("2026-12-31", "Café", "Café 100", "Hilo",
-       "Cafe 100, 969 Kilauea Ave, Hilo, HI", 20, "Onde nasceu o loco moco."),
+       "Volta por volta de 21h: é o que fica aberto tarde em Hilo. Confirmar o horário."),
+    # 31/12
+    _r("2026-12-31", "Café da manhã", "Café 100", "Hilo, Kilauea Ave, 5 min de carro",
+       "Cafe 100, 969 Kilauea Ave, Hilo, HI", 20, "Onde nasceu o loco moco. Barato e rápido."),
     _r("2026-12-31", "Almoço", "Punaluʻu Bake Shop", "Nāʻālehu",
        "Punaluu Bake Shop, Naalehu, HI", 25, "A padaria mais ao sul dos EUA, no caminho."),
     _r("2026-12-31", "Jantar", "Aha ʻAina, réveillon no PIKO", "Outrigger Kona",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 370,
-       "Mesa para 2, confirmação OpenTable 214390 (o site dizia 18h30; vale o voucher). "
-       "US$ 149 por pessoa com vinhos. O menu tem chowder: pedir troca.", plano=True, hora="20h30"),
-    _r("2027-01-01", "Café", "Island Lava Java", "Aliʻi Drive",
-       "Island Lava Java, 75-5799 Alii Dr, Kailua-Kona, HI", 60, "Brunch de frente para o mar."),
+       "US$ 149 por pessoa com vinhos. O menu tem chowder: pedir troca.",
+       plano=True, hora="20h30", bom=True,
+       reserva="Mesa para 2, OpenTable 214390 (vale o horário do voucher)."),
+    # 01/01
+    _r("2027-01-01", "Almoço", "Island Lava Java", "Aliʻi Drive, 15 min de carro",
+       "Island Lava Java, 75-5799 Alii Dr, Kailua-Kona, HI", 60,
+       "Brunch de frente para o mar, bom para o dia sem despertador."),
     _r("2027-01-01", "Jantar", "Big Kahuna Beach Grill", "Kailua-Kona",
        "Big Kahuna Beach Grill, 75-5663 Palani Rd, Kailua-Kona, HI", 130,
-       "Reservar com a Daniele. No Ano-Novo quase tudo fecha. Alternativa: jantar de 03/01.",
-       plano=True),
+       "No Ano-Novo quase tudo fecha: confirmar se abre.", plano=True),
+    # 02/01
     _r("2027-01-02", "Almoço", "Da Poke Shack", "Kailua-Kona",
-       "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI", 35,
-       "Depois do catamarã. À noite, snorkel com as mantas às 20h15."),
+       "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI", 35, "Depois do catamarã."),
+    _r("2027-01-02", "Jantar", "Umekes Fish Market Bar & Grill", "Kailua-Kona",
+       "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 60,
+       "O poke dos locais, com pratos quentes. Jantar cedo, às 17h30: snorkel com as mantas "
+       "às 20h15. Aberto até 21h."),
+    # 03/01
+    _r("2027-01-03", "Almoço", "Kawaihae, perto de Hāpuna", "Kohala",
+       "Kawaihae Harbor, HI", 40,
+       "Lanche simples no porto de Kawaihae, a 10 min de Hāpuna. Conferir no dia o que está "
+       "aberto; plano B: Foodland de Waimea."),
     _r("2027-01-03", "Jantar", "Kona Brewing Hawaii", "Kailua-Kona",
        "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI", 70),
-    _r("2027-01-05", "Café", "République", "La Brea",
-       "Republique, 624 S La Brea Ave, Los Angeles, CA", 60),
+    # 04/01
+    _r("2027-01-04", "Almoço", "Pine Tree Cafe", "Perto do aeroporto de Kona",
+       "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI", 35,
+       "Plate lunch dos locais a 5 min do aeroporto. Antes de devolver o Jeep às 14h."),
+    _r("2027-01-04", "Jantar", "No aeroporto de Kona", "Antes do AA 58 das 16h30",
+       "Ellison Onizuka Kona International Airport, Kailua-Kona, HI", 30,
+       "Voo de 5h29 sem refeição: comprar algo no aeroporto ou levar um poke do Pine Tree."),
+    # 05/01, ultimo dia em LA
+    _r("2027-01-05", "Café da manhã", "République", "La Brea",
+       "Republique, 624 S La Brea Ave, Los Angeles, CA", 60,
+       "O bom de Los Angeles: padaria e café num prédio de 1928.", bom=True),
     _r("2027-01-05", "Almoço", "Grand Central Market", "Downtown Los Angeles",
        "Grand Central Market, 317 S Broadway, Los Angeles, CA", 45),
     _r("2027-01-05", "Jantar", "Versailles", "Culver City, a caminho do LAX",
