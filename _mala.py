@@ -93,3 +93,28 @@ DOCUMENTOS = [
     ("Cartão da Wise e US$ 300 em notas de 1, 5 e 10", "", "gorjetas, ofertório e o Musubi"),
     ("Comprovantes baixados no celular", "", "pasta do Drive disponível off-line"),
 ]
+
+
+# Protetor solar (30/11/2026): comprar nos EUA (cerca de 5 vezes mais barato que o
+# mineral no Brasil). Big Island so aceita mineral; o Havai todo proibe oxibenzona e
+# octinoxato.
+PROTETOR = {
+    "principal": ("Equate Baby Zinc SPF 50", "Walmart · tubo de 3 fl oz (89 ml) · US$ 6,88",
+                  "Marca própria do Walmart, com \"Zinc\" e \"Mineral\" em destaque na frente. "
+                  "Levar 7 ou 8 tubos para os dois."),
+    "alternativas": [
+        ("Coppertone Pure & Simple", ""),
+        ("Neutrogena Pure & Free (Baby)", ""),
+        ("Blue Lizard Sensitive ou Mineral", ""),
+        ("Banana Boat Simply Protect Mineral ou Baby Mineral", ""),
+        ("Raw Elements, Mama Kuleana ou Little Hands Hawaii", "marcas havaianas, na ABC Store; mais caras"),
+    ],
+    "onde": "Um tubo numa ABC Store de Waikiki em 24/12 à noite (o Walmart fecha cedo na véspera e "
+            "não abre no Natal); o resto no Walmart da Keʻeaumoku St, em Honolulu, em 26/12. Há "
+            "Walmart também em Hilo e em Kona.",
+    "conferir": "Virar o frasco: no quadro \"Drug Facts\", em \"Active ingredients\", só pode "
+                "aparecer Zinc Oxide e/ou Titanium Dioxide. Se aparecer oxybenzone, octinoxate, "
+                "avobenzone, homosalate, octisalate ou octocrylene, é químico e não serve. \"Reef "
+                "safe\" sozinho não garante nada.",
+    "pergunta": "Where is the mineral sunscreen? Zinc only, SPF 50.",
+}

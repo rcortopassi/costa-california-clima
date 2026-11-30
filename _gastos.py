@@ -8,7 +8,7 @@ As refeicoes vem de monitor.REFEICOES (preco para os dois, com taxa e gorjeta).
 Quando o Rafael disser que pagou algo, tirar daqui.
 """
 
-ORDEM_CAT = ["Hotéis: taxas no local", "Estacionamento", "Gasolina", "Ingressos e passeios",
+ORDEM_CAT = ["Hotéis: taxas no local", "Bagagem", "Estacionamento", "Gasolina", "Ingressos e passeios",
              "Refeições", "Transporte local", "Gorjetas e extras"]
 
 NOTA = ("Valores em dólar para os dois, com imposto e gorjeta. Hotel, carros (com seguro, "
@@ -38,6 +38,13 @@ FIXOS = [
       nota="O voucher diz US$ 180 pela estadia, mais imposto. Cobrado no checkout."),
     g("2027-01-04", "Hotéis: taxas no local", "Resort fee do Outrigger Kona, 4 noites", 174,
       nota="O voucher diz US$ 166,20 não incluídos na diária, mais imposto."),
+    # ---- bagagem despachada (30/11/2026). Pelos bilhetes: internacionais (Economy) e
+    # AA 143 (Main Plus) ja incluem 1 mala por pessoa. AS 1072 e AA 58: bilhete nao lido.
+    g("2026-12-28", "Bagagem", "Mala despachada no AS 1072, Honolulu a Hilo, 2 malas", 60, "estimado",
+      "US$ 30 por mala no balcão. Conferir no bilhete: pode já estar incluída."),
+    g("2027-01-04", "Bagagem", "Mala despachada no AA 58, Kona a Los Angeles, 2 malas", 90, "estimado",
+      "Cerca de US$ 45 por mala (menos pagando online antes). Se a tarifa for Main Plus, como a "
+      "do AA 143, é grátis."),
     # ---- estacionamento
     g("2026-12-27", "Estacionamento", "Valet do Ambassador, 1 noite", 51,
       nota="Só a noite de 27/12, a única com carro em Oʻahu."),

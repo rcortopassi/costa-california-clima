@@ -1745,6 +1745,17 @@ def _bloco_mala():
          + "".join('<li><span class="g-i"><b>' + _e(a) + "</b><small>" + _e(b) + "</small></span></li>"
                    for a, b in _mala.CLIMA)
          + '</ul><p class="g-sub mala-cam">' + _e(_mala.CAMADAS) + "</p></details>"]
+    P = _mala.PROTETOR
+    h.append('<details class="g-cat prot" open><summary><span>Protetor solar: o que comprar</span></summary>'
+             '<div class="prot-c"><p class="prot-p"><b>' + _e(P["principal"][0]) + "</b>"
+             + _e(P["principal"][1]) + "<small>" + _e(P["principal"][2]) + "</small></p>"
+             '<p class="prot-h">Se não tiver, servem:</p><ul class="prot-l">'
+             + "".join("<li><b>" + _e(n) + "</b>" + (" · " + _e(x) if x else "") + "</li>"
+                       for n, x in P["alternativas"]) + "</ul>"
+             '<p class="prot-h">Como conferir em 5 segundos</p><p>' + _e(P["conferir"]) + "</p>"
+             '<p class="prot-h">Onde e quando</p><p>' + _e(P["onde"]) + "</p>"
+             '<p class="prot-h">Para perguntar</p><p class="prot-q">“' + _e(P["pergunta"]) + "”</p>"
+             "</div></details>")
     for chave, tit, itens in (("r", "Rafael", _mala.RAFAEL), ("c", "Ceci", _mala.CECI),
                               ("d", "Para os dois", _mala.DOIS), ("p", "Documentos e dinheiro", _mala.DOCUMENTOS)):
         h.append('<details class="g-cat"><summary><span>' + tit + '</span><b class="mala-n" data-g="'
@@ -2727,4 +2738,23 @@ function pintaAvisos(){
 pintaAvisos();
 setInterval(pintaAvisos, 60000);
 document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") pintaAvisos(); });
+"""
+
+CSS += r"""
+.prot-c{padding:4px 14px 14px;font-size:14px;line-height:1.45}
+.prot-c p{margin:6px 0}
+.prot-p{background:#E6F4EA;border-radius:12px;padding:10px 12px}
+.prot-p b{display:block;font-size:16px}.prot-p small{display:block;color:var(--tinta2);font-size:13px;margin-top:3px}
+.prot-h{font-weight:700;margin-top:12px !important;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--tinta2)}
+.prot-l{margin:4px 0;padding-left:18px}.prot-l li{margin:3px 0}
+.prot-q{font-style:italic;font-size:15px}
+"""
+
+CSS += r"""
+.g-cat .prot-l li{display:list-item;padding:0;border:0;font-size:14px;gap:0}
+"""
+
+CSS += r"""
+.g-cat .prot-l b{white-space:normal}
+.g-cat ul.prot-l{list-style:disc;padding-left:18px}
 """
