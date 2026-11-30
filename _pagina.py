@@ -649,7 +649,16 @@ function faixaCambio(serie){
     '<polyline points="' + pts + '" fill="none" stroke="' + cor + '" stroke-width="1.6" ' +
     'stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
+function pintaBRL(usd){
+  window.USDBRL = usd;
+  document.querySelectorAll(".g-brl").forEach(function(e){
+    e.textContent = "cerca de R$ " + Math.round(+e.dataset.usd * usd).toLocaleString("pt-BR")
+      + " no câmbio da Wise de hoje";
+  });
+  if (window.calcFolga) calcFolga();
+}
 function pintaCambio(w){
+  if (w && w.pares && w.pares.USDBRL && w.pares.USDBRL.valor) pintaBRL(w.pares.USDBRL.valor);
   const el = document.getElementById("cambio");
   if (!el || !w) return;
   const pares = w.pares || {};
@@ -1405,6 +1414,69 @@ def _cartao_dia(x, d):
             + "</details></article>")
 
 
+# ---------------------------------------------------------------- gastos (30/11/2026)
+
+def _usd(v):
+    return "US$ " + format(int(round(v)), ",").replace(",", ".")
+
+
+def _aba_gastos(d):
+    import _gastos
+    itens = _gastos.itens(d.get("refeicoes", []))
+    obrig = [i for i in itens if i["tipo"] != "opcional"]
+    opc = [i for i in itens if i["tipo"] == "opcional"]
+    tot = sum(i["usd"] for i in obrig)
+    fech = sum(i["usd"] for i in obrig if i["tipo"] == "certo")
+    tot_opc = sum(i["usd"] for i in opc)
+    porcat = {}
+    for i in obrig:
+        porcat.setdefault(i["cat"], []).append(i)
+    dias = {}
+    for i in obrig:
+        dias[i["dia"]] = dias.get(i["dia"], 0) + i["usd"]
+    import json
+    h = ['<section class="g-topo"><p class="g-rot">Gasto previsto que não dá para evitar</p>'
+         '<p class="g-tot">' + _usd(tot) + '<span class="g-brl" data-usd="' + str(tot) + '"></span></p>'
+         '<p class="g-sub">' + _usd(fech) + " com valor fechado (taxas, ingressos, reservas) e "
+         + _usd(tot - fech) + " estimados (refeições, gasolina, transporte). Já pago pela agência "
+         "não entra. Opcionais à parte: " + _usd(tot_opc) + ".</p></section>"]
+    h.append('<section class="g-folga"><h3>Quanto sobra para gastar</h3>'
+             '<label>Saldo na Wise hoje, em dólar <input id="g-saldo" type="number" inputmode="decimal" '
+             'placeholder="ex.: 6500"></label>'
+             '<label class="g-chk"><input id="g-opc" type="checkbox"> Contar também os opcionais</label>'
+             '<p id="g-res" class="g-res">Digite o saldo para ver a folga, já descontado tudo o que '
+             "ainda falta pagar daqui até a volta.</p></section>")
+    h.append('<section class="g-cats"><h3>Por categoria</h3>')
+    for cat in _gastos.ORDEM_CAT:
+        its = porcat.get(cat)
+        if not its:
+            continue
+        h.append('<details class="g-cat"><summary><span>' + _e(cat) + '</span><b>'
+                 + _usd(sum(i["usd"] for i in its)) + "</b></summary><ul>"
+                 + "".join('<li><span class="g-d">' + _br(i["dia"]) + '</span><span class="g-i">'
+                           + _e(i["item"]) + ('<small>' + _e(i["nota"]) + "</small>" if i["nota"] else "")
+                           + "</span><b>" + _usd(i["usd"])
+                           + ("" if i["tipo"] == "certo" else '<em>est.</em>') + "</b></li>"
+                           for i in sorted(its, key=lambda x: x["dia"]))
+                 + "</ul></details>")
+    h.append("</section>")
+    if opc:
+        h.append('<section class="g-cats"><h3>Opcionais, ainda não decididos</h3><details class="g-cat">'
+                 "<summary><span>Passeios e compras</span><b>" + _usd(tot_opc) + "</b></summary><ul>"
+                 + "".join('<li><span class="g-d">' + _br(i["dia"]) + '</span><span class="g-i">'
+                           + _e(i["item"]) + ('<small>' + _e(i["nota"]) + "</small>" if i["nota"] else "")
+                           + "</span><b>" + _usd(i["usd"]) + "</b></li>" for i in opc)
+                 + "</ul></details></section>")
+    h.append('<section class="g-cats"><h3>Por dia</h3><p class="g-sub">Para comparar com o '
+             "saldo da Wise no fim de cada dia.</p><ul class=\"g-dias\">"
+             + "".join('<li><span>' + _br(k) + "</span><b>" + _usd(v) + "</b></li>"
+                       for k, v in sorted(dias.items())) + "</ul></section>")
+    h.append('<p class="g-sub">' + _e(_gastos.NOTA) + "</p>")
+    h.append('<script>window.GASTOS=' + json.dumps(
+        [{"d": i["dia"], "v": i["usd"], "o": i["tipo"] == "opcional"} for i in itens]) + ";</script>")
+    return "".join(h)
+
+
 # ---------------------------------------------------------------- area secundaria
 
 def _bloco_decisoes(decs):
@@ -1681,6 +1753,7 @@ def monta(d):
             .replace("{{CARTOES}}", cartoes)
             .replace("{{RESERVAS}}", _bloco_reservas(d))
             .replace("{{MUDRES}}", _resumo_mudancas(d))
+            .replace("{{GASTOS}}", _aba_gastos(d))
             .replace("{{REGS}}", regs_nav)
             .replace("{{PAINEIS}}", paineis)
             .replace("{{GERADO}}", g_data + " às " + g_hora)
@@ -1712,6 +1785,7 @@ HTML = """<!DOCTYPE html>
   <nav class="abas-top" role="tablist" aria-label="Seções">
     <button role="tab" data-aba="roteiro" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg>Roteiro</button>
     <button role="tab" data-aba="clima" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 19a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 17.7 9a5 5 0 0 1-.2 10z"/></svg>Clima</button>
+    <button role="tab" data-aba="gastos" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zm2 2v8h14V8zm7 1.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg>Gastos</button>
     <button role="tab" data-aba="mais" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais</button>
   </nav>
 </div></header>
@@ -1735,6 +1809,12 @@ HTML = """<!DOCTYPE html>
   <div class="regs" role="tablist" aria-label="Regiões">{{REGS}}</div>
   {{PAINEIS}}
 </section>
+</main>
+</section>
+
+<section class="aba-p" id="aba-gastos" hidden>
+<main class="env">
+{{GASTOS}}
 </main>
 </section>
 
@@ -1787,7 +1867,28 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .topo2 h1{margin:2px 0 2px;font-size:24px;font-weight:700;letter-spacing:-.01em}
 .t-datas{margin:0 0 10px;font-size:14px;color:var(--tinta2)}
 .t-datas .contagem{color:var(--acento);font-weight:600}
-.abas-top{display:grid;grid-template-columns:repeat(3,1fr);margin:0 -6px}
+.g-topo{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:16px;margin:12px 0}
+.g-rot{margin:0;font-size:13px;color:var(--tinta2)}
+.g-tot{margin:4px 0;font-size:32px;font-weight:750;font-variant-numeric:tabular-nums}
+.g-brl{display:block;font-size:15px;font-weight:600;color:var(--tinta2)}
+.g-sub{font-size:13px;color:var(--tinta2);margin:6px 0}
+.g-folga{background:#F3F8F4;border:1px solid #CFE6D6;border-radius:16px;padding:14px 16px;margin:12px 0}
+.g-folga h3,.g-cats h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;color:var(--tinta2)}
+.g-folga label{display:block;font-size:14px;margin:6px 0}
+.g-folga input[type=number]{display:block;width:100%;max-width:240px;font-size:18px;padding:8px 10px;margin-top:4px;
+border:1px solid var(--linha);border-radius:10px}
+.g-res{font-size:15px;margin:10px 0 0}.g-res b{font-size:20px}
+.g-res.ok b{color:#1E6B3A}.g-res.at b{color:#8A5A00}.g-res.ru b{color:#9B1C1C}
+.g-cats{margin:14px 0}
+.g-cat{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;margin:6px 0;overflow:hidden}
+.g-cat summary{display:flex;justify-content:space-between;padding:12px 14px;cursor:pointer;font-size:15px}
+.g-cat ul,.g-dias{list-style:none;margin:0;padding:0}
+.g-cat li{display:flex;gap:10px;padding:8px 14px;border-top:1px solid var(--linha);font-size:14px}
+.g-d{flex:0 0 42px;color:var(--tinta2)}.g-i{flex:1}.g-i small{display:block;color:var(--tinta2);font-size:12px}
+.g-cat li b{white-space:nowrap}.g-cat li em{font-style:normal;font-size:11px;color:var(--tinta2);margin-left:4px}
+.g-dias{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;columns:2;padding:6px 0}
+.g-dias li{display:flex;justify-content:space-between;padding:4px 14px;font-size:14px;break-inside:avoid}
+.abas-top{display:grid;grid-template-columns:repeat(4,1fr);margin:0 -6px}
 .abas-top button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 9px;
   background:none;border:0;border-bottom:2px solid transparent;color:var(--tinta2);font:inherit;
   font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
@@ -1897,6 +1998,24 @@ details.dia-mais[open]{background:var(--cartao);border:1px solid var(--linha);bo
 
 JS += r"""
 /* ---------- layout 2 (30/11/2026): abas, clima de agora e vulcao ao vivo ---------- */
+function calcFolga(){
+  const inp = document.getElementById("g-saldo"), res = document.getElementById("g-res");
+  if (!inp || !res || !window.GASTOS) return;
+  const saldo = parseFloat(String(inp.value).replace(",", "."));
+  if (!saldo){ return; }
+  try { localStorage.setItem("g-saldo", inp.value); } catch(e){}
+  const opc = document.getElementById("g-opc").checked;
+  const hoje = new Date(Date.now() - 10 * 3600e3).toISOString().slice(0, 10);
+  const falta = GASTOS.filter(function(g){ return g.d >= hoje && (opc || !g.o); })
+    .reduce(function(a, g){ return a + g.v; }, 0);
+  const folga = saldo - falta;
+  const br = window.USDBRL ? " (R$ " + Math.round(folga * USDBRL).toLocaleString("pt-BR") + ")" : "";
+  res.className = "g-res " + (folga < 0 ? "ru" : folga < 0.15 * falta ? "at" : "ok");
+  res.innerHTML = "Falta pagar até a volta: US$ " + Math.round(falta).toLocaleString("pt-BR")
+    + ".<br>Folga para gastar do bolso: <b>US$ " + Math.round(folga).toLocaleString("pt-BR") + br + "</b>"
+    + (folga < 0 ? "<br>O saldo não cobre o previsto: hora de economizar." :
+       folga < 0.15 * falta ? "<br>Folga curta: segurar compras." : "");
+}
 function mostraAba(nome){
   document.querySelectorAll(".aba-p").forEach(function(s){ s.hidden = s.id !== "aba-" + nome; });
   document.querySelectorAll(".abas-top button").forEach(function(b){
@@ -2005,6 +2124,14 @@ function vaiAoDia(dia, suave){
   window.scrollTo({top: Math.max(0, topo), behavior: suave ? "smooth" : "auto"});
 }
 (function inicia2(){
+  (function(){
+    const inp = document.getElementById("g-saldo");
+    if (!inp) return;
+    try { const v = localStorage.getItem("g-saldo"); if (v) inp.value = v; } catch(e){}
+    inp.addEventListener("input", calcFolga);
+    document.getElementById("g-opc").addEventListener("change", calcFolga);
+    calcFolga();
+  })();
   document.querySelectorAll(".abas-top button").forEach(function(b){
     b.addEventListener("click", function(){ mostraAba(b.dataset.aba); });
   });

@@ -563,7 +563,7 @@ RESERVAS = [
 
 # ---------------------------------------------------------------- refeicoes
 # Revisto em 30/11/2026 a pedido do Rafael: cafe, almoco e jantar em todos os
-# dias; em Waikiki e Hilo os hoteis nao tem cafe (Waikiki: a pe do Ambassador,
+# dias; em Waikiki e Hilo os hoteis nao tem cafe (LAX 21/12, Gosby e Outrigger tem, pelos vouchers) (Waikiki: a pe do Ambassador,
 # 2040 Kuhio Ave; Hilo: de carro). Lugares dos locais e baratos primeiro; um
 # "bom da cidade" por cidade (bom=True). "plano" = reservado ou decidido por eles.
 # Preco em USD para os dois, com taxa e gorjeta. Nada de sopa (regra de saude):
@@ -585,9 +585,9 @@ REFEICOES = [
        "Aberto até 23h. Faz entrega no hotel, se chegarem cansados. Alternativa dos locais: "
        "In-N-Out da Sepulveda Blvd, o hambúrguer da Califórnia, a 4 km.", plano=True),
     # 22/12
-    _r("2026-12-22", "Café da manhã", "Randy's Donuts", "Inglewood, a 3 km da Alamo",
-       "Randy's Donuts, 805 W Manchester Blvd, Inglewood, CA", 15,
-       "O donut gigante de Los Angeles, aberto 24h. Logo depois de pegar o carro às 9h."),
+    _r("2026-12-22", "Café da manhã", "No Holiday Inn LAX", "Incluído para os dois",
+       "Holiday Inn Los Angeles LAX Airport, 9901 S La Cienega Blvd, Los Angeles, CA", 0,
+       "Se quiserem o clássico de LA: Randy's Donuts, o donut gigante, a 3 km da Alamo."),
     _r("2026-12-22", "Almoço", "Brophy Bros", "Santa Barbara Harbor",
        "Brophy Bros, 119 Harbor Way, Santa Barbara, CA", 80, "Frutos do mar no porto.",
        plano=True),
@@ -626,10 +626,11 @@ REFEICOES = [
        "Liliha Bakery, International Market Place, 2330 Kalakaua Ave, Honolulu, HI", 45,
        "Padaria e lanchonete de 1950 que os locais adoram: loco moco e coco puffs. "
        "Horário de Natal a confirmar."),
-    _r("2026-12-25", "Jantar", "Duke's Waikiki, Barefoot Bar", "Na areia, 12 min a pé",
-       "Duke's Waikiki, 2335 Kalakaua Ave, Honolulu, HI", 95,
-       "Música havaiana ao vivo, sem couvert. O bar não reserva: chegar umas 17h, antes do "
-       "poente. Horário de Natal a confirmar: (808) 922-2268.", plano=True, bom=True),
+    _r("2026-12-25", "Jantar", "Duke's Waikiki", "Na areia, 12 min a pé",
+       "Duke's Waikiki, 2335 Kalakaua Ave, Honolulu, HI", 110,
+       "Era o único horário livre. Antes, o poente no Barefoot Bar do próprio Duke's, sem "
+       "reserva, por volta das 17h30.", plano=True, hora="21h15", bom=True,
+       reserva="Mesa para 2, reservada pela agência, sem cartão de garantia."),
     # 26/12
     _r("2026-12-26", "Café da manhã", "Leonard's Bakery", "Kapahulu, a caminho do Diamond Head",
        "Leonard's Bakery, 933 Kapahulu Ave, Honolulu, HI", 25,
@@ -698,9 +699,10 @@ REFEICOES = [
     _r("2027-01-01", "Almoço", "Island Lava Java", "Aliʻi Drive, 15 min de carro",
        "Island Lava Java, 75-5799 Alii Dr, Kailua-Kona, HI", 60,
        "Brunch de frente para o mar, bom para o dia sem despertador."),
-    _r("2027-01-01", "Jantar", "Big Kahuna Beach Grill", "Kailua-Kona",
+    _r("2027-01-01", "Jantar", "Big Kahuna Beach Grill", "Kailua-Kona, 15 min de carro",
        "Big Kahuna Beach Grill, 75-5663 Palani Rd, Kailua-Kona, HI", 130,
-       "No Ano-Novo quase tudo fecha: confirmar se abre.", plano=True),
+       "Escolha de vocês.", plano=True, hora="20h",
+       reserva="Mesa para 2, reservada pela agência, sem cartão de garantia."),
     # 02/01
     _r("2027-01-02", "Almoço", "Da Poke Shack", "Kailua-Kona",
        "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI", 35, "Depois do catamarã."),

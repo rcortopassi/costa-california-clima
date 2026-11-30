@@ -1,0 +1,80 @@
+"""Gastos da viagem que ainda vao sair do bolso (pedido de 30/11/2026).
+
+So entra o que NAO foi pago pela agencia: hotel, carro, voos e os ingressos
+emitidos (Diamond Head, Pearl Harbor, jardim botanico) ja estao pagos.
+tipo: 'certo' (valor fechado: taxa, ingresso, reserva), 'estimado' (refeicao,
+gasolina, transporte) ou 'opcional' (passeio ainda nao decidido).
+As refeicoes vem de monitor.REFEICOES (preco para os dois, com taxa e gorjeta).
+Quando o Rafael disser que pagou algo, tirar daqui.
+"""
+
+ORDEM_CAT = ["Hotéis: taxas no local", "Estacionamento", "Gasolina", "Ingressos e passeios",
+             "Refeições", "Transporte local", "Gorjetas e extras"]
+
+NOTA = ("Valores em dólar para os dois, com imposto e gorjeta. Hotel, carros (com seguro, "
+        "taxas e segundo motorista), voos e os ingressos já emitidos foram pagos à agência e "
+        "não entram. Gasolina calculada pela distância do roteiro a US$ 5,50 o galão.")
+
+
+def g(dia, cat, item, usd, tipo="certo", nota=""):
+    return {"dia": dia, "cat": cat, "item": item, "usd": usd, "tipo": tipo, "nota": nota}
+
+
+FIXOS = [
+    # ---- hoteis: taxas cobradas na saida (vouchers do Meu Agente, 30/11/2026)
+    g("2026-12-28", "Hotéis: taxas no local", "Resort fee do Ambassador, 4 noites", 188,
+      nota="O voucher diz US$ 180 pela estadia, mais imposto. Cobrado no checkout."),
+    g("2027-01-04", "Hotéis: taxas no local", "Resort fee do Outrigger Kona, 4 noites", 174,
+      nota="O voucher diz US$ 166,20 não incluídos na diária, mais imposto."),
+    # ---- estacionamento
+    g("2026-12-27", "Estacionamento", "Valet do Ambassador, 1 noite", 51,
+      nota="Só a noite de 27/12, a única com carro em Oʻahu."),
+    g("2026-12-27", "Estacionamento", "Hanauma Bay", 3),
+    g("2026-12-31", "Estacionamento", "Outrigger Kona, 4 noites", 126,
+      nota="US$ 30 por noite mais imposto (site do Outrigger)."),
+    g("2026-12-30", "Estacionamento", "Hilo Hawaiian, 3 noites", 45, "estimado",
+      "O voucher não traz o valor; conferir no check-in."),
+    g("2026-12-29", "Estacionamento", "Akaka Falls", 10, nota="US$ 10 por carro."),
+    # ---- gasolina (Alamo entrega cheio e cobra se nao voltar cheio)
+    g("2026-12-24", "Gasolina", "Nissan Rogue, Los Angeles e costa", 150, "estimado",
+      "Cerca de 1.300 km, 28 milhas por galão."),
+    g("2026-12-28", "Gasolina", "Nissan Versa em Oʻahu", 30, "estimado",
+      "Cerca de 200 km no dia 27/12; devolver cheio no aeroporto."),
+    g("2027-01-04", "Gasolina", "Jeep Wrangler na Big Island", 200, "estimado",
+      "Cerca de 1.000 km, 18 milhas por galão; Mauna Kea gasta mais."),
+    # ---- ingressos e passeios do roteiro, ainda nao pagos
+    g("2026-12-22", "Ingressos e passeios", "El Matador State Beach", 10, nota="Por carro."),
+    g("2026-12-23", "Ingressos e passeios", "Monterey Bay Aquarium, 2 ingressos", 130,
+      nota="Só pela internet, comprar até 16/12."),
+    g("2026-12-23", "Ingressos e passeios", "17-Mile Drive", 12.75, nota="Por carro."),
+    g("2026-12-23", "Ingressos e passeios", "Point Lobos", 10, nota="Por carro."),
+    g("2026-12-27", "Ingressos e passeios", "Hanauma Bay, 2 ingressos", 50,
+      nota="Autorizado à agência em 27/11; ainda não cobrado."),
+    g("2026-12-29", "Ingressos e passeios", "Hawaiʻi Volcanoes National Park", 30,
+      nota="Passe por carro, vale 7 dias. Autorizado à agência em 27/11."),
+    # ---- transporte sem carro
+    g("2026-12-26", "Transporte local", "Aplicativo: Diamond Head e Pearl Harbor", 90, "estimado",
+      "Ida e volta ao Diamond Head (US$ 15 cada) e ida e volta a Pearl Harbor com o almoço em Kalihi."),
+    g("2026-12-27", "Transporte local", "Aplicativo até a Alamo do centro", 12, "estimado"),
+    g("2027-01-05", "Transporte local", "Aplicativo em Los Angeles e até o LAX", 110, "estimado",
+      "La Brea, centro, Culver City e aeroporto."),
+    # ---- gorjetas e extras
+    g("2026-12-21", "Gorjetas e extras", "Camareira, 16 noites", 80, "estimado",
+      "US$ 5 por noite, deixados no quarto."),
+    g("2026-12-21", "Gorjetas e extras", "Motoristas de transfer e carregadores", 30, "estimado"),
+    # ---- opcionais (ainda nao decididos)
+    g("2027-01-02", "Ingressos e passeios", "Catamarã à Kealakekua Bay, 2 pessoas", 320, "opcional",
+      "No roteiro, não reservado."),
+    g("2027-01-02", "Ingressos e passeios", "Snorkel noturno com as mantas, 2 pessoas", 300, "opcional",
+      "Vocês ainda estavam decidindo."),
+]
+
+
+def itens(refeicoes):
+    out = list(FIXOS)
+    for r in refeicoes:
+        if r.get("preco"):
+            out.append(g(r["dia"], "Refeições", r["ref"] + ": " + r["nome"], r["preco"],
+                         "certo" if r.get("reserva") else "estimado",
+                         "Reservado" if r.get("reserva") else ""))
+    return out

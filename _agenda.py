@@ -28,7 +28,7 @@ AGENDA = {
              "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA"),
     ],
     "2026-12-23": [
-        item("mesa", "20:15", "La Bicyclette", "Carmel · mesa para 2 · confirmação 43012",
+        item("mesa", "20:15", "La Bicyclette", "Carmel · mesa para 2 · confirmação 43012 · faltar custa US$ 30 por pessoa",
              "La Bicyclette, Dolores St and 7th Ave, Carmel-by-the-Sea, CA"),
     ],
     "2026-12-24": [
@@ -37,6 +37,10 @@ AGENDA = {
         voo("AA 143", "American", "Los Angeles", "LAX", "15:18", "Honolulu", "HNL", "19:22", "6h04"),
         item("hotel", "", "The Ambassador Hotel Waikiki", "4 noites · 2040 Kūhiō Ave",
              "The Ambassador Hotel Waikiki, 2040 Kuhio Ave, Honolulu, HI"),
+    ],
+    "2026-12-25": [
+        item("mesa", "21:15", "Duke's Waikiki", "Mesa para 2 · reservada pela agência",
+             "Duke's Waikiki, 2335 Kalakaua Ave, Honolulu, HI"),
     ],
     "2026-12-26": [
         item("ingresso", "08:00", "Diamond Head", "Entrada das 8h às 9h · ingresso no Meu Agente",
@@ -66,6 +70,10 @@ AGENDA = {
              "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI"),
         item("mesa", "20:30", "PIKO, réveillon", "No resort · mesa para 2 · confirmação 214390",
              "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI"),
+    ],
+    "2027-01-01": [
+        item("mesa", "20:00", "Big Kahuna Beach Grill", "Kailua-Kona · mesa para 2 · reservada pela agência",
+             "Big Kahuna Beach Grill, 75-5663 Palani Rd, Kailua-Kona, HI"),
     ],
     "2027-01-04": [
         item("carro", "14:00", "Devolução do Jeep", "Aeroporto de Kona",
