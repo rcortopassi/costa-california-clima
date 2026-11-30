@@ -935,6 +935,7 @@ def _link(href, texto, cls="bt-mapa", rotulo=""):
 
 import json as _json
 import unicodedata as _ud
+import _fotos
 
 # palavra-chave no nome do lugar -> artigo da Wikipedia (em ingles) com a foto
 WIKI = [
@@ -1179,7 +1180,7 @@ def _item_mesa(r):
                  c="#C2417A", h=r["hora"], s=r["onde"] + " · " + preco,
                  n=[x for x in (r.get("reserva"), r["nota"], r.get("preco_nota")) if x]
                  + (["O melhor da cidade sem ser caro."] if r.get("bom") else []),
-                 q=r["busca"] if r["preco"] else "",
+                 q=r["busca"] if r["preco"] else "", f=_fotos.RESTAURANTES.get(r["nome"], ""),
                  l=[["Cardápio" + (" com preços" if r.get("menu_preco") else ""), r["menu"]]]
                  if r.get("menu") else [])
     return ('<li class="ref"' + info + '><span class="ref-q">' + _e(r["ref"]) + "</span>"
@@ -1444,11 +1445,11 @@ ROT_TIPO = {"voo": "Voo", "carro": "Carro", "hotel": "Hotel", "ingresso": "Ingre
             "mesa": "Restaurante reservado", "missa": "Missa", "parada": "Roteiro", "ref": "Refeição"}
 
 
-def _it(tipo, hora, titulo, sub="", busca="", notas=None, wiki="", links=None):
+def _it(tipo, hora, titulo, sub="", busca="", notas=None, wiki="", links=None, foto=""):
     rota = (_link(_gmaps_rota(busca), "Rota", cls="it-rota", rotulo="Rota até " + titulo)
             if busca else "")
     info = _info(t=titulo, k=ROT_TIPO.get(tipo, ""), c=_COR_IT.get(tipo, ""), h=hora, s=sub,
-                 n=notas or [], q=busca,
+                 n=notas or [], q=busca, f=foto,
                  w=wiki or (_wiki_de(titulo, busca) if tipo in ("ingresso", "parada") else ""),
                  l=links or [])
     return ('<div class="it"' + info + '>' + _ic(tipo) + '<div class="it-t">'
@@ -1536,6 +1537,15 @@ def _chip_erupcao(dia, d):
             "de lava " + quando + "</p>")
 
 
+def _foto_item(i):
+    if i["tipo"] == "hotel":
+        return _fotos.HOTEIS.get(i["titulo"], "")
+    if i["tipo"] == "mesa":
+        nome = {"PIKO, réveillon": "Aha ʻAina, réveillon no PIKO"}.get(i["titulo"], i["titulo"])
+        return _fotos.RESTAURANTES.get(nome, "")
+    return ""
+
+
 def _cartao_dia(x, d):
     import _agenda
     dia = x["dia"]
@@ -1558,7 +1568,9 @@ def _cartao_dia(x, d):
             itens.append(missa)
             colocou = True
         itens.append(_it_voo(i) if i["tipo"] == "voo" else
-                     _it(i["tipo"], i["hora"], i["titulo"], i["sub"], i["busca"], i.get("notas")))
+                     _it(i["tipo"], i["hora"], i["titulo"], i["sub"], i["busca"], i.get("notas"),
+                         _fotos.CARROS.get((dia, i["hora"]), "") if i["tipo"] == "carro" else "",
+                         foto=_foto_item(i)))
     if not colocou:
         itens.append(missa)
     resumo = ('<p class="dia-res">' + _e(e["resumo"]) + "</p>") if e else ""
@@ -2454,7 +2466,16 @@ JS += r"""
       img.src = src;
     });
   }
+  function fotoDireta(src){
+    const box = $(".fi-foto"), img = box.querySelector("img");
+    box.hidden = true;
+    $(".fi-cred").textContent = /wikimedia/.test(src) ? "Foto: Wikimedia Commons" : "Imagem: site do lugar";
+    img.onload = function(){ box.hidden = false; };
+    img.onerror = function(){ box.hidden = true; };
+    img.src = src;
+  }
   function abre(d){
+    $(".fi-cred").textContent = "Foto: Wikipedia";
     dlg.dataset.w = d.w || "";
     $(".fi-k").textContent = (d.k || "") + (d.h ? " · " + d.h : "");
     $(".fi-k").style.color = d.c || "var(--tinta2)";
@@ -2478,7 +2499,7 @@ JS += r"""
       const a = document.createElement("a"); a.className = "sec"; a.target = "_blank"; a.rel = "noopener";
       a.href = l[1]; a.textContent = l[0]; bts.appendChild(a);
     });
-    foto(d.w);
+    if (d.f) fotoDireta(d.f); else foto(d.w);
     dlg.showModal();
     dlg.scrollTop = 0;
   }
