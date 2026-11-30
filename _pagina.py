@@ -2032,7 +2032,7 @@ def monta(d):
         "cidade_dia": CIDADE_DIA, "avisos": AVISOS, "iphone": IPHONE, "mirante": _replano.MIRANTE,
         "icones": ICONES,
         "plano_vulcao": _replano.PLANO_VULCAO, "base_bi": _replano.BASE_BI,
-        "plano_vulcao_dia": _replano.PLANO_VULCAO_DIA, "chance_bi": d.get("chance_bi"),
+        "plano_vulcao_dia": _replano.PLANO_VULCAO_DIA, "chance_bi": d.get("chance_bi"), "chance_noites": d.get("chance_noites") or {},
         "sim_hoje": __import__("os").environ.get("SIM_HOJE", ""),
     }
     js = JS.replace("DADOS", _j.dumps(dados, ensure_ascii=False, separators=(",", ":")), 1)
