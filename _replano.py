@@ -388,3 +388,48 @@ MIRANTE = {
           ["Mirantes abertos hoje (site do parque)", "https://www.nps.gov/havo/planyourvisit/eruption-viewing.htm"],
           ["Câmera ao vivo da cratera", "https://www.youtube.com/watch?v=HggWKlZv9yk"]],
 }
+
+
+def chance_curva(k, hoje, fim="2027-01-12"):
+    """Curva dia a dia (hoje+1 ate fim): chance (0-100) de haver fonte de lava na noite
+    do dia (episodio que comeca entre 20h da vespera e 21h do dia). Mesmo modelo de
+    chance_noites. Lista de [dia, pct]."""
+    import random
+    from datetime import datetime, timedelta, date
+    k = k or {}
+    d0 = date.fromisoformat(hoje) + timedelta(days=1)
+    d1 = date.fromisoformat(fim)
+    if d0 > d1:
+        return []
+    dias = [d0 + timedelta(days=i) for i in range((d1 - d0).days + 1)]
+    eps = dict(EPISODIOS)
+    ep = k.get("episodio") or {}
+    if ep.get("n") and ep.get("inicio"):
+        eps[int(ep["n"])] = ep["inicio"]
+    m, sd = ritmo(eps)
+    base = datetime.fromisoformat(eps[max(eps)])
+    agora = datetime.fromisoformat(hoje + "T12:00")
+    jan = janela_prevista(k.get("previsao"))
+    limite = datetime.combine(d1, datetime.min.time()) + timedelta(hours=21)
+    rnd = random.Random(11)
+    cont = {d: 0 for d in dias}
+    N = 20000
+    for _ in range(N):
+        if k.get("fase") == "fonte":
+            t = agora
+        elif jan and jan[1] >= hoje and rnd.random() < 0.85:
+            a, b = datetime.fromisoformat(jan[0]), datetime.fromisoformat(jan[1] + "T23:59")
+            t = a + (b - a) * rnd.random()
+        else:
+            t = base + timedelta(days=max(3.0, rnd.gauss(m, sd)))
+            while t < agora:
+                t += timedelta(days=max(3.0, rnd.gauss(m, sd)))
+        vis = set()
+        while t <= limite:
+            d = (t + timedelta(hours=4)).date()     # comeca depois das 20h: conta na noite seguinte
+            if d in cont:
+                vis.add(d)
+            t += timedelta(days=max(3.0, rnd.gauss(m, sd)))
+        for d in vis:
+            cont[d] += 1
+    return [[d.isoformat(), round(100 * c / N, 1)] for d, c in sorted(cont.items())]

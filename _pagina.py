@@ -726,6 +726,80 @@ function pintaIphone(){
    e publica kilauea.json ao lado deste index.html. Buscamos de mesma origem a
    cada carregamento, entao o vulcao fica fresco mesmo entre as rodadas de 2 h.
    Contrato definido por resumo_honeymoon() no monitor.py do kilauea-monitor. */
+function INFO_CURVA(){
+  const n = ["Chance de haver fonte de lava visível na noite de cada dia, pelo ritmo dos episódios "
+    + "(um a cada 16 dias, em média) e pela janela de previsão do HVO. Recalculada a cada hora.",
+    "Faixa cinza: os dias de vocês na Big Island (28/12 a 03/01). Toque na linha para ver cada dia.",
+    "Curva baixa e plana quer dizer que a previsão ainda está longe: o pico aparece quando o HVO "
+    + "divulgar uma janela perto da viagem."];
+  const info = {t: "Chance de erupção por dia", k: "Kīlauea · previsão", c: "#B42318", g: "curva", n: n,
+    l: [["Câmera ao vivo da cratera", "https://www.youtube.com/watch?v=HggWKlZv9yk"]]};
+  return JSON.stringify(info).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+}
+/* grafico de linha da chance por dia (SVG; uma serie, sem legenda; crosshair ao tocar) */
+const CV = {W: 600, H: 260, L: 52, R: 34, T: 30, B: 40};
+function cvMax(c){
+  return Math.max(10, Math.ceil(Math.max.apply(null, c.map(function(x){ return x[1]; })) / 5) * 5);
+}
+function desenhaCurva(){
+  const c = D.chance_curva || [];
+  if (!c.length) return "<p>Sem dados de previsão agora.</p>";
+  const W = CV.W, H = CV.H, L = CV.L, Rr = CV.R, T = CV.T, B = CV.B, max = cvMax(c);
+  const x = function(i){ return L + (W - L - Rr) * i / Math.max(1, c.length - 1); };
+  const y = function(v){ return T + (H - T - B) * (1 - v / max); };
+  const br = function(d){ return d.slice(8, 10) + "/" + d.slice(5, 7); };
+  let s = '<svg class="curva" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Chance de erupção por dia">';
+  const i0 = c.findIndex(function(p){ return p[0] >= "2026-12-28"; });
+  const i1 = c.map(function(p){ return p[0] <= "2027-01-03"; }).lastIndexOf(true);
+  if (i0 >= 0 && i1 >= i0){
+    s += '<rect class="cv-bi" x="' + (x(i0) - 4) + '" y="' + T + '" width="' + (x(i1) - x(i0) + 8)
+       + '" height="' + (H - T - B) + '" rx="4"/>'
+       + '<text class="cv-lbl" x="' + ((x(i0) + x(i1)) / 2) + '" y="' + (T - 8) + '" text-anchor="middle">Big Island</text>';
+  }
+  for (let v = 0; v <= max; v += max / 2){
+    s += '<line class="cv-grid" x1="' + L + '" x2="' + (W - Rr) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>'
+       + '<text class="cv-ax" x="' + (L - 8) + '" y="' + (y(v) + 6) + '" text-anchor="end">' + v + "%</text>";
+  }
+  c.forEach(function(p, i){
+    if (i % 7 === 0)
+      s += '<text class="cv-ax" x="' + x(i) + '" y="' + (H - B + 26) + '" text-anchor="middle">' + br(p[0]) + "</text>";
+  });
+  s += '<path class="cv-linha" d="' + c.map(function(p, i){
+    return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p[1]).toFixed(1); }).join(" ") + '"/>';
+  let im = 0;
+  c.forEach(function(p, i){ if (p[1] > c[im][1]) im = i; });
+  s += '<circle class="cv-pt" cx="' + x(im) + '" cy="' + y(c[im][1]) + '" r="7"/>'
+     + '<text class="cv-val" x="' + Math.min(W - 80, Math.max(L + 60, x(im))) + '" y="' + (y(c[im][1]) - 14)
+     + '" text-anchor="middle">' + Math.round(c[im][1]) + "% em " + br(c[im][0]) + "</text>";
+  s += '<g class="cv-hover" visibility="hidden"><line class="cv-cross" y1="' + T + '" y2="' + (H - B)
+     + '"/><circle class="cv-hp" r="8"/></g></svg>'
+     + '<p class="cv-tip" aria-live="polite">Toque na linha para ver cada dia.</p>';
+  return s;
+}
+function ligaCurva(box){
+  const svg = box.querySelector("svg.curva");
+  if (!svg) return;
+  const c = D.chance_curva, W = CV.W, H = CV.H, L = CV.L, Rr = CV.R, T = CV.T, B = CV.B, max = cvMax(c);
+  const g = svg.querySelector(".cv-hover"), ln = svg.querySelector(".cv-cross"),
+        pt = svg.querySelector(".cv-hp"), tip = box.querySelector(".cv-tip");
+  function mostra(ev){
+    const r = svg.getBoundingClientRect();
+    const cx = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(c.length - 1, Math.round((cx - L) / (W - L - Rr) * (c.length - 1))));
+    const px = L + (W - L - Rr) * i / Math.max(1, c.length - 1);
+    const py = T + (H - T - B) * (1 - c[i][1] / max);
+    ln.setAttribute("x1", px); ln.setAttribute("x2", px);
+    pt.setAttribute("cx", px); pt.setAttribute("cy", py);
+    g.setAttribute("visibility", "visible");
+    const bi = c[i][0] >= "2026-12-28" && c[i][0] <= "2027-01-03";
+    tip.textContent = c[i][0].slice(8, 10) + "/" + c[i][0].slice(5, 7) + ": "
+      + c[i][1].toLocaleString("pt-BR") + "% de chance de fonte de lava à noite"
+      + (bi ? " (vocês na Big Island)" : "");
+  }
+  svg.addEventListener("pointermove", mostra);
+  svg.addEventListener("pointerdown", mostra);
+  svg.addEventListener("touchmove", mostra, {passive: true});
+}
 function pintaKilFaixa(k){
   const el = document.getElementById("kilf");
   if (!el || !k || !k.fase) return;
@@ -746,13 +820,13 @@ function pintaKilFaixa(k){
   const cam = (k.cameras || [])[0];
   el.innerHTML = '<span class="kf-n" data-info="' + JSON.stringify(D.mirante).replace(/&/g,"&amp;").replace(/"/g,"&quot;") + '" tabindex="0">Kīlauea ›</span><span class="kf-st ' + st[1] + '">' + esc(st[0]) + "</span>"
     + (prev ? '<span class="kf-p">' + esc(prev) + "</span>" : "")
-    + (D.chance_bi != null && k.fase !== "fonte" ? '<span class="kf-ch" title="Probabilidade de haver fonte de lava entre 28/12 e 03/01, pelo ritmo dos episódios e pela janela do HVO">Chance na Big Island: <b>' + D.chance_bi + "%</b></span>" : "")
+    + (D.chance_bi != null && k.fase !== "fonte" ? '<span class="kf-ch" data-info="' + INFO_CURVA() + '" tabindex="0" title="Probabilidade de haver fonte de lava entre 28/12 e 03/01, pelo ritmo dos episódios e pela janela do HVO">Chance na Big Island: <b>' + D.chance_bi + "%</b></span>" : "")
     + (function(){
         const cn = D.chance_noites || {}, dias = Object.keys(cn).sort();
         if (!dias.length || k.fase === "fonte") return "";
         let melhor = dias[0];
         dias.forEach(function(d){ if (cn[d] > cn[melhor]) melhor = d; });
-        return '<span class="kf-ep">maior chance: <b>' + cn[melhor] + "%</b> em "
+        return '<span class="kf-ep" data-info="' + INFO_CURVA() + '" tabindex="0">maior chance: <b>' + cn[melhor] + "%</b> em "
           + melhor.slice(8, 10) + "/" + melhor.slice(5, 7) + "</span>";
       })()
     + (cam ? '<a class="kf-live" href="' + esc(cam.url) + '" target="_blank" rel="noopener">▶ Ao vivo</a>' : "");
@@ -815,6 +889,7 @@ function pintaKilauea(k){
      + (L.webcams ? '<a href="' + esc(L.webcams) + '" target="_blank" rel="noopener">Todas as webcams</a> &middot; ' : "")
      + (L.parque ? '<a href="' + esc(L.parque) + '" target="_blank" rel="noopener">Condicoes do parque</a>' : "")
      + "</p>";
+  h = '<div class="bt-curva" role="button" tabindex="0" data-info="' + INFO_CURVA() + '">Ver a chance de erupção dia a dia (gráfico) ›</div>' + h;
   h = '<div class="bt-mirante" role="button" tabindex="0" data-info="' + JSON.stringify(D.mirante).replace(/&/g,"&amp;").replace(/"/g,"&quot;") + '">Onde ver a erupção: mirante de Uēkahuna no mapa ›</div>' + h;
   el.innerHTML = h;
   el.hidden = false;
@@ -2034,6 +2109,7 @@ def monta(d):
         "icones": ICONES,
         "plano_vulcao": _replano.PLANO_VULCAO, "base_bi": _replano.BASE_BI,
         "plano_vulcao_dia": _replano.PLANO_VULCAO_DIA, "chance_bi": d.get("chance_bi"), "chance_noites": d.get("chance_noites") or {},
+        "chance_curva": d.get("chance_curva") or [],
         "sim_hoje": __import__("os").environ.get("SIM_HOJE", ""),
     }
     js = JS.replace("DADOS", _j.dumps(dados, ensure_ascii=False, separators=(",", ":")), 1)
@@ -2144,6 +2220,7 @@ HTML = """<!DOCTYPE html>
   <button class="fi-x" aria-label="Fechar">×</button>
   <div class="fi-corpo">
     <p class="fi-k"></p><h2 class="fi-t"></h2><p class="fi-s"></p>
+    <div class="fi-graf" hidden></div>
     <ul class="fi-n"></ul>
     <div class="fi-mapa" hidden><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa"></iframe></div>
     <div class="fi-bts"></div>
@@ -2594,6 +2671,9 @@ JS += r"""
     $(".fi-t").textContent = d.t || "";
     $(".fi-s").textContent = d.s || "";
     $(".fi-s").hidden = !d.s;
+    const gr = $(".fi-graf");
+    if (d.g === "curva" && window.desenhaCurva){ gr.innerHTML = desenhaCurva(); gr.hidden = false; ligaCurva(gr); }
+    else { gr.hidden = true; gr.innerHTML = ""; }
     const ul = $(".fi-n"); ul.innerHTML = "";
     (d.n || []).forEach(function(x){ if (!x) return; const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
     const mapa = $(".fi-mapa"), fr = mapa.querySelector("iframe"), bts = $(".fi-bts");
@@ -2768,4 +2848,24 @@ CSS += r"""
 CSS += r"""
 .g-cat .prot-l b{white-space:normal}
 .g-cat ul.prot-l{list-style:disc;padding-left:18px}
+"""
+
+CSS += r"""
+/* grafico da chance de erupcao (30/11/2026) */
+.fi-graf{margin:10px 0 4px}.fi-graf[hidden]{display:none}
+svg.curva{width:100%;height:auto;display:block;touch-action:pan-y;--cv:#B42318}
+:root[data-tema="escuro"] svg.curva{--cv:#F04438}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) svg.curva{--cv:#F04438}}
+.cv-linha{fill:none;stroke:var(--cv);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.cv-pt,.cv-hp{fill:var(--cv);stroke:var(--cartao,#fff);stroke-width:3}
+.cv-bi{fill:var(--tinta2,#667);opacity:.12}
+.cv-grid{stroke:var(--linha,#ddd);stroke-width:1}
+.cv-ax{font-size:19px;fill:var(--tinta2,#667)}
+.cv-lbl{font-size:19px;fill:var(--tinta2,#667);font-weight:600}
+.cv-val{font-size:21px;fill:var(--tinta,#222);font-weight:700}
+.cv-cross{stroke:var(--tinta2,#667);stroke-width:1.5;stroke-dasharray:4 4}
+.cv-tip{font-size:13px;color:var(--tinta2);margin:4px 0 0;min-height:18px}
+.kf-ch[data-info],.kf-ep[data-info]{cursor:pointer;text-decoration:underline dotted}
+.bt-curva{display:block;margin:0 0 8px;padding:11px 12px;border-radius:12px;border:1.5px solid #B42318;
+color:#B42318;font-weight:650;font-size:14px;cursor:pointer}
 """

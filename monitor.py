@@ -2163,9 +2163,10 @@ def main():
     try:
         d["chance_bi"] = _replano.chance_bi(d["kilauea_resumo"], hoje_hst)
         d["chance_noites"] = _replano.chance_noites(d["kilauea_resumo"], hoje_hst)
+        d["chance_curva"] = _replano.chance_curva(d["kilauea_resumo"], hoje_hst)
     except Exception as e:
         print(f"aviso: chance de erupcao falhou ({type(e).__name__})")
-        d["chance_bi"], d["chance_noites"] = None, {}
+        d["chance_bi"], d["chance_noites"], d["chance_curva"] = None, {}, []
     d["mudancas"] = _replano.mudancas(d["decisoes"], d["kilauea_resumo"], hoje_hst,
                                       d["chance_noites"])
 
