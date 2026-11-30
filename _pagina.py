@@ -2070,7 +2070,7 @@ HTML = """<!DOCTYPE html>
   <div class="t-linha">
     <div>
       <p class="t-sup">Honeymoon · Rafael e Ana Cecília</p>
-      <h1>Havaí &amp; Califórnia</h1>
+      <h1>California &amp; Hawaii</h1>
       <p class="t-datas">20/12/2026 a 06/01/2027 · <span class="contagem" id="contagem"></span></p>
     </div>
     <button class="tema" id="bt-tema" aria-label="Alternar tema claro ou escuro" title="tema">&#9680;</button>
