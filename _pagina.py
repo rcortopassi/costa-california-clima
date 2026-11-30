@@ -1573,6 +1573,18 @@ IPHONE = {
 }
 
 
+# Avisos em destaque no topo do roteiro, com janela de exibicao (30/11/2026).
+AVISOS = [
+    {"de": "2026-12-24T00:00:00-08:00", "ate": "2026-12-25T07:30:00-10:00",
+     "hora": "2026-12-25T07:00:00-10:00",
+     "titulo": "Comprar o ingresso da Hanauma Bay",
+     "texto": "A venda para 27/12 abre em 25/12 às 7h do Havaí (14h em Brasília) e esgota em "
+              "minutos. Estar com a página aberta e logado às 6h55. US$ 25 por pessoa e US$ 3 de "
+              "estacionamento; entrada até 13h30.",
+     "link": "https://pros8.hnl.info/hanauma-bay", "rotulo": "Abrir a página de compra"},
+]
+
+
 def _info_mirante():
     import _replano
     return _info(**_replano.MIRANTE)
@@ -1996,7 +2008,7 @@ def monta(d):
         "wise": d.get("wise") or {"pares": {}},
         "kilauea": d.get("kilauea_resumo") or {},
         "dia_ponto": {x["dia"]: (x["etapa"]["pontos"][-1] if x["etapa"] else None) for x in dias},
-        "cidade_dia": CIDADE_DIA, "iphone": IPHONE, "mirante": _replano.MIRANTE,
+        "cidade_dia": CIDADE_DIA, "avisos": AVISOS, "iphone": IPHONE, "mirante": _replano.MIRANTE,
         "icones": ICONES,
         "plano_vulcao": _replano.PLANO_VULCAO, "base_bi": _replano.BASE_BI,
         "plano_vulcao_dia": _replano.PLANO_VULCAO_DIA, "chance_bi": d.get("chance_bi"),
@@ -2063,6 +2075,7 @@ HTML = """<!DOCTYPE html>
 <section class="aba-p" id="aba-roteiro">
 <nav class="datas" aria-label="Dias da viagem"><div class="faixa-rola" id="faixa">{{FAIXA}}</div></nav>
 <main class="env">
+<div class="aviso-top" id="aviso-top" hidden></div>
 <div class="vulcao-agora" id="vulcao-agora" hidden></div>
 <div class="clima-w" id="clima-w"></div>
 {{MUDRES}}
@@ -2679,4 +2692,39 @@ background:#B42318;color:#fff;font-weight:650;font-size:14px;cursor:pointer}
 .mud[data-info]{cursor:pointer}
 .cambio .iph{display:inline-flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 .cambio .iph a{color:inherit}
+"""
+
+CSS += r"""
+.aviso-top{margin:12px 0;padding:14px 16px;border-radius:16px;background:#FFF1D6;border:2px solid #E0A100;color:#4A3500}
+.aviso-top[hidden]{display:none}
+.aviso-top b{display:block;font-size:17px;margin-bottom:4px}
+.aviso-top .quando{display:inline-block;font-weight:700;color:#9B1C1C;margin-bottom:4px}
+.aviso-top a{display:inline-block;margin-top:10px;padding:10px 14px;border-radius:12px;background:#E0A100;color:#fff;
+font-weight:700;text-decoration:none}
+"""
+
+JS += r"""
+/* avisos em destaque, cada um na sua janela de tempo */
+function pintaAvisos(){
+  const el = document.getElementById("aviso-top");
+  if (!el || !D.avisos) return;
+  const agora = window.AGORA_SIM ? Date.parse(window.AGORA_SIM) : Date.now();
+  const at = D.avisos.filter(function(a){ return agora >= Date.parse(a.de) && agora < Date.parse(a.ate); });
+  if (!at.length){ el.hidden = true; return; }
+  el.innerHTML = at.map(function(a){
+    const h = Date.parse(a.hora), falta = h - agora;
+    const hst = new Date(agora - 10 * 3600e3).toISOString().slice(0, 10);
+    const hoje = hst === new Date(h - 10 * 3600e3).toISOString().slice(0, 10);
+    let q;
+    if (falta <= 0) q = "Abriu agora: comprar já";
+    else if (falta < 3 * 3600e3) q = "Faltam " + Math.floor(falta / 3600e3) + "h" + String(Math.floor(falta % 3600e3 / 60e3)).padStart(2, "0");
+    else q = (hoje ? "Hoje" : "Amanhã") + " às 7h, hora do Havaí";
+    return '<span class="quando">' + q + "</span><b>" + a.titulo + "</b><span>" + a.texto
+      + '</span><br><a href="' + a.link + '" target="_blank" rel="noopener">' + a.rotulo + "</a>";
+  }).join("<hr>");
+  el.hidden = false;
+}
+pintaAvisos();
+setInterval(pintaAvisos, 60000);
+document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") pintaAvisos(); });
 """
