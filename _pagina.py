@@ -1717,6 +1717,8 @@ HTML = """<!DOCTYPE html>
     <button role="tab" data-aba="mais" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais</button>
   </nav>
 </div></header>
+<div class="cambio-faixa"><div class="env"><div class="cambio" id="cambio" hidden></div></div></div>
+<div class="relogios-faixa"><div class="env"><div class="relogios" id="relogios"></div></div></div>
 
 <section class="aba-p" id="aba-roteiro">
 <nav class="datas" aria-label="Dias da viagem"><div class="faixa-rola" id="faixa">{{FAIXA}}</div></nav>
@@ -1740,8 +1742,6 @@ HTML = """<!DOCTYPE html>
 
 <section class="aba-p" id="aba-mais" hidden>
 <main class="env">
-<div class="caixa"><h2>Câmbio</h2><div class="cambio" id="cambio" hidden></div></div>
-<div class="caixa"><h2>Relógios</h2><div class="relogios" id="relogios"></div></div>
 {{RESERVAS}}
 <p class="meta">Atualizado {{GERADO}} na costa, {{GERADO_BRT}} em Brasília.</p>
 <footer>
