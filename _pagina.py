@@ -747,7 +747,14 @@ function pintaKilFaixa(k){
   el.innerHTML = '<span class="kf-n" data-info="' + JSON.stringify(D.mirante).replace(/&/g,"&amp;").replace(/"/g,"&quot;") + '" tabindex="0">Kīlauea ›</span><span class="kf-st ' + st[1] + '">' + esc(st[0]) + "</span>"
     + (prev ? '<span class="kf-p">' + esc(prev) + "</span>" : "")
     + (D.chance_bi != null && k.fase !== "fonte" ? '<span class="kf-ch" title="Probabilidade de haver fonte de lava entre 28/12 e 03/01, pelo ritmo dos episódios e pela janela do HVO">Chance na Big Island: <b>' + D.chance_bi + "%</b></span>" : "")
-    + (k.episodio && k.episodio.n ? '<span class="kf-ep">último: episódio ' + k.episodio.n + "</span>" : "")
+    + (function(){
+        const cn = D.chance_noites || {}, dias = Object.keys(cn).sort();
+        if (!dias.length || k.fase === "fonte") return "";
+        let melhor = dias[0];
+        dias.forEach(function(d){ if (cn[d] > cn[melhor]) melhor = d; });
+        return '<span class="kf-ep">maior chance: <b>' + cn[melhor] + "%</b> em "
+          + melhor.slice(8, 10) + "/" + melhor.slice(5, 7) + "</span>";
+      })()
     + (cam ? '<a class="kf-live" href="' + esc(cam.url) + '" target="_blank" rel="noopener">▶ Ao vivo</a>' : "");
   el.hidden = false;
 }
