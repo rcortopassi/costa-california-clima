@@ -1509,6 +1509,23 @@ def _resumo_mudancas(d):
                       + _e(m["titulo"]) + "</li>" for m in ms) + "</ul></div>")
 
 
+# Onde voces estao em cada dia, para o clima de "agora" (30/11/2026). Nos dias de
+# deslocamento a cidade troca no horario do voo ou da estrada.
+CIDADE_DIA = {
+    "2026-12-20": [["", "lax"]], "2026-12-21": [["", "lax"]],
+    "2026-12-22": [["", "lax"], ["2026-12-22T11:00:00-08:00", "pg"]],
+    "2026-12-23": [["", "pg"]],
+    "2026-12-24": [["", "pg"], ["2026-12-24T09:30:00-08:00", "lax"], ["2026-12-24T15:18:00-08:00", "waikiki"]],
+    "2026-12-25": [["", "waikiki"]], "2026-12-26": [["", "waikiki"]], "2026-12-27": [["", "waikiki"]],
+    "2026-12-28": [["", "waikiki"], ["2026-12-28T14:25:00-10:00", "hilo"]],
+    "2026-12-29": [["", "kilauea"]], "2026-12-30": [["", "hilo"]],
+    "2026-12-31": [["", "hilo"], ["2026-12-31T12:00:00-10:00", "kona"]],
+    "2027-01-01": [["", "kona"]], "2027-01-02": [["", "kona"]], "2027-01-03": [["", "kona"]],
+    "2027-01-04": [["", "kona"], ["2027-01-04T16:30:00-10:00", "lax"]],
+    "2027-01-05": [["", "lax"]], "2027-01-06": [["", "lax"]],
+}
+
+
 def _chip_erupcao(dia, d):
     p = (d.get("chance_noites") or {}).get(dia)
     if p is None:
@@ -1890,6 +1907,7 @@ def monta(d):
         "wise": d.get("wise") or {"pares": {}},
         "kilauea": d.get("kilauea_resumo") or {},
         "dia_ponto": {x["dia"]: (x["etapa"]["pontos"][-1] if x["etapa"] else None) for x in dias},
+        "cidade_dia": CIDADE_DIA,
         "icones": ICONES,
         "plano_vulcao": _replano.PLANO_VULCAO, "base_bi": _replano.BASE_BI,
         "plano_vulcao_dia": _replano.PLANO_VULCAO_DIA, "chance_bi": d.get("chance_bi"),
@@ -1959,6 +1977,7 @@ HTML = """<!DOCTYPE html>
 <div class="vulcao-agora" id="vulcao-agora" hidden></div>
 <div class="clima-w" id="clima-w"></div>
 {{MUDRES}}
+<button class="bt-passados" id="bt-passados" hidden onclick="mostraPassados(!document.body.classList.contains('ver-passados'))">Mostrar dias anteriores</button>
 <div class="cartoes">{{CARTOES}}</div>
 </main>
 </section>
@@ -2299,6 +2318,41 @@ function pintaVulcaoAgora(k){
 const pintaKilaueaOriginal = pintaKilauea;
 pintaKilauea = function(k){ pintaKilaueaOriginal(k); pintaVulcaoAgora(k); };
 
+function hojeViagem(){
+  if (typeof D !== "undefined" && D.sim_hoje) return D.sim_hoje;
+  return hojeNaViagem(Date.now());
+}
+function pontoDoDia(dia){
+  const l = (D.cidade_dia || {})[dia];
+  if (!l) return D.dia_ponto[dia] || null;
+  let p = l[0][1];
+  const agora = D.sim_hoje ? Date.parse(D.sim_hoje + "T12:00:00-10:00") : Date.now();
+  l.forEach(function(x){ if (x[0] && Date.parse(x[0]) <= agora) p = x[1]; });
+  return p;
+}
+/* dias que ja passaram ficam ocultos; um botao mostra de novo */
+function mostraPassados(sim){
+  document.body.classList.toggle("ver-passados", !!sim);
+  const b = document.getElementById("bt-passados");
+  if (b) b.textContent = sim ? "Ocultar dias anteriores" : b.dataset.rot;
+}
+function marcaPassados(){
+  const h = hojeViagem();
+  let n = 0;
+  document.querySelectorAll("article.dia").forEach(function(a){
+    const p = !!h && a.dataset.dia < h;
+    a.classList.toggle("passado", p);
+    if (p) n++;
+  });
+  document.querySelectorAll("a.d").forEach(function(a){
+    a.classList.toggle("passado", !!h && a.dataset.dia < h);
+  });
+  const b = document.getElementById("bt-passados");
+  if (!b) return;
+  b.hidden = n === 0;
+  b.dataset.rot = "Mostrar dias anteriores (" + n + ")";
+  if (!document.body.classList.contains("ver-passados")) b.textContent = b.dataset.rot;
+}
 function vaiAoDia(dia, suave){
   const c = document.getElementById("d-" + dia);
   if (!c) return;
@@ -2322,14 +2376,22 @@ function vaiAoDia(dia, suave){
     b.addEventListener("click", function(){
       mostraAba("roteiro");
       vaiAoDia(b.dataset.dia, true);
-      pintaClima(D.dia_ponto[b.dataset.dia] || climaId);
+      if (b.dataset.dia < hojeViagem()) mostraPassados(true);
+      pintaClima(pontoDoDia(b.dataset.dia) || climaId);
     });
   });
   window.addEventListener("hashchange", function(){
     const d = diaDoEndereco();
     if (d){ mostraAba("roteiro"); vaiAoDia(d, true); }
   });
-  pintaClima(D.dia_ponto[diaAtual] || "lax");
+  marcaPassados();
+  pintaClima(pontoDoDia(hojeViagem() || diaAtual) || "lax");
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState !== "visible") return;
+    marcaPassados();
+    const h = hojeViagem();
+    if (h) pintaClima(pontoDoDia(h) || climaId);
+  });
   pintaVulcaoAgora(D.kilauea);
   const d0 = diaDoEndereco() || hojeNaViagem(Date.now());
   if (d0) setTimeout(function(){ vaiAoDia(d0, false); }, 50);
@@ -2453,4 +2515,14 @@ CSS += r"""
 .chip-erup{margin:8px 0 0;font-size:13px;padding:6px 10px;border-radius:10px}
 .chip-erup b{font-size:15px}
 .ce-alta{background:#FDE2E4;color:#9B1C1C}.ce-media{background:#FFF1D6;color:#8A5A00}.ce-baixa{background:#EEF1F4;color:#4A5563}
+"""
+
+CSS += r"""
+/* dias que ja passaram (30/11/2026) */
+article.dia.passado{display:none !important}
+body.ver-passados article.dia.passado{display:block !important;opacity:.75}
+a.d.passado{opacity:.45}
+.bt-passados{display:block;width:100%;margin:10px 0;padding:10px;border-radius:12px;border:1px dashed var(--linha);
+background:transparent;color:var(--tinta2);font-size:14px;cursor:pointer}
+.bt-passados[hidden]{display:none}
 """
