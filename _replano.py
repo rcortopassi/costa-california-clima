@@ -29,9 +29,9 @@ PLANO_B = {
                 "não espera.",
         "atencao": "Farol baixo e sem pressa nos primeiros 80 km. Horário de saída mantido."},
     "bixby": {
-        "ruim": "Ficar na península: aquário e Cannery Row à tarde, 17-Mile Drive se der uma "
+        "ruim": "Ficar na península: borboletas e Cannery Row à tarde, 17-Mile Drive se der uma "
                 "janela seca. Bixby fica para outra viagem.",
-        "atencao": "Ir a Bixby de manhã, das 8h às 10h30, e deixar o aquário para a tarde."},
+        "atencao": "Ir a Bixby de manhã, das 8h às 10h30, e deixar Cannery Row para a tarde."},
     "oahu_sentido": {
         "atencao": "Inverter o laço: H-2 até o North Shore de manhã, Kualoa e Kailua à "
                    "tarde, Hanauma só se a reserva já estiver feita."},

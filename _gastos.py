@@ -56,8 +56,6 @@ FIXOS = [
       "Cerca de 1.000 km, 18 milhas por galão; Mauna Kea gasta mais."),
     # ---- ingressos e passeios do roteiro, ainda nao pagos
     g("2026-12-22", "Ingressos e passeios", "El Matador State Beach", 10, nota="Por carro."),
-    g("2026-12-23", "Ingressos e passeios", "Monterey Bay Aquarium, 2 ingressos", 130,
-      nota="Só pela internet, comprar até 16/12."),
     g("2026-12-23", "Ingressos e passeios", "17-Mile Drive", 12.75, nota="Por carro."),
     g("2026-12-23", "Ingressos e passeios", "Point Lobos", 10, nota="Por carro."),
     g("2026-12-27", "Ingressos e passeios", "Hanauma Bay, 2 ingressos", 50,

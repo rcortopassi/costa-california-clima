@@ -1669,6 +1669,32 @@ def _aba_gastos(d):
     return "".join(h)
 
 
+# ---------------------------------------------------------------- bagagem (30/11/2026)
+
+def _bloco_mala():
+    import _mala
+    def lista(chave, itens):
+        return ('<ul class="mala-l">' + "".join(
+            '<li><label><input type="checkbox" data-k="' + _e(chave + ":" + n) + '">'
+            '<span><b>' + (_e(q) + " · " if q else "") + _e(n) + "</b>"
+            + ('<small>' + _e(nota) + "</small>" if nota else "") + "</span></label></li>"
+            for n, q, nota in itens) + "</ul>")
+    h = ['<section class="mala" id="mala"><h2>Bagagem</h2>'
+         '<p class="g-sub">Sugestão pelo clima e pelo roteiro, sem roupa demais: conta com uma '
+         "lavagem no meio da viagem (Waikiki por volta de 27/12 ou Kona em 01/01). Marque o que "
+         "já está na mala; fica salvo neste celular.</p>"
+         '<details class="g-cat" open><summary><span>O que o clima pede</span></summary><ul>'
+         + "".join('<li><span class="g-i"><b>' + _e(a) + "</b><small>" + _e(b) + "</small></span></li>"
+                   for a, b in _mala.CLIMA)
+         + '</ul><p class="g-sub mala-cam">' + _e(_mala.CAMADAS) + "</p></details>"]
+    for chave, tit, itens in (("r", "Rafael", _mala.RAFAEL), ("c", "Ceci", _mala.CECI),
+                              ("d", "Para os dois", _mala.DOIS), ("p", "Documentos e dinheiro", _mala.DOCUMENTOS)):
+        h.append('<details class="g-cat"><summary><span>' + tit + '</span><b class="mala-n" data-g="'
+                 + chave + '"></b></summary>' + lista(chave, itens) + "</details>")
+    h.append("</section>")
+    return "".join(h)
+
+
 # ---------------------------------------------------------------- area secundaria
 
 def _bloco_decisoes(decs):
@@ -1946,7 +1972,7 @@ def monta(d):
             .replace("{{FAVICON}}", FAVICON)
             .replace("{{FAIXA}}", _faixa(dias))
             .replace("{{CARTOES}}", cartoes)
-            .replace("{{RESERVAS}}", _bloco_reservas(d))
+            .replace("{{RESERVAS}}", _bloco_reservas(d) + _bloco_mala())
             .replace("{{MUDRES}}", _resumo_mudancas(d))
             .replace("{{GASTOS}}", _aba_gastos(d))
             .replace("{{REGS}}", regs_nav)
@@ -2558,4 +2584,43 @@ background:transparent;color:var(--tinta2);font-size:14px;cursor:pointer}
 CSS += r"""
 .fi-bts a.comp{flex-basis:100%;background:#0E8F6E}
 .it .tem-comp{font-size:11px;font-weight:700;color:#0E8F6E;border:1px solid #0E8F6E;border-radius:999px;padding:1px 7px;white-space:nowrap}
+"""
+
+CSS += r"""
+.mala{margin:18px 0}.mala h2{font-size:20px;margin:0 0 4px}
+.mala-l{list-style:none;margin:0;padding:0}
+.mala-l li{border-top:1px solid var(--linha)}
+.mala-l label{display:flex;gap:10px;align-items:flex-start;padding:9px 14px;cursor:pointer;font-size:14px}
+.mala-l input{margin-top:3px;width:18px;height:18px;flex:0 0 18px}
+.mala-l small{display:block;color:var(--tinta2);font-size:12px;font-weight:400}
+.mala-l input:checked + span{opacity:.5;text-decoration:line-through}
+.mala-cam{padding:0 14px 12px}
+.mala-n{font-size:13px;color:var(--tinta2)}
+.mala .g-cat li .g-i{padding:0}
+"""
+
+JS += r"""
+/* bagagem: marcacao salva no aparelho */
+(function(){
+  const cx = document.querySelectorAll("#mala input[type=checkbox]");
+  if (!cx.length) return;
+  let salvo = {};
+  try { salvo = JSON.parse(localStorage.getItem("mala") || "{}"); } catch(e){}
+  function conta(){
+    document.querySelectorAll("#mala .mala-n").forEach(function(b){
+      const g = b.dataset.g, todos = document.querySelectorAll('#mala input[data-k^="' + g + ':"]');
+      const ok = [].filter.call(todos, function(x){ return x.checked; }).length;
+      b.textContent = ok + " de " + todos.length;
+    });
+  }
+  cx.forEach(function(c){
+    c.checked = !!salvo[c.dataset.k];
+    c.addEventListener("change", function(){
+      salvo[c.dataset.k] = c.checked;
+      try { localStorage.setItem("mala", JSON.stringify(salvo)); } catch(e){}
+      conta();
+    });
+  });
+  conta();
+})();
 """

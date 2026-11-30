@@ -1,0 +1,92 @@
+"""Sugestao de bagagem (30/11/2026), feita pelo clima e pelo roteiro.
+
+Regras do Rafael: nada de roupa demais; um casaco so, porque a segunda pele
+ja esquenta. Conta com uma lavagem no meio da viagem (por volta de 27/12, em
+Waikiki, ou em 01/01, em Kona). Bagagem: 1 mala despachada por pessoa no AA 143
+(Main Plus); nos voos entre ilhas (AS 1072) e na volta de Kona (AA 58), conferir.
+"""
+
+CLIMA = [
+    ("Califórnia, 21 a 24/12 e 04 a 06/01", "6 a 17 °C, vento no litoral e chance de chuva. "
+     "Noite fria em Bixby e na estrada de madrugada."),
+    ("Waikiki e Kona", "22 a 28 °C, sol forte e pancadas curtas. Praia, snorkel, catamarã."),
+    ("Hilo", "19 a 26 °C e a cidade mais chuvosa dos EUA: chuva quase todo dia, rápida."),
+    ("Parque dos vulcões, 1.200 m", "10 a 18 °C de dia, uns 8 °C à noite, garoa e névoa."),
+    ("Cume do Mauna Kea, 4.200 m", "−2 a 3 °C no poente, com vento forte (sensação de −10 °C). "
+     "É o único momento que pede todas as camadas juntas."),
+    ("Missa todo dia, Natal, La Bicyclette e réveillon", "Uma roupa um pouco melhor, que sirva "
+     "para a igreja e para os jantares."),
+]
+
+CAMADAS = ("Para o frio, tudo funciona em camadas, e o casaco é um só: segunda pele (blusa e "
+           "calça) + fleece ou moletom + o casaco, corta-vento e impermeável, com capuz. Na "
+           "Califórnia basta o casaco por cima de uma camiseta; no Mauna Kea vai tudo junto, com "
+           "gorro e luvas.")
+
+# (item, quantidade, nota)
+RAFAEL = [
+    ("Camisetas", "7", "2 delas de tecido dry-fit, para trilha e avião"),
+    ("Camisas polo ou de botão, manga curta", "2", "missa e jantares"),
+    ("Camisa de botão, manga longa", "1", "La Bicyclette, Natal e réveillon"),
+    ("Calça jeans", "1", ""),
+    ("Calça leve (chino ou social)", "1", "missa e jantares"),
+    ("Calça de trilha leve", "1", "pode ser a do avião"),
+    ("Bermudas", "3", ""),
+    ("Sungas ou shorts de banho", "2", ""),
+    ("Camisa UV de manga longa", "1", "snorkel e catamarã; poupa protetor"),
+    ("Segunda pele, blusa e calça", "1", ""),
+    ("Fleece ou moletom", "1", ""),
+    ("Casaco corta-vento impermeável", "1", "o único casaco"),
+    ("Cuecas", "9", ""),
+    ("Meias", "8", "2 pares grossos para o Mauna Kea"),
+    ("Pijama", "1", ""),
+    ("Tênis de caminhada", "1", "Diamond Head, Akaka, Nāhuku; vai no pé no avião"),
+    ("Sapato ou mocassim", "1", "missa e jantares"),
+    ("Chinelo", "1", ""),
+    ("Cinto, boné, óculos de sol", "", ""),
+]
+
+CECI = [
+    ("Blusas e camisetas", "7", "2 de tecido leve que seque rápido"),
+    ("Vestidos", "3", "um para Natal e missa, um para o réveillon, um de praia"),
+    ("Saia midi", "1", "igreja e jantares"),
+    ("Calça jeans", "1", ""),
+    ("Calça leve ou pantalona", "1", ""),
+    ("Legging ou calça de trilha", "1", "pode ser a do avião"),
+    ("Shorts", "3", ""),
+    ("Biquínis ou maiôs", "2", "e uma saída de praia"),
+    ("Camisa UV de manga longa", "1", "snorkel e catamarã"),
+    ("Segunda pele, blusa e calça", "1", ""),
+    ("Cardigã ou fleece", "1", ""),
+    ("Casaco corta-vento impermeável", "1", "o único casaco"),
+    ("Xale ou lenço", "1", "ombros na igreja e vento à noite"),
+    ("Lingerie", "9", ""),
+    ("Meias", "6", "2 pares grossos para o Mauna Kea"),
+    ("Pijama", "1", ""),
+    ("Tênis de caminhada", "1", "vai no pé no avião"),
+    ("Sandália ou sapatilha", "1", "missa e jantares"),
+    ("Chinelo", "1", ""),
+    ("Chapéu e óculos de sol", "", ""),
+]
+
+DOIS = [
+    ("Gorro e luvas, um par de cada por pessoa", "", "Mauna Kea; ocupam pouco"),
+    ("Lanterna de cabeça com luz vermelha", "1", "cratera à noite e estrelas na VIS"),
+    ("Protetor solar mineral, sem oxibenzona e octinoxato", "", "a lei do Havaí proíbe os outros"),
+    ("Garrafa de água reutilizável", "2", ""),
+    ("Mochila pequena de dia", "1", "em Pearl Harbor não entra bolsa: só carteira e celular"),
+    ("Guarda-chuva pequeno", "1", "Hilo"),
+    ("Saco estanque ou zip para o celular", "1", "praia e catamarã"),
+    ("Adaptador de tomada americana", "2", "o plugue brasileiro não entra"),
+    ("Carregadores e bateria externa", "", "bateria vai na bagagem de mão"),
+    ("Remédios de uso pessoal e para enjoo", "", "catamarã"),
+    ("Necessaire com repelente", "", ""),
+]
+
+DOCUMENTOS = [
+    ("Passaportes com o visto americano", "", ""),
+    ("CNH do Rafael e cartão de crédito no nome dele", "", "exigidos nas três locadoras"),
+    ("Documento com foto da Ana Cecília", "", "titular do passe do parque dos vulcões"),
+    ("Cartão da Wise e US$ 300 em notas de 1, 5 e 10", "", "gorjetas, ofertório e o Musubi"),
+    ("Comprovantes baixados no celular", "", "pasta do Drive disponível off-line"),
+]

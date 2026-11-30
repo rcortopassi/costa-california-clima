@@ -161,7 +161,7 @@ ETAPAS = [
      "101 pelo interior até Pacific Grove. Recepção fecha às 18h.",
      ["lax", "malibu", "sb", "pismo", "paso", "salinas", "pg"], True),
     ("2026-12-23", "ca", "Monterey Peninsula",
-     "Aquário, Cannery Row, 17-Mile Drive, Carmel, Point Lobos. "
+     "Borboletas-monarca, Cannery Row, 17-Mile Drive, Carmel, Point Lobos. "
      "Sobra tempo para uma ida e volta até Bixby Bridge.",
      ["pg", "carmel", "bixby"], True),
     ("2026-12-24", "ca", "Pacific Grove a Los Angeles",
@@ -258,9 +258,11 @@ ROTEIRO = [
  {"dia": "2026-12-23", "regiao": "ca", "titulo": "Monterey Peninsula e o pedaço de Big Sur",
   "cabecalho": "menos de 100 km no dia inteiro, poente às 16:57 em Carmel",
   "trechos": [
-    ("09:45", "Fila do Monterey Bay Aquarium", "Abre às 10h. 23/12 é feriado cheio: "
-     "chegar antes da abertura vale meia hora de fila", "2h30"),
-    ("12:30", "Cannery Row e almoço", "A pé desde o aquário", "1h30"),
+    ("09:30", "Monarch Grove Sanctuary", "Borboletas-monarca no pico em dezembro, grátis, a "
+     "1,5 km da pousada. Melhor quando o sol esquenta os galhos", "45 min"),
+    ("10:30", "Cannery Row e Old Fisherman's Wharf", "A pé pela orla de Monterey; "
+     "leões-marinhos no Coast Guard Pier", "2h"),
+    ("12:30", "Almoço em Monterey", "Monterey's Fish House, 5 minutos de carro", "1h15"),
     ("14:00", "17-Mile Drive", "Entrar pelo Pacific Grove Gate e sair pelo Carmel "
      "Gate, no sentido do relógio. USD 12,75 por veículo", "1h15"),
     ("15:15", "Point Lobos", "USD 10 por veículo. Fecha ao anoitecer. Trilha curta "
@@ -276,12 +278,11 @@ ROTEIRO = [
     "Este é o dia que ganha o pedaço de Big Sur que a viagem não teria de outra "
     "forma. A ida e volta a Bixby custa 1h30 contando as paradas e entrega a "
     "vista mais fotografada da costa inteira.",
-    "A versão cautelosa inverte: Bixby de manhã, das 8h às 10h30, e o aquário "
+    "A versão cautelosa inverte: Bixby de manhã, das 8h às 10h30, e Cannery Row "
     "depois do almoço. Troca a luz dourada na ponte por não dirigir a SR-1 no "
     "escuro. Nenhuma das duas está errada.",
-    "O Monarch Grove Sanctuary de Pacific Grove fica a 1,5 km da pousada, é "
-    "gratuito e também está no pico em dezembro. Cabe em 30 minutos antes do "
-    "aquário, e serve de plano B se Pismo não der na ida.",
+    "O Monterey Bay Aquarium saiu do roteiro em 30/11/2026, a pedido de vocês: "
+    "a manhã ficou com as borboletas e a orla de Monterey, sem ingresso.",
     "Lovers Point, o poente que o roteiro original sugeria, fica a sete minutos a "
     "pé da pousada e continua disponível em qualquer uma das duas noites.",
   ]},
@@ -481,8 +482,9 @@ DESTINOS = {
         "15:10": "Pismo State Beach Monarch Butterfly Grove, Pismo Beach, CA",
         "18:25": "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA"},
     "2026-12-23": {
-        "09:45": "Monterey Bay Aquarium, 886 Cannery Row, Monterey, CA",
-        "12:30": "Cannery Row, Monterey, CA",
+        "09:30": "Monarch Grove Sanctuary, 250 Ridge Rd, Pacific Grove, CA",
+        "10:30": "Cannery Row, Monterey, CA",
+        "12:30": "Monterey's Fish House, 2114 Del Monte Ave, Monterey, CA",
         "14:00": "17-Mile Drive Pacific Grove Gate, Pacific Grove, CA",
         "15:15": "Point Lobos State Natural Reserve, Carmel, CA",
         "16:30": "Bixby Creek Bridge, Big Sur, CA",
@@ -549,11 +551,6 @@ def _rs(dia, nome, abre, quando, nota, url):
 
 
 RESERVAS = [
-    _rs("2026-12-23", "Monterey Bay Aquarium", "",
-        "Já dá para comprar",
-        "Ingresso só pela internet, com data marcada: não vende na porta. Cerca de US$ 65 por "
-        "adulto. Comprar até 16/12; a semana do Natal esgota.",
-        "https://www.montereybayaquarium.org/visit"),
     _rs("2026-12-27", "Hanauma Bay", "2026-12-25",
         "Abre em 25/12 às 7h do Hawaii, dois dias antes",
         "Esgota em minutos: estar com a página aberta às 6h55. US$ 25 por pessoa e US$ 3 de "
@@ -599,7 +596,7 @@ REFEICOES = [
        "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA", 0),
     _r("2026-12-23", "Almoço", "Monterey's Fish House", "Monterey",
        "Monterey's Fish House, 2114 Del Monte Ave, Monterey, CA", 70,
-       "Peixe dos pescadores locais, a 5 minutos de carro do aquário."),
+       "Peixe dos pescadores locais, a 5 minutos de carro de Cannery Row."),
     _r("2026-12-23", "Jantar", "La Bicyclette", "Carmel-by-the-Sea",
        "La Bicyclette, Dolores St and 7th Ave, Carmel-by-the-Sea, CA", 200,
        "No dia 24 a saída é às 5h: não esticar a noite.",
@@ -957,9 +954,9 @@ MISSAS = [
     {"dia": "2026-12-23", "regiao": "ca", "liturgia": "Advento",
      "rec": {"hora": "7h30", "igreja": "sancarlos", "dist": "5 km da Gosby House Inn",
              "porque": "Igreja fundada por São Junípero Serra em 1770. Dá tempo de voltar para o "
-                       "café da pousada e pegar a fila do aquário às 9h45."},
+                       "café da pousada e sair às 9h30 para as borboletas."},
      "alts": [{"hora": "8h30", "igreja": "angela",
-               "nota": "A 1 km, dá para ir a pé, mas aperta a fila do aquário."},
+               "nota": "A 1 km, dá para ir a pé; atrasa a manhã em meia hora."},
               {"hora": "12h", "igreja": "carmel",
                "nota": "Onde está sepultado São Junípero Serra. Obriga a refazer a tarde; "
                        "melhor visitar a basílica 20 minutos a caminho de Point Lobos, que "
@@ -1089,7 +1086,7 @@ ROTAS = {
         "dia": "2026-12-23", "regiao": "ca", "trajeto": True,
         "titulo": "Monterey Peninsula e Bixby Bridge",
         "resumo": "17-Mile Drive, Carmel-by-the-Sea, Point Lobos e SR 1 até Bixby Bridge",
-        "paradas": [_GOSBY, (36.6181, -121.9017, "Monterey Bay Aquarium"),
+        "paradas": [_GOSBY, (36.6155, -121.8999, "Cannery Row"),
                     (36.5687, -121.9652, "Lone Cypress"), (36.5147, -121.9428, "Point Lobos"),
                     (36.3716, -121.9019, "Bixby Bridge"), _GOSBY],
         "passagens": [(36.5552, -121.9233, "Carmel-by-the-Sea")]},
@@ -2273,9 +2270,7 @@ def main():
     # vez cada. Reserva perdida nao tem conserto, entao vai como urgente.
     hoje_brt = agora.astimezone(BRT).strftime("%Y-%m-%d")
     amanha_brt = (agora.astimezone(BRT) + timedelta(days=1)).strftime("%Y-%m-%d")
-    lembretes = [("2026-12-09", "Monterey Bay Aquarium: comprar o ingresso de 23/12 até 16/12. "
-                                "Só vende pela internet.",
-                  "https://www.montereybayaquarium.org/visit")]
+    lembretes = []
     for r in RESERVAS:
         if r["abre"]:
             lembretes.append((r["abre"], f"{r['nome']}: {r['quando']}. {r['nota']}", r["url"]))
