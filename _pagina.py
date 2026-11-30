@@ -1604,7 +1604,8 @@ def _chip_erupcao(dia, d):
     p = (d.get("chance_noites") or {}).get(dia)
     if p is None:
         return ""
-    quando = "de dia, a caminho de Kona" if dia == "2026-12-31" else "à noite"
+    quando = ("de dia, a caminho de Kona" if dia == "2026-12-31" else
+              "à noite (2h15 de Kona)" if dia >= "2027-01-01" else "à noite")
     cls = "ce-alta" if p >= 40 else ("ce-media" if p >= 20 else "ce-baixa")
     return ('<p class="chip-erup ' + cls + '"' + _info_mirante() + '>Kīlauea: <b>' + str(p) + "%</b> de chance de fonte "
             "de lava " + quando + ' <span class="sig">· onde ver ›</span></p>')
