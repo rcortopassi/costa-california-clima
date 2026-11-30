@@ -697,12 +697,28 @@ function pintaCambio(w){
   const dt = w.atualizado ? new Date(w.atualizado) : null;
   const hora = dt ? dt.toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"}) : "";
   el.innerHTML = bloco("Dólar", usd) +
-    (usd && cad ? '<span class="sep"></span>' : "") +
-    bloco("Dólar CAD", cad) +
     '<span class="sep"></span>' +
     '<span class="fonte"><a href="https://wise.com/br/currency-converter/usd-to-brl-rate" ' +
-    'target="_blank" rel="noopener">Wise</a>' + (hora ? " " + hora : "") + '</span>';
+    'target="_blank" rel="noopener">Wise</a>' + (hora ? " " + hora : "") + '</span>' +
+    '<span class="iph" id="iph"></span>';
   el.hidden = false;
+  pintaIphone();
+}
+/* iPhone (30/11/2026): preco do site da Apple + imposto da loja fisica da cidade do dia */
+function pintaIphone(){
+  const el = document.getElementById("iph"), I = D.iphone;
+  if (!el || !I) return;
+  const hoje = hojeViagem();
+  const ponto = hoje ? pontoDoDia(hoje) : "";
+  const lj = I.lojas[I.loja_do_ponto[ponto] || ""] || null;
+  const alvo = lj || I.lojas[I.melhor];
+  const usd = I.preco * (1 + alvo.imposto / 100);
+  const brl = window.USDBRL ? " · R$ " + Math.round(usd * USDBRL).toLocaleString("pt-BR") : "";
+  el.innerHTML = '<span class="rot">' + I.modelo + '</span> <a href="' + alvo.mapa + '" target="_blank" rel="noopener">'
+    + (hoje && !lj ? "sem loja aqui · " : "") + alvo.nome + "</a> <b>US$ "
+    + Math.round(usd).toLocaleString("pt-BR") + "</b>" + brl;
+  el.title = "Preço do site da Apple (" + I.data + "): US$ " + I.preco + " + imposto de "
+    + alvo.imposto.toLocaleString("pt-BR") + "% em " + alvo.cidade + ". Só lojas físicas da Apple.";
 }
 /* ---------- Kilauea (o site proprio foi absorvido aqui em 26/09/2026) ----------
    O monitor do vulcao segue rodando de 5 em 5 min so para o alerta no celular,
@@ -718,13 +734,16 @@ function pintaKilFaixa(k){
   const st = ESTADO[k.fase] || [k.titulo || k.fase, "kf-off"];
   let prev = "";
   if (k.fase !== "fonte"){
-    const m = (k.previsao || "").match(/entre [^.]*?(?=\.|$)/i)
-           || (k.previsao || "").match(/(em|até|dentro de|nos próximos) [^.]*?(?=\.|$)/i);
-    prev = m ? "Próximo episódio " + (/^entre/i.test(m[0]) ? "provavelmente " : "") + m[0]
-             : "Sem janela prevista pelo HVO";
+    const MES = {janeiro:"jan", fevereiro:"fev", "março":"mar", abril:"abr", maio:"mai", junho:"jun",
+                 julho:"jul", agosto:"ago", setembro:"set", outubro:"out", novembro:"nov", dezembro:"dez"};
+    const m = (k.previsao || "").toLowerCase().match(/entre (\d{1,2})(?: de (\S+?))? e (\d{1,2}) de (\S+?)(?=[.,\s]|$)/);
+    if (m){
+      const m1 = MES[m[2] || m[4]] || "", m2 = MES[m[4]] || "";
+      prev = "Próx. " + m[1] + (m1 !== m2 ? " " + m1 : "") + "-" + m[3] + " " + m2;
+    } else prev = k.previsao ? "Próx.: sem janela" : "";
   }
   const cam = (k.cameras || [])[0];
-  el.innerHTML = '<span class="kf-n">Kīlauea</span><span class="kf-st ' + st[1] + '">' + esc(st[0]) + "</span>"
+  el.innerHTML = '<span class="kf-n" data-info="' + JSON.stringify(D.mirante).replace(/&/g,"&amp;").replace(/"/g,"&quot;") + '" tabindex="0">Kīlauea ›</span><span class="kf-st ' + st[1] + '">' + esc(st[0]) + "</span>"
     + (prev ? '<span class="kf-p">' + esc(prev) + "</span>" : "")
     + (D.chance_bi != null && k.fase !== "fonte" ? '<span class="kf-ch" title="Probabilidade de haver fonte de lava entre 28/12 e 03/01, pelo ritmo dos episódios e pela janela do HVO">Chance na Big Island: <b>' + D.chance_bi + "%</b></span>" : "")
     + (k.episodio && k.episodio.n ? '<span class="kf-ep">último: episódio ' + k.episodio.n + "</span>" : "")
@@ -788,6 +807,7 @@ function pintaKilauea(k){
      + (L.webcams ? '<a href="' + esc(L.webcams) + '" target="_blank" rel="noopener">Todas as webcams</a> &middot; ' : "")
      + (L.parque ? '<a href="' + esc(L.parque) + '" target="_blank" rel="noopener">Condicoes do parque</a>' : "")
      + "</p>";
+  h = '<div class="bt-mirante" role="button" tabindex="0" data-info="' + JSON.stringify(D.mirante).replace(/&/g,"&amp;").replace(/"/g,"&quot;") + '">Onde ver a erupção: mirante de Uēkahuna no mapa ›</div>' + h;
   el.innerHTML = h;
   el.hidden = false;
 }
@@ -824,7 +844,6 @@ function pintaRelogios(){
       month: "2-digit"}).format(agora);
     return '<span class="rel-i"><span class="cid">' + f[0] + '</span>'
       + '<span class="hr">' + hr + '</span>'
-      + '<span class="gmt">' + gmtDe(f[1], agora) + '</span>'
       + (dia !== hoje ? '<span class="dia">' + dia + '</span>' : '') + '</span>';
   }).join("");
 }
@@ -1142,6 +1161,8 @@ def _bloco_o_dia(x):
         for hora, oque, como, dur in p["trechos"]:
             info = _info(t=oque, k="Roteiro", c="#2F6FD6", h=hora, s=dur.strip(" —-"),
                          n=[como], q=dest.get(hora, ""), w=_wiki_de(oque, dest.get(hora, "")))
+            if "Crater Rim" in oque or "episódio ativo" in oque:
+                info = _info_mirante()
             h.append('<li class="hp"' + info + '><span class="h">' + _e(hora) + "</span><span>"
                      + _e(oque) + '</span><span class="sig">›</span></li>')
         h.append('</ol><details class="mais-info"><summary>Como ir e observações</summary>'
@@ -1497,7 +1518,8 @@ def _bloco_mudancas(x, d):
     if not ms:
         return ""
     return "".join(
-        '<div class="mud m-' + m["gravidade"] + '"><b>'
+        '<div class="mud m-' + m["gravidade"] + '"'
+        + (_info_mirante() if m["id"].startswith(("vulcao", "parque")) else "") + '><b>'
         + ("Mudar o roteiro" if m["gravidade"] == "troca" else "Ajuste") + ": " + _e(m["titulo"])
         + "</b><span>" + _e(m["motivo"]) + "</span>"
         + ('<span class="plano">' + _e(m["plano"]) + "</span>" if m["plano"] else "") + "</div>"
@@ -1532,14 +1554,34 @@ CIDADE_DIA = {
 }
 
 
+# iPhone (30/11/2026): o site da Apple nao vende mais o 17 Pro; o Pro atual e o
+# 18 Pro, a partir de US$ 1.199 (apple.com/iphone, 30/11/2026). So lojas fisicas
+# da Apple; o imposto e o da cidade da loja.
+IPHONE = {
+    "modelo": "iPhone 18 Pro", "preco": 1199, "data": "30/11/2026", "melhor": "ala",
+    "lojas": {
+        "ala": {"nome": "Apple Ala Moana", "cidade": "Honolulu", "imposto": 4.712,
+                "mapa": "https://www.google.com/maps/search/?api=1&query=Apple+Ala+Moana+Honolulu"},
+        "cc": {"nome": "Apple Century City", "cidade": "Los Angeles", "imposto": 9.75,
+               "mapa": "https://www.google.com/maps/search/?api=1&query=Apple+Century+City+Los+Angeles"},
+    },
+    "loja_do_ponto": {"lax": "cc", "waikiki": "ala", "haleiwa": "ala"},
+}
+
+
+def _info_mirante():
+    import _replano
+    return _info(**_replano.MIRANTE)
+
+
 def _chip_erupcao(dia, d):
     p = (d.get("chance_noites") or {}).get(dia)
     if p is None:
         return ""
     quando = "de dia, a caminho de Kona" if dia == "2026-12-31" else "à noite"
     cls = "ce-alta" if p >= 40 else ("ce-media" if p >= 20 else "ce-baixa")
-    return ('<p class="chip-erup ' + cls + '">Kīlauea: <b>' + str(p) + "%</b> de chance de fonte "
-            "de lava " + quando + "</p>")
+    return ('<p class="chip-erup ' + cls + '"' + _info_mirante() + '>Kīlauea: <b>' + str(p) + "%</b> de chance de fonte "
+            "de lava " + quando + ' <span class="sig">· onde ver ›</span></p>')
 
 
 def _foto_item(i):
@@ -1950,7 +1992,7 @@ def monta(d):
         "wise": d.get("wise") or {"pares": {}},
         "kilauea": d.get("kilauea_resumo") or {},
         "dia_ponto": {x["dia"]: (x["etapa"]["pontos"][-1] if x["etapa"] else None) for x in dias},
-        "cidade_dia": CIDADE_DIA,
+        "cidade_dia": CIDADE_DIA, "iphone": IPHONE, "mirante": _replano.MIRANTE,
         "icones": ICONES,
         "plano_vulcao": _replano.PLANO_VULCAO, "base_bi": _replano.BASE_BI,
         "plano_vulcao_dia": _replano.PLANO_VULCAO_DIA, "chance_bi": d.get("chance_bi"),
@@ -2623,4 +2665,14 @@ JS += r"""
   });
   conta();
 })();
+"""
+
+CSS += r"""
+.bt-mirante{display:block;margin:0 0 12px;padding:11px 12px;border-radius:12px;
+background:#B42318;color:#fff;font-weight:650;font-size:14px;cursor:pointer}
+.kf-n[data-info]{cursor:pointer;text-decoration:underline dotted}
+.chip-erup[data-info] .sig{font-weight:600}
+.mud[data-info]{cursor:pointer}
+.cambio .iph{display:inline-flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.cambio .iph a{color:inherit}
 """

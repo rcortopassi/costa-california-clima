@@ -80,9 +80,9 @@ BASE_BI = {"2026-12-28": "Hilo", "2026-12-29": "Hilo", "2026-12-30": "Hilo",
            "2027-01-03": "Kona"}
 
 PLANO_VULCAO = {
-    "Hilo": "Ir agora: 47 km e 45 minutos pela SR-11 até o Kīlauea Overlook. Ficar enquanto "
+    "Hilo": "Ir agora: 47 km e 45 minutos pela SR-11 até o mirante de Uēkahuna. Ficar enquanto "
             "a fonte durar e depois retomar o roteiro de onde parou. Agasalho e lanterna.",
-    "Kona": "Ir agora: 2h15 de Kona até o Kīlauea Overlook, pela SR-11 por Nāʻālehu ou pela "
+    "Kona": "Ir agora: 2h15 de Kona até o mirante de Uēkahuna, pela SR-11 por Nāʻālehu ou pela "
             "Saddle Road. Tanque cheio antes de sair. A fonte pode acabar antes de vocês "
             "chegarem: conferir a câmera ao vivo no caminho. Depois, de volta ao roteiro.",
 }
@@ -92,17 +92,17 @@ PLANO_VULCAO = {
 # que um plano unico por base batia com o Mauna Kea de 30/12 e com a mudanca
 # para Kona em 31/12). Episodios de fonte costumam durar de horas a um dia.
 PLANO_VULCAO_DIA = {
-    "2026-12-28": "Ir agora: assim que pegar o Jeep em Hilo, direto para o Kīlauea Overlook "
+    "2026-12-28": "Ir agora: assim que pegar o Jeep em Hilo, direto para o mirante de Uēkahuna "
                   "(45 min pela SR-11). Ficar enquanto a fonte durar e voltar a Hilo para o "
                   "check-in e o jantar; o hotel recebe a qualquer hora.",
-    "2026-12-29": "Ir agora para o Kīlauea Overlook ou Keanakākoʻi: o dia já é no parque, é só "
+    "2026-12-29": "Ir agora para o mirante de Uēkahuna (ou o Kīlauea Overlook, ao lado): o dia já é no parque, é só "
                   "largar o que estiver fazendo. Ficar enquanto a fonte durar e depois retomar o "
                   "roteiro de onde parou (Nāhuku e Chain of Craters).",
-    "2026-12-30": "Ir agora: de Hilo ao Kīlauea Overlook são 45 min pela SR-11. Ficar enquanto a "
+    "2026-12-30": "Ir agora: de Hilo ao mirante de Uēkahuna são 45 min pela SR-11. Ficar enquanto a "
                   "fonte durar e depois retomar o roteiro de onde parou: jardim botânico (abre "
                   "até 16h, ingresso do dia), Akaka Falls, e Waipiʻo e Waimea só se couber. O "
                   "Mauna Kea à noite continua de pé: da cratera à VIS são 1h20 pela Saddle Road.",
-    "2026-12-31": "Ir agora: de Hilo ao Kīlauea Overlook são 45 min, e é o caminho para Kona. "
+    "2026-12-31": "Ir agora: de Hilo ao mirante de Uēkahuna são 45 min, e é o caminho para Kona. "
                   "Ficar enquanto a fonte durar e seguir para Kona por Punaluʻu; check-in às 16h "
                   "e PIKO às 20h30 mantidos (do parque a Kona são 2h15).",
 }
@@ -330,7 +330,7 @@ def parque_por_chance(k, hoje, pn):
         return {"id": "parque_manter", "dia": PARQUE[0], "gravidade": "ajuste",
                 "titulo": f"Parque dos vulcões: {p29}% de chance de erupção à noite",
                 "motivo": num + prev,
-                "plano": "Manter o parque em 29/12 e ficar até o escuro no Kīlauea Overlook; "
+                "plano": "Manter o parque em 29/12 e ficar até o escuro no mirante de Uēkahuna; "
                          "jantar no The Rim. Se a fonte começar antes, o painel avisa na hora."}
     if p30 >= 40 and p30 >= p29 + 15:
         return {"id": "parque_inverter", "dia": PARQUE[0], "gravidade": "troca",
@@ -355,3 +355,32 @@ def parque_por_chance(k, hoje, pn):
             "plano": "Manter o parque de dia (Crater Rim, Nāhuku, Chain of Craters). Ficar até o "
                      "escuro só se o painel mostrar a fonte começando; senão, jantar e voltar "
                      "cedo a Hilo para o dia longo de 30/12."}
+
+
+# ---------------------------------------------------------------- onde ver a erupcao
+# NPS (eruption-viewing, 08/09/2026; nota de 07/10/2026): areas de observacao em
+# Uekahuna, Kilauea Overlook, Kupina'i Pali e Keanakako'i; o lado de Keanakako'i
+# fechou em out/2026. Uekahuna e o mirante aberto mais perto das bocas ativas.
+def _rota(lat, lon):
+    return f"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}"
+
+
+MIRANTE = {
+    "t": "Uēkahuna: onde ver a erupção", "k": "Kīlauea · mirante", "c": "#B42318",
+    "s": "Borda oeste da caldeira, pela Crater Rim Drive West · 45 min de Hilo, 2h15 de Kona",
+    "q": "19.4205,-155.2876",
+    "n": ["O melhor ponto aberto ao público para ver a fonte de lava: o penhasco de Uēkahuna, "
+          "onde ficava o antigo museu Jaggar, de frente para Halemaʻumaʻu. Estacionamento "
+          "próprio; à noite o brilho e a fonte aparecem inteiros.",
+          "Se o estacionamento lotar: Kīlauea Overlook, 600 m antes na mesma estrada, ou "
+          "Kūpinaʻi Pali, atrás da Volcano House, do outro lado da caldeira.",
+          "O lado de Keanakākoʻi está fechado pelo parque desde outubro de 2026: não ir por lá.",
+          "Em erupção o parque lota e o estacionamento enche cedo. Lanterna, agasalho, capa e "
+          "o passe do carro (titular: Ana Cecília).",
+          "Antes de sair, conferir no site do parque se Uēkahuna está aberto e abrir a câmera "
+          "ao vivo: a fonte pode durar só algumas horas."],
+    "l": [["Rota até o mirante de Uēkahuna (alternativa)", _rota(19.4163, -155.2857)],
+          ["Rota até o Kūpinaʻi Pali (alternativa)", _rota(19.4183, -155.2650)],
+          ["Mirantes abertos hoje (site do parque)", "https://www.nps.gov/havo/planyourvisit/eruption-viewing.htm"],
+          ["Câmera ao vivo da cratera", "https://www.youtube.com/watch?v=HggWKlZv9yk"]],
+}

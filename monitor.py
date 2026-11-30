@@ -370,8 +370,9 @@ ROTEIRO = [
   "cabecalho": "45 minutos de Hilo, ingresso de USD 30 por veículo e vale 7 dias",
   "trechos": [
     ("08:30", "Hilo até o parque", "SR-11 (Hawaii Belt Road) sudoeste", "47 km, 45 min"),
-    ("09:15", "Crater Rim Drive e os mirantes", "Kīlauea Overlook, Keanakākoʻi, "
-     "Steam Vents. Halemaʻumaʻu Crater é o palco dos episódios", "2h"),
+    ("09:15", "Crater Rim Drive e os mirantes", "Uēkahuna, Kīlauea Overlook e "
+     "Steam Vents, de frente para Halemaʻumaʻu, o palco dos episódios. O lado de "
+     "Keanakākoʻi está fechado desde out/2026", "2h"),
     ("11:30", "Nāhuku (Thurston Lava Tube)", "Estacionamento lota cedo; ir antes do "
      "meio-dia", "45 min"),
     ("13:00", "Chain of Craters Road até o mar", "60 km ida e volta, descendo 1.100 m "
