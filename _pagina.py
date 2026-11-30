@@ -553,7 +553,6 @@ function selecionaDia(dia, origem){
     if (!ativo) { rel.textContent = ""; return; }
     if (d === hoje) rel.textContent = "Hoje";
     else if (d === amanha) rel.textContent = "Amanhã";
-    else if (d === prox) rel.textContent = "Dia seguinte";
     else rel.textContent = "";
   });
 
@@ -1216,26 +1215,196 @@ def _bloco_links(x):
     return "".join(h)
 
 
+# ---------------------------------------------------------------- layout 2 (30/11/2026)
+# Pedido: "mais clean, parecida com o app Meu Agente". Cada dia vira uma faixa
+# de data e uma pilha de cartoes (voo, carro, hotel, ingresso, mesa, missa);
+# o que era o cartao inteiro antes fica recolhido em "Detalhes do dia".
+
+MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
+         "setembro", "outubro", "novembro", "dezembro"]
+
+# Icones do tempo, 64x64, os mesmos no Python (faixa do dia) e no JS (widget).
+_NUV = '<path d="M19 52h28a11 11 0 0 0 1-22 15 15 0 0 0-29-2 12 12 0 0 0 0 24z" fill="{c}"/>'
+_SOLP = ('<g stroke="#F5B400" stroke-width="4" stroke-linecap="round">'
+         '<line x1="{x}" y1="{a}" x2="{x}" y2="{b}"/><line x1="{a2}" y1="{y}" x2="{b2}" y2="{y}"/>'
+         '</g><circle cx="{x}" cy="{y}" r="{r}" fill="#FFC21A"/>')
+ICONES = {
+    "sol": ('<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#F5B400" stroke-width="4" '
+            'stroke-linecap="round"><line x1="32" y1="5" x2="32" y2="12"/><line x1="32" y1="52" '
+            'x2="32" y2="59"/><line x1="5" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="59" '
+            'y2="32"/><line x1="13" y1="13" x2="18" y2="18"/><line x1="46" y1="46" x2="51" y2="51"/>'
+            '<line x1="13" y1="51" x2="18" y2="46"/><line x1="46" y1="18" x2="51" y2="13"/></g>'
+            '<circle cx="32" cy="32" r="12" fill="#FFC21A"/></svg>'),
+    "lua": ('<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M38 9a23 23 0 1 0 17 37A19 19 0 0 1 38 9z" '
+            'fill="#AFBDD8"/></svg>'),
+    "parcial": ('<svg viewBox="0 0 64 64" aria-hidden="true">'
+                + _SOLP.format(x=24, y=22, a=4, b=9, a2=4, b2=9, r=10)
+                + _NUV.format(c="#D5DDE6") + "</svg>"),
+    "parcial_noite": ('<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M26 6a16 16 0 1 0 12 26'
+                      'A13 13 0 0 1 26 6z" fill="#AFBDD8"/>' + _NUV.format(c="#D5DDE6") + "</svg>"),
+    "nublado": ('<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(8 -8) scale(.8)">'
+                + _NUV.format(c="#AEB9C6") + "</g>" + _NUV.format(c="#D5DDE6") + "</svg>"),
+    "chuva": ('<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(0 -8)">'
+              + _NUV.format(c="#A9B6C5") + '</g><g stroke="#2F86D6" stroke-width="3.5" '
+              'stroke-linecap="round"><line x1="22" y1="50" x2="19" y2="58"/><line x1="32" y1="50" '
+              'x2="29" y2="58"/><line x1="42" y1="50" x2="39" y2="58"/></g></svg>'),
+}
+
+
+def _icone_dia(pv):
+    """Icone do dia inteiro a partir do resumo da previsao (ou da normal)."""
+    prob, mm = pv.get("prob") or 0, pv.get("mm") or 0
+    if mm >= 2 or prob >= 60:
+        return "chuva"
+    if prob >= 30:
+        return "parcial"
+    return "sol"
+
+
+def _chip_tempo(x, d):
+    e = x["etapa"]
+    if not e:
+        return ""
+    pv = d["prev_por_dia"].get(x["dia"])
+    if pv:
+        ic = _icone_dia(pv)
+        txt = str(round(pv["tmax"])) + "° · " + str(round(pv["prob"])) + "%"
+        tit = "Previsão: máxima " + str(round(pv["tmax"])) + "°, chuva " + str(round(pv["prob"])) + "%"
+    else:
+        ponto = d["por_id"].get(e["pontos"][-1])
+        if not ponto:
+            return ""
+        n = ponto["normal"]
+        ic = "parcial" if n["pct"] >= 30 else "sol"
+        txt = str(round(n["tmax"])) + "° média"
+        tit = "Ainda sem previsão: média histórica de " + ponto["nome"]
+    return ('<span class="chip-tempo" title="' + _e(tit) + '">' + ICONES[ic]
+            + "<span>" + _e(txt) + "</span></span>")
+
+
+_SVG_IT = {
+    "voo": '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
+    "carro": '<path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11v7a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zm2.2-.5h9.6l-1-3.2a.6.6 0 0 0-.6-.3H8.8a.6.6 0 0 0-.6.3zM7.5 15a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zm9 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z"/>',
+    "hotel": '<path d="M3 18V6h2v8h6V8h7a3 3 0 0 1 3 3v7h-2v-2H5v2zm5-5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>',
+    "ingresso": '<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4zm11 0v2h1.5V7zm0 4v2h1.5v-2zm0 4v2h1.5v-2z"/>',
+    "mesa": '<path d="M7 2v8a2 2 0 0 0 1.5 1.9V22h2V11.9A2 2 0 0 0 12 10V2h-1.5v6h-1V2h-1v6h-1V2zm9 0c-1.7 0-3 2.2-3 5v5h2v10h2V2z"/>',
+    "missa": '<path d="M11 2h2v4h4v2h-4v3.2l6 3.3V22h-5v-4h-4v4H5v-7.5l6-3.3V8H7V6h4z"/>',
+}
+_COR_IT = {"voo": "#2F6FD6", "carro": "#0E8F6E", "hotel": "#7A55C7", "ingresso": "#E07A1F",
+           "mesa": "#C2417A", "missa": "#8A6A2F"}
+
+
+def _ic(tipo):
+    return ('<span class="ic" style="--ic:' + _COR_IT[tipo] + '"><svg viewBox="0 0 24 24" '
+            'aria-hidden="true">' + _SVG_IT[tipo] + "</svg></span>")
+
+
+def _it_voo(v):
+    return ('<div class="it it-voo">'
+            '<div class="voo-lin"><div class="voo-p"><span class="cid">' + _e(v["de"]) + "</span>"
+            '<b class="iata">' + _e(v["de_iata"]) + '</b><span class="hr">' + _e(v["sai"]) + "</span></div>"
+            '<div class="voo-m">' + _ic("voo") + '<span class="dur">' + _e(v["dur"]) + "</span></div>"
+            '<div class="voo-p dir"><span class="cid">' + _e(v["para"]) + "</span>"
+            '<b class="iata">' + _e(v["para_iata"]) + '</b><span class="hr">' + _e(v["chega"])
+            + ('<sup>+1</sup>' if v["mais1"] else "") + "</span></div></div>"
+            '<div class="voo-rod"><span>' + _e(v["num"]) + " · " + _e(v["cia"]) + "</span>"
+            '<span class="ok">Confirmado</span></div></div>')
+
+
+def _it(tipo, hora, titulo, sub="", busca=""):
+    rota = (_link(_gmaps_rota(busca), "Rota", cls="it-rota", rotulo="Rota até " + titulo)
+            if busca else "")
+    return ('<div class="it">' + _ic(tipo) + '<div class="it-t">'
+            + ('<span class="it-h">' + _e(hora) + "</span>" if hora else "")
+            + "<b>" + _e(titulo) + "</b>"
+            + ('<span class="it-s">' + _e(sub) + "</span>" if sub else "")
+            + "</div>" + rota + "</div>")
+
+
+def _missa_do_dia(x):
+    """A missa recomendada do dia; se a principal nao tiver (24/12), a outra."""
+    m = x["prim"]
+    if m and not m.get("rec"):
+        m = next((o for o in x["missas"] if o.get("rec")), m)
+    return m
+
+
+def _it_missa(x, igrejas):
+    m = _missa_do_dia(x)
+    if not m:
+        return ""
+    if m.get("rec"):
+        r = m["rec"]
+        ig = igrejas[r["igreja"]]
+        sub = ig["lugar"] + (" · confirmar em dezembro" if m.get("confirmar") else "")
+        return _it("missa", r["hora"], "Missa · " + ig["nome"], sub, ig["busca"])
+    if m.get("sem"):
+        return _it("missa", "", "Missa", m["sem"].split(". ")[0].rstrip(".") + ".")
+    return ""
+
+
+def _bloco_mudancas(x, d):
+    ms = [m for m in d.get("mudancas", []) if m["dia"] == x["dia"]]
+    if not ms:
+        return ""
+    return "".join(
+        '<div class="mud m-' + m["gravidade"] + '"><b>'
+        + ("Mudar o roteiro" if m["gravidade"] == "troca" else "Ajuste") + ": " + _e(m["titulo"])
+        + "</b><span>" + _e(m["motivo"]) + "</span>"
+        + ('<span class="plano">' + _e(m["plano"]) + "</span>" if m["plano"] else "") + "</div>"
+        for m in ms)
+
+
+def _resumo_mudancas(d):
+    ms = d.get("mudancas", [])
+    if not ms:
+        return ('<div class="mudres vazio"><b>Roteiro mantido.</b> O painel confere previsão, avisos '
+                "oficiais e o vulcão a cada hora, e sugere a troca aqui e no Telegram quando algo "
+                "pedir mudança. As regras de cada passeio entram em ação 16 dias antes.</div>")
+    return ('<div class="mudres"><b>Mudanças sugeridas (' + str(len(ms)) + ")</b><ul>"
+            + "".join('<li><a href="#dia-' + m["dia"] + '">' + _br(m["dia"]) + "</a> "
+                      + _e(m["titulo"]) + "</li>" for m in ms) + "</ul></div>")
+
+
 def _cartao_dia(x, d):
+    import _agenda
     dia = x["dia"]
     e = x["etapa"]
     titulo = e["titulo"] if e else TITULO_SEM_ETAPA.get(dia, "")
-    wd = date.fromisoformat(dia).weekday()
+    dt = date.fromisoformat(dia)
     regs = NOME_REG[x["reg"]] + ("" if x["reg2"] == x["reg"] else " a " + NOME_REG[x["reg2"]])
+    itens = []
+    missa = _it_missa(x, d["igrejas"])
+    chave = lambda i: i["hora"] or ("23:00" if i["tipo"] == "hotel" else "99")
+    ag = sorted(_agenda.AGENDA.get(dia, []), key=chave)
+    hora_missa = ((_missa_do_dia(x) or {}).get("rec") or {}).get("hora", "")
+    mh = _re.match(r"(\d{1,2})h(\d{2})?", hora_missa)
+    hh = int(mh.group(1)) if mh else 99
+    hh = hh + 24 if hh < 4 else hh           # missa da meia-noite fecha o dia
+    hm = (str(hh).zfill(2) + ":" + (mh.group(2) or "00")) if mh else "99"
+    colocou = not missa
+    for i in ag:
+        if not colocou and chave(i) > hm:
+            itens.append(missa)
+            colocou = True
+        itens.append(_it_voo(i) if i["tipo"] == "voo" else
+                     _it(i["tipo"], i["hora"], i["titulo"], i["sub"], i["busca"]))
+    if not colocou:
+        itens.append(missa)
+    resumo = ('<p class="dia-res">' + _e(e["resumo"]) + "</p>") if e else ""
+    detalhes = (_bloco_missa(x, d["igrejas"]) + _bloco_o_dia(x) + _bloco_reservar(x, d)
+                + _bloco_mesa(x, d) + _bloco_hotel(x, d) + _bloco_tempo(x, d)
+                + _bloco_atencao(x, d) + _bloco_links(x))
     return ('<article class="dia" id="d-' + dia + '" data-dia="' + dia + '" data-reg="' + x["reg"] + '">'
-            '<header><p class="dia-sup"><span class="rel"></span><span class="dia-data">'
-            + SEMANA[wd] + ", " + _br(dia) + '</span><span class="dia-reg r-' + x["reg"] + '">'
-            + _e(regs) + "</span></p>"
-            + ("<h2>" + _e(titulo) + "</h2>" if titulo else "") + "</header>"
-            + _bloco_missa(x, d["igrejas"])
-            + _bloco_o_dia(x)
-            + _bloco_reservar(x, d)
-            + _bloco_mesa(x, d)
-            + _bloco_hotel(x, d)
-            + _bloco_tempo(x, d)
-            + _bloco_atencao(x, d)
-            + _bloco_links(x)
-            + "</article>")
+            '<header class="dia-cab r-' + x["reg"] + '"><div><p class="dia-data">'
+            + str(dt.day) + " de " + MESES[dt.month - 1] + '<span class="rel"></span></p>'
+            '<p class="dia-sem">' + SEMANA[dt.weekday()] + " · " + _e(regs) + "</p></div>"
+            + _chip_tempo(x, d) + "</header>"
+            + ('<h2 class="dia-tit">' + _e(titulo) + "</h2>" if titulo else "")
+            + resumo + _bloco_mudancas(x, d)
+            + ('<div class="tl">' + "".join(itens) + "</div>" if itens else "")
+            + '<details class="dia-mais"><summary>Detalhes do dia</summary>' + detalhes
+            + "</details></article>")
 
 
 # ---------------------------------------------------------------- area secundaria
@@ -1481,6 +1650,7 @@ def _gerado(txt):
 
 def monta(d):
     """Devolve (html, js) para o monitor validar o JS antes de publicar."""
+    import _replano
     dias = _dias(d)
     dados = {
         "gerado": d["gerado"], "viagem": d["viagem"], "dias_grade": d["dias_grade"],
@@ -1491,6 +1661,9 @@ def monta(d):
                    for p in d["pontos"]],
         "wise": d.get("wise") or {"pares": {}},
         "kilauea": d.get("kilauea_resumo") or {},
+        "dia_ponto": {x["dia"]: (x["etapa"]["pontos"][-1] if x["etapa"] else None) for x in dias},
+        "icones": ICONES,
+        "plano_vulcao": _replano.PLANO_VULCAO, "base_bi": _replano.BASE_BI,
     }
     js = JS.replace("DADOS", _j.dumps(dados, ensure_ascii=False, separators=(",", ":")), 1)
 
@@ -1509,6 +1682,7 @@ def monta(d):
             .replace("{{FAIXA}}", _faixa(dias))
             .replace("{{CARTOES}}", cartoes)
             .replace("{{RESERVAS}}", _bloco_reservas(d))
+            .replace("{{MUDRES}}", _resumo_mudancas(d))
             .replace("{{REGS}}", regs_nav)
             .replace("{{PAINEIS}}", paineis)
             .replace("{{GERADO}}", g_data + " às " + g_hora)
@@ -1528,27 +1702,48 @@ HTML = """<!DOCTYPE html>
 <style>{{CSS}}</style>
 </head>
 <body>
-<header class="topo"><div class="env topo-in">
-  <div class="marca">
-    <div class="linha1"><h1>Honeymoon</h1><span class="contagem" id="contagem"></span></div>
-    <p class="meta">atualizado {{GERADO}} na costa<span class="longo">, {{GERADO_BRT}} em Brasília</span></p>
+<header class="topo2"><div class="env">
+  <div class="t-linha">
+    <div>
+      <p class="t-sup">Honeymoon · Rafael e Ana Cecília</p>
+      <h1>Havaí &amp; Califórnia</h1>
+      <p class="t-datas">20/12/2026 a 06/01/2027 · <span class="contagem" id="contagem"></span></p>
+    </div>
+    <button class="tema" id="bt-tema" aria-label="Alternar tema claro ou escuro" title="tema">&#9680;</button>
   </div>
-  <button class="tema" id="bt-tema" aria-label="Alternar tema claro ou escuro" title="tema">&#9680;</button>
+  <nav class="abas-top" role="tablist" aria-label="Seções">
+    <button role="tab" data-aba="roteiro" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg>Roteiro</button>
+    <button role="tab" data-aba="clima" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 19a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 17.7 9a5 5 0 0 1-.2 10z"/></svg>Clima</button>
+    <button role="tab" data-aba="mais" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais</button>
+  </nav>
 </div></header>
-<div class="cambio-faixa"><div class="env"><div class="cambio" id="cambio" hidden></div></div></div>
-<div class="relogios-faixa"><div class="env"><div class="relogios" id="relogios"></div></div></div>
+
+<section class="aba-p" id="aba-roteiro">
 <nav class="datas" aria-label="Dias da viagem"><div class="faixa-rola" id="faixa">{{FAIXA}}</div></nav>
-
 <main class="env">
-{{RESERVAS}}
+<div class="vulcao-agora" id="vulcao-agora" hidden></div>
+<div class="clima-w" id="clima-w"></div>
+{{MUDRES}}
 <div class="cartoes">{{CARTOES}}</div>
+</main>
+</section>
 
+<section class="aba-p" id="aba-clima" hidden>
+<main class="env">
 <section class="detalhes" id="detalhes">
-  <h2>Mais detalhes, por região</h2>
+  <h2>Previsão detalhada, por região</h2>
   <div class="regs" role="tablist" aria-label="Regiões">{{REGS}}</div>
   {{PAINEIS}}
 </section>
+</main>
+</section>
 
+<section class="aba-p" id="aba-mais" hidden>
+<main class="env">
+<div class="caixa"><h2>Câmbio</h2><div class="cambio" id="cambio" hidden></div></div>
+<div class="caixa"><h2>Relógios</h2><div class="relogios" id="relogios"></div></div>
+{{RESERVAS}}
+<p class="meta">Atualizado {{GERADO}} na costa, {{GERADO_BRT}} em Brasília.</p>
 <footer>
   <p>Rafael e Ana Cecília, 20/12/2026 a 06/01/2027. Golden Coast em PST
   <span class="nw">(UTC-8)</span>; Oʻahu e Hawaiʻi em HST <span class="nw">(UTC-10)</span>.</p>
@@ -1557,9 +1752,11 @@ HTML = """<!DOCTYPE html>
   Avisos: <a href="https://api.weather.gov/">National Weather Service</a>. Estradas:
   <a href="https://roads.dot.ca.gov/">Caltrans</a>. El Niño:
   <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml">CPC</a>.
-  Vulcão: <a href="https://www.usgs.gov/observatories/hvo">USGS HVO</a>.</p>
+  Vulcão: <a href="https://www.usgs.gov/observatories/hvo">USGS HVO</a>. Agenda: app Meu Agente
+  (Elabora), lido em 30/11/2026.</p>
 </footer>
 </main>
+</section>
 <script>{{JS}}</script>
 </body>
 </html>
@@ -1574,4 +1771,244 @@ details.reservas .opcoes{margin-top:8px}
 .tag.t-prazo{background:color-mix(in srgb, #E8730F 14%, transparent);color:var(--tinta)}
 p.aviso-missa{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--laranja, #E8730F);
   background:color-mix(in srgb, #E8730F 9%, transparent);font-weight:600}
+"""
+
+# ---------------------------------------------------------------- layout 2: estilo e comportamento
+# Paleta neutra e cartoes brancos, como o app Meu Agente. As variaveis do tema
+# escuro do CSS original tem seletor mais especifico e continuam valendo.
+CSS += r"""
+:root{--fundo:#F2F4F7;--cartao:#FFFFFF;--tinta:#1D2733;--tinta2:#6B7785;--linha:#E3E7EC;
+  --acento:#0E7C86;--verde:#0E9F6E;--faixa-dia:#E8ECF1}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]){--faixa-dia:#1C2B36;--acento:#4FC1C9;--verde:#3DCB8F}}
+:root[data-tema="escuro"]{--faixa-dia:#1C2B36;--acento:#4FC1C9;--verde:#3DCB8F}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.topo2{background:var(--cartao);border-bottom:1px solid var(--linha)}
+.topo2 .env{padding-top:14px;padding-bottom:0}
+.t-linha{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.t-sup{margin:0;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta2)}
+.topo2 h1{margin:2px 0 2px;font-size:24px;font-weight:700;letter-spacing:-.01em}
+.t-datas{margin:0 0 10px;font-size:14px;color:var(--tinta2)}
+.t-datas .contagem{color:var(--acento);font-weight:600}
+.abas-top{display:grid;grid-template-columns:repeat(3,1fr);margin:0 -6px}
+.abas-top button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 9px;
+  background:none;border:0;border-bottom:2px solid transparent;color:var(--tinta2);font:inherit;
+  font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.abas-top button svg{width:22px;height:22px;fill:currentColor}
+.abas-top button[aria-selected="true"]{color:var(--acento);border-bottom-color:var(--acento);font-weight:600}
+nav.datas{border-bottom:1px solid var(--linha)}
+.js .dia,.dia{display:block}
+.cartoes{margin-top:6px}
+article.dia{background:none;border:0;box-shadow:none;padding:0;margin:0 0 22px;scroll-margin-top:90px}
+.dia-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--faixa-dia);
+  border-radius:12px;padding:9px 14px;border-left:4px solid var(--rc)}
+.dia-data{margin:0;font-size:17px;font-weight:650}
+.dia-data .rel:not(:empty){white-space:nowrap;margin-left:8px;font-size:11px;font-weight:700;text-transform:uppercase;
+  background:var(--acento);color:#fff;border-radius:999px;padding:2px 8px;vertical-align:2px}
+.dia-sem{margin:1px 0 0;font-size:12.5px;color:var(--tinta2)}
+.chip-tempo{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--tinta2);white-space:nowrap}
+.chip-tempo svg{width:30px;height:30px}
+.dia-tit{margin:12px 4px 2px;font-size:18px;font-weight:650}
+.dia-res{margin:0 4px 10px;font-size:14px;color:var(--tinta2);line-height:1.45}
+.tl{display:grid;gap:8px}
+.it{display:flex;align-items:center;gap:12px;background:var(--cartao);border:1px solid var(--linha);
+  border-radius:14px;padding:11px 14px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--ic) 14%,transparent)}
+.ic svg{width:20px;height:20px;fill:var(--ic)}
+.it-t{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.it-h{font-size:13px;font-weight:700;color:var(--verde)}
+.it-t b{font-size:15px;font-weight:600}
+.it-s{font-size:13px;color:var(--tinta2)}
+a.it-rota{margin-left:auto;flex:none;font-size:12.5px;font-weight:600;color:var(--acento);text-decoration:none;
+  border:1px solid var(--linha);border-radius:999px;padding:5px 11px}
+.it-voo{display:block;padding:12px 16px}
+.voo-lin{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.voo-p{display:flex;flex-direction:column;line-height:1.15}
+.voo-p.dir{text-align:right}
+.voo-p .cid{font-size:13px;color:var(--tinta2)}
+.voo-p .iata{font-size:30px;font-weight:800;letter-spacing:.01em}
+.voo-p .hr{font-size:15px;font-weight:700;color:var(--verde)}
+.voo-p .hr sup{font-size:10px;margin-left:2px}
+.voo-m{display:flex;flex-direction:column;align-items:center;gap:2px}
+.voo-m .ic svg{transform:rotate(90deg)}
+.voo-m .dur{font-size:12px;color:var(--tinta2)}
+.voo-rod{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;
+  border-top:1px dashed var(--linha);font-size:13px;color:var(--tinta2)}
+.voo-rod .ok{background:#12A150;color:#fff;font-size:10.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.04em;border-radius:999px;padding:3px 10px}
+details.dia-mais{margin:8px 2px 0}
+details.dia-mais>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--acento);padding:6px 2px}
+details.dia-mais[open]{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:4px 14px 12px}
+.mud{display:flex;flex-direction:column;gap:3px;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:14px;line-height:1.4}
+.mud.m-troca{background:color-mix(in srgb,#D64545 11%,var(--cartao));border-left:4px solid #D64545}
+.mud.m-ajuste{background:color-mix(in srgb,#E8A317 13%,var(--cartao));border-left:4px solid #E8A317}
+.mud .plano{font-weight:600}
+.mudres{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:11px 14px;
+  margin:0 0 16px;font-size:14px;line-height:1.45}
+.mudres.vazio{color:var(--tinta2)} .mudres.vazio b{color:var(--tinta)}
+.mudres ul{margin:6px 0 0;padding-left:18px} .mudres a{color:var(--acento);font-weight:600}
+.vulcao-agora{display:flex;flex-direction:column;gap:4px;border-radius:14px;padding:12px 14px;margin:12px 0;
+  font-size:14px;line-height:1.45;background:color-mix(in srgb,#E0542E 12%,var(--cartao));border-left:4px solid #E0542E}
+.vulcao-agora .plano{font-weight:600}
+.vulcao-agora[hidden],.cambio[hidden]{display:none}
+.clima-w{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:14px 16px;margin:14px 0 14px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.clima-w:empty{display:none}
+.cw-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--tinta2)}
+.cw-top select{font:inherit;font-size:14px;font-weight:600;color:var(--tinta);background:transparent;
+  border:1px solid var(--linha);border-radius:999px;padding:5px 10px;max-width:62%}
+.cw-main{display:flex;align-items:center;gap:14px;margin:8px 0 4px}
+.cw-main svg{width:84px;height:84px;flex:none}
+.cw-temp{font-size:54px;font-weight:300;line-height:1}
+.cw-cond{display:flex;flex-direction:column;font-size:14px;color:var(--tinta2);line-height:1.4}
+.cw-cond b{color:var(--tinta);font-size:16px;font-weight:600}
+.cw-horas{display:flex;gap:4px;overflow-x:auto;padding:8px 0 6px;border-top:1px solid var(--linha);
+  border-bottom:1px solid var(--linha);margin-top:8px;scrollbar-width:none}
+.cw-h{flex:1 0 52px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;color:var(--tinta2)}
+.cw-h svg{width:30px;height:30px}
+.cw-h b{font-size:14px;color:var(--tinta);font-weight:600}
+.cw-h .pr{color:#2F86D6;font-size:11.5px;min-height:14px}
+.cw-dias{display:grid;gap:2px;margin-top:6px}
+.cw-d{display:grid;grid-template-columns:64px 30px 40px 1fr;align-items:center;gap:8px;font-size:13.5px}
+.cw-d svg{width:28px;height:28px}
+.cw-d .pr{color:#2F86D6;font-size:12px}
+.cw-barra{display:flex;align-items:center;gap:6px;color:var(--tinta2);font-size:13px}
+.cw-barra i{flex:1;height:5px;border-radius:3px;background:linear-gradient(90deg,#7DB6E8,#F5B400);opacity:.85}
+.cw-nota{margin:6px 0 0;font-size:12px;color:var(--tinta2)}
+.caixa{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:12px 14px;margin:14px 0}
+.caixa h2{margin:0 0 8px;font-size:15px}
+.caixa .cambio,.caixa .relogios{margin:0}
+#aba-mais .meta{font-size:13px;color:var(--tinta2)}
+#aba-clima .detalhes{margin-top:14px}
+"""
+
+JS += r"""
+/* ---------- layout 2 (30/11/2026): abas, clima de agora e vulcao ao vivo ---------- */
+function mostraAba(nome){
+  document.querySelectorAll(".aba-p").forEach(function(s){ s.hidden = s.id !== "aba-" + nome; });
+  document.querySelectorAll(".abas-top button").forEach(function(b){
+    b.setAttribute("aria-selected", b.dataset.aba === nome ? "true" : "false");
+  });
+  window.scrollTo(0, 0);
+}
+const TZ_REG = {ca: -8, oahu: -10, bi: -10};
+const NOME_R = {ca: "Golden Coast", oahu: "Oʻahu", bi: "Hawaiʻi"};
+const COND = {sol: "Ensolarado", lua: "Céu limpo", parcial: "Parcialmente nublado",
+  parcial_noite: "Parcialmente nublado", nublado: "Nublado", chuva: "Chuva"};
+function iconeDe(c, pr, mm, noite){
+  if ((mm || 0) >= 0.5 || (pr || 0) >= 60) return "chuva";
+  if ((c || 0) >= 80) return "nublado";
+  if ((c || 0) >= 35) return noite ? "parcial_noite" : "parcial";
+  return noite ? "lua" : "sol";
+}
+let climaId = "";
+function pintaClima(id){
+  const el = document.getElementById("clima-w");
+  const p = D.pontos.find(function(x){ return x.id === id; }) || D.pontos[0];
+  if (!el || !p || !p.hourly || !(p.hourly.time || []).length) return;
+  climaId = p.id;
+  const h = p.hourly, T = h.time, n = T.length;
+  const v = function(k, i){ return h[k] ? h[k][i] : null; };
+  const agora = new Date(Date.now() + TZ_REG[p.regiao] * 3600000).toISOString().slice(0, 16);
+  let i0 = 0;
+  for (let i = 0; i < n; i++) if (T[i] <= agora) i0 = i;
+  const hr = function(i){ return parseInt(T[i].slice(11, 13), 10); };
+  const ic = function(i){ const x = hr(i); return iconeDe(v("cloud_cover", i),
+    v("precipitation_probability", i), v("precipitation", i), x < 6 || x >= 18); };
+  const r = function(x){ return x === null || x === undefined ? "–" : Math.round(x); };
+  const dia0 = T[i0].slice(0, 10);
+  const porDia = {};
+  T.forEach(function(t, i){
+    const d = t.slice(0, 10);
+    const o = porDia[d] || (porDia[d] = {min: 99, max: -99, pr: 0, nuv: [], mm: 0});
+    const te = v("temperature_2m", i);
+    if (te !== null){ o.min = Math.min(o.min, te); o.max = Math.max(o.max, te); }
+    o.pr = Math.max(o.pr, v("precipitation_probability", i) || 0);
+    o.mm += v("precipitation", i) || 0;
+    if (hr(i) >= 9 && hr(i) <= 15) o.nuv.push(v("cloud_cover", i) || 0);
+  });
+  const hoje = porDia[dia0];
+  const k0 = ic(i0);
+  let html = '<div class="cw-top"><select id="clima-lugar" aria-label="Lugar">';
+  ["ca", "oahu", "bi"].forEach(function(reg){
+    html += '<optgroup label="' + NOME_R[reg] + '">';
+    D.pontos.filter(function(x){ return x.regiao === reg; }).forEach(function(x){
+      html += '<option value="' + x.id + '"' + (x.id === p.id ? " selected" : "") + ">" + x.nome + "</option>";
+    });
+    html += "</optgroup>";
+  });
+  html += '</select><span>agora, ' + T[i0].slice(11, 16) + " local</span></div>";
+  html += '<div class="cw-main">' + D.icones[k0] + '<span class="cw-temp">' + r(v("temperature_2m", i0))
+       + '°</span><span class="cw-cond"><b>' + COND[k0] + "</b>"
+       + "máx " + r(hoje.max) + "° · mín " + r(hoje.min) + "°<br>chuva " + r(v("precipitation_probability", i0))
+       + "% · vento " + r(v("wind_speed_10m", i0)) + " nós</span></div>";
+  html += '<div class="cw-horas">';
+  for (let k = 0; k <= 8 && i0 + k < n; k++){
+    const i = i0 + k, pr = v("precipitation_probability", i);
+    html += '<div class="cw-h"><span>' + (k === 0 ? "Agora" : hr(i) + "h") + "</span>" + D.icones[ic(i)]
+         + "<b>" + r(v("temperature_2m", i)) + '°</b><span class="pr">' + (pr >= 20 ? pr + "%" : "") + "</span></div>";
+  }
+  html += '</div><div class="cw-dias">';
+  Object.keys(porDia).filter(function(d){ return d >= dia0; }).slice(0, 6).forEach(function(d, j){
+    const o = porDia[d];
+    const nuv = o.nuv.length ? o.nuv.reduce(function(a, b){ return a + b; }, 0) / o.nuv.length : 0;
+    const k = iconeDe(nuv, o.pr, o.mm >= 3 ? 1 : 0, false);
+    html += '<div class="cw-d"><span>' + (j === 0 ? "Hoje" : rotuloDia(d)) + "</span>" + D.icones[k]
+         + '<span class="pr">' + (o.pr >= 20 ? Math.round(o.pr) + "%" : "") + '</span><span class="cw-barra">'
+         + r(o.min) + "°<i></i>" + r(o.max) + "°</span></div>";
+  });
+  html += '</div><p class="cw-nota">Open-Meteo, de 3 em 3 horas. Escolha o lugar acima; os dias do roteiro '
+       + "trocam o lugar sozinhos.</p>";
+  el.innerHTML = html;
+  const sel = document.getElementById("clima-lugar");
+  if (sel) sel.addEventListener("change", function(){ pintaClima(sel.value); });
+}
+
+function hojeHST(){ return new Date(Date.now() - 10 * 3600000).toISOString().slice(0, 10); }
+function pintaVulcaoAgora(k){
+  const el = document.getElementById("vulcao-agora");
+  if (!el) return;
+  if (!k || (k.fase !== "fonte" && k.fase !== "precursor")){ el.hidden = true; return; }
+  const esc = function(s){ const d = document.createElement("span"); d.textContent = s || ""; return d.innerHTML; };
+  const hoje = hojeHST(), base = D.base_bi[hoje];
+  const ep = k.episodio && k.episodio.n ? " (episódio " + k.episodio.n + ")" : "";
+  let h = "<b>" + (k.fase === "fonte" ? "Kilauea em erupção agora" : "Kilauea: lava transbordando, a fonte pode vir em horas")
+        + ep + "</b>";
+  if (base) h += '<span class="plano">Mudar o roteiro de hoje. ' + esc(D.plano_vulcao[base]) + "</span>";
+  else h += "<span>" + (hoje < "2026-12-28"
+    ? "Vocês chegam à Big Island em 28/12. Se acontecer enquanto estiverem lá, o roteiro do dia muda aqui e o aviso vai para o Telegram."
+    : "Fora dos dias de Big Island.") + "</span>";
+  el.innerHTML = h;
+  el.hidden = false;
+}
+const pintaKilaueaOriginal = pintaKilauea;
+pintaKilauea = function(k){ pintaKilaueaOriginal(k); pintaVulcaoAgora(k); };
+
+function vaiAoDia(dia, suave){
+  const c = document.getElementById("d-" + dia);
+  if (!c) return;
+  const nav = document.querySelector("nav.datas");
+  const topo = c.getBoundingClientRect().top + window.pageYOffset - (nav ? nav.offsetHeight : 0) - 8;
+  window.scrollTo({top: Math.max(0, topo), behavior: suave ? "smooth" : "auto"});
+}
+(function inicia2(){
+  document.querySelectorAll(".abas-top button").forEach(function(b){
+    b.addEventListener("click", function(){ mostraAba(b.dataset.aba); });
+  });
+  document.querySelectorAll("a.d").forEach(function(b){
+    b.addEventListener("click", function(){
+      mostraAba("roteiro");
+      vaiAoDia(b.dataset.dia, true);
+      pintaClima(D.dia_ponto[b.dataset.dia] || climaId);
+    });
+  });
+  window.addEventListener("hashchange", function(){
+    const d = diaDoEndereco();
+    if (d){ mostraAba("roteiro"); vaiAoDia(d, true); }
+  });
+  pintaClima(D.dia_ponto[diaAtual] || "lax");
+  pintaVulcaoAgora(D.kilauea);
+  const d0 = diaDoEndereco() || hojeNaViagem(Date.now());
+  if (d0) setTimeout(function(){ vaiAoDia(d0, false); }, 50);
+})();
 """

@@ -154,9 +154,8 @@ PONTOS = [
 # dia, regiao, titulo, resumo, pontos (o ultimo e o destino), dirige
 ETAPAS = [
     ("2026-12-21", "ca", "Chegada a Los Angeles",
-     "Voos: CM 204 de Brasília às 2h, Panamá 6h01 a 11h35 (UA 1031), Houston 14h55 a 16h20 "
-     "(UA 1743), Los Angeles 18h10. "
-     "Transfer do Holiday Inn. Sem carro.", ["lax"], False),
+     "Três voos, pelo Panamá e por Houston, até Los Angeles às 18h10. Transfer do "
+     "Holiday Inn. Sem carro.", ["lax"], False),
     ("2026-12-22", "ca", "Los Angeles a Pacific Grove",
      "Carro às 9h no LAX. PCH até Malibu, 101 pela orla até Santa Barbara, "
      "101 pelo interior até Pacific Grove. Recepção fecha às 18h.",
@@ -1732,6 +1731,77 @@ def decisoes(prev, mar, kil):
         "Waimea Bay e Sunset Beach. Correntes de retorno matam gente ali todo "
         "inverno. Praia de andar é Haleʻiwa, e o almoço é nos food trucks.")
 
+    # 9 a 13 (30/11/2026): dias de praia e de trilha, para o replanejamento ao
+    # vivo. O plano B de cada uma esta em _replano.PLANO_B.
+    def chuva_dia(lim_ruim, lim_at, frase_ruim, frase_at, frase_bom):
+        def av(w):
+            mm, pr = w["chuva"] or 0, w["prob"] or 0
+            num = f"chuva {mm:.1f} mm, probabilidade até {pr:.0f}%"
+            if mm > lim_ruim:
+                return "ruim", frase_ruim, num
+            if mm > lim_at or pr >= 70:
+                return "atencao", frase_at, num
+            return "bom", frase_bom, num
+        return av
+
+    add("praia_waikiki", "Natal na praia de Waikiki", "2026-12-25", "9h às 17h",
+        "Mais de 8 mm no dia troca a praia por programa coberto.",
+        J("waikiki", "2026-12-25", 9, 17),
+        chuva_dia(8, 2, "Dia de chuva em Waikiki.", "Pancadas no meio do dia.",
+                  "Dia de praia."),
+        "Em Waikiki a chuva costuma vir em pancadas curtas, e o sol volta em minutos.")
+
+    add("diamond", "Trilha do Diamond Head", "2026-12-26", "8h às 10h",
+        "Mais de 4 mm durante a trilha deixa o caminho escorregadio e o mirante na nuvem.",
+        J("diamond", "2026-12-26", 8, 10),
+        chuva_dia(4, 1, "Chuva forte na hora da trilha.", "Pode chuviscar na trilha.",
+                  "Trilha seca e mirante aberto."),
+        "Ingresso das 8h às 9h, comprado. Pearl Harbor às 15h15 independe do tempo.")
+
+    p29, p30 = J("kilauea", "2026-12-29", 9, 16), J("akaka", "2026-12-30", 9, 13)
+
+    def av_parque(w):
+        mm = w["chuva"] or 0
+        mm30 = (p30 or {}).get("chuva")
+        num = f"chuva no parque {mm:.1f} mm" + (f", Hamakua em 30/12 {mm30:.1f} mm"
+                                                  if mm30 is not None else "")
+        if mm > 15 and mm30 is not None and mm30 + 5 < mm:
+            return "ruim", "Muito mais chuva no parque em 29/12 do que na Hamakua em 30/12.", num
+        if mm > 15:
+            return "atencao", "Dia molhado no parque, e 30/12 não está melhor.", num
+        return "bom", "Dia de parque.", num
+
+    add("parque_vulcao", "Hawaii Volcanoes National Park de dia", "2026-12-29", "9h às 16h",
+        "Troca com o dia da Hamakua se o parque tiver mais de 15 mm e 30/12 estiver mais seco.",
+        p29, av_parque,
+        "Hilo chove em 72% dos dias desta janela. Chuva moderada não é motivo para desistir.")
+
+    add("punaluu", "Travessia pelo sul e Punaluʻu", "2026-12-31", "9h às 14h",
+        "Mais de 10 mm no caminho corta as paradas longas.",
+        J("punaluu", "2026-12-31", 9, 14),
+        chuva_dia(10, 3, "Chuva forte na travessia.", "Pancadas no caminho.",
+                  "Travessia com tempo bom."),
+        "200 km, cerca de 4 horas com paradas. Check-in em Kona às 16h.")
+
+    k3, k1 = J("hapuna", "2027-01-03", 10, 16), J("hapuna", "2027-01-01", 10, 16)
+
+    def av_kona(w):
+        mm, onda = w["chuva"] or 0, w.get("onda")
+        mm1 = (k1 or {}).get("chuva")
+        num = (f"chuva {mm:.1f} mm" + (f", onda {onda:.1f} m" if onda is not None else "")
+               + (f"; 01/01: chuva {mm1:.1f} mm" if mm1 is not None else ""))
+        ruim = mm > 6 or (onda is not None and onda > 2.5)
+        if ruim and mm1 is not None and mm1 + 3 < mm:
+            return "ruim", "Praia molhada ou mar grande em 03/01, e 01/01 está melhor.", num
+        if ruim:
+            return "atencao", "Praia com chuva ou mar grande, e 01/01 não está melhor.", num
+        return "bom", "Dia de praia em Kona e Kohala.", num
+
+    add("praias_kona", "Praias de Kona e Kohala", "2027-01-03", "10h às 16h",
+        "Chuva acima de 6 mm ou mar acima de 2,5 m troca com o dia de resort (01/01).",
+        k3, av_kona,
+        "Magic Sands some com mar grande; Hāpuna é a mais protegida.")
+
     return out
 
 
@@ -1934,7 +2004,9 @@ def main():
 
     for dec in d["decisoes"]:
         rid = ROTA_DA_DECISAO.get(dec["id"])
-        dec["regiao"] = ROTAS[rid]["regiao"] if rid in ROTAS else "ca"
+        dec["regiao"] = (ROTAS[rid]["regiao"] if rid in ROTAS else
+                         {"praia_waikiki": "oahu", "diamond": "oahu", "parque_vulcao": "bi",
+                          "punaluu": "bi", "praias_kona": "bi"}.get(dec["id"], "ca"))
 
     # Cotacao do dolar (e do canadense) para o cartao no cabecalho. Publicada a
     # parte, pelo repositorio precos-zfold8 (LaunchAgent do Mac de hora em hora
@@ -1963,6 +2035,11 @@ def main():
         print(f"aviso: kilauea.json indisponivel ({type(e).__name__}); "
               f"secao do vulcao nasce so com a cor")
         d["kilauea_resumo"] = {}
+
+    # Replanejamento ao vivo (30/11/2026): o que trocar em cada dia, e por que.
+    import _replano
+    hoje_hst = (agora + timedelta(hours=-10)).strftime("%Y-%m-%d")
+    d["mudancas"] = _replano.mudancas(d["decisoes"], d["kilauea_resumo"], hoje_hst)
 
     # ---- mapas: um por dia de estrada e um por aviso que tenha lugar. Falha
     # aqui nao pode calar o aviso: sem mapa, o texto sai do mesmo jeito.
@@ -2053,6 +2130,15 @@ def main():
                 urgentes.append({"texto": f"{dec['titulo']} ({dec['dia'][8:10]}/"
                                           f"{dec['dia'][5:7]}): {dec['motivo'][:160]}",
                                  "mapa": dec.get("mapa"), "extra": ""})
+    # Mudanca de roteiro nova (plano B, noite trocada, vulcao): uma vez cada.
+    for m in d.get("mudancas", []):
+        marca = f"mud:{m['id']}:{m['dia']}:{m['gravidade']}"
+        if marca not in vistos:
+            novos_ids.append(marca)
+            rot = "MUDAR ROTEIRO" if m["gravidade"] == "troca" else "Ajuste"
+            urgentes.append({"texto": f"{rot} {m['dia'][8:10]}/{m['dia'][5:7]}, {m['titulo']}: "
+                                      f"{m['motivo']} {m['plano']}".strip(),
+                             "mapa": None, "extra": ""})
 
     # ---- lembrete de reserva: na vespera e no dia em que a janela abre, uma
     # vez cada. Reserva perdida nao tem conserto, entao vai como urgente.
