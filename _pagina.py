@@ -717,8 +717,9 @@ function pintaIphone(){
   el.innerHTML = '<span class="rot">' + I.modelo + '</span> <a href="' + alvo.mapa + '" target="_blank" rel="noopener">'
     + (hoje && !lj ? "sem loja aqui · " : "") + alvo.nome + "</a> <b>US$ "
     + Math.round(usd).toLocaleString("pt-BR") + "</b>" + brl;
-  el.title = "Preço do site da Apple (" + I.data + "): US$ " + I.preco + " + imposto de "
-    + alvo.imposto.toLocaleString("pt-BR") + "% em " + alvo.cidade + ". Só lojas físicas da Apple.";
+  el.title = I.fonte + " (" + I.data + "): US$ " + I.preco.toLocaleString("pt-BR") + " + imposto de "
+    + alvo.imposto.toLocaleString("pt-BR") + "% em " + alvo.cidade + ". Só loja física; a Apple não vende "
+    + "mais o 17 Pro. Conferir estoque no site e reservar para retirar na loja.";
 }
 /* ---------- Kilauea (o site proprio foi absorvido aqui em 26/09/2026) ----------
    O monitor do vulcao segue rodando de 5 em 5 min so para o alerta no celular,
@@ -1554,18 +1555,21 @@ CIDADE_DIA = {
 }
 
 
-# iPhone (30/11/2026): o site da Apple nao vende mais o 17 Pro; o Pro atual e o
-# 18 Pro, a partir de US$ 1.199 (apple.com/iphone, 30/11/2026). So lojas fisicas
-# da Apple; o imposto e o da cidade da loja.
+# iPhone (30/11/2026): o Rafael quer o 17 Pro. A Apple nao vende mais (so o 18 Pro,
+# US$ 1.199); a Best Buy ainda vende o 17 Pro 256 GB desbloqueado, US$ 1.099,99 cheio
+# (US$ 999,99 na Black Friday ate 30/11). So loja fisica; imposto da cidade da loja.
+# Big Island nao tem Best Buy.
 IPHONE = {
-    "modelo": "iPhone 18 Pro", "preco": 1199, "data": "30/11/2026", "melhor": "ala",
+    "modelo": "iPhone 17 Pro", "preco": 1099.99, "data": "30/11/2026", "melhor": "bb_hnl",
+    "fonte": "Best Buy, 256 GB desbloqueado",
+    "url": "https://www.bestbuy.com/product/apple-iphone-17-pro-256gb-unlocked-deep-blue/JJGCQLQJ5S",
     "lojas": {
-        "ala": {"nome": "Apple Ala Moana", "cidade": "Honolulu", "imposto": 4.712,
-                "mapa": "https://www.google.com/maps/search/?api=1&query=Apple+Ala+Moana+Honolulu"},
-        "cc": {"nome": "Apple Century City", "cidade": "Los Angeles", "imposto": 9.75,
-               "mapa": "https://www.google.com/maps/search/?api=1&query=Apple+Century+City+Los+Angeles"},
+        "bb_hnl": {"nome": "Best Buy Iwilei", "cidade": "Honolulu", "imposto": 4.712,
+                   "mapa": "https://www.google.com/maps/search/?api=1&query=Best+Buy+478+Alakawa+St+Honolulu"},
+        "bb_la": {"nome": "Best Buy Culver City", "cidade": "Culver City", "imposto": 10.25,
+                  "mapa": "https://www.google.com/maps/search/?api=1&query=Best+Buy+Westfield+Culver+City"},
     },
-    "loja_do_ponto": {"lax": "cc", "waikiki": "ala", "haleiwa": "ala"},
+    "loja_do_ponto": {"lax": "bb_la", "waikiki": "bb_hnl", "haleiwa": "bb_hnl"},
 }
 
 
