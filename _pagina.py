@@ -107,6 +107,7 @@ button.tema{border:1px solid var(--linha);background:transparent;color:var(--tin
 .kf-st{font-weight:700;border-radius:999px;padding:1px 8px;font-size:12px}
 .kf-on{background:#FDE2E4;color:#B42318}.kf-pre{background:#FFF1D6;color:#8A5A00}.kf-off{background:#EEF1F4;color:#4A5563}
 .kf-ep{font-size:12px}
+.kf-ch{font-size:12px;color:var(--tinta)}.kf-ch b{color:#B42318}
 .kf-live{margin-left:auto;font-weight:650;color:#B42318;text-decoration:none}
 .relogios{display:flex;gap:22px;flex-wrap:wrap;padding:7px 0;font-size:14px}
 .relogios .rel-i{display:flex;align-items:baseline;gap:7px}
@@ -725,6 +726,7 @@ function pintaKilFaixa(k){
   const cam = (k.cameras || [])[0];
   el.innerHTML = '<span class="kf-n">Kīlauea</span><span class="kf-st ' + st[1] + '">' + esc(st[0]) + "</span>"
     + (prev ? '<span class="kf-p">' + esc(prev) + "</span>" : "")
+    + (D.chance_bi != null && k.fase !== "fonte" ? '<span class="kf-ch" title="Probabilidade de haver fonte de lava entre 28/12 e 03/01, pelo ritmo dos episódios e pela janela do HVO">Chance na Big Island: <b>' + D.chance_bi + "%</b></span>" : "")
     + (k.episodio && k.episodio.n ? '<span class="kf-ep">último: episódio ' + k.episodio.n + "</span>" : "")
     + (cam ? '<a class="kf-live" href="' + esc(cam.url) + '" target="_blank" rel="noopener">▶ Ao vivo</a>' : "");
   el.hidden = false;
@@ -938,16 +940,16 @@ import unicodedata as _ud
 WIKI = [
     ("el matador", "El Matador State Beach"), ("monarch butterfly", "Pismo Beach Monarch Butterfly Grove"),
     ("pismo", "Pismo Beach, California"), ("santa barbara", "Santa Barbara, California"),
-    ("gosby", "Pacific Grove, California"), ("aquarium", "Monterey Bay Aquarium"),
+    ("aquarium", "Monterey Bay Aquarium"),
     ("cannery row", "Cannery Row"), ("17-mile", "17-Mile Drive"), ("point lobos", "Point Lobos"),
-    ("bixby", "Bixby Creek Bridge"), ("la bicyclette", "Carmel-by-the-Sea, California"),
+    ("bixby", "Bixby Creek Bridge"), 
     ("salinas", "Salinas Valley"), ("paso robles", "Paso Robles, California"),
     ("buellton", "Buellton, California"), ("solvang", "Solvang, California"),
     ("ventura", "Ventura, California"), ("diamond head", "Diamond Head, Hawaii"),
     ("arizona", "USS Arizona Memorial"), ("hanauma", "Hanauma Bay"),
     ("makapu", "Makapuʻu Point"), ("waimanalo", "Waimānalo Beach"), ("lanikai", "Lanikai Beach"),
     ("kualoa", "Kualoa Ranch"), ("sunset beach", "Sunset Beach, Hawaii"),
-    ("haleiwa", "Haleʻiwa, Hawaii"), ("duke", "Duke Kahanamoku"), ("waikiki", "Waikiki"),
+    ("haleiwa", "Haleʻiwa, Hawaii"), ("waikiki", "Waikiki"),
     ("crater rim", "Halemaʻumaʻu"), ("nahuku", "Thurston Lava Tube"),
     ("chain of craters", "Chain of Craters Road"), ("parque", "Hawaiʻi Volcanoes National Park"),
     ("botanical", "Hawaii Tropical Botanical Garden"), ("bioreserve", "Hawaii Tropical Botanical Garden"),
@@ -955,9 +957,8 @@ WIKI = [
     ("vis", "Onizuka Center for International Astronomy"), ("summit", "Mauna Kea Observatories"),
     ("cume", "Mauna Kea"), ("estrelas", "Mauna Kea"), ("punalu", "Punaluʻu Beach"),
     ("ka lae", "Ka Lae"), ("kona coast", "Kona District, Hawaii"),
-    ("kailua-kona", "Kailua-Kona, Hawaii"), ("outrigger", "Keauhou, Hawaii"),
-    ("piko", "Keauhou, Hawaii"), ("hilo", "Hilo, Hawaii"),
-    ("grand central", "Grand Central Market"), ("leonard", "Malasada"), ("cafe 100", "Loco moco"),
+    ("kailua-kona", "Kailua-Kona, Hawaii"), 
+    ("grand central", "Grand Central Market"), 
     ("kilauea", "Kīlauea"), ("pearl harbor", "Pearl Harbor National Memorial"),
 ]
 WIKI_IGREJA = {
@@ -1178,7 +1179,7 @@ def _item_mesa(r):
                  c="#C2417A", h=r["hora"], s=r["onde"] + " · " + preco,
                  n=[x for x in (r.get("reserva"), r["nota"], r.get("preco_nota")) if x]
                  + (["O melhor da cidade sem ser caro."] if r.get("bom") else []),
-                 q=r["busca"] if r["preco"] else "", w=_wiki_de(r["nome"]) if r["preco"] else "",
+                 q=r["busca"] if r["preco"] else "",
                  l=[["Cardápio" + (" com preços" if r.get("menu_preco") else ""), r["menu"]]]
                  if r.get("menu") else [])
     return ('<li class="ref"' + info + '><span class="ref-q">' + _e(r["ref"]) + "</span>"
@@ -1447,7 +1448,9 @@ def _it(tipo, hora, titulo, sub="", busca="", notas=None, wiki="", links=None):
     rota = (_link(_gmaps_rota(busca), "Rota", cls="it-rota", rotulo="Rota até " + titulo)
             if busca else "")
     info = _info(t=titulo, k=ROT_TIPO.get(tipo, ""), c=_COR_IT.get(tipo, ""), h=hora, s=sub,
-                 n=notas or [], q=busca, w=wiki or _wiki_de(titulo, busca), l=links or [])
+                 n=notas or [], q=busca,
+                 w=wiki or (_wiki_de(titulo, busca) if tipo in ("ingresso", "parada") else ""),
+                 l=links or [])
     return ('<div class="it"' + info + '>' + _ic(tipo) + '<div class="it-t">'
             + ('<span class="it-h">' + _e(hora) + "</span>" if hora else "")
             + "<b>" + _e(titulo) + "</b>"
@@ -1506,6 +1509,16 @@ def _resumo_mudancas(d):
                       + _e(m["titulo"]) + "</li>" for m in ms) + "</ul></div>")
 
 
+def _chip_erupcao(dia, d):
+    p = (d.get("chance_noites") or {}).get(dia)
+    if p is None:
+        return ""
+    quando = "de dia, a caminho de Kona" if dia == "2026-12-31" else "à noite"
+    cls = "ce-alta" if p >= 40 else ("ce-media" if p >= 20 else "ce-baixa")
+    return ('<p class="chip-erup ' + cls + '">Kīlauea: <b>' + str(p) + "%</b> de chance de fonte "
+            "de lava " + quando + "</p>")
+
+
 def _cartao_dia(x, d):
     import _agenda
     dia = x["dia"]
@@ -1540,6 +1553,7 @@ def _cartao_dia(x, d):
             + str(dt.day) + " de " + MESES[dt.month - 1] + '<span class="rel"></span></p>'
             '<p class="dia-sem">' + SEMANA[dt.weekday()] + " · " + _e(regs) + "</p></div>"
             + _chip_tempo(x, d) + "</header>"
+            + _chip_erupcao(dia, d)
             + ('<h2 class="dia-tit">' + _e(titulo) + "</h2>" if titulo else "")
             + resumo + _bloco_mudancas(x, d)
             + ('<div class="tl">' + "".join(itens) + "</div>" if itens else "")
@@ -1878,6 +1892,8 @@ def monta(d):
         "dia_ponto": {x["dia"]: (x["etapa"]["pontos"][-1] if x["etapa"] else None) for x in dias},
         "icones": ICONES,
         "plano_vulcao": _replano.PLANO_VULCAO, "base_bi": _replano.BASE_BI,
+        "plano_vulcao_dia": _replano.PLANO_VULCAO_DIA, "chance_bi": d.get("chance_bi"),
+        "sim_hoje": __import__("os").environ.get("SIM_HOJE", ""),
     }
     js = JS.replace("DADOS", _j.dumps(dados, ensure_ascii=False, separators=(",", ":")), 1)
 
@@ -2256,7 +2272,13 @@ function pintaClima(id){
   if (sel) sel.addEventListener("change", function(){ pintaClima(sel.value); });
 }
 
-function hojeHST(){ return new Date(Date.now() - 10 * 3600000).toISOString().slice(0, 10); }
+function hojeHST(){
+  /* ?hoje=AAAA-MM-DD simula outro dia (teste do replanejamento) */
+  const q = new URLSearchParams(location.search).get("hoje");
+  if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+  if (typeof D !== "undefined" && D.sim_hoje) return D.sim_hoje;
+  return new Date(Date.now() - 10 * 3600000).toISOString().slice(0, 10);
+}
 function pintaVulcaoAgora(k){
   const el = document.getElementById("vulcao-agora");
   if (!el) return;
@@ -2266,7 +2288,8 @@ function pintaVulcaoAgora(k){
   const ep = k.episodio && k.episodio.n ? " (episódio " + k.episodio.n + ")" : "";
   let h = "<b>" + (k.fase === "fonte" ? "Kilauea em erupção agora" : "Kilauea: lava transbordando, a fonte pode vir em horas")
         + ep + "</b>";
-  if (base) h += '<span class="plano">Mudar o roteiro de hoje. ' + esc(D.plano_vulcao[base]) + "</span>";
+  if (base) h += '<span class="plano">Mudar o roteiro de hoje. '
+    + esc((D.plano_vulcao_dia || {})[hoje] || D.plano_vulcao[base]) + "</span>";
   else h += "<span>" + (hoje < "2026-12-28"
     ? "Vocês chegam à Big Island em 28/12. Se acontecer enquanto estiverem lá, o roteiro do dia muda aqui e o aviso vai para o Telegram."
     : "Fora dos dias de Big Island.") + "</span>";
@@ -2424,4 +2447,10 @@ CSS += r"""
 #aba-gastos ul.g-dias{display:grid;grid-template-columns:1fr 1fr;columns:auto;gap:0 8px}
 #aba-gastos ul.g-dias li{min-width:0}
 #aba-gastos{overflow-wrap:anywhere}
+"""
+
+CSS += r"""
+.chip-erup{margin:8px 0 0;font-size:13px;padding:6px 10px;border-radius:10px}
+.chip-erup b{font-size:15px}
+.ce-alta{background:#FDE2E4;color:#9B1C1C}.ce-media{background:#FFF1D6;color:#8A5A00}.ce-baixa{background:#EEF1F4;color:#4A5563}
 """

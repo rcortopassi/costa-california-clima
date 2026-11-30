@@ -2156,7 +2156,19 @@ def main():
     # Replanejamento ao vivo (30/11/2026): o que trocar em cada dia, e por que.
     import _replano
     hoje_hst = (agora + timedelta(hours=-10)).strftime("%Y-%m-%d")
-    d["mudancas"] = _replano.mudancas(d["decisoes"], d["kilauea_resumo"], hoje_hst)
+    # Simulacao (teste do replanejamento): SIM_HOJE=AAAA-MM-DD e SIM_KILAUEA='{"fase":...}'
+    if os.environ.get("SIM_HOJE"):
+        hoje_hst = os.environ["SIM_HOJE"]
+    if os.environ.get("SIM_KILAUEA"):
+        d["kilauea_resumo"] = {**d["kilauea_resumo"], **json.loads(os.environ["SIM_KILAUEA"])}
+    try:
+        d["chance_bi"] = _replano.chance_bi(d["kilauea_resumo"], hoje_hst)
+        d["chance_noites"] = _replano.chance_noites(d["kilauea_resumo"], hoje_hst)
+    except Exception as e:
+        print(f"aviso: chance de erupcao falhou ({type(e).__name__})")
+        d["chance_bi"], d["chance_noites"] = None, {}
+    d["mudancas"] = _replano.mudancas(d["decisoes"], d["kilauea_resumo"], hoje_hst,
+                                      d["chance_noites"])
 
     # ---- mapas: um por dia de estrada e um por aviso que tenha lugar. Falha
     # aqui nao pode calar o aviso: sem mapa, o texto sai do mesmo jeito.

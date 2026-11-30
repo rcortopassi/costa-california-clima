@@ -80,22 +80,87 @@ BASE_BI = {"2026-12-28": "Hilo", "2026-12-29": "Hilo", "2026-12-30": "Hilo",
            "2027-01-03": "Kona"}
 
 PLANO_VULCAO = {
-    "Hilo": "Ir hoje à noite: sair de Hilo às 17h15, 47 km e 45 minutos pela SR-11, "
-            "Kīlauea Overlook ou Keanakākoʻi ao escurecer (poente perto de 17h55), volta "
-            "por volta de 21h30. Agasalho e lanterna. O que estava no fim de tarde fica para "
-            "amanhã.",
-    "Kona": "Ir hoje: sair de Kona às 15h, 2h15 pela SR-11 por Nāʻālehu (ou pela Saddle "
-            "Road), mirante ao escurecer, jantar na Volcano House ou em Volcano Village e volta "
-            "às 20h30, chegando perto de 23h. Tanque cheio antes de sair. O programa da tarde "
-            "de hoje passa para outro dia de Kona.",
+    "Hilo": "Ir agora: 47 km e 45 minutos pela SR-11 até o Kīlauea Overlook. Ficar enquanto "
+            "a fonte durar e depois retomar o roteiro de onde parou. Agasalho e lanterna.",
+    "Kona": "Ir agora: 2h15 de Kona até o Kīlauea Overlook, pela SR-11 por Nāʻālehu ou pela "
+            "Saddle Road. Tanque cheio antes de sair. A fonte pode acabar antes de vocês "
+            "chegarem: conferir a câmera ao vivo no caminho. Depois, de volta ao roteiro.",
 }
+
+
+# Plano por dia quando o Kilauea entra em erupcao (simulacao de 30/11/2026 mostrou
+# que um plano unico por base batia com o Mauna Kea de 30/12 e com a mudanca
+# para Kona em 31/12). Episodios de fonte costumam durar de horas a um dia.
+PLANO_VULCAO_DIA = {
+    "2026-12-28": "Ir agora: assim que pegar o Jeep em Hilo, direto para o Kīlauea Overlook "
+                  "(45 min pela SR-11). Ficar enquanto a fonte durar e voltar a Hilo para o "
+                  "check-in e o jantar; o hotel recebe a qualquer hora.",
+    "2026-12-29": "Ir agora para o Kīlauea Overlook ou Keanakākoʻi: o dia já é no parque, é só "
+                  "largar o que estiver fazendo. Ficar enquanto a fonte durar e depois retomar o "
+                  "roteiro de onde parou (Nāhuku e Chain of Craters).",
+    "2026-12-30": "Ir agora: de Hilo ao Kīlauea Overlook são 45 min pela SR-11. Ficar enquanto a "
+                  "fonte durar e depois retomar o roteiro de onde parou: jardim botânico (abre "
+                  "até 16h, ingresso do dia), Akaka Falls, e Waipiʻo e Waimea só se couber. O "
+                  "Mauna Kea à noite continua de pé: da cratera à VIS são 1h20 pela Saddle Road.",
+    "2026-12-31": "Ir agora: de Hilo ao Kīlauea Overlook são 45 min, e é o caminho para Kona. "
+                  "Ficar enquanto a fonte durar e seguir para Kona por Punaluʻu; check-in às 16h "
+                  "e PIKO às 20h30 mantidos (do parque a Kona são 2h15).",
+}
+
+MESES_PT = {"janeiro": 1, "fevereiro": 2, "março": 3, "abril": 4, "maio": 5, "junho": 6,
+            "julho": 7, "agosto": 8, "setembro": 9, "outubro": 10, "novembro": 11, "dezembro": 12}
+PARQUE = ("2026-12-29", "2026-12-31")   # dia do parque e a ultima passagem (ida a Kona)
+
+
+def janela_prevista(texto):
+    """'entre 4 e 10 de dezembro' / 'entre 30 de dezembro e 2 de janeiro' -> (ini, fim)."""
+    import re
+    t = (texto or "").lower()
+    m = re.search(r"entre (\d{1,2})(?: de (\w+))? e (\d{1,2}) de (\w+)", t)
+    if not m:
+        return None
+    d1, m1, d2, m2 = m.group(1), m.group(2) or m.group(4), m.group(3), m.group(4)
+    if m1 not in MESES_PT or m2 not in MESES_PT:
+        return None
+    ano = lambda mes: 2027 if MESES_PT[mes] <= 6 else 2026
+    return (f"{ano(m1)}-{MESES_PT[m1]:02d}-{int(d1):02d}", f"{ano(m2)}-{MESES_PT[m2]:02d}-{int(d2):02d}")
+
+
+def parque_sem_erupcao(k, hoje):
+    """Regra do Rafael (30/11/2026): sem erupcao proxima, nao ir ao parque em 29/12.
+    Vale de 27/12 ate o proprio dia 29; depois disso o dia ja passou."""
+    if not k or not k.get("fase") or hoje > PARQUE[0] or hoje < "2026-12-27":
+        return None
+    if k["fase"] in ("fonte", "precursor"):
+        return None                        # vulcao() cuida: e para ir
+    jan = janela_prevista(k.get("previsao"))
+    if jan and jan[0] <= PARQUE[1] and jan[1] >= PARQUE[0]:
+        return {"id": "parque_previsto", "dia": PARQUE[0], "gravidade": "ajuste",
+                "titulo": "Parque dos vulcões: erupção prevista para estes dias",
+                "motivo": "O HVO prevê o próximo episódio " + _janela_txt(jan) + ".",
+                "plano": "Manter o parque em 29/12 e ficar até o escuro. Se a fonte não vier, "
+                         "há nova chance em 31/12, no caminho para Kona, e o painel avisa na hora."}
+    return {"id": "parque_sem_erupcao", "dia": PARQUE[0], "gravidade": "troca",
+            "titulo": "Parque dos vulcões sem erupção à vista",
+            "motivo": ("O HVO prevê o próximo episódio " + _janela_txt(jan) + ", fora dos dias de "
+                       "vocês." if jan else "O Kīlauea está em pausa e o HVO não prevê episódio "
+                       "para estes dias."),
+            "plano": "Trocar o parque por um dia leve em Hilo: Rainbow Falls e Boiling Pots de "
+                     "manhã, almoço no Hilo Bay Cafe, Liliʻuokalani Gardens e Coconut Island à "
+                     "tarde, poente na Richardson Ocean Park. O parque continua possível em 31/12: "
+                     "a estrada para Kona passa na porta (Crater Rim e Nāhuku em 2h). Se o vulcão "
+                     "acordar, o painel muda o roteiro do dia e avisa no Telegram."}
+
+
+def _janela_txt(jan):
+    return "entre " + _br(jan[0]) + " e " + _br(jan[1])
 
 
 def _br(dia):
     return dia[8:10] + "/" + dia[5:7]
 
 
-def mudancas(decisoes, kilauea=None, hoje=""):
+def mudancas(decisoes, kilauea=None, hoje="", noites=None):
     """Lista de mudancas, cada uma {id, dia, gravidade, titulo, motivo, plano}.
     gravidade: 'troca' (mudar o roteiro) ou 'ajuste' (fazer, com cuidado)."""
     out = []
@@ -118,7 +183,8 @@ def mudancas(decisoes, kilauea=None, hoje=""):
                                   f"{_br(orig)} como no roteiro.",
                         "plano": f"Fazer em {_br(dec['dia'])} e pôr o programa daquele dia "
                                  f"em {_br(orig)}."})
-    v = vulcao(kilauea, hoje)
+    v = vulcao(kilauea, hoje) or (parque_por_chance(kilauea, hoje, noites) if noites
+                                  else parque_sem_erupcao(kilauea, hoje))
     if v:
         out.append(v)
     ordem = {"troca": 0, "ajuste": 1}
@@ -139,4 +205,153 @@ def vulcao(k, hoje):
             "motivo": ("Fonte de lava ativa agora" if fonte else
                        "Atividade precursora: a fonte costuma vir em horas")
                       + (f", episódio {ep}." if ep else "."),
-            "plano": PLANO_VULCAO[base]}
+            "plano": PLANO_VULCAO_DIA.get(hoje, PLANO_VULCAO[base])
+                     + (" A fonte dura poucas horas: largar o que estiver fazendo." if fonte else
+                        " Ainda não é a fonte: ficar perto do carro com a câmera ao vivo aberta e "
+                        "sair quando ela começar.")}
+
+
+# ---------------------------------------------------------------- chance de erupcao
+# Episodios conhecidos (galeria do monitor do Kilauea, 30/11/2026); o ultimo vem
+# vivo do kilauea.json. O ritmo (dias por episodio) sai dos 12 mais recentes.
+EPISODIOS = {44: "2026-04-09", 45: "2026-04-23", 46: "2026-05-05", 47: "2026-05-14",
+             48: "2026-06-01", 49: "2026-06-15", 50: "2026-06-27", 51: "2026-07-15",
+             52: "2026-07-28", 53: "2026-08-12", 54: "2026-08-25", 56: "2026-11-05",
+             57: "2026-11-23"}
+ESTADIA_BI = ("2026-12-27T18:00", "2027-01-03T22:00")   # fonte que comeca ate meio dia antes ainda dura
+
+
+def ritmo(eps):
+    from datetime import date
+    ks = sorted(eps)[-13:]
+    iv = []
+    for a, b in zip(ks, ks[1:]):
+        dias = (date.fromisoformat(eps[b]) - date.fromisoformat(eps[a])).days
+        if b - a <= 2 and dias > 0:
+            iv.append(dias / (b - a))
+    m = sum(iv) / len(iv)
+    sd = (sum((x - m) ** 2 for x in iv) / max(1, len(iv) - 1)) ** 0.5
+    return m, max(sd, 2.0)
+
+
+def chance_bi(k, hoje):
+    """Probabilidade (0-100) de haver fonte de lava enquanto estiverem na Big Island."""
+    import random
+    from datetime import datetime, timedelta
+    k = k or {}
+    if k.get("fase") == "fonte" and ESTADIA_BI[0][:10] <= hoje <= ESTADIA_BI[1][:10]:
+        return 100
+    eps = dict(EPISODIOS)
+    ep = k.get("episodio") or {}
+    if ep.get("n") and ep.get("inicio"):
+        eps[int(ep["n"])] = ep["inicio"]
+    m, sd = ritmo(eps)
+    ult = max(eps)
+    base = datetime.fromisoformat(eps[ult])
+    ini, fim = (datetime.fromisoformat(x) for x in ESTADIA_BI)
+    agora = datetime.fromisoformat(hoje + "T12:00")
+    jan = janela_prevista(k.get("previsao")) if k.get("fase") != "fonte" else None
+    rnd = random.Random(42)
+    ok, N = 0, 20000
+    for _ in range(N):
+        if jan and jan[1] >= hoje and rnd.random() < 0.85:   # a janela do HVO as vezes erra
+            a, b = datetime.fromisoformat(jan[0]), datetime.fromisoformat(jan[1] + "T23:59")
+            t = a + (b - a) * rnd.random()
+        else:
+            t = base + timedelta(days=max(3.0, rnd.gauss(m, sd)))
+            while t < agora:
+                t += timedelta(days=max(3.0, rnd.gauss(m, sd)))
+        while t <= fim:
+            if t >= ini:
+                ok += 1
+                break
+            t += timedelta(days=max(3.0, rnd.gauss(m, sd)))
+    return int(round(100 * ok / N / 5) * 5)
+
+
+# Janela em que uma fonte que COMECA nesse intervalo ainda esta ativa no momento
+# de ver (episodios duram de horas a um dia). 31/12 e de dia, a caminho de Kona.
+VER_NOITE = {"2026-12-28": ("2026-12-27T20:00", "2026-12-28T21:00"),
+             "2026-12-29": ("2026-12-28T20:00", "2026-12-29T21:00"),
+             "2026-12-30": ("2026-12-29T20:00", "2026-12-30T21:00"),
+             "2026-12-31": ("2026-12-30T13:00", "2026-12-31T12:00")}
+
+
+def chance_noites(k, hoje):
+    """Chance (0-100) de fonte ativa em cada noite de Hilo (e de dia em 31/12)."""
+    import random
+    from datetime import datetime, timedelta
+    k = k or {}
+    if k.get("fase") == "fonte":
+        return {d: (100 if d == hoje else 0) for d in VER_NOITE} if hoje in VER_NOITE else \
+               {d: 0 for d in VER_NOITE}
+    eps = dict(EPISODIOS)
+    ep = k.get("episodio") or {}
+    if ep.get("n") and ep.get("inicio"):
+        eps[int(ep["n"])] = ep["inicio"]
+    m, sd = ritmo(eps)
+    base = datetime.fromisoformat(eps[max(eps)])
+    agora = datetime.fromisoformat(hoje + "T12:00")
+    jan = janela_prevista(k.get("previsao"))
+    jw = {d: tuple(datetime.fromisoformat(x) for x in v) for d, v in VER_NOITE.items()}
+    fim = max(v[1] for v in jw.values())
+    rnd = random.Random(7)
+    cont = {d: 0 for d in jw}
+    N = 20000
+    for _ in range(N):
+        if jan and jan[1] >= hoje and rnd.random() < 0.85:
+            a, b = datetime.fromisoformat(jan[0]), datetime.fromisoformat(jan[1] + "T23:59")
+            t = a + (b - a) * rnd.random()
+        else:
+            t = base + timedelta(days=max(3.0, rnd.gauss(m, sd)))
+            while t < agora:
+                t += timedelta(days=max(3.0, rnd.gauss(m, sd)))
+        if k.get("fase") == "precursor":
+            t = min(t, agora + timedelta(hours=rnd.uniform(2, 48)))
+        while t <= fim:
+            for d, (a, b) in jw.items():
+                if a <= t <= b:
+                    cont[d] += 1
+            t += timedelta(days=max(3.0, rnd.gauss(m, sd)))
+    return {d: int(round(100 * c / N)) for d, c in cont.items()}
+
+
+def parque_por_chance(k, hoje, pn):
+    """Regra do parque pelo percentual (pedido de 30/11/2026). Vale de 27/12 a 29/12."""
+    if not k or not pn or hoje > PARQUE[0] or hoje < "2026-12-27":
+        return None
+    if k.get("fase") in ("fonte", "precursor") and hoje in VER_NOITE:
+        return None                                    # vulcao() manda ir hoje
+    p29, p30, p31 = pn["2026-12-29"], pn["2026-12-30"], pn["2026-12-31"]
+    jan = janela_prevista(k.get("previsao"))
+    prev = (" O HVO prevê o próximo episódio " + _janela_txt(jan) + ".") if jan else ""
+    num = f"Chance de fonte de lava: {p29}% na noite de 29/12, {p30}% na de 30/12 e {p31}% de dia em 31/12."
+    if p29 >= 40:
+        return {"id": "parque_manter", "dia": PARQUE[0], "gravidade": "ajuste",
+                "titulo": f"Parque dos vulcões: {p29}% de chance de erupção à noite",
+                "motivo": num + prev,
+                "plano": "Manter o parque em 29/12 e ficar até o escuro no Kīlauea Overlook; "
+                         "jantar no The Rim. Se a fonte começar antes, o painel avisa na hora."}
+    if p30 >= 40 and p30 >= p29 + 15:
+        return {"id": "parque_inverter", "dia": PARQUE[0], "gravidade": "troca",
+                "titulo": f"Inverter 29 e 30/12: erupção mais provável no dia 30 ({p30}%)",
+                "motivo": num + prev,
+                "plano": "Fazer em 29/12 o dia de Hamakua (jardim botânico, Akaka, Waipiʻo e o "
+                         "Mauna Kea) e o parque em 30/12. O ingresso do jardim é para 30/12: "
+                         "ligar para trocar a data, (808) 964-5233; se não der, manter o jardim "
+                         "em 30/12 de manhã e ir ao parque à tarde."}
+    if max(p29, p30, p31) < 20:
+        return {"id": "parque_sem_erupcao", "dia": PARQUE[0], "gravidade": "troca",
+                "titulo": f"Parque dos vulcões: só {max(p29, p30, p31)}% de chance de erupção",
+                "motivo": num + prev,
+                "plano": "Trocar o parque por um dia leve em Hilo: Rainbow Falls e Boiling Pots de "
+                         "manhã, almoço no Hilo Bay Cafe, Liliʻuokalani Gardens e Coconut Island à "
+                         "tarde, poente na Richardson Ocean Park. O parque continua possível em "
+                         "31/12: a estrada para Kona passa na porta (Crater Rim e Nāhuku em 2h). "
+                         "Se o vulcão acordar, o painel muda o roteiro do dia e avisa no Telegram."}
+    return {"id": "parque_meio", "dia": PARQUE[0], "gravidade": "ajuste",
+            "titulo": f"Parque dos vulcões: chance média de erupção ({max(p29, p30)}%)",
+            "motivo": num + prev,
+            "plano": "Manter o parque de dia (Crater Rim, Nāhuku, Chain of Craters). Ficar até o "
+                     "escuro só se o painel mostrar a fonte começando; senão, jantar e voltar "
+                     "cedo a Hilo para o dia longo de 30/12."}
