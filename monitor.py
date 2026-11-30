@@ -62,7 +62,7 @@ TG_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 TG_CHAT = os.environ.get("TELEGRAM_CHAT", "")
 
 LINK_SITE = f"https://{PA_USER}.pythonanywhere.com/{PA_DIR}/"
-UA = "costa-california-clima/1.0 (rafaelmcortopassi@gmail.com)"
+UA = f"costa-california-clima/1.0 ({os.environ.get('UA_CONTATO') or LINK_SITE})"
 
 PACIFICO = timezone(timedelta(hours=-8))   # PST, sem horario de verao em dezembro
 BRT = timezone(timedelta(hours=-3))
@@ -70,9 +70,9 @@ BRT = timezone(timedelta(hours=-3))
 # ---------------------------------------------------------------- a viagem
 # Datas reais da confirmacao de reserva (lua de mel, 20/12/2026 a 06/01/2027).
 VIAGEM = {
-    "carro_lax": "2026-12-22T09:00",       # Alamo, terminal do LAX
-    "devolve_lax": "2026-12-24T15:00",
-    "voo_honolulu": "2026-12-24T17:43",
+    "carro_lax": "2026-12-22T09:00",       # Alamo, 5251 W 98th St (lado leste do LAX)
+    "devolve_lax": "2026-12-24T13:00",     # Meu Agente, 30/11/2026
+    "voo_honolulu": "2026-12-24T15:18",    # AA 143, trocado por falta de voo
     "carro_oahu": "2026-12-27T10:00",      # 1778 Ala Moana Blvd, Honolulu
     "devolve_oahu": "2026-12-28T10:00",    # aeroporto HNL
     "carro_bi": "2026-12-28T16:00",        # Jeep Wrangler 4x4, aeroporto de Hilo
@@ -154,7 +154,8 @@ PONTOS = [
 # dia, regiao, titulo, resumo, pontos (o ultimo e o destino), dirige
 ETAPAS = [
     ("2026-12-21", "ca", "Chegada a Los Angeles",
-     "Voos: Brasília 2h, Panamá 6h a 11h35, Houston 14h54 a 16h30, Los Angeles 18h10. "
+     "Voos: CM 204 de Brasília às 2h, Panamá 6h01 a 11h35 (UA 1031), Houston 14h55 a 16h20 "
+     "(UA 1743), Los Angeles 18h10. "
      "Transfer do Holiday Inn. Sem carro.", ["lax"], False),
     ("2026-12-22", "ca", "Los Angeles a Pacific Grove",
      "Carro às 9h no LAX. PCH até Malibu, 101 pela orla até Santa Barbara, "
@@ -165,32 +166,33 @@ ETAPAS = [
      "Sobra tempo para uma ida e volta até Bixby Bridge.",
      ["pg", "carmel", "bixby"], True),
     ("2026-12-24", "ca", "Pacific Grove a Los Angeles",
-     "Saída às 6h10 e missa às 8h30 em Paso Robles. Carro de volta no LAX às 15h, voo "
-     "para Honolulu às 17h43.",
+     "Saída às 5h, sem parada para missa. Carro de volta na Alamo às 13h, voo AA 143 "
+     "para Honolulu às 15h18, pouso às 19h22. Missa do Galo em Honolulu.",
      ["pg", "salinas", "paso", "pismo", "sb", "lax"], True),
     ("2026-12-25", "oahu", "Natal em Waikiki",
      "Dia todo a pé pela orla. Quase tudo fechado na ilha.", ["waikiki"], False),
     ("2026-12-26", "oahu", "Diamond Head e Pearl Harbor",
-     "Trilha no começo da manhã, Pearl Harbor depois. Sem carro.",
+     "Diamond Head com entrada das 8h às 9h e USS Arizona Memorial às 15h15 (chegar às "
+     "14h15). Ingressos comprados, estão no Meu Agente. Sem carro.",
      ["diamond", "waikiki"], False),
     ("2026-12-27", "oahu", "Volta a Oʻahu de carro",
      "Carro às 10h no centro. Único dia com carro na ilha: Hanauma, costa leste, "
      "Kualoa e North Shore.",
      ["hanauma", "makapuu", "lanikai", "kualoa", "northshore", "haleiwa"], True),
     ("2026-12-28", "bi", "Oʻahu a Hilo",
-     "Carro devolvido às 10h no HNL, voo para Hilo às 14h17, pouso às 15h13. Jeep 4x4 "
+     "Carro devolvido às 10h no HNL, voo AS 1072 para Hilo às 14h25, pouso às 15h21. Jeep 4x4 "
      "às 16h no aeroporto de Hilo.",
      ["hilo"], True),
     ("2026-12-29", "bi", "Hawaii Volcanoes National Park",
      "Crater Rim, Nāhuku, Chain of Craters. Voltar ao anoitecer se houver "
      "atividade na cratera.", ["kilauea"], True),
     ("2026-12-30", "bi", "Hamakua Coast e Mauna Kea",
-     "Jardim tropical, Akaka Falls, Waipiʻo Valley Lookout. À noite, o "
+     "Jardim tropical (ingressos comprados), Akaka Falls, Waipiʻo Valley Lookout. À noite, o "
      "Mauna Kea Summit para o poente e as estrelas.",
      ["akaka", "waipio", "mk_vis", "mk_cume"], True),
     ("2026-12-31", "bi", "Hilo a Kona pelo sul",
      "Travessia pelo sul com parada em Punaluʻu. Check-in às 16h, réveillon "
-     "no resort.", ["punaluu", "kona"], True),
+     "no PIKO às 20h30.", ["punaluu", "kona"], True),
     ("2027-01-01", "bi", "Primeiro dia do ano em Keauhou",
      "Dia de resort, sem despertador.", ["kona"], False),
     ("2027-01-02", "bi", "Mar e vida marinha em Kona",
@@ -199,11 +201,11 @@ ETAPAS = [
     ("2027-01-03", "bi", "Praias de Kona e Kohala",
      "Magic Sands, Kua Bay ou Hāpuna. Ritmo livre.", ["hapuna", "kona"], True),
     ("2027-01-04", "ca", "Kona a Los Angeles",
-     "Carro de volta às 14h em Kona, voo às 16h24, pouso em Los Angeles às 23h50. "
+     "Carro de volta às 14h em Kona, voo AA 58 às 16h30, pouso em Los Angeles às 23h59. "
      "Transfer do Holiday Inn.", ["kona", "lax"], True),
     ("2027-01-05", "ca", "Último dia em Los Angeles",
-     "Dia livre a pé ou de aplicativo. Saída para o aeroporto às 20h: voo para Houston "
-     "à 0h40 de 06/01, Panamá e Brasília.",
+     "Dia livre a pé ou de aplicativo. Saída para o aeroporto às 20h: voo UA 491 para "
+     "Houston à 0h59 de 06/01, Panamá e Brasília (pouso à 0h50 de 07/01).",
      ["lax"], False),
 ]
 
@@ -286,48 +288,46 @@ ROTEIRO = [
   ]},
 
  {"dia": "2026-12-24", "regiao": "ca", "titulo": "Volta: Pacific Grove ao LAX",
-  "cabecalho": "564 km pela US 101, com a missa das 8h30 em Paso Robles no caminho",
+  "cabecalho": "564 km pela US 101, carro devolvido às 13h e voo às 15h18",
   "trechos": [
-    ("06:10", "Sair de Pacific Grove", "CA 68 até Salinas, ainda no escuro: amanhece às 7h17. "
+    ("05:00", "Sair de Pacific Grove", "CA 68 até Salinas, no escuro: amanhece às 7h17. "
      "Farol baixo se houver neblina", "37 km, 35 min"),
-    ("06:45", "Salinas Valley", "US-101 sul. É aqui que mora o único risco de neblina da viagem, "
+    ("05:35", "Salinas Valley", "US-101 sul. É aqui que mora o único risco de neblina da viagem, "
      "e é neblina de vale, não de costa", "153 km, 1h30"),
-    ("08:15", "Chegada a Paso Robles", "St. Rose of Lima fica a poucos minutos da 101. Café antes "
-     "da missa", "15 min"),
-    ("08:30", "Missa em St. Rose of Lima", "A missa do dia, e a razão do horário de saída", "35 min"),
-    ("09:10", "Paso Robles até Buellton", "US-101 por San Luis Obispo, Cuesta Grade e "
+    ("07:05", "Paso Robles, parada curta", "Banheiro e café para viagem, sem sair da 101",
+     "15 min"),
+    ("07:20", "Paso Robles até Buellton", "US-101 por San Luis Obispo, Cuesta Grade e "
      "Santa Maria", "146 km, 1h30"),
-    ("10:40", "Buellton, a parada de comida", "Depois daqui não para mais", "30 min"),
-    ("11:10", "Buellton até Santa Barbara pela orla", "US-101 por Gaviota e Refugio. A CA "
+    ("08:50", "Buellton, a parada de comida", "Café da manhã de verdade. Depois daqui não "
+     "para mais", "30 min"),
+    ("09:20", "Buellton até Santa Barbara pela orla", "US-101 por Gaviota e Refugio. A CA "
      "154 corta caminho e economiza uns 20 minutos: só se o dia apertar e não houver aviso "
      "de vento ou chuva na serra", "73 km, 45 min"),
-    ("11:55", "Santa Barbara até Ventura", "US-101 na praia", "44 km, 30 min"),
-    ("12:25", "Ventura até Woodland Hills", "US-101 pelo San Fernando Valley, já com "
+    ("10:05", "Santa Barbara até Ventura", "US-101 na praia", "44 km, 30 min"),
+    ("10:35", "Ventura até Woodland Hills", "US-101 pelo San Fernando Valley, já com "
      "trânsito de véspera de Natal", "70 km, 50 min"),
-    ("13:15", "Woodland Hills até o LAX", "I-405 sul pela Sepulveda Pass, o trecho que "
+    ("11:25", "Woodland Hills até o LAX", "I-405 sul pela Sepulveda Pass, o trecho que "
      "mais trava. Não passar pelo centro", "41 km, 45 min"),
-    ("14:00", "Abastecer perto do aeroporto", "A Alamo cobra caro pelo tanque. Posto na "
+    ("12:10", "Abastecer perto do aeroporto", "A Alamo cobra caro pelo tanque. Posto na "
      "Century Blvd ou na Sepulveda", "15 min"),
-    ("14:15", "Devolver o carro", "Locadoras do lado leste do LAX. Devolução marcada para "
-     "15h", "folga de 45 min"),
-    ("17:43", "Voo para Honolulu", "Chegada às 21h31, e cerca de 30 minutos de "
+    ("12:25", "Devolver o carro", "Alamo, 5251 W 98th St. Devolução marcada para 13h, "
+     "depois o ônibus da locadora até o terminal", "folga de 35 min"),
+    ("15:18", "Voo AA 143 para Honolulu", "Chegada às 19h22, e cerca de 30 minutos de "
      "aplicativo até Waikiki", "—"),
   ],
   "notas": [
-    "A missa do dia fica em Paso Robles, às 8h30, na própria US 101, e é ela que marca a "
-    "saída às 6h10. Medido: 564 km e cerca de 6 horas de volante, mais missa, comida, "
-    "abastecimento e o trânsito de véspera de Natal em Los Angeles, e ainda sobram uns 45 "
-    "minutos antes das 15h. Do outro lado está o voo para Honolulu às 17h43.",
-    "A alternativa é a missa das 7h30 na San Carlos Cathedral, em Monterey, saindo às 8h05. "
-    "Ela troca o começo no escuro por dia claro, mas a folga até a devolução do carro some "
-    "e a parada de comida vira drive-thru.",
+    "O voo mudou por falta de lugar no das 17h43 (Meu Agente, 30/11/2026): agora é às 15h18 "
+    "e o carro volta às 13h, duas horas antes. A missa das 8h30 em Paso Robles deixou de "
+    "caber: com ela, a devolução cairia por volta de 14h15.",
+    "Não há missa possível na estrada antes das 13h. As paróquias de Salinas e do vale "
+    "começam às 8h ou mais tarde, e o LAX não tem capela. A missa do dia fica para a noite, "
+    "em Honolulu: a Missa do Galo na catedral (aba Oʻahu).",
     "Não existe trecho cênico possível na volta. Voltar pela SR-1 por Malibu dá "
     "quase a mesma distância, mas é mais lento e joga vocês no trânsito de véspera "
     "de Natal em Santa Monica com hora marcada para devolver o carro.",
-    "A neblina do Salinas Valley é radiativa, de manhã, e some por volta das 10h. "
-    "Se o painel mostrar visibilidade abaixo de 1,5 km no Salinas Valley, a conta muda: "
-    "40 minutos a mais até clarear consomem a folga inteira, e aí o certo é sair às 5h50 "
-    "para não perder nem a missa nem o voo.",
+    "A neblina do Salinas Valley é radiativa, de madrugada, e some por volta das 10h. "
+    "Saindo às 5h, vocês atravessam o vale no pior horário dela. Se o painel mostrar "
+    "visibilidade abaixo de 1,5 km, o certo é sair às 4h30 e ir devagar.",
   ]},
 
  {"dia": "2026-12-27", "regiao": "oahu", "titulo": "A volta de Oʻahu",
@@ -399,7 +399,8 @@ ROTEIRO = [
   "cabecalho": "o cume a 4.207 m, poente às 17:53, e 4x4 obrigatório acima da VIS",
   "trechos": [
     ("08:30", "Hawaii Tropical Bioreserve Garden", "SR-19 norte, na Scenic Route de "
-     "Onomea. USD 25 por pessoa", "1h30"),
+     "Onomea. Ingressos comprados (USD 35 por pessoa, entrada geral), no Meu Agente",
+     "1h30"),
     ("10:20", "Akaka Falls", "SR-19 até Honomū e subir. USD 10 por veículo. Trilha "
      "de 600 m em laço", "40 min"),
     ("11:00", "Akaka Falls até Waipiʻo Valley Lookout", "SR-19 até Honokaʻa e SR-240. A "
@@ -459,8 +460,8 @@ ROTEIRO = [
      "Kealakekua", "1h30"),
     ("15:00", "Kailua-Kona e o centro histórico", "Antes do check-in, se sobrar "
      "tempo", "1h"),
-    ("16:00", "Check-in no Outrigger Kona, em Keauhou", "Réveillon Aha ʻAina "
-     "no PIKO às 18h30",
+    ("16:00", "Check-in no Outrigger Kona, em Keauhou", "Jantar de réveillon "
+     "no PIKO às 20h30, confirmação OpenTable 214390",
      "chegada"),
   ],
   "notas": [
@@ -488,12 +489,11 @@ DESTINOS = {
         "16:30": "Bixby Creek Bridge, Big Sur, CA",
         "17:30": "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA"},
     "2026-12-24": {
-        "08:15": "St. Rose of Lima Catholic Church, Paso Robles, CA",
-        "08:30": "St. Rose of Lima Catholic Church, Paso Robles, CA",
-        "10:40": "Buellton, CA",
-        "14:00": "gas station near Los Angeles International Airport",
-        "14:15": "Alamo Rent A Car, Los Angeles International Airport",
-        "17:43": "Los Angeles International Airport"},
+        "07:05": "Paso Robles, CA",
+        "08:50": "Buellton, CA",
+        "12:10": "gas station near Los Angeles International Airport",
+        "12:25": "Alamo Rent A Car, 5251 W 98th St, Los Angeles, CA",
+        "15:18": "Los Angeles International Airport"},
     "2026-12-27": {
         "10:00": "1778 Ala Moana Blvd, Honolulu, HI",
         "10:40": "Hanauma Bay Nature Preserve, Honolulu, HI",
@@ -555,17 +555,6 @@ RESERVAS = [
         "Ingresso só pela internet, com data marcada: não vende na porta. Cerca de US$ 65 por "
         "adulto. Comprar até 16/12; a semana do Natal esgota.",
         "https://www.montereybayaquarium.org/visit"),
-    _rs("2026-12-26", "Diamond Head", "2026-11-26",
-        "Abre em 26/11, às 7h de Brasília (meia-noite no Hawaii, 30 dias antes)",
-        "Sem reserva não entra. US$ 5 por pessoa, a pé. Escolher o primeiro horário, às 6h, "
-        "e chegar nos primeiros 30 minutos dele.",
-        "https://gostateparks.hawaii.gov/diamondhead"),
-    _rs("2026-12-26", "Pearl Harbor, USS Arizona Memorial", "",
-        "Ver agora se sobrou horário; senão, 25/12 às 15h do Hawaii",
-        "A primeira leva abriu oito semanas antes, em 31/10. A segunda abre 24 horas antes, "
-        "às 15h do Hawaii de 25/12, quando vocês já estarão em Waikiki. US$ 1 por ingresso, "
-        "no recreation.gov. Não há mais fila de espera na porta.",
-        "https://www.recreation.gov/ticket/facility/233338"),
     _rs("2026-12-27", "Hanauma Bay", "2026-12-25",
         "Abre em 25/12 às 7h do Hawaii, dois dias antes",
         "Esgota em minutos: estar com a página aberta às 6h55. US$ 25 por pessoa e US$ 3 de "
@@ -598,18 +587,19 @@ REFEICOES = [
        "Peixe dos pescadores locais, a 5 minutos de carro do aquário."),
     _r("2026-12-23", "Jantar", "La Bicyclette", "Carmel-by-the-Sea",
        "La Bicyclette, Dolores St and 7th Ave, Carmel-by-the-Sea, CA", 200,
-       "Reserva pela agência. No dia 24 a saída é às 6h10: não esticar a noite.",
+       "Mesa para 2, confirmação OpenTable 43012. Tolerância de 15 minutos; cancelar com "
+       "menos de 24h custa US$ 30 por pessoa. No dia 24 a saída é às 5h: não esticar a noite.",
        plano=True, hora="20h15"),
-    _r("2026-12-24", "Café", "Café em Paso Robles", "Depois da missa",
-       "coffee shop near St. Rose of Lima Church, Paso Robles, CA", 20),
-    _r("2026-12-24", "Almoço", "Mortensen's Danish Bakery", "Solvang, a 5 min de Buellton",
+    _r("2026-12-24", "Café", "Café para viagem em Paso Robles", "Parada curta das 7h05",
+       "coffee shop near US-101, Paso Robles, CA", 20),
+    _r("2026-12-24", "Café da manhã", "Mortensen's Danish Bakery", "Solvang, a 5 min de Buellton",
        "Mortensen's Danish Bakery, 1588 Mission Dr, Solvang, CA", 30,
-       "Solvang está salvo no mapa de vocês. Cabe nos 30 minutos da parada das 10h40."),
-    _r("2026-12-24", "Almoço", "Ellen's Danish Pancake House", "Buellton",
+       "Solvang está salvo no mapa de vocês. Cabe nos 30 minutos da parada das 8h50."),
+    _r("2026-12-24", "Café da manhã", "Ellen's Danish Pancake House", "Buellton",
        "Ellen's Danish Pancake House, 272 Avenue of the Flags, Buellton, CA", 45,
        "Alternativa a Solvang, sem sair da 101."),
-    _r("2026-12-24", "Jantar", "No LAX antes do voo", "Terminal", "Los Angeles International Airport",
-       50, "Pouso em Honolulu às 21h31: comer antes de embarcar."),
+    _r("2026-12-24", "Almoço", "No LAX antes do voo", "Terminal", "Los Angeles International Airport",
+       50, "Voo às 15h18 e pouso em Honolulu às 19h22: almoçar no terminal e jantar em Waikiki."),
     _r("2026-12-25", "Café", "Eggs 'n Things", "Saratoga Rd, Waikiki",
        "Eggs 'n Things, 343 Saratoga Rd, Honolulu, HI", 50, "Panquecas, clássico de Waikiki."),
     _r("2026-12-25", "Jantar", "Duke's Waikiki, Barefoot Bar", "Waikiki Beach",
@@ -631,7 +621,7 @@ REFEICOES = [
        "Giovanni's Shrimp Truck, 56-505 Kamehameha Hwy, Kahuku, HI", 40,
        "O camarão no alho do North Shore, por volta das 16h, no caminho. O de Kahuku fica "
        "aberto até 18h30; o de Haleʻiwa fecha às 17h, antes do poente. Conferir o horário no dia."),
-    _r("2026-12-28", "Almoço", "Daniel K. Inouye International Airport (HNL)", "Antes do voo das 14h17",
+    _r("2026-12-28", "Almoço", "Daniel K. Inouye International Airport (HNL)", "Antes do voo das 14h25",
        "Daniel K. Inouye International Airport, Honolulu, HI", 40),
     _r("2026-12-28", "Jantar", "Hilo Bay Cafe", "Hilo Bay",
        "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI", 80),
@@ -655,7 +645,8 @@ REFEICOES = [
        "Punaluu Bake Shop, Naalehu, HI", 25, "A padaria mais ao sul dos EUA, no caminho."),
     _r("2026-12-31", "Jantar", "Aha ʻAina, réveillon no PIKO", "Outrigger Kona",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 370,
-       "US$ 149 por pessoa com vinhos. O menu tem chowder: pedir troca.", plano=True, hora="18h30"),
+       "Mesa para 2, confirmação OpenTable 214390 (o site dizia 18h30; vale o voucher). "
+       "US$ 149 por pessoa com vinhos. O menu tem chowder: pedir troca.", plano=True, hora="20h30"),
     _r("2027-01-01", "Café", "Island Lava Java", "Aliʻi Drive",
        "Island Lava Java, 75-5799 Alii Dr, Kailua-Kona, HI", 60, "Brunch de frente para o mar."),
     _r("2027-01-01", "Jantar", "Big Kahuna Beach Grill", "Kailua-Kona",
@@ -829,7 +820,7 @@ MISSAS = [
      "aviso": "Voltar a Tocumen até 9h50 para despachar e embarcar às 11h35.",
      "sem": "Os localizadores da ida são diferentes (Brasília-Panamá e Panamá-Houston): se a "
             "bagagem não vier despachada direto, as malas saem com vocês na imigração, e o "
-            "despacho para Houston abre por volta de 8h35. Em Houston, das 14h54 às 16h30, não "
+            "despacho para Houston abre por volta de 8h35. Em Houston, das 14h55 às 16h20, não "
             "dá para sair do aeroporto.",
      "alts": [{"hora": "7h30", "igreja": "santuariopty",
                "nota": "Na cripta, só às segundas. Se a imigração for rápida, dá mais folga na volta."},
@@ -858,16 +849,12 @@ MISSAS = [
                        "melhor visitar a basílica 20 minutos a caminho de Point Lobos, que "
                        "fica colada na SR 1."}]},
     {"dia": "2026-12-24", "regiao": "ca", "liturgia": "Véspera de Natal",
-     "rec": {"hora": "8h30", "igreja": "rose", "dist": "190 km da Gosby House Inn",
-             "porque": "Saindo de Pacific Grove às 6h10, a missa cabe no caminho e ainda sobram "
-                       "uns 45 minutos antes de devolver o carro às 15h. O roteiro do dia já está "
-                       "montado assim."},
-     "alts": [{"hora": "7h30", "igreja": "sancarlos",
-               "nota": "A 5 km da pousada e já com dia claro. Mas a saída vai para 8h05, a folga até "
-                       "a devolução do carro some e a parada de comida vira drive-thru."},
-              {"hora": "12h10", "igreja": "sorrows",
-               "nota": "Na hora do almoço, no caminho. Horário do MassTimes, a confirmar: em véspera "
-                       "de Natal a missa do meio-dia pode ser suspensa."}]},
+     "sem": "Com o voo antecipado para 15h18 e o carro de volta às 13h, não cabe missa na "
+            "Califórnia: a saída é às 5h, e as paróquias do caminho só começam às 8h. A missa "
+            "do dia é a Missa do Galo em Honolulu (aba Oʻahu).",
+     "descartadas": "St. Rose of Lima, em Paso Robles, às 8h30, e San Carlos, em Monterey, às "
+                    "7h30: com qualquer uma das duas a devolução do carro passaria das 14h. O LAX "
+                    "não tem capela."},
     {"dia": "2027-01-05", "regiao": "ca", "liturgia": "São João Neumann",
      "rec": {"hora": "12h10", "igreja": "olacatedral", "dist": "de aplicativo, sem carro",
              "porque": "Para o programa Griffith Observatory ao pôr do sol: missa na catedral, "
@@ -880,19 +867,21 @@ MISSAS = [
               {"hora": "7h", "igreja": "olacatedral", "nota": "Também às 7h em St. Monica."}]},
     {"dia": "2027-01-06", "regiao": "ca", "liturgia": "Tempo do Natal", "confirmar": True,
      "rec": {"hora": "7h", "igreja": "stgregoryhou", "dist": "20 km do aeroporto IAH",
-             "porque": "Pouso em Houston às 5h52 vindo de Los Angeles e embarque para o Panamá às "
-                       "9h34. Aplicativo às 6h15, missa às 7h, volta ao aeroporto por volta de 8h05 "
-                       "para passar de novo pela segurança. É a única missa possível no dia: no "
+             "porque": "Pouso em Houston às 6h16 (UA 491, horário novo) e embarque para o Panamá "
+                       "às 9h34. Aplicativo às 6h35, chegada por volta de 7h05 com a missa "
+                       "começada, volta ao aeroporto por volta de 8h05 para passar de novo pela "
+                       "segurança. É a única missa possível no dia: no "
                        "Panamá a escala é de 1h42 e a chegada a Brasília já é 07/01."},
-     "aviso": "Só sair do aeroporto se o voo pousar no horário. Com mais de 20 minutos de atraso, "
-              "a volta para o voo das 9h34 fica arriscada."},
-    {"dia": "2026-12-24", "regiao": "oahu", "liturgia": "Noite de Natal", "badge": "opcional",
-     "confirmar": True,
-     "sem": "A missa do dia 24 é de manhã, em Paso Robles (aba Golden Coast). Se quiserem também a "
-            "Missa do Galo em Honolulu, dá tempo: vocês pousam às 21h31.",
-     "alts": [{"hora": "0h (cânticos às 23h30)", "igreja": "catedralhnl",
-               "nota": "Horário de 2025, a 5 km do hotel, de táxi. Em Waikiki as missas da noite "
-                       "foram às 17h e às 20h, antes do pouso."}]},
+     "aviso": "Com o pouso às 6h16 a missa das 7h fica no limite: só sair do aeroporto se o voo "
+              "pousar no horário. Confirmar em dezembro se há missa mais tarde perto do IAH."},
+    {"dia": "2026-12-24", "regiao": "oahu", "liturgia": "Noite de Natal", "confirmar": True,
+     "rec": {"hora": "0h (cânticos às 23h30)", "igreja": "catedralhnl", "dist": "5 km do hotel, de táxi",
+             "porque": "É a missa possível do dia 24: na Califórnia não cabe nenhuma antes de "
+                       "devolver o carro às 13h. Pouso às 19h22, check-in, jantar e catedral."},
+     "aviso": "Horário de 2025, a confirmar em dezembro no Hawaii Catholic Herald.",
+     "alts": [{"hora": "20h", "igreja": "augustine",
+               "nota": "Em Waikiki, a 2 km do hotel, mas com o pouso às 19h22 só daria com o "
+                       "voo adiantado e sem mala para retirar."}]},
     {"dia": "2026-12-25", "regiao": "oahu", "liturgia": "Natal do Senhor", "preceito": True,
      "confirmar": True,
      "rec": {"hora": "10h", "igreja": "augustine", "dist": "2 km a pé do The Ambassador",
@@ -904,7 +893,8 @@ MISSAS = [
              "porque": "Vigília da Sagrada Família, na volta de Pearl Harbor. Já vale pelo "
                        "domingo e mantém o Diamond Head às 6h."},
      "alts": [{"hora": "7h", "igreja": "augustine",
-               "nota": "Só se o Diamond Head ficar para as 8h: às 7h vocês estariam na trilha."}]},
+               "nota": "Cabe: o ingresso do Diamond Head é das 8h às 9h. Missa às 7h, malasada "
+                       "no Leonard's e trilha às 8h15."}]},
     {"dia": "2026-12-27", "regiao": "oahu", "liturgia": "Sagrada Família", "preceito": True,
      "rec": {"hora": "8h", "igreja": "augustine", "dist": "2 km a pé",
              "porque": "Antes de pegar o carro às 10h na Ala Moana Blvd. O preceito já está "
@@ -1674,22 +1664,22 @@ def decisoes(prev, mar, kil):
     # 5. Volta, 24/12. O risco da madrugada aqui e neblina no vale, nao chuva.
     def av_volta(w):
         vis = w["vis"] if w["vis"] is not None else 20
-        num = (f"visibilidade mínima 6h-9h {vis:.1f} km, chuva {w['chuva'] or 0:.1f} mm")
+        num = (f"visibilidade mínima 5h-8h {vis:.1f} km, chuva {w['chuva'] or 0:.1f} mm")
         if vis < 1.5:
-            return "ruim", ("Neblina fechada no Salinas Valley. Sair às 5h50 e contar "
-                            "com 40 minutos a mais até clarear."), num
+            return "ruim", ("Neblina fechada no Salinas Valley. Sair às 4h30 e contar "
+                            "com 30 minutos a mais até clarear."), num
         if vis < 5:
             return "atencao", ("Neblina no vale. Farol baixo e sem pressa nos "
                                "primeiros 80 km."), num
         return "bom", "Vale limpo. 101 direto até o LAX.", num
 
-    add("ca_volta", "Volta: Pacific Grove ao LAX", "2026-12-24", "6h às 9h",
-        "Sair às 5h50 em vez das 6h10 se a visibilidade no Salinas Valley cair abaixo "
+    add("ca_volta", "Volta: Pacific Grove ao LAX", "2026-12-24", "5h às 8h",
+        "Sair às 4h30 em vez das 5h se a visibilidade no Salinas Valley cair abaixo "
         "de 1,5 km.",
-        J("salinas", "2026-12-24", 6, 9), av_volta,
-        "São 564 km e cerca de 6 horas de 101, com a missa das 8h30 em Paso Robles no "
-        "caminho, até a devolução às 15h e o voo às 17h43. Saindo às 6h10 sobram uns 45 "
-        "minutos. Não cabe desvio cênico.")
+        J("salinas", "2026-12-24", 5, 8), av_volta,
+        "São 564 km e cerca de 6 horas de 101 até a devolução às 13h na Alamo e o voo "
+        "AA 143 às 15h18. Saindo às 5h sobram uns 35 minutos. Não cabe desvio cênico "
+        "nem missa no caminho.")
 
     # 6. Ida e volta a Bixby Bridge, no dia da peninsula.
     def av_bixby(w):
@@ -1830,7 +1820,7 @@ def resumo_indice(d):
     return {
         "gerado_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "partida": VIAGEM["carro_lax"] + ":00-08:00",
-        "fim": "2027-01-06T00:40:00-08:00",
+        "fim": "2027-01-06T00:59:00-08:00",
         "pontos": len(d["pontos"]), "regioes": len(d["regioes"]),
         "decisoes": cont,
         "dias_com_previsao": len(d["prev_por_dia"]),
@@ -2070,10 +2060,7 @@ def main():
     amanha_brt = (agora.astimezone(BRT) + timedelta(days=1)).strftime("%Y-%m-%d")
     lembretes = [("2026-12-09", "Monterey Bay Aquarium: comprar o ingresso de 23/12 até 16/12. "
                                 "Só vende pela internet.",
-                  "https://www.montereybayaquarium.org/visit"),
-                 ("2026-12-25", "Pearl Harbor: a segunda leva do USS Arizona Memorial de 26/12 "
-                                "abre em 25/12 às 15h do Hawaii (22h de Brasília).",
-                  "https://www.recreation.gov/ticket/facility/233338")]
+                  "https://www.montereybayaquarium.org/visit")]
     for r in RESERVAS:
         if r["abre"]:
             lembretes.append((r["abre"], f"{r['nome']}: {r['quando']}. {r['nota']}", r["url"]))

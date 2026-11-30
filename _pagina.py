@@ -502,7 +502,7 @@ const FIM = Date.parse("2027-01-07T00:00:00-03:00");
 function regiaoDaData(t){
   if (t >= Date.parse("2027-01-04T14:00:00-10:00")) return "ca";
   if (t >= Date.parse("2026-12-28T10:00:00-10:00")) return "bi";
-  if (t >= Date.parse("2026-12-24T17:43:00-08:00")) return "oahu";
+  if (t >= Date.parse("2026-12-24T15:18:00-08:00")) return "oahu";
   return "ca";
 }
 /* Antes de 21/12 voces ainda estao no Brasil ou em conexao: vale o relogio de Brasilia. */
