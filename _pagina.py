@@ -727,7 +727,7 @@ function pintaIphone(){
    cada carregamento, entao o vulcao fica fresco mesmo entre as rodadas de 2 h.
    Contrato definido por resumo_honeymoon() no monitor.py do kilauea-monitor. */
 function INFO_CURVA(){
-  const n = ["Chance de haver fonte de lava visível na noite de cada dia, pelo ritmo dos episódios "
+  const n = ["Chance de haver fonte de lava ativa em cada dia, de dia ou à noite (à noite o brilho é mais bonito), pelo ritmo dos episódios "
     + "(um a cada " + String(D.ritmo_dias || 15).replace(".", ",") + " dias, em média, sem contar a pausa longa "
     + "de ago-out) e pela janela de previsão do HVO. Recalculada a cada hora.",
     "Gráficos do inclinômetro UWD, no cume (USGS, atualizam sozinhos): a linha azul sobe enquanto a câmara de "
@@ -803,7 +803,7 @@ function ligaCurva(box){
     g.setAttribute("visibility", "visible");
     const bi = c[i][0] >= "2026-12-28" && c[i][0] <= "2027-01-03";
     tip.textContent = c[i][0].slice(8, 10) + "/" + c[i][0].slice(5, 7) + ": "
-      + c[i][1].toLocaleString("pt-BR") + "% de chance de fonte de lava à noite"
+      + c[i][1].toLocaleString("pt-BR") + "% de chance de fonte de lava nesse dia"
       + (bi ? " (vocês na Big Island)" : "");
   }
   svg.addEventListener("pointermove", mostra);
@@ -1690,7 +1690,7 @@ def _chip_erupcao(dia, d):
     if p is None:
         return ""
     quando = ("de dia, a caminho de Kona" if dia == "2026-12-31" else
-              "à noite (2h15 de Kona)" if dia >= "2027-01-01" else "à noite")
+              "no dia (2h15 de Kona)" if dia >= "2027-01-01" else "no dia")
     cls = "ce-alta" if p >= 40 else ("ce-media" if p >= 20 else "ce-baixa")
     return ('<p class="chip-erup ' + cls + '"' + _info_mirante() + '>Kīlauea: <b>' + str(p) + "%</b> de chance de fonte "
             "de lava " + quando + ' <span class="sig">· onde ver ›</span></p>')

@@ -331,10 +331,10 @@ def parque_por_chance(k, hoje, pn):
     p29, p30, p31 = pn["2026-12-29"], pn["2026-12-30"], pn["2026-12-31"]
     jan = janela_prevista(k.get("previsao"))
     prev = (" O HVO prevê o próximo episódio " + _janela_txt(jan) + ".") if jan else ""
-    num = f"Chance de fonte de lava: {p29}% na noite de 29/12, {p30}% na de 30/12 e {p31}% de dia em 31/12."
+    num = f"Chance de fonte de lava: {p29}% em 29/12, {p30}% em 30/12 e {p31}% em 31/12, a caminho de Kona."
     if p29 >= 40:
         return {"id": "parque_manter", "dia": PARQUE[0], "gravidade": "ajuste",
-                "titulo": f"Parque dos vulcões: {p29}% de chance de erupção à noite",
+                "titulo": f"Parque dos vulcões: {p29}% de chance de erupção no dia",
                 "motivo": num + prev,
                 "plano": "Manter o parque em 29/12 e ficar até o escuro no mirante de Uēkahuna; "
                          "jantar no The Rim. Se a fonte começar antes, o painel avisa na hora."}
