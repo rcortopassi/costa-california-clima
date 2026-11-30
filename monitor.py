@@ -726,7 +726,8 @@ REFEICOES = [
     # 05/01, ultimo dia em LA
     _r("2027-01-05", "Café da manhã", "République", "La Brea",
        "Republique, 624 S La Brea Ave, Los Angeles, CA", 60,
-       "O bom de Los Angeles: padaria e café num prédio de 1928.", bom=True),
+       "O bom de Los Angeles: padaria e café num prédio de 1928. O Holiday Inn inclui café da "
+       "manhã: République vale como passeio, não como necessidade.", bom=True),
     _r("2027-01-05", "Almoço", "Grand Central Market", "Downtown Los Angeles",
        "Grand Central Market, 317 S Broadway, Los Angeles, CA", 45),
     _r("2027-01-05", "Jantar", "Versailles", "Culver City, a caminho do LAX",

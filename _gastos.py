@@ -41,10 +41,8 @@ FIXOS = [
     # ---- bagagem despachada (30/11/2026). Pelos bilhetes: internacionais (Economy) e
     # AA 143 (Main Plus) ja incluem 1 mala por pessoa. AS 1072 e AA 58: bilhete nao lido.
     g("2026-12-28", "Bagagem", "Mala despachada no AS 1072, Honolulu a Hilo, 2 malas", 60, "estimado",
-      "US$ 30 por mala no balcão. Conferir no bilhete: pode já estar incluída."),
-    g("2027-01-04", "Bagagem", "Mala despachada no AA 58, Kona a Los Angeles, 2 malas", 90, "estimado",
-      "Cerca de US$ 45 por mala (menos pagando online antes). Se a tarifa for Main Plus, como a "
-      "do AA 143, é grátis."),
+      "O bilhete confirma: tarifa Main, sem mala. Cerca de US$ 30 por mala no balcão. Internacionais, "
+      "AA 143 e AA 58 já incluem 1 mala por pessoa."),
     # ---- estacionamento
     g("2026-12-27", "Estacionamento", "Valet do Ambassador, 1 noite", 51,
       nota="Só a noite de 27/12, a única com carro em Oʻahu."),

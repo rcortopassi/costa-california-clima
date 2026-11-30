@@ -12,13 +12,16 @@ def _drive(i):
 _VOOS_INT = _drive("19ufmPTJIt0ieaHCZD3Ae63gJvGpOTlCK")
 COMPROVANTE_VOO = {"CM 204": _VOOS_INT, "UA 1031": _VOOS_INT, "UA 1743": _VOOS_INT,
                    "UA 491": _VOOS_INT, "UA 1916": _VOOS_INT, "CM 205": _VOOS_INT,
-                   "AA 143": _drive("1aGIhou5hQe1BDr-jezAbnK5lxmBjnT6G")}
+                   "AA 143": _drive("1aGIhou5hQe1BDr-jezAbnK5lxmBjnT6G"),
+                   "AS 1072": _drive("13yxuSgxCK8HbZyDq2Nr5uSP82BhUNlsR"),
+                   "AA 58": _drive("1u4ENLTSXxzxomXHI3BXfJF19fEA-VGXq")}
 _LAX = _drive("1ApmUPsrbPv1po0daVzExMqrTCk0RSNGw")
 _C_LAX = _drive("1b1T4bNvOOAn-DWQzhFkUr4UmnUWHjbDs")
 _C_HNL = _drive("1DfTSPZhYV_NzTr5i_zm3BopE9tlDfXol")
 _C_BI = _drive("1aTFtrpTV0ozJzsMdBdz3Kndlyg3IbBz7")
 COMPROVANTE = {
     ("hotel", "Holiday Inn Los Angeles - LAX Airport", "2026-12-21"): _LAX,
+    ("hotel", "Holiday Inn Los Angeles - LAX Airport", "2027-01-04"): _drive("1Hetu7Ctd9zdDjx9q06HFWSZ6-Q1RKPf0"),
     ("carro", "Retirada do carro", "2026-12-22"): _C_LAX,
     ("carro", "Devolução do carro", "2026-12-24"): _C_LAX,
     ("hotel", "Gosby House Inn", ""): _drive("1eNIp4EW6V5c_3Hxb45i1ljEniiqPF8k4"),
@@ -62,7 +65,7 @@ _DOCS = "Levar CNH, passaporte e o cartão de crédito no nome do Rafael."
 NOTAS = {
     ("hotel", "Holiday Inn Los Angeles - LAX Airport", ""): [
         "Check-in às 15h, checkout ao meio-dia.",
-        "Café da manhã incluído para os dois (na ida; a volta não foi conferida).",
+        "Café da manhã incluído para os dois, na ida e na volta.",
         "Transfer gratuito do aeroporto: ônibus azul do Holiday Inn, na faixa de shuttles de hotel."],
     ("carro", "Retirada do carro", "09:00"): [
         _CARRO, _DOCS, "Nissan Rogue ou similar. Gasolina por conta de vocês: devolver cheio.",

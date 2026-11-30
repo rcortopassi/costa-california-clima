@@ -1431,8 +1431,11 @@ NOTAS_VOO = {
     "UA 1743": ["Conexão de 1h25 em Houston, com imigração e nova checagem da mala: ir direto."],
     "AA 143": ["Tarifa Main Plus: 1 mala despachada por pessoa incluída.", "Assentos 8D e 8E.",
                "Era às 17h43; mudou por falta de voo. Chega no Terminal 2 de Honolulu."],
-    "AS 1072": ["Voo entre ilhas: conferir no check-in se a mala está incluída na tarifa."],
-    "AA 58": ["Voo sem refeição: comer antes. Conferir a mala no check-in."],
+    "AS 1072": ["Tarifa Main, operado pela Hawaiian: mala despachada NÃO incluída, cerca de US$ 30 "
+                "por mala no balcão. Assentos 11A e 11B.",
+                "O bilhete de maio diz 14h17; o Meu Agente, atualizado, 14h25. Conferir no check-in."],
+    "AA 58": ["Tarifa Main Plus: 1 mala despachada por pessoa incluída. Assentos 17B e 17C.",
+              "Voo sem refeição: comer antes."],
     "UA 491": ["Sair do hotel às 22h de 05/01. Chegar 3h antes (internacional)."],
     "UA 1916": ["Escala de 3h18 em Houston."],
     "CM 205": ["Escala de 1h42 no Panamá, em bilhetes separados: confirmar em Los Angeles que a "
