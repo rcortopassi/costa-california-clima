@@ -728,7 +728,10 @@ function pintaIphone(){
    Contrato definido por resumo_honeymoon() no monitor.py do kilauea-monitor. */
 function INFO_CURVA(){
   const n = ["Chance de haver fonte de lava visível na noite de cada dia, pelo ritmo dos episódios "
-    + "(um a cada 16 dias, em média) e pela janela de previsão do HVO. Recalculada a cada hora.",
+    + "(um a cada " + String(D.ritmo_dias || 15).replace(".", ",") + " dias, em média, sem contar a pausa longa "
+    + "de ago-out) e pela janela de previsão do HVO. Recalculada a cada hora.",
+    "Gráficos do inclinômetro UWD, no cume (USGS, atualizam sozinhos): a linha azul sobe enquanto a câmara de "
+    + "magma enche e cai de uma vez quando a fonte de lava começa. Cada queda é um episódio.",
     "Faixa cinza: os dias de vocês na Big Island (28/12 a 03/01). Toque na linha para ver cada dia.",
     "Curva baixa e plana quer dizer que a previsão ainda está longe: o pico aparece quando o HVO "
     + "divulgar uma janela perto da viagem."];
@@ -774,6 +777,13 @@ function desenhaCurva(){
   s += '<g class="cv-hover" visibility="hidden"><line class="cv-cross" y1="' + T + '" y2="' + (H - B)
      + '"/><circle class="cv-hp" r="8"/></g></svg>'
      + '<p class="cv-tip" aria-live="polite">Toque na linha para ver cada dia.</p>';
+  const tsh = Math.floor(Date.now() / 3600000);
+  const TILT = "https://volcanoes.usgs.gov/vsc/captures/kilauea/UWD-TILT-";
+  s += '<figure class="cv-tilt"><img loading="lazy" src="' + TILT + "3month.png?t=" + tsh
+     + '" alt="Inclinômetro UWD, últimos 3 meses"><figcaption>Câmara de magma, últimos 3 meses (USGS). '
+     + "Cada queda brusca é um episódio; a próxima vem quando a linha voltar ao nível das anteriores.</figcaption></figure>"
+     + '<figure class="cv-tilt"><img loading="lazy" src="' + TILT + "week.png?t=" + tsh
+     + '" alt="Inclinômetro UWD, últimos 7 dias"><figcaption>Últimos 7 dias.</figcaption></figure>';
   return s;
 }
 function ligaCurva(box){
@@ -2110,6 +2120,7 @@ def monta(d):
         "plano_vulcao": _replano.PLANO_VULCAO, "base_bi": _replano.BASE_BI,
         "plano_vulcao_dia": _replano.PLANO_VULCAO_DIA, "chance_bi": d.get("chance_bi"), "chance_noites": d.get("chance_noites") or {},
         "chance_curva": d.get("chance_curva") or [],
+        "ritmo_dias": round(_replano.ritmo(_replano.EPISODIOS)[0], 1),
         "sim_hoje": __import__("os").environ.get("SIM_HOJE", ""),
     }
     js = JS.replace("DADOS", _j.dumps(dados, ensure_ascii=False, separators=(",", ":")), 1)
@@ -2868,4 +2879,9 @@ svg.curva{width:100%;height:auto;display:block;touch-action:pan-y;--cv:#B42318}
 .kf-ch[data-info],.kf-ep[data-info]{cursor:pointer;text-decoration:underline dotted}
 .bt-curva{display:block;margin:0 0 8px;padding:11px 12px;border-radius:12px;border:1.5px solid #B42318;
 color:#B42318;font-weight:650;font-size:14px;cursor:pointer}
+"""
+
+CSS += r"""
+.cv-tilt{margin:12px 0 0}.cv-tilt img{width:100%;height:auto;display:block;border:1px solid var(--linha);border-radius:10px;background:#fff}
+.cv-tilt figcaption{font-size:12px;color:var(--tinta2);margin-top:4px}
 """

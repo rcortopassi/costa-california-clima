@@ -212,11 +212,12 @@ def vulcao(k, hoje):
 
 
 # ---------------------------------------------------------------- chance de erupcao
-# Episodios conhecidos (galeria do monitor do Kilauea, 30/11/2026); o ultimo vem
+# Episodios conhecidos (galeria do monitor do Kilauea e quedas do inclinometro UWD, 30/11/2026;
+# o 55 em 17/10 saiu do grafico de 3 meses); o ultimo vem
 # vivo do kilauea.json. O ritmo (dias por episodio) sai dos 12 mais recentes.
 EPISODIOS = {44: "2026-04-09", 45: "2026-04-23", 46: "2026-05-05", 47: "2026-05-14",
              48: "2026-06-01", 49: "2026-06-15", 50: "2026-06-27", 51: "2026-07-15",
-             52: "2026-07-28", 53: "2026-08-12", 54: "2026-08-25", 56: "2026-11-05",
+             52: "2026-07-28", 53: "2026-08-12", 54: "2026-08-25", 55: "2026-10-17", 56: "2026-11-05",
              57: "2026-11-23"}
 ESTADIA_BI = ("2026-12-27T18:00", "2027-01-03T22:00")   # fonte que comeca ate meio dia antes ainda dura
 
@@ -227,7 +228,8 @@ def ritmo(eps):
     iv = []
     for a, b in zip(ks, ks[1:]):
         dias = (date.fromisoformat(eps[b]) - date.fromisoformat(eps[a])).days
-        if b - a <= 2 and dias > 0:
+        # pausa longa (ago-out/2026: 53 dias) nao e o ritmo de agora: fica de fora
+        if b - a <= 2 and 0 < dias / (b - a) <= 30:
             iv.append(dias / (b - a))
     m = sum(iv) / len(iv)
     sd = (sum((x - m) ** 2 for x in iv) / max(1, len(iv) - 1)) ** 0.5
