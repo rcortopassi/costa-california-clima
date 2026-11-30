@@ -100,6 +100,14 @@ button.tema{border:1px solid var(--linha);background:transparent;color:var(--tin
    espaco com o titulo e a contagem; aqui tem a largura toda para respirar. */
 .cambio-faixa{background:var(--cartao);border-bottom:1px solid var(--linha)}
 .relogios-faixa{background:var(--cartao);border-bottom:1px solid var(--linha)}
+.kil-faixa{background:var(--cartao);border-bottom:1px solid var(--linha)}
+.kilf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:6px 0;font-size:13px;color:var(--tinta2)}
+.kilf[hidden]{display:none}
+.kf-n{font-weight:700;color:var(--tinta)}
+.kf-st{font-weight:700;border-radius:999px;padding:1px 8px;font-size:12px}
+.kf-on{background:#FDE2E4;color:#B42318}.kf-pre{background:#FFF1D6;color:#8A5A00}.kf-off{background:#EEF1F4;color:#4A5563}
+.kf-ep{font-size:12px}
+.kf-live{margin-left:auto;font-weight:650;color:#B42318;text-decoration:none}
 .relogios{display:flex;gap:22px;flex-wrap:wrap;padding:7px 0;font-size:14px}
 .relogios .rel-i{display:flex;align-items:baseline;gap:7px}
 .relogios .cid{color:var(--tinta2)}
@@ -700,7 +708,29 @@ function pintaCambio(w){
    e publica kilauea.json ao lado deste index.html. Buscamos de mesma origem a
    cada carregamento, entao o vulcao fica fresco mesmo entre as rodadas de 2 h.
    Contrato definido por resumo_honeymoon() no monitor.py do kilauea-monitor. */
+function pintaKilFaixa(k){
+  const el = document.getElementById("kilf");
+  if (!el || !k || !k.fase) return;
+  const esc = function(s){ const d = document.createElement("span"); d.textContent = s || ""; return d.innerHTML; };
+  const ESTADO = {fonte: ["ERUPÇÃO AGORA", "kf-on"], precursor: ["Lava transbordando", "kf-pre"],
+                  pausa: ["Em pausa", "kf-off"]};
+  const st = ESTADO[k.fase] || [k.titulo || k.fase, "kf-off"];
+  let prev = "";
+  if (k.fase !== "fonte"){
+    const m = (k.previsao || "").match(/entre [^.]*?(?=\.|$)/i)
+           || (k.previsao || "").match(/(em|até|dentro de|nos próximos) [^.]*?(?=\.|$)/i);
+    prev = m ? "Próximo episódio " + (/^entre/i.test(m[0]) ? "provavelmente " : "") + m[0]
+             : "Sem janela prevista pelo HVO";
+  }
+  const cam = (k.cameras || [])[0];
+  el.innerHTML = '<span class="kf-n">Kīlauea</span><span class="kf-st ' + st[1] + '">' + esc(st[0]) + "</span>"
+    + (prev ? '<span class="kf-p">' + esc(prev) + "</span>" : "")
+    + (k.episodio && k.episodio.n ? '<span class="kf-ep">último: episódio ' + k.episodio.n + "</span>" : "")
+    + (cam ? '<a class="kf-live" href="' + esc(cam.url) + '" target="_blank" rel="noopener">▶ Ao vivo</a>' : "");
+  el.hidden = false;
+}
 function pintaKilauea(k){
+  pintaKilFaixa(k);
   const el = document.getElementById("kil");
   if (!el || !k || !k.cor) return;
   const esc = function(s){ const d = document.createElement("span"); d.textContent = s || ""; return d.innerHTML; };
@@ -1142,17 +1172,22 @@ def _item_mesa(r):
     selos += '<span class="sel s-bom">O bom da cidade</span>' if r.get("bom") else ""
     rota = (_link(_gmaps_rota(r["busca"]), "Rota", cls="it-rota", rotulo="Rota até " + r["nome"])
             if r["preco"] else "")
+    cardapio = (_link(r["menu"], "Ver cardápio" + (" com preços" if r.get("menu_preco") else ""),
+                      cls="it-menu", rotulo="Cardápio de " + r["nome"]) if r.get("menu") else "")
     info = _info(t=r["nome"], k=r["ref"] + (" · reservado" if r.get("reserva") else ""),
                  c="#C2417A", h=r["hora"], s=r["onde"] + " · " + preco,
-                 n=[x for x in (r.get("reserva"), r["nota"]) if x]
+                 n=[x for x in (r.get("reserva"), r["nota"], r.get("preco_nota")) if x]
                  + (["O melhor da cidade sem ser caro."] if r.get("bom") else []),
-                 q=r["busca"] if r["preco"] else "", w=_wiki_de(r["nome"]) if r["preco"] else "")
+                 q=r["busca"] if r["preco"] else "", w=_wiki_de(r["nome"]) if r["preco"] else "",
+                 l=[["Cardápio" + (" com preços" if r.get("menu_preco") else ""), r["menu"]]]
+                 if r.get("menu") else [])
     return ('<li class="ref"' + info + '><span class="ref-q">' + _e(r["ref"]) + "</span>"
             '<div class="ref-t"><b>' + _e(r["nome"]) + "</b>" + selos
             + '<span class="ref-l">' + _e(r["onde"]) + " · " + preco + "</span>"
             + ('<span class="ref-res">' + _e(r["reserva"]) + "</span>" if r.get("reserva") else "")
             + ('<span class="ref-n">' + _e(r["nota"]) + "</span>" if r["nota"] else "")
-            + "</div>" + rota + "</li>")
+            + ('<span class="ref-n">' + _e(r["preco_nota"]) + "</span>" if r.get("preco_nota") else "")
+            + cardapio + "</div>" + rota + "</li>")
 
 
 def _bloco_mesa(x, d):
@@ -1900,6 +1935,7 @@ HTML = """<!DOCTYPE html>
 </div></header>
 <div class="cambio-faixa"><div class="env"><div class="cambio" id="cambio" hidden></div></div></div>
 <div class="relogios-faixa"><div class="env"><div class="relogios" id="relogios"></div></div></div>
+<div class="kil-faixa"><div class="env"><div class="kilf" id="kilf" hidden></div></div></div>
 
 <section class="aba-p" id="aba-roteiro">
 <nav class="datas" aria-label="Dias da viagem"><div class="faixa-rola" id="faixa">{{FAIXA}}</div></nav>
@@ -2376,4 +2412,9 @@ JS += r"""
   dlg.addEventListener("click", function(ev){ if (ev.target === dlg) dlg.close(); });
   dlg.addEventListener("close", function(){ $(".fi-mapa iframe").removeAttribute("src"); });
 })();
+"""
+
+CSS += r"""
+.ref .it-menu{flex-basis:100%;font-size:13px;font-weight:650;color:#C2417A;text-decoration:none;margin-top:2px}
+.ref .it-menu::after{content:" ›"}
 """

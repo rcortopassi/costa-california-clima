@@ -706,17 +706,18 @@ REFEICOES = [
     # 02/01
     _r("2027-01-02", "Almoço", "Da Poke Shack", "Kailua-Kona",
        "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI", 35, "Depois do catamarã."),
-    _r("2027-01-02", "Jantar", "Umekes Fish Market Bar & Grill", "Kailua-Kona",
-       "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 60,
-       "O poke dos locais, com pratos quentes. Jantar cedo, às 17h30: snorkel com as mantas "
-       "às 20h15. Aberto até 21h."),
+    _r("2027-01-02", "Jantar", "Kona Brewing Hawaii", "Kailua-Kona",
+       "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI", 70,
+       "Jantar cedo, às 17h30: snorkel com as mantas às 20h15. O pub pode abrir só de terça a "
+       "sábado; por isso fica no sábado, 02/01. Sem reserva."),
     # 03/01
     _r("2027-01-03", "Almoço", "Kawaihae, perto de Hāpuna", "Kohala",
        "Kawaihae Harbor, HI", 40,
        "Lanche simples no porto de Kawaihae, a 10 min de Hāpuna. Conferir no dia o que está "
        "aberto; plano B: Foodland de Waimea."),
-    _r("2027-01-03", "Jantar", "Kona Brewing Hawaii", "Kailua-Kona",
-       "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI", 70),
+    _r("2027-01-03", "Jantar", "Umekes Fish Market Bar & Grill", "Kailua-Kona",
+       "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 60,
+       "O poke dos locais, com pratos quentes. Abre todo dia até 21h, inclusive domingo."),
     # 04/01
     _r("2027-01-04", "Almoço", "Pine Tree Cafe", "Perto do aeroporto de Kona",
        "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI", 35,
@@ -733,6 +734,53 @@ REFEICOES = [
     _r("2027-01-05", "Jantar", "Versailles", "Culver City, a caminho do LAX",
        "Versailles, 10319 Venice Blvd, Los Angeles, CA", 55, "Cubano. Aeroporto às 22h."),
 ]
+
+# Cardapios (30/11/2026): (link, tem preco na pagina). Paginas da Toast pedem
+# uma verificacao anti-robo que o celular passa sozinho.
+CARDAPIOS = {
+    "Chipotle": ("https://www.chipotle.com/order", True),
+    "Brophy Bros": ("https://www.brophybros.com/menu", False),
+    "Passionfish": ("https://passionfish.net/menu/", False),
+    "Monterey's Fish House": ("https://montereyfishhouse.com/", False),
+    "La Bicyclette": ("https://www.labicycletterestaurant.com/", False),
+    "Mortensen's Danish Bakery": ("https://mortensensbakery.com/", False),
+    "Musubi Cafe Iyasume": ("https://iyasumehawaii.com/menu/", False),
+    "Eggs 'n Things": ("https://www.eggsnthings.com/menu", False),
+    "Liliha Bakery": ("https://www.lilihabakery.com/_files/ugd/eac7c2_6a148f2a2e054f07b438b7265dfbdb92.pdf", True),
+    "Duke's Waikiki": ("https://www.dukeswaikiki.com/menus/", False),
+    "Leonard's Bakery": ("https://leonardshawaii.com/menu/", False),
+    "Alicia's Market": ("https://www.aliciasmarket.com/menu", False),
+    "Heavenly Island Lifestyle": ("https://www.heavenly-waikiki.com/menu", False),
+    "Island Vintage Coffee": ("https://www.islandvintagecoffee.com/menu", False),
+    "Kalapawai Market": ("https://www.toasttab.com/local/order/kalapawai-market/r-4cbfb3fe-ff69-4fcf-bf38-5f7f22290fce", True),
+    "Rainbow Drive-In": ("https://www.rainbowdrivein.com/menu-kapahulu", True),
+    "Hilo Bay Cafe": ("https://hilobaycafe.com/menus/", False),
+    "Ken's House of Pancakes": ("https://places.singleplatform.com/kens-house-of-pancakes/menu", False),
+    "The Rim, na Volcano House": ("https://hawaiivolcanohouse.com/dining/", False),
+    "Hawaiian Style Cafe": ("https://www.toasttab.com/local/order/hawaiianstylecafe", True),
+    "Big Island Brewhaus": ("https://www.toasttab.com/bigislandbrewhaus/", True),
+    "Café 100": ("https://cafe100.com/menu/", False),
+    "Punaluʻu Bake Shop": ("https://www.bakeshophawaii.com/", False),
+    "Island Lava Java": ("https://order.toasttab.com/online/island-lava-java", True),
+    "Big Kahuna Beach Grill": ("https://www.bigkahunabeachgrill.com/menu", False),
+    "Da Poke Shack": ("https://dapokeshack.com/menu/", False),
+    "Umekes Fish Market Bar & Grill": ("https://umekes.com/", True),
+    "Kona Brewing Hawaii": ("https://konabrewinghawaii.com/assets/resources/locations/menus/Kona-Pub/Kona-Pub-Menu-2026.pdf", True),
+    "République": ("https://republiquela.com/menu/", False),
+    "Grand Central Market": ("https://grandcentralmarket.com/vendors/", False),
+    "Versailles": ("https://www.versaillescubanfood.com/menu", False),
+}
+# Sem cardapio online: o preco vai na nota.
+PRECO_SEM_CARDAPIO = {
+    "Giovanni's Shrimp Truck": "Sem cardápio online: prato de camarão com arroz cerca de US$ 17,50; só a janela do caminhão.",
+    "Kilauea General Store": "Sem cardápio online: sanduíches da deli Big O's a partir de cerca de US$ 7,50.",
+    "Pine Tree Cafe": "Sem cardápio online: plate lunch e loco moco, balcão; preço na parede.",
+    "Aha ʻAina, réveillon no PIKO": "Menu fechado de réveillon: US$ 149 por pessoa com vinhos.",
+}
+for _r_ in REFEICOES:
+    _c_ = CARDAPIOS.get(_r_["nome"])
+    _r_["menu"], _r_["menu_preco"] = _c_ if _c_ else ("", False)
+    _r_["preco_nota"] = PRECO_SEM_CARDAPIO.get(_r_["nome"], "")
 
 # ---------------------------------------------------------------- missas
 # Conferido em 13/09/2026 nos sites das proprias paroquias (e, onde o site
