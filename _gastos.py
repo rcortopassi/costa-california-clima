@@ -20,6 +20,18 @@ def g(dia, cat, item, usd, tipo="certo", nota=""):
     return {"dia": dia, "cat": cat, "item": item, "usd": usd, "tipo": tipo, "nota": nota}
 
 
+# O que so se paga em dinheiro vivo (o resto vai no cartao da Wise).
+# Sacar uma vez so, no primeiro dia, em notas de 1, 5 e 10: cada saque em caixa
+# americano costuma ter tarifa do banco dono do caixa.
+DINHEIRO = [
+    ("Gorjeta da camareira", "US$ 5 por noite, 16 noites", 80),
+    ("Ofertório nas missas", "Cerca de US$ 5 por missa, 17 dias", 85),
+    ("Gorjetas de shuttle, carregadores e valet", "US$ 2 a 5 por vez", 40),
+    ("Musubi Cafe Iyasume", "Só aceita dinheiro (jantar de 24/12 e café de 26/12)", 35),
+    ("Ônibus e trocados", "TheBus US$ 3, máquinas de estacionamento, barracas", 20),
+]
+
+
 FIXOS = [
     # ---- hoteis: taxas cobradas na saida (vouchers do Meu Agente, 30/11/2026)
     g("2026-12-28", "Hotéis: taxas no local", "Resort fee do Ambassador, 4 noites", 188,
@@ -61,7 +73,9 @@ FIXOS = [
     # ---- gorjetas e extras
     g("2026-12-21", "Gorjetas e extras", "Camareira, 16 noites", 80, "estimado",
       "US$ 5 por noite, deixados no quarto."),
-    g("2026-12-21", "Gorjetas e extras", "Motoristas de transfer e carregadores", 30, "estimado"),
+    g("2026-12-21", "Gorjetas e extras", "Shuttle, carregadores e valet", 40, "estimado"),
+    g("2026-12-21", "Gorjetas e extras", "Ofertório nas missas, 17 dias", 85, "estimado",
+      "Em dinheiro."),
     # ---- opcionais (ainda nao decididos)
     g("2027-01-02", "Ingressos e passeios", "Catamarã à Kealakekua Bay, 2 pessoas", 320, "opcional",
       "No roteiro, não reservado."),

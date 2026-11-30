@@ -899,6 +899,64 @@ def _link(href, texto, cls="bt-mapa", rotulo=""):
             + (' aria-label="' + _e(rotulo) + '"' if rotulo else "") + ">" + texto + "</a>")
 
 
+# ---------------------------------------------------------------- ficha ao tocar (30/11/2026)
+
+import json as _json
+import unicodedata as _ud
+
+# palavra-chave no nome do lugar -> artigo da Wikipedia (em ingles) com a foto
+WIKI = [
+    ("el matador", "El Matador State Beach"), ("monarch butterfly", "Pismo Beach Monarch Butterfly Grove"),
+    ("pismo", "Pismo Beach, California"), ("santa barbara", "Santa Barbara, California"),
+    ("gosby", "Pacific Grove, California"), ("aquarium", "Monterey Bay Aquarium"),
+    ("cannery row", "Cannery Row"), ("17-mile", "17-Mile Drive"), ("point lobos", "Point Lobos"),
+    ("bixby", "Bixby Creek Bridge"), ("la bicyclette", "Carmel-by-the-Sea, California"),
+    ("salinas", "Salinas Valley"), ("paso robles", "Paso Robles, California"),
+    ("buellton", "Buellton, California"), ("solvang", "Solvang, California"),
+    ("ventura", "Ventura, California"), ("diamond head", "Diamond Head, Hawaii"),
+    ("arizona", "USS Arizona Memorial"), ("hanauma", "Hanauma Bay"),
+    ("makapu", "Makapuʻu Point"), ("waimanalo", "Waimānalo Beach"), ("lanikai", "Lanikai Beach"),
+    ("kualoa", "Kualoa Ranch"), ("sunset beach", "Sunset Beach, Hawaii"),
+    ("haleiwa", "Haleʻiwa, Hawaii"), ("duke", "Duke Kahanamoku"), ("waikiki", "Waikiki"),
+    ("crater rim", "Halemaʻumaʻu"), ("nahuku", "Thurston Lava Tube"),
+    ("chain of craters", "Chain of Craters Road"), ("parque", "Hawaiʻi Volcanoes National Park"),
+    ("botanical", "Hawaii Tropical Botanical Garden"), ("bioreserve", "Hawaii Tropical Botanical Garden"),
+    ("akaka", "Akaka Falls State Park"), ("waipi", "Waipiʻo Valley"), ("waimea", "Waimea, Hawaii County, Hawaii"),
+    ("vis", "Onizuka Center for International Astronomy"), ("summit", "Mauna Kea Observatories"),
+    ("cume", "Mauna Kea"), ("estrelas", "Mauna Kea"), ("punalu", "Punaluʻu Beach"),
+    ("ka lae", "Ka Lae"), ("kona coast", "Kona District, Hawaii"),
+    ("kailua-kona", "Kailua-Kona, Hawaii"), ("outrigger", "Keauhou, Hawaii"),
+    ("piko", "Keauhou, Hawaii"), ("hilo", "Hilo, Hawaii"),
+    ("grand central", "Grand Central Market"), ("leonard", "Malasada"), ("cafe 100", "Loco moco"),
+    ("kilauea", "Kīlauea"), ("pearl harbor", "Pearl Harbor National Memorial"),
+]
+WIKI_IGREJA = {
+    "sancarlos": "Royal Presidio Chapel", "carmel": "Mission San Carlos Borromeo de Carmelo",
+    "catedralhnl": "Cathedral Basilica of Our Lady of Peace", "augustine": "St. Augustine by the Sea Church",
+    "olacatedral": "Cathedral of Our Lady of the Angels",
+}
+ICAO = {"AA": "AAL", "UA": "UAL", "CM": "CMP", "AS": "ASA"}
+
+
+def _sa(t):
+    t = _ud.normalize("NFD", str(t).lower())
+    return "".join(c for c in t if _ud.category(c) != "Mn").replace("ʻ", "").replace("'", "")
+
+
+def _wiki_de(*textos):
+    alvo = " " + _sa(" ".join(t for t in textos if t)) + " "
+    for chave, titulo in WIKI:
+        if (" " + chave + " ") in alvo if chave == "vis" else chave in alvo:
+            return titulo
+    return ""
+
+
+def _info(**kw):
+    """Atributo data-info: o JS abre a ficha (foto, mapa, notas, links) ao tocar."""
+    d = {k: v for k, v in kw.items() if v}
+    return ' data-info="' + _e(_json.dumps(d, ensure_ascii=False)) + '" tabindex="0"'
+
+
 # ---------------------------------------------------------------- dias
 
 def _dias(d):
@@ -1049,11 +1107,11 @@ def _bloco_o_dia(x):
              '<p class="dia-cab2">' + _e(p["cabecalho"][:1].upper() + p["cabecalho"][1:]) + "</p>",
              '<ol class="horas">']
         dest = p.get("destinos", {})
-        for hora, oque, _como, _dur in p["trechos"]:
-            txt = (('<a class="ir" href="' + _e(_gmaps_rota(dest[hora])) + '" target="_blank" '
-                    'rel="noopener" aria-label="Rota até ' + _e(oque) + '">' + _e(oque) + "</a>")
-                   if hora in dest else _e(oque))
-            h.append('<li><span class="h">' + _e(hora) + "</span><span>" + txt + "</span></li>")
+        for hora, oque, como, dur in p["trechos"]:
+            info = _info(t=oque, k="Roteiro", c="#2F6FD6", h=hora, s=dur.strip(" —-"),
+                         n=[como], q=dest.get(hora, ""), w=_wiki_de(oque, dest.get(hora, "")))
+            h.append('<li class="hp"' + info + '><span class="h">' + _e(hora) + "</span><span>"
+                     + _e(oque) + '</span><span class="sig">›</span></li>')
         h.append('</ol><details class="mais-info"><summary>Como ir e observações</summary>'
                  '<div class="info"><ol class="trechos">')
         for hora, oque, como, dur in p["trechos"]:
@@ -1084,7 +1142,12 @@ def _item_mesa(r):
     selos += '<span class="sel s-bom">O bom da cidade</span>' if r.get("bom") else ""
     rota = (_link(_gmaps_rota(r["busca"]), "Rota", cls="it-rota", rotulo="Rota até " + r["nome"])
             if r["preco"] else "")
-    return ('<li class="ref"><span class="ref-q">' + _e(r["ref"]) + "</span>"
+    info = _info(t=r["nome"], k=r["ref"] + (" · reservado" if r.get("reserva") else ""),
+                 c="#C2417A", h=r["hora"], s=r["onde"] + " · " + preco,
+                 n=[x for x in (r.get("reserva"), r["nota"]) if x]
+                 + (["O melhor da cidade sem ser caro."] if r.get("bom") else []),
+                 q=r["busca"] if r["preco"] else "", w=_wiki_de(r["nome"]) if r["preco"] else "")
+    return ('<li class="ref"' + info + '><span class="ref-q">' + _e(r["ref"]) + "</span>"
             '<div class="ref-t"><b>' + _e(r["nome"]) + "</b>" + selos
             + '<span class="ref-l">' + _e(r["onde"]) + " · " + preco + "</span>"
             + ('<span class="ref-res">' + _e(r["reserva"]) + "</span>" if r.get("reserva") else "")
@@ -1300,13 +1363,37 @@ _COR_IT = {"voo": "#2F6FD6", "carro": "#0E8F6E", "hotel": "#7A55C7", "ingresso":
            "mesa": "#C2417A", "missa": "#8A6A2F"}
 
 
+NOTAS_VOO = {
+    "CM 204": ["Copa e United em localizadores diferentes: no check-in em Brasília, pedir a "
+               "mala etiquetada até Los Angeles.", "Chegar ao aeroporto 3h antes (voo internacional)."],
+    "UA 1031": ["Escala de 5h34 no Panamá."],
+    "UA 1743": ["Conexão de 1h25 em Houston, com imigração e nova checagem da mala: ir direto."],
+    "AA 143": ["Tarifa Main Plus: 1 mala despachada por pessoa incluída.", "Assentos 8D e 8E.",
+               "Era às 17h43; mudou por falta de voo. Chega no Terminal 2 de Honolulu."],
+    "AS 1072": ["Voo entre ilhas: conferir no check-in se a mala está incluída na tarifa."],
+    "AA 58": ["Voo sem refeição: comer antes. Conferir a mala no check-in."],
+    "UA 491": ["Sair do hotel às 22h de 05/01. Chegar 3h antes (internacional)."],
+    "UA 1916": ["Escala de 3h18 em Houston."],
+    "CM 205": ["Escala de 1h42 no Panamá, em bilhetes separados: confirmar em Los Angeles que a "
+               "mala vai até Brasília."],
+}
+
+
 def _ic(tipo):
     return ('<span class="ic" style="--ic:' + _COR_IT[tipo] + '"><svg viewBox="0 0 24 24" '
             'aria-hidden="true">' + _SVG_IT[tipo] + "</svg></span>")
 
 
 def _it_voo(v):
-    return ('<div class="it it-voo">'
+    cia, num = v["num"].split()
+    notas = [v["de"] + " (" + v["de_iata"] + ") às " + v["sai"] + ", chegada em " + v["para"]
+             + " (" + v["para_iata"] + ") às " + v["chega"] + (" do dia seguinte" if v["mais1"] else "")
+             + ", hora local. Duração " + v["dur"] + "."] + NOTAS_VOO.get(v["num"], [])
+    links = [["Status do voo ao vivo", "https://www.flightaware.com/live/flight/"
+              + ICAO.get(cia, cia) + num]]
+    info = _info(t=v["num"] + " · " + v["de"] + " → " + v["para"], k="Voo " + v["cia"],
+                 c=_COR_IT["voo"], h=v["sai"], q=v["de_iata"] + " airport", n=notas, l=links)
+    return ('<div class="it it-voo"' + info + '>'
             '<div class="voo-lin"><div class="voo-p"><span class="cid">' + _e(v["de"]) + "</span>"
             '<b class="iata">' + _e(v["de_iata"]) + '</b><span class="hr">' + _e(v["sai"]) + "</span></div>"
             '<div class="voo-m">' + _ic("voo") + '<span class="dur">' + _e(v["dur"]) + "</span></div>"
@@ -1317,10 +1404,16 @@ def _it_voo(v):
             '<span class="ok">Confirmado</span></div></div>')
 
 
-def _it(tipo, hora, titulo, sub="", busca=""):
+ROT_TIPO = {"voo": "Voo", "carro": "Carro", "hotel": "Hotel", "ingresso": "Ingresso",
+            "mesa": "Restaurante reservado", "missa": "Missa", "parada": "Roteiro", "ref": "Refeição"}
+
+
+def _it(tipo, hora, titulo, sub="", busca="", notas=None, wiki="", links=None):
     rota = (_link(_gmaps_rota(busca), "Rota", cls="it-rota", rotulo="Rota até " + titulo)
             if busca else "")
-    return ('<div class="it">' + _ic(tipo) + '<div class="it-t">'
+    info = _info(t=titulo, k=ROT_TIPO.get(tipo, ""), c=_COR_IT.get(tipo, ""), h=hora, s=sub,
+                 n=notas or [], q=busca, w=wiki or _wiki_de(titulo, busca), l=links or [])
+    return ('<div class="it"' + info + '>' + _ic(tipo) + '<div class="it-t">'
             + ('<span class="it-h">' + _e(hora) + "</span>" if hora else "")
             + "<b>" + _e(titulo) + "</b>"
             + ('<span class="it-s">' + _e(sub) + "</span>" if sub else "")
@@ -1343,7 +1436,13 @@ def _it_missa(x, igrejas):
         r = m["rec"]
         ig = igrejas[r["igreja"]]
         sub = ig["lugar"] + (" · confirmar em dezembro" if m.get("confirmar") else "")
-        return _it("missa", r["hora"], "Missa · " + ig["nome"], sub, ig["busca"])
+        notas = ([r["nota"]] if r.get("nota") else []) + ["Horários: " + ig["horarios"] + "."]
+        notas += ["Outra opção: " + a["hora"] + ", " + igrejas[a["igreja"]]["nome"]
+                  + (". " + a["nota"] if a.get("nota") else "") for a in m.get("alts", [])]
+        if m.get("liturgia"):
+            notas.insert(0, m["liturgia"] + (", dia de preceito." if m.get("preceito") else "."))
+        return _it("missa", r["hora"], "Missa · " + ig["nome"], sub, ig["busca"], notas,
+                   WIKI_IGREJA.get(r["igreja"], "_"), [["Site da paróquia", ig["fonte"]]])
     if m.get("sem"):
         return _it("missa", "", "Missa", m["sem"].split(". ")[0].rstrip(".") + ".")
     return ""
@@ -1394,7 +1493,7 @@ def _cartao_dia(x, d):
             itens.append(missa)
             colocou = True
         itens.append(_it_voo(i) if i["tipo"] == "voo" else
-                     _it(i["tipo"], i["hora"], i["titulo"], i["sub"], i["busca"]))
+                     _it(i["tipo"], i["hora"], i["titulo"], i["sub"], i["busca"], i.get("notas")))
     if not colocou:
         itens.append(missa)
     resumo = ('<p class="dia-res">' + _e(e["resumo"]) + "</p>") if e else ""
@@ -1446,6 +1545,16 @@ def _aba_gastos(d):
              '<label class="g-chk"><input id="g-opc" type="checkbox"> Contar também os opcionais</label>'
              '<p id="g-res" class="g-res">Digite o saldo para ver a folga, já descontado tudo o que '
              "ainda falta pagar daqui até a volta.</p></section>")
+    din = sum(v for _, _, v in _gastos.DINHEIRO)
+    saque = -(-din // 50) * 50
+    h.append('<section class="g-din"><h3>Dinheiro vivo</h3><p class="g-din-v">Sacar no mínimo '
+             '<b>US$ ' + str(saque) + '</b><span class="g-brl" data-usd="' + str(saque) + '"></span></p>'
+             '<p class="g-sub">Quase tudo aceita o cartão da Wise; em espécie só vai isto. Fazer um saque '
+             "só, no primeiro dia, pedindo notas de 1, 5 e 10: cada saque em caixa americano costuma "
+             "ter tarifa do banco dono do caixa, e a Wise só isenta os primeiros do mês (conferir o "
+             "limite no app). Já está dentro do total previsto.</p><ul>"
+             + "".join('<li><span class="g-i">' + _e(n) + "<small>" + _e(c) + "</small></span><b>"
+                       + _usd(v) + "</b></li>" for n, c, v in _gastos.DINHEIRO) + "</ul></section>")
     h.append('<section class="g-cats"><h3>Por categoria</h3>')
     for cat in _gastos.ORDEM_CAT:
         its = porcat.get(cat)
@@ -1835,6 +1944,16 @@ HTML = """<!DOCTYPE html>
 </footer>
 </main>
 </section>
+<dialog id="ficha" aria-label="Detalhes">
+  <div class="fi-foto" hidden><img alt=""><span class="fi-cred">Foto: Wikipedia</span></div>
+  <button class="fi-x" aria-label="Fechar">×</button>
+  <div class="fi-corpo">
+    <p class="fi-k"></p><h2 class="fi-t"></h2><p class="fi-s"></p>
+    <ul class="fi-n"></ul>
+    <div class="fi-mapa" hidden><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa"></iframe></div>
+    <div class="fi-bts"></div>
+  </div>
+</dialog>
 <script>{{JS}}</script>
 </body>
 </html>
@@ -1880,6 +1999,11 @@ border:1px solid var(--linha);border-radius:10px}
 .g-res{font-size:15px;margin:10px 0 0}.g-res b{font-size:20px}
 .g-res.ok b{color:#1E6B3A}.g-res.at b{color:#8A5A00}.g-res.ru b{color:#9B1C1C}
 .g-cats{margin:14px 0}
+.g-din{background:#FFF8EC;border:1px solid #F1DDB4;border-radius:16px;padding:14px 16px;margin:12px 0}
+.g-din h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px;color:#8A5A00}
+.g-din-v{margin:0;font-size:16px}.g-din-v b{font-size:24px}
+.g-din ul{list-style:none;margin:8px 0 0;padding:0}
+.g-din li{display:flex;gap:10px;padding:6px 0;border-top:1px solid #F1DDB4;font-size:14px}
 .g-cat{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;margin:6px 0;overflow:hidden}
 .g-cat summary{display:flex;justify-content:space-between;padding:12px 14px;cursor:pointer;font-size:15px}
 .g-cat ul,.g-dias{list-style:none;margin:0;padding:0}
@@ -2150,5 +2274,106 @@ function vaiAoDia(dia, suave){
   pintaVulcaoAgora(D.kilauea);
   const d0 = diaDoEndereco() || hojeNaViagem(Date.now());
   if (d0) setTimeout(function(){ vaiAoDia(d0, false); }, 50);
+})();
+"""
+
+CSS += r"""
+/* ---------- ficha ao tocar num evento (30/11/2026) ---------- */
+[data-info]{cursor:pointer}
+[data-info]:hover{background:color-mix(in srgb, var(--cartao) 90%, #2F6FD6)}
+.it[data-info]::after,.ref[data-info]::after{content:"›";color:var(--tinta2);font-size:20px;margin-left:2px}
+.it[data-info] .it-rota,.ref .it-rota{display:none}
+ol.horas li.hp{display:flex;gap:8px;align-items:baseline;padding:6px 4px;border-radius:8px}
+ol.horas li.hp .sig{margin-left:auto;color:var(--tinta2)}
+#ficha{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:88vh;border-radius:20px 20px 0 0;
+background:var(--cartao,#fff);color:var(--tinta);box-shadow:0 -8px 30px rgba(0,0,0,.25);overflow:auto}
+@media (min-width:700px){#ficha{margin:auto;border-radius:20px}}
+#ficha::backdrop{background:rgba(10,15,25,.45)}
+.fi-foto{position:relative;height:210px;background:#ddd}
+.fi-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.fi-cred{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;text-shadow:0 1px 3px #000}
+.fi-x{position:sticky;top:8px;float:right;margin:8px 8px -44px 0;width:36px;height:36px;border-radius:50%;border:0;
+background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.fi-corpo{padding:16px 18px 22px}
+.fi-k{margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.fi-t{margin:4px 0 2px;font-size:22px;line-height:1.2}
+.fi-s{margin:0 0 8px;color:var(--tinta2);font-size:14px}
+.fi-n{margin:8px 0;padding-left:18px;font-size:15px;line-height:1.45}.fi-n li{margin:5px 0}
+.fi-mapa{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--linha);height:220px}
+.fi-mapa iframe{width:100%;height:100%;border:0}
+.fi-bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fi-bts a{flex:1 1 140px;text-align:center;padding:11px 12px;border-radius:12px;background:#2F6FD6;color:#fff;
+text-decoration:none;font-weight:650;font-size:14px}
+.fi-bts a.sec{background:transparent;color:#2F6FD6;border:1px solid #2F6FD6}
+"""
+
+JS += r"""
+/* ---------- ficha ao tocar num evento ---------- */
+(function(){
+  const dlg = document.getElementById("ficha");
+  if (!dlg || !dlg.showModal) return;
+  const $ = function(c){ return dlg.querySelector(c); };
+  const cacheFoto = {};
+  function foto(w){
+    const box = $(".fi-foto"), img = box.querySelector("img");
+    box.hidden = true; img.removeAttribute("src");
+    if (!w || w === "_") return;
+    const pega = cacheFoto[w] || (cacheFoto[w] = fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"
+        + encodeURIComponent(w.replace(/ /g, "_")))
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        const t = j && (j.originalimage || j.thumbnail);
+        if (!t) return "";
+        return (j.thumbnail && j.thumbnail.source || t.source).replace(/\/\d+px-/, "/960px-");
+      }).catch(function(){ return ""; }));
+    pega.then(function(src){
+      if (!src || dlg.dataset.w !== w) return;
+      img.onload = function(){ box.hidden = false; };
+      img.onerror = function(){ box.hidden = true; };
+      img.src = src;
+    });
+  }
+  function abre(d){
+    dlg.dataset.w = d.w || "";
+    $(".fi-k").textContent = (d.k || "") + (d.h ? " · " + d.h : "");
+    $(".fi-k").style.color = d.c || "var(--tinta2)";
+    $(".fi-t").textContent = d.t || "";
+    $(".fi-s").textContent = d.s || "";
+    $(".fi-s").hidden = !d.s;
+    const ul = $(".fi-n"); ul.innerHTML = "";
+    (d.n || []).forEach(function(x){ if (!x) return; const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
+    const mapa = $(".fi-mapa"), fr = mapa.querySelector("iframe"), bts = $(".fi-bts");
+    bts.innerHTML = "";
+    if (d.q){
+      fr.src = "https://maps.google.com/maps?q=" + encodeURIComponent(d.q) + "&z=14&output=embed";
+      mapa.hidden = false;
+      bts.insertAdjacentHTML("beforeend",
+        '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='
+        + encodeURIComponent(d.q) + '">Rota até lá</a>'
+        + '<a class="sec" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='
+        + encodeURIComponent(d.q) + '">Abrir no Maps</a>');
+    } else { mapa.hidden = true; fr.removeAttribute("src"); }
+    (d.l || []).forEach(function(l){
+      const a = document.createElement("a"); a.className = "sec"; a.target = "_blank"; a.rel = "noopener";
+      a.href = l[1]; a.textContent = l[0]; bts.appendChild(a);
+    });
+    foto(d.w);
+    dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+  document.addEventListener("click", function(ev){
+    if (ev.target.closest("a, button, summary, input, select, label")) return;
+    const el = ev.target.closest("[data-info]");
+    if (!el || dlg.contains(el)) return;
+    try { abre(JSON.parse(el.dataset.info)); } catch(e){}
+  });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key !== "Enter") return;
+    const el = document.activeElement && document.activeElement.closest && document.activeElement.closest("[data-info]");
+    if (el) { ev.preventDefault(); abre(JSON.parse(el.dataset.info)); }
+  });
+  $(".fi-x").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(ev){ if (ev.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", function(){ $(".fi-mapa iframe").removeAttribute("src"); });
 })();
 """

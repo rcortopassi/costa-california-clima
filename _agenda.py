@@ -10,7 +10,77 @@ def voo(num, cia, de, de_iata, sai, para, para_iata, chega, dur, mais1=False):
 
 
 def item(tipo, hora, titulo, sub="", busca=""):
-    return {"tipo": tipo, "hora": hora, "titulo": titulo, "sub": sub, "busca": busca}
+    return {"tipo": tipo, "hora": hora, "titulo": titulo, "sub": sub, "busca": busca,
+            "notas": NOTAS.get((tipo, titulo, hora), [])}
+
+
+# Detalhes que aparecem ao tocar no item (vouchers lidos em 30/11/2026).
+_CARRO = "Pré-pago na Mobility: seguros, taxas e segundo motorista incluídos."
+_DOCS = "Levar CNH, passaporte e o cartão de crédito no nome do Rafael."
+NOTAS = {
+    ("hotel", "Holiday Inn Los Angeles - LAX Airport", ""): [
+        "Check-in às 15h, checkout ao meio-dia.",
+        "Café da manhã incluído para os dois (na ida; a volta não foi conferida).",
+        "Transfer gratuito do aeroporto: ônibus azul do Holiday Inn, na faixa de shuttles de hotel."],
+    ("carro", "Retirada do carro", "09:00"): [
+        _CARRO, _DOCS, "Nissan Rogue ou similar. Gasolina por conta de vocês: devolver cheio.",
+        "A loja fica fora do terminal: shuttle da Alamo na faixa roxa de Rental Cars."],
+    ("hotel", "Gosby House Inn", ""): [
+        "Recepção só das 9h às 18h: a chegada é por volta de 18h25, avisar antes.",
+        "Café da manhã incluído. Quarto The Elmarie.",
+        "Casa vitoriana de 1887, a duas quadras do mar de Pacific Grove."],
+    ("mesa", "La Bicyclette", "20:15"): [
+        "Bistrô francês com forno a lenha no centro de Carmel.",
+        "Tolerância de 15 minutos; faltar ou cancelar com menos de 24h custa US$ 30 por pessoa.",
+        "Estacionamento na rua, grátis à noite."],
+    ("carro", "Devolução do carro", "13:00"): [
+        "Abastecer no posto perto do aeroporto (parada das 12h10).",
+        "Do balcão, shuttle da Alamo até o terminal da American."],
+    ("hotel", "The Ambassador Hotel Waikiki", ""): [
+        "Check-in a partir de 12h de 24/12, checkout às 11h de 28/12.",
+        "Só quarto, sem café da manhã.",
+        "Resort fee de US$ 180 pela estadia, cobrado no hotel; dá 15% de desconto na comida e "
+        "bebida do hotel.", "Valet de US$ 51 por noite (só na noite de 27/12, com carro)."],
+    ("mesa", "Duke's Waikiki", "21:15"): [
+        "Reserva feita pela agência, sem cartão de garantia: era o único horário livre.",
+        "Para o poente, o Barefoot Bar do próprio Duke's não reserva: chegar por volta de 17h30."],
+    ("ingresso", "Diamond Head", "08:00"): [
+        "Janela de entrada das 8h às 9h; o QR code está no Meu Agente.",
+        "Sem carro: aplicativo (cerca de US$ 15) ou ônibus (US$ 3) até a entrada; depois uma "
+        "caminhada até o início da trilha.",
+        "Trilha de 1,3 km, só subida, cerca de 1h30 ida e volta. Levar água e tênis."],
+    ("ingresso", "USS Arizona Memorial", "15:15"): [
+        "Chegar ao Visitor Center às 14h15 e validar no balcão do teatro 10 minutos antes.",
+        "Sem bolsas: só carteira e celular. Há guarda-volumes pago na entrada.",
+        "Programa de 45 minutos, com o barco da Marinha até o memorial."],
+    ("carro", "Retirada do carro", "10:00"): [
+        _CARRO, _DOCS, "Nissan Versa ou similar. A loja do centro abre só das 8h às 12h no domingo.",
+        "Devolução às 10h de 28/12 no aeroporto, não no centro."],
+    ("carro", "Devolução do carro", "10:00"): [
+        "Loja do terminal do HNL, 300 Rodgers Blvd. Devolver com tanque cheio."],
+    ("carro", "Retirada do Jeep Wrangler 4x4", "16:00"): [
+        _CARRO, _DOCS, "7 diárias; devolução em Kona, não em Hilo.",
+        "A Saddle Road não tem posto: sair de Waimea com tanque cheio no dia do Mauna Kea."],
+    ("hotel", "Hilo Hawaiian Hotel", ""): [
+        "Só quarto, sem café da manhã. Quarto Banyan King com vista para a baía.",
+        "Estacionamento: o voucher não traz o valor; conferir no check-in."],
+    ("ingresso", "Hawaii Tropical Botanical Garden", "08:30"): [
+        "Entrada geral, 2 ingressos já pagos (US$ 35 cada).",
+        "Trilha íngreme e molhada até a baía de Onomea: tênis com sola boa.",
+        "Cerca de 1h30 dentro do jardim."],
+    ("hotel", "Outrigger Kona Resort & Spa", "16:00"): [
+        "Café da manhã incluído para os dois.",
+        "Resort fee de US$ 166,20 e estacionamento de US$ 30 por noite, pagos no hotel.",
+        "As mantas aparecem à noite na frente do resort, iluminadas do restaurante."],
+    ("mesa", "PIKO, réveillon", "20:30"): [
+        "Jantar de réveillon Aha ʻAina, US$ 149 por pessoa com vinhos.",
+        "O menu tem chowder: pedir troca."],
+    ("mesa", "Big Kahuna Beach Grill", "20:00"): [
+        "Reserva feita pela agência, sem cartão de garantia."],
+    ("carro", "Devolução do Jeep", "14:00"): [
+        "Abastecer antes de entrar no aeroporto de Kona. Pine Tree Cafe fica no caminho."],
+}
+
 
 
 AGENDA = {
