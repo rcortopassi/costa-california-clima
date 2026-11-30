@@ -72,7 +72,10 @@ CECI = [
 DOIS = [
     ("Gorro e luvas, um par de cada por pessoa", "", "Mauna Kea; ocupam pouco"),
     ("Lanterna de cabeça com luz vermelha", "1", "cratera à noite e estrelas na VIS"),
-    ("Protetor solar mineral, sem oxibenzona e octinoxato", "", "a lei do Havaí proíbe os outros"),
+    ("Protetor solar mineral (só óxido de zinco ou dióxido de titânio)", "8 tubos de 89 ml",
+     "Equate Baby Zinc FPS 50, US$ 6,88 no Walmart. Comprar lá: no Brasil o mineral custa 5 vezes "
+     "mais. Um tubo na ABC Store de Waikiki em 24/12 e o resto no Walmart da Keʻeaumoku em 26/12. "
+     "A Big Island só aceita mineral"),
     ("Garrafa de água reutilizável", "2", ""),
     ("Mochila pequena de dia", "1", "em Pearl Harbor não entra bolsa: só carteira e celular"),
     ("Guarda-chuva pequeno", "1", "Hilo"),

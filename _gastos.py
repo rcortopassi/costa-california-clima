@@ -60,6 +60,8 @@ FIXOS = [
     g("2026-12-23", "Ingressos e passeios", "Point Lobos", 10, nota="Por carro."),
     g("2026-12-27", "Ingressos e passeios", "Hanauma Bay, 2 ingressos", 50,
       nota="Autorizado à agência em 27/11; ainda não cobrado."),
+    g("2026-12-26", "Gorjetas e extras", "Protetor solar mineral, 8 tubos", 60, "estimado",
+      "Equate Baby Zinc FPS 50, US$ 6,88 o tubo de 89 ml, mais imposto; um na ABC Store."),
     # ---- transporte sem carro
     g("2026-12-26", "Transporte local", "Aplicativo: Diamond Head e Pearl Harbor", 90, "estimado",
       "Ida e volta ao Diamond Head (US$ 15 cada) e ida e volta a Pearl Harbor com o almoço em Kalihi."),
