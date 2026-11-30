@@ -3,41 +3,42 @@
 mesas. A pagina desenha um cartao por item, no estilo do app."""
 
 
-# Comprovantes no Google Drive (pasta Claude/viagem_havai_2026/comprovantes), 30/11/2026.
-# So abre para quem tem acesso a pasta: o site e publico, os vouchers nao.
+# Comprovantes no Google Drive: pasta "Viagem California Hawaii - comprovantes" (raiz do Drive
+# rafael@dfcarvalho), criada pelo conector e compartilhada com os Gmails do Rafael e da Ceci
+# (30/11/2026). So abre para quem tem acesso: o site e publico, os vouchers nao.
 def _drive(i):
     return "https://drive.google.com/file/d/" + i + "/view"
 
 
-_VOOS_INT = _drive("19ufmPTJIt0ieaHCZD3Ae63gJvGpOTlCK")
+_VOOS_INT = _drive("1EbYs29yafkt3KJqyjwlclZYHLonnlEPz")
 COMPROVANTE_VOO = {"CM 204": _VOOS_INT, "UA 1031": _VOOS_INT, "UA 1743": _VOOS_INT,
                    "UA 491": _VOOS_INT, "UA 1916": _VOOS_INT, "CM 205": _VOOS_INT,
-                   "AA 143": _drive("1aGIhou5hQe1BDr-jezAbnK5lxmBjnT6G"),
-                   "AS 1072": _drive("13yxuSgxCK8HbZyDq2Nr5uSP82BhUNlsR"),
-                   "AA 58": _drive("1u4ENLTSXxzxomXHI3BXfJF19fEA-VGXq")}
-_LAX = _drive("1ApmUPsrbPv1po0daVzExMqrTCk0RSNGw")
-_C_LAX = _drive("1b1T4bNvOOAn-DWQzhFkUr4UmnUWHjbDs")
-_C_HNL = _drive("1DfTSPZhYV_NzTr5i_zm3BopE9tlDfXol")
-_C_BI = _drive("1aTFtrpTV0ozJzsMdBdz3Kndlyg3IbBz7")
+                   "AA 143": _drive("1zPSM1t8X3XNgetGbq8dTwh0JM6F9v_aZ"),
+                   "AS 1072": _drive("1GSnVMtHSW7fRcCCEzohprrr95XJgtg5E"),
+                   "AA 58": _drive("1YZr0VuVOJNvCDoGVUriaPvNn4rwmIbg1")}
+_LAX = _drive("1wdvZ6UMdxJwZgrp1Eu2eVAa5EuuIWe27")
+_C_LAX = _drive("1s8xjGMdgUh9uXVvrKVzWfTRW7YHGAZaa")
+_C_HNL = _drive("1MROvfMthJrH8NPeKDllWP7bx61Yrnc9_")
+_C_BI = _drive("1O7Rk1F-Ij7aA-n6DAAS6uWKMkURcBF8S")
 COMPROVANTE = {
     ("hotel", "Holiday Inn Los Angeles - LAX Airport", "2026-12-21"): _LAX,
-    ("hotel", "Holiday Inn Los Angeles - LAX Airport", "2027-01-04"): _drive("1Hetu7Ctd9zdDjx9q06HFWSZ6-Q1RKPf0"),
+    ("hotel", "Holiday Inn Los Angeles - LAX Airport", "2027-01-04"): _drive("1edL3lfvjD-QPdagAB8koxFQEq4jJvCxi"),
     ("carro", "Retirada do carro", "2026-12-22"): _C_LAX,
     ("carro", "Devolução do carro", "2026-12-24"): _C_LAX,
-    ("hotel", "Gosby House Inn", ""): _drive("1eNIp4EW6V5c_3Hxb45i1ljEniiqPF8k4"),
-    ("mesa", "La Bicyclette", ""): _drive("1cCOsW1fY_Y2NdXSLT2eJ97-g5Q4upBQX"),
-    ("hotel", "The Ambassador Hotel Waikiki", ""): _drive("12sOqmPOqiYAV0d87FVefLMEdVtrR3Gjt"),
-    ("ingresso", "Diamond Head", ""): _drive("1WaonWc0KZ4U6edcrRL-tQ7REWD_ZWgiy"),
-    ("ingresso", "USS Arizona Memorial", ""): _drive("1uYGVAdGxY1RPnsE5gq32N8n91bMIfgpI"),
+    ("hotel", "Gosby House Inn", ""): _drive("1JeRJj0wEIwJxeUla1XFfOctCariTejaM"),
+    ("mesa", "La Bicyclette", ""): _drive("1-AdaZ5_NtvfK62HFqhRpdqZ5r-U-i6Ne"),
+    ("hotel", "The Ambassador Hotel Waikiki", ""): _drive("1xsPzaw8NRx1rLNetMCbkOVNrgE1ggu5Y"),
+    ("ingresso", "Diamond Head", ""): _drive("1Xj3B16kohwZHQ9H1ei2HJm-zTSIsXgd7"),
+    ("ingresso", "USS Arizona Memorial", ""): _drive("1wvdUXPrLIz92OjyJ9SxScrAOZ99WrOvP"),
     ("carro", "Retirada do carro", "2026-12-27"): _C_HNL,
     ("carro", "Devolução do carro", "2026-12-28"): _C_HNL,
     ("carro", "Retirada do Jeep Wrangler 4x4", ""): _C_BI,
     ("carro", "Devolução do Jeep", ""): _C_BI,
-    ("hotel", "Hilo Hawaiian Hotel", ""): _drive("1RY4iojyDy4nMT3rrtdgEt28cGVypBN8Q"),
-    ("ingresso", "Passe do Hawaiʻi Volcanoes National Park", ""): _drive("1WMj7Yzm67HQxllIOBKr0JZ6BVgvIbuOb"),
-    ("ingresso", "Hawaii Tropical Botanical Garden", ""): _drive("1qcdci0eBLgAqMvNGmiCZYOcynSdpuFsu"),
-    ("hotel", "Outrigger Kona Resort & Spa", ""): _drive("199rN45JN39_oyFdWQs_mZh1qmp4AXUbZ"),
-    ("mesa", "PIKO, réveillon", ""): _drive("19V6VKSowkz29YqsDuxPAz0Kb2-CdYfME"),
+    ("hotel", "Hilo Hawaiian Hotel", ""): _drive("1aqL6qZOQ-WuByD-0SrUlLaCIk-VaN2Kw"),
+    ("ingresso", "Passe do Hawaiʻi Volcanoes National Park", ""): _drive("1UwcwhWeKLyj69PgwucnTsgKIm4fcPfB5"),
+    ("ingresso", "Hawaii Tropical Botanical Garden", ""): _drive("1FGNwu7yYF1UrC5zlsuzDtzsSVbfdq7QH"),
+    ("hotel", "Outrigger Kona Resort & Spa", ""): _drive("1sZLTJ7Bee8DBst6LQgGlq0ChpVujJcgT"),
+    ("mesa", "PIKO, réveillon", ""): _drive("1llVnRDfQVVnPRJYg_n7YMVz0FlmBfqch"),
 }
 
 
