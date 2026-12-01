@@ -844,6 +844,26 @@ IGREJAS = {
                     "domingo 6h15, 8h, 10h30 e 18h",
         "busca": "Co-Cathedral of Saint Theresa, 712 N School St, Honolulu",
         "fonte": "https://www.catholichawaii.org/parish-listing/co-cathedral-of-saint-theresa/?viewFull=true"},
+    "peterpaul": {
+        "nome": "Sts. Peter & Paul", "lugar": "Kaheka St, Honolulu, 1,9 km do Ambassador",
+        "horarios": "segunda a sexta 7h e 12h · sábado 17h · domingo 7h, 9h, 11h e 18h",
+        "busca": "Sts. Peter and Paul Catholic Church, 800 Kaheka St, Honolulu",
+        "fonte": "app Horário de Missa, 01/12/2026"},
+    "sacredhnl": {
+        "nome": "Sacred Heart", "lugar": "Wilder Ave, Honolulu, 2,5 km do Ambassador",
+        "horarios": "segunda a sexta 6h30 · sábado 6h30 e 17h · domingo 7h, 9h, 11h e 17h",
+        "busca": "Sacred Heart Catholic Church, 1701 Wilder Ave, Honolulu",
+        "fonte": "app Horário de Missa, 01/12/2026"},
+    "maliapuka": {
+        "nome": "Malia Puka o Kalani", "lugar": "Desha Ave, Hilo, 4,5 km do hotel",
+        "horarios": "terça a sexta 17h15 · sábado 17h15 e domingo 9h, com música havaiana",
+        "busca": "Malia Puka o Kalani Church, 326 Desha Ave, Hilo",
+        "fonte": "app Horário de Missa, 01/12/2026"},
+    "johnbaptist": {
+        "nome": "St. John the Baptist", "lugar": "Kealakekua, 17 km ao sul de Kailua-Kona",
+        "horarios": "sábado 18h · domingo 10h · dias de preceito 19h",
+        "busca": "St. John the Baptist Catholic Mission, 81-6402 Mamalahoa Hwy, Kealakekua",
+        "fonte": "app Horário de Missa, 01/12/2026"},
     "joseph": {
         "nome": "St. Joseph", "lugar": "Hilo",
         "horarios": "segunda a sexta 6h e 12h15 · sábado 7h e 17h · domingo 7h, 9h, 11h45 e 18h · "
@@ -852,8 +872,8 @@ IGREJAS = {
         "fonte": "https://stjoehilo.com/"},
     "michael": {
         "nome": "St. Michael the Archangel", "lugar": "Aliʻi Drive, Kailua-Kona",
-        "horarios": "dias de semana 7h (o site não deixa claro se vale para o sábado) · "
-                    "sábado 16h · domingo 7h, 9h, 12h em espanhol e 16h",
+        "horarios": "segunda a sexta 7h · sábado só 16h (sem missa de manhã, conferido no app "
+                    "Horário de Missa em 01/12/2026) · domingo 7h, 9h, 12h em espanhol e 16h",
         "busca": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona",
         "fonte": "https://saintmichaelparishkona.org/our-parish/mass-times-and-locations/"},
     "rose": {
@@ -928,20 +948,12 @@ MISSAS = [
      "alts": [{"hora": "18h ou 19h30", "igreja": "domboscobsb", "nota": "No caminho do aeroporto."},
               {"hora": "18h", "igreja": "catedralbsb", "nota": ""}]},
     {"dia": "2026-12-21", "regiao": "ca", "liturgia": "Advento",
-     "rec": {"hora": "8h30", "igreja": "santuariopty", "dist": "22 km do aeroporto de Tocumen",
-             "porque": "Escala no Panamá das 6h às 11h35. Pouso, imigração (brasileiro entra sem "
-                       "visto), táxi de 40 a 50 minutos no trânsito da manhã, missa, e volta a "
-                       "Tocumen por volta de 9h50 para despachar e embarcar para Houston."},
-     "aviso": "Voltar a Tocumen até 9h50 para despachar e embarcar às 11h35.",
-     "sem": "Os localizadores da ida são diferentes (Brasília-Panamá e Panamá-Houston): se a "
-            "bagagem não vier despachada direto, as malas saem com vocês na imigração, e o "
-            "despacho para Houston abre por volta de 8h35. Em Houston, das 14h55 às 16h20, não "
-            "dá para sair do aeroporto.",
-     "alts": [{"hora": "7h30", "igreja": "santuariopty",
-               "nota": "Na cripta, só às segundas. Se a imigração for rápida, dá mais folga na volta."},
-              {"hora": "21h", "igreja": "usc",
-               "nota": "Plano B, na chegada a Los Angeles (pouso às 18h10). É o horário do semestre, "
-                       "e 21/12 é férias na USC: confirmar em dezembro."}]},
+     "sem": "Não dá tempo de missa na escala do Panamá (pouso às 6h01, embarque para Houston às "
+            "11h35, com imigração e novo despacho no meio), e em Houston não dá para sair do "
+            "aeroporto. Decidido em 01/12/2026: sem missa no Panamá.",
+     "alts": [{"hora": "21h", "igreja": "usc",
+               "nota": "Única chance do dia, na chegada a Los Angeles (pouso às 18h10). É o horário "
+                       "do semestre, e 21/12 é férias na USC: confirmar em dezembro."}]},
     {"dia": "2026-12-22", "regiao": "ca", "liturgia": "Advento",
      "rec": {"hora": "6h30", "igreja": "anastasia", "dist": "4 km do Holiday Inn LAX",
              "porque": "A que vocês salvaram no mapa. Terça tem missa às 6h30: termina por volta "
@@ -1021,14 +1033,20 @@ MISSAS = [
                        "aeroporto, onde o carro é devolvido às 10h, e foi nela que São Damião de "
                        "Molokai foi ordenado. Em Hilo não há missa à tarde."},
      "alts": [{"hora": "6h30", "igreja": "theresa",
-               "nota": "Mais perto da H-1, também no caminho do aeroporto."}]},
+               "nota": "Mais perto da H-1, também no caminho do aeroporto."},
+              {"hora": "6h30", "igreja": "sacredhnl",
+               "nota": "A 2,5 km do hotel, mais perto que a catedral."},
+              {"hora": "7h", "igreja": "peterpaul",
+               "nota": "A 1,9 km do hotel; termina por volta de 7h35, com folga para o carro às 10h."}]},
 
     {"dia": "2026-12-29", "regiao": "bi", "liturgia": "Oitava do Natal",
      "rec": {"hora": "6h", "igreja": "joseph", "dist": "3 km do Hilo Hawaiian Hotel",
              "porque": "Café depois e saída para o Hawaii Volcanoes National Park às 8h30. "
                        "Seis da manhã em Hilo são oito no relógio que vocês trazem da Golden Coast."},
      "alts": [{"hora": "12h15", "igreja": "joseph",
-               "nota": "Só se o dia no parque for encurtado."}]},
+               "nota": "Só se o dia no parque for encurtado."},
+              {"hora": "17h15", "igreja": "maliapuka",
+               "nota": "Se a noite anterior no vulcão for longa: dorme mais e vai à tarde, na volta do parque."}]},
     {"dia": "2026-12-30", "regiao": "bi", "liturgia": "Oitava do Natal",
      "rec": {"hora": "6h", "igreja": "joseph", "dist": "3 km",
              "porque": "É o único horário que cabe no dia mais longo: Hamakua Coast, Waimea e "
@@ -1042,14 +1060,17 @@ MISSAS = [
              "porque": "St. Michael não publicou horário de 1º de janeiro nem em 2025. A Painted "
                        "Church celebra às 7h em dia de preceito, com vista para a Kealakekua Bay."},
      "alts": [{"hora": "a confirmar", "igreja": "michael",
-               "nota": "Se houver missa mais tarde, combina melhor com o dia sem despertador."}]},
+               "nota": "Se houver missa mais tarde, combina melhor com o dia sem despertador."},
+              {"hora": "19h", "igreja": "johnbaptist",
+               "nota": "Horário de dia de preceito informado no app. Plano B seguro se a das 7h não acontecer."}]},
     {"dia": "2027-01-02", "regiao": "bi", "liturgia": "São Basílio e São Gregório",
-     "rec": {"hora": "7h", "igreja": "michael", "dist": "12 km pela Aliʻi Drive",
-             "porque": "É sábado, e o site lista a missa das 7h como de dia de semana: "
-                       "confirmar com a paróquia na véspera. Dá tempo de voltar para o catamarã e deixa a noite livre para o snorkel "
-                       "com arraias-manta em qualquer horário."},
-     "alts": [{"hora": "16h", "igreja": "michael",
-               "nota": "Vigília da Epifania, já vale pelo domingo. Pede o snorkel das 20h15."}]},
+     "rec": {"hora": "16h", "igreja": "michael", "dist": "12 km pela Aliʻi Drive",
+             "porque": "St. Michael não tem missa no sábado de manhã: só às 16h (app Horário de "
+                       "Missa, 01/12/2026). É a vigília da Epifania. A manhã fica livre para o "
+                       "catamarã, e o snorkel com as mantas cabe depois, à noite."},
+     "alts": [{"hora": "18h", "igreja": "johnbaptist",
+               "nota": "Em Kealakekua, perto da Kealakekua Bay."}],
+     "descartadas": "A das 7h na St. Michael, que só existe de segunda a sexta."},
     {"dia": "2027-01-03", "regiao": "bi", "liturgia": "Epifania do Senhor", "preceito": True,
      "rec": {"hora": "16h", "igreja": "michael", "dist": "12 km",
              "porque": "Praia de manhã, com luz melhor e mar mais calmo. A missa é no centro "
