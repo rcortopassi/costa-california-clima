@@ -9,7 +9,7 @@ Waikiki, ou em 01/01, em Kona). Bagagem: 1 mala despachada por pessoa no AA 143
 CLIMA = [
     ("Califórnia, 21 a 24/12 e 04 a 06/01", "6 a 17 °C, vento no litoral e chance de chuva. "
      "Noite fria em Bixby e na estrada de madrugada."),
-    ("Waikiki e Kona", "22 a 28 °C, sol forte e pancadas curtas. Praia, snorkel, catamarã."),
+    ("Waikiki e Kona", "22 a 28 °C, sol forte e pancadas curtas. Praia e snorkel."),
     ("Hilo", "19 a 26 °C e a cidade mais chuvosa dos EUA: chuva quase todo dia, rápida."),
     ("Parque dos vulcões, 1.200 m", "10 a 18 °C de dia, uns 8 °C à noite, garoa e névoa."),
     ("Cume do Mauna Kea, 4.200 m", "−2 a 3 °C no poente, com vento forte (sensação de −10 °C). "
@@ -33,7 +33,7 @@ RAFAEL = [
     ("Calça de trilha leve", "1", "pode ser a do avião"),
     ("Bermudas", "3", ""),
     ("Sungas ou shorts de banho", "2", ""),
-    ("Camisa UV de manga longa", "1", "snorkel e catamarã; poupa protetor"),
+    ("Camisa UV de manga longa", "1", "snorkel; poupa protetor"),
     ("Segunda pele, blusa e calça", "1", ""),
     ("Fleece ou moletom", "1", ""),
     ("Casaco corta-vento impermeável", "1", "o único casaco"),
@@ -55,7 +55,7 @@ CECI = [
     ("Legging ou calça de trilha", "1", "pode ser a do avião"),
     ("Shorts", "3", ""),
     ("Biquínis ou maiôs", "2", "e uma saída de praia"),
-    ("Camisa UV de manga longa", "1", "snorkel e catamarã"),
+    ("Camisa UV de manga longa", "1", "snorkel"),
     ("Segunda pele, blusa e calça", "1", ""),
     ("Cardigã ou fleece", "1", ""),
     ("Casaco corta-vento impermeável", "1", "o único casaco"),
@@ -79,10 +79,10 @@ DOIS = [
     ("Garrafa de água reutilizável", "2", ""),
     ("Mochila pequena de dia", "1", "em Pearl Harbor não entra bolsa: só carteira e celular"),
     ("Guarda-chuva pequeno", "1", "Hilo"),
-    ("Saco estanque ou zip para o celular", "1", "praia e catamarã"),
+    ("Saco estanque ou zip para o celular", "1", "praia e snorkel"),
     ("Adaptador de tomada americana", "2", "o plugue brasileiro não entra"),
     ("Carregadores e bateria externa", "", "bateria vai na bagagem de mão"),
-    ("Remédios de uso pessoal e para enjoo", "", "catamarã"),
+    ("Remédios de uso pessoal", "", ""),
     ("Necessaire com repelente", "", ""),
 ]
 

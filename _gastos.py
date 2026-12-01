@@ -80,8 +80,6 @@ FIXOS = [
     g("2026-12-21", "Gorjetas e extras", "Ofertório nas missas, 17 dias", 85, "estimado",
       "Em dinheiro."),
     # ---- opcionais (ainda nao decididos)
-    g("2027-01-02", "Ingressos e passeios", "Catamarã à Kealakekua Bay, 2 pessoas", 320, "opcional",
-      "No roteiro, não reservado."),
     g("2027-01-02", "Ingressos e passeios", "Snorkel noturno com as mantas, 2 pessoas", 300, "opcional",
       "Vocês ainda estavam decidindo."),
 ]

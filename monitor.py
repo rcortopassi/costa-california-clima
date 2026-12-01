@@ -145,7 +145,7 @@ PONTOS = [
      {"tmax": 22.5, "tmin": 18.0, "mm": 3.2, "pct": 55, "forte": 18}, False),
     ("kona", "Kailua-Kona / Keauhou", 19.5650, -155.9650, 10, "bi", "Resort, 4 noites",
      {"tmax": 27.0, "tmin": 20.0, "mm": 1.8, "pct": 40, "forte": 14}, True),
-    ("kealakekua", "Kealakekua Bay", 19.4750, -155.9250, 5, "bi", "Snorkel do Capitão Cook",
+    ("kahaluu", "Kahaluʻu Bay", 19.5797, -155.9670, 5, "bi", "Snorkel da areia, com tartarugas",
      {"tmax": 27.0, "tmin": 20.0, "mm": 1.8, "pct": 40, "forte": 14}, True),
     ("hapuna", "Hāpuna Beach", 19.9930, -155.8250, 5, "bi", "Praia do dia livre",
      {"tmax": 27.0, "tmin": 20.0, "mm": 1.8, "pct": 40, "forte": 14}, True),
@@ -195,8 +195,9 @@ ETAPAS = [
     ("2027-01-01", "bi", "Primeiro dia do ano em Keauhou",
      "Dia de resort, sem despertador.", ["kona"], False),
     ("2027-01-02", "bi", "Mar e vida marinha em Kona",
-     "Catamarã à Kealakekua Bay de manhã, snorkel noturno com arraias-manta.",
-     ["kealakekua", "kona"], False),
+     "Manhã de praia e snorkel da areia em Kahaluʻu, com tartarugas, a 2 km do hotel; "
+     "snorkel noturno com arraias-manta.",
+     ["kahaluu", "kona"], False),
     ("2027-01-03", "bi", "Praias de Kona e Kohala",
      "Magic Sands, Kua Bay ou Hāpuna. Ritmo livre.", ["hapuna", "kona"], True),
     ("2027-01-04", "ca", "Kona a Los Angeles",
@@ -703,7 +704,7 @@ REFEICOES = [
        reserva="Mesa para 2, reservada pela agência, sem cartão de garantia."),
     # 02/01
     _r("2027-01-02", "Almoço", "Da Poke Shack", "Kailua-Kona",
-       "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI", 35, "Depois do catamarã."),
+       "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI", 35, "Depois da praia."),
     _r("2027-01-02", "Jantar", "Kona Brewing Hawaii", "Kailua-Kona",
        "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI", 70,
        "Jantar cedo, às 17h30: snorkel com as mantas às 20h15. O pub pode abrir só de terça a "
@@ -1066,8 +1067,8 @@ MISSAS = [
     {"dia": "2027-01-02", "regiao": "bi", "liturgia": "São Basílio e São Gregório",
      "rec": {"hora": "16h", "igreja": "michael", "dist": "12 km pela Aliʻi Drive",
              "porque": "St. Michael não tem missa no sábado de manhã: só às 16h (app Horário de "
-                       "Missa, 01/12/2026). É a vigília da Epifania. A manhã fica livre para o "
-                       "catamarã, e o snorkel com as mantas cabe depois, à noite."},
+                       "Missa, 01/12/2026). É a vigília da Epifania. A manhã fica livre para a "
+                       "praia, e o snorkel com as mantas cabe depois, à noite."},
      "alts": [{"hora": "18h", "igreja": "johnbaptist",
                "nota": "Em Kealakekua, perto da Kealakekua Bay."}],
      "descartadas": "A das 7h na St. Michael, que só existe de segunda a sexta."},
@@ -1163,10 +1164,6 @@ ROTAS = {
         "dia": "2026-12-29", "regiao": "bi", "titulo": "Hilo até Kīlauea Caldera",
         "resumo": "SR 11, 45 minutos por trecho",
         "paradas": [_HILO, (19.4296, -155.2571, "Kīlauea Visitor Center")]},
-    "snorkel": {
-        "dia": "2027-01-02", "regiao": "bi", "barco": True, "titulo": "Keauhou Bay até Kealakekua Bay",
-        "resumo": "catamarã pela costa de Kona",
-        "paradas": [(19.5613, -155.9643, "Keauhou Bay"), (19.4771, -155.9271, "Kealakekua Bay")]},
     "northshore": {
         "dia": "2026-12-27", "regiao": "oahu", "titulo": "Haleʻiwa até Sunset Beach",
         "resumo": "Kamehameha Hwy (SR 83) pelo North Shore",
@@ -1176,7 +1173,7 @@ ROTAS = {
 ROTA_DO_DIA = {r["dia"]: rid for rid, r in ROTAS.items() if r.get("trajeto")}
 ROTA_DA_DECISAO = {"mk_cume": "mk_subida", "kilauea": "kilauea_noite",
                    "oahu_sentido": "oahu_2712", "ca_ida": "ida_2212", "ca_volta": "volta_2412",
-                   "bixby": "bixby", "snorkel": "snorkel", "northshore": "northshore"}
+                   "bixby": "bixby", "northshore": "northshore"}
 
 
 # Condados e lugares que importam para a rota da California. O boletim da
@@ -1840,16 +1837,17 @@ def decisoes(prev, mar, kil):
         num = ((f"onda {onda:.1f} m" if onda is not None else "sem dado de onda")
                + f", vento {w['vento'] or 0:.0f} nós")
         if onda is not None and onda > 2.0:
-            return "ruim", "Mar grande na Kealakekua Bay. Visibilidade do snorkel vai a zero.", num
+            return "ruim", "Mar grande em Kahaluʻu. Snorkel não; ficar na piscina ou na areia.", num
         if onda is not None and onda > 1.2:
-            return "atencao", "Mar mexido. O catamarã sai, a água fica turva.", num
-        return "bom", "Kealakekua Bay calma. É o melhor snorkel da ilha.", num
+            return "atencao", "Mar mexido. Água turva e corrente na saída da baía: só na parte rasa.", num
+        return "bom", "Kahaluʻu calma, com tartarugas e peixes na parte rasa.", num
 
-    add("snorkel", "Catamarã e snorkel na Kealakekua Bay", "2027-01-02", "9h às 13h",
+    add("snorkel", "Snorkel da areia em Kahaluʻu", "2027-01-02", "9h às 12h",
         "Mar acima de 2 m fecha a janela de visibilidade.",
-        J("kealakekua", "2027-01-02", 9, 13), av_snorkel,
-        "O snorkel noturno com arraias-manta é na Keauhou Bay, protegida, e "
-        "aguenta mar que a Kealakekua Bay, aberta, não aguenta.")
+        J("kahaluu", "2027-01-02", 9, 12), av_snorkel,
+        "Kahaluʻu Beach Park, a 2 km do Outrigger: entra-se pela areia, sem barco. "
+        "Aluguel de máscara no local. O snorkel noturno com arraias-manta é na Keauhou "
+        "Bay, protegida.")
 
     # 8. North Shore: onda grande e o espetaculo, e tambem o perigo.
     def av_ns(w):

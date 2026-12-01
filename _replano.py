@@ -37,10 +37,10 @@ PLANO_B = {
                    "tarde, Hanauma só se a reserva já estiver feita."},
     "northshore": {},
     "snorkel": {
-        "ruim": "Remarcar o catamarã para 03/01 (praias passam para 02/01). O snorkel "
-                "noturno com as mantas, na Keauhou Bay protegida, continua.",
-        "atencao": "O catamarã sai, mas a água fica turva. Se der para remarcar para 03/01 "
-                   "com mar melhor, remarcar."},
+        "ruim": "Trocar o snorkel de Kahaluʻu para 03/01 e fazer as praias de Kohala hoje. O "
+                "snorkel noturno com as mantas, na Keauhou Bay protegida, continua.",
+        "atencao": "Snorkel só na parte rasa de Kahaluʻu, longe da saída da baía. Se 03/01 "
+                   "estiver mais calmo, trocar os dias."},
     "mk_cume": {
         "ruim": "Não subir ao cume nesta semana pela estrada fechada: ficar na VIS, a "
                 "2.804 m, para as estrelas, ou trocar pela noite que o painel indicar.",
