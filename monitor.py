@@ -190,7 +190,7 @@ ETAPAS = [
      "Saída do Airbnb e volta a Brasília, cerca de 3h de carro.", ["altop", "bsb"], True),
     ("2026-12-21", "ca", "Chegada a Los Angeles",
      "Três voos, pelo Panamá e por Houston, até Los Angeles às 18h10. Transfer do "
-     "Holiday Inn. Sem carro.", ["lax"], False),
+     "Holiday Inn. Sem carro: missa das 21h na USC de Uber.", ["lax"], False),
     ("2026-12-22", "ca", "Los Angeles a Pacific Grove",
      "Carro às 9h no LAX. PCH até Malibu, 101 pela orla até Santa Barbara, "
      "101 pelo interior até Pacific Grove. Recepção fecha às 18h.",
@@ -936,6 +936,26 @@ for _r_ in REFEICOES:
 # Waikiki. Natal e Ano Novo de 2026 ainda nao foram publicados: onde aparece
 # "2025", e o horario do ano passado, a confirmar em dezembro.
 IGREJAS = {
+    "rainhapaz": {
+        "nome": "Paróquia Rainha da Paz", "lugar": "Octogonal, Brasília",
+        "horarios": "segunda a sábado 7h · quarta 19h",
+        "busca": "Paróquia Rainha da Paz, AOS 3/8 Área Especial, Octogonal, Brasília",
+        "fonte": "https://arqbrasilia.com.br/todas_paroquias/rainha-da-paz/"},
+    "curadars": {
+        "nome": "Paróquia Santo Cura d'Ars", "lugar": "914 Sul, Brasília",
+        "horarios": "segunda a sexta 8h, 12h15 e 18h30",
+        "busca": "Paróquia Santo Cura d'Ars, SGAS 914, Asa Sul, Brasília",
+        "fonte": "https://arqbrasilia.com.br/todas_paroquias/santo-cura-dars-2/"},
+    "saude": {
+        "nome": "Santuário Nossa Senhora da Saúde", "lugar": "702 Norte, Brasília",
+        "horarios": "segunda a sexta 7h15, 12h15 e 18h30",
+        "busca": "Santuário Nossa Senhora da Saúde, SGAN 702, Asa Norte, Brasília",
+        "fonte": "https://arqbrasilia.com.br/todas_paroquias/nossa-senhora-da-saude/"},
+    "santarita": {
+        "nome": "Paróquia Santa Rita de Cássia", "lugar": "609 Sul, Brasília",
+        "horarios": "dias de semana 12h30 e 18h",
+        "busca": "Paróquia Santa Rita de Cássia, SGAS 609, Asa Sul, Brasília",
+        "fonte": "https://arqbrasilia.com.br/todas_paroquias/santa-rita-de-cassia/"},
     "apmatriz": {
         "nome": "Matriz Nossa Senhora das Graças", "lugar": "Rua do Moinho, 131, Alto Paraíso",
         "horarios": "quinta 19h · domingo 7h30 e 19h · confissão terça, quinta e domingo 18h",
@@ -1121,9 +1141,11 @@ MISSAS = [
      "alts": [{"hora": "8h, 11h, 18h ou 19h30", "igreja": "domboscobsb", "nota": ""},
               {"hora": "9h30 ou 19h30", "igreja": "nazarebsb", "nota": ""}]},
     {"dia": "2026-12-14", "regiao": "go", "liturgia": "São João da Cruz",
-     "sem": "Segunda-feira não tem missa em Alto Paraíso nem em São Jorge. A única no caminho é a "
-            "das 7h do Santuário Dom Bosco, antes de pegar a estrada.",
-     "alts": [{"hora": "7h", "igreja": "domboscobsb", "nota": "Antes da estrada."}]},
+     "rec": {"hora": "7h", "igreja": "rainhapaz", "dist": "na Octogonal, ao lado do Sudoeste",
+             "porque": "Bem cedo e perto de casa: missa, café e estrada para a Chapada. Segunda "
+                       "não tem missa em Alto Paraíso nem em São Jorge."},
+     "alts": [{"hora": "7h15", "igreja": "saude", "nota": ""},
+              {"hora": "8h", "igreja": "curadars", "nota": ""}]},
     {"dia": "2026-12-15", "regiao": "go", "liturgia": "Advento",
      "rec": {"hora": "19h", "igreja": "apsebastiao", "dist": "em Alto Paraíso",
              "porque": "A missa de terça da paróquia de Alto Paraíso, depois do dia de passeio. "
@@ -1134,11 +1156,12 @@ MISSAS = [
              "porque": "A missa de quarta da paróquia."},
      "alts": [{"hora": "7h", "igreja": "colinas", "nota": ""}]},
     {"dia": "2026-12-17", "regiao": "go", "liturgia": "Advento",
-     "rec": {"hora": "12h15", "igreja": "catedralbsb", "dist": "na chegada a Brasília",
-             "porque": "Saindo da Chapada às 8h30, dá para chegar à missa do meio-dia da Catedral."},
-     "sem": "A missa de quinta em Alto Paraíso é às 19h, na matriz: só serve se vocês voltarem à "
-            "noite, com 3h de estrada no escuro.",
-     "alts": [{"hora": "19h", "igreja": "apmatriz", "nota": "Volta à noite."}]},
+     "rec": {"hora": "18h30", "igreja": "curadars", "dist": "914 Sul",
+             "porque": "No fim do dia, na chegada da Chapada."},
+     "alts": [{"hora": "18h30", "igreja": "saude", "nota": ""},
+              {"hora": "18h", "igreja": "santarita", "nota": ""},
+              {"hora": "18h30", "igreja": "domboscobsb", "nota": "A mais tarde da lista fora "
+                                                               "das paróquias preferidas."}]},
     {"dia": "2026-12-20", "regiao": "go", "liturgia": "4º Domingo do Advento", "preceito": True,
      "rec": {"hora": "19h30", "igreja": "nazarebsb", "dist": "11 km do aeroporto de Brasília",
              "porque": "O voo para o Panamá sai às 2h de 21/12. Missa, jantar e aeroporto às 23h, "
@@ -1148,12 +1171,12 @@ MISSAS = [
      "alts": [{"hora": "18h ou 19h30", "igreja": "domboscobsb", "nota": "No caminho do aeroporto."},
               {"hora": "18h", "igreja": "catedralbsb", "nota": ""}]},
     {"dia": "2026-12-21", "regiao": "ca", "liturgia": "Advento",
-     "sem": "Não dá tempo de missa na escala do Panamá (pouso às 6h01, embarque para Houston às "
-            "11h35, com imigração e novo despacho no meio), e em Houston não dá para sair do "
-            "aeroporto. Decidido em 01/12/2026: sem missa no Panamá.",
-     "alts": [{"hora": "21h", "igreja": "usc",
-               "nota": "Única chance do dia, na chegada a Los Angeles (pouso às 18h10). É o horário "
-                       "do semestre, e 21/12 é férias na USC: confirmar em dezembro."}]},
+     "rec": {"hora": "21h", "igreja": "usc", "dist": "20 km do Holiday Inn LAX",
+             "porque": "Pouso às 18h10: dá para deixar as malas no hotel, jantar e ir de Uber. "
+                       "O site da paróquia publica missa de segunda a sexta às 21h, mas como "
+                       "horário do semestre de outono e sem aviso para as férias da USC: "
+                       "confirmar por e-mail (info@catholictrojan.org) ou pelo (213) 516-3959."},
+     "confirmar": True},
     {"dia": "2026-12-22", "regiao": "ca", "liturgia": "Advento",
      "rec": {"hora": "6h30", "igreja": "anastasia", "dist": "4 km do Holiday Inn LAX",
              "porque": "A que vocês salvaram no mapa. Terça tem missa às 6h30: termina por volta "

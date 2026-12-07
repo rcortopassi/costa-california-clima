@@ -25,6 +25,7 @@ _STMICHAEL = ("Missa em St. Michael", "St. Michael the Archangel Church, 75-5769
 FIXOS = {
     "2026-12-21": [("", [("Aeroporto de Los Angeles", "Los Angeles International Airport"),
                          _HLAX, ("Chipotle", "Chipotle, 6719 La Tijera Blvd, Los Angeles, CA 90045"),
+                         ("Missa · Our Saviour e USC Caruso", "USC Caruso Catholic Center, 844 W 32nd St, Los Angeles"),
                          _HLAX])],
     "2026-12-24": [
         ("Pacific Grove a LAX", [
