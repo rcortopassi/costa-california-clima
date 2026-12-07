@@ -2121,7 +2121,7 @@ def monta(d):
         "wise": d.get("wise") or {"pares": {}},
         "kilauea": d.get("kilauea_resumo") or {},
         "dia_ponto": {x["dia"]: (x["etapa"]["pontos"][-1] if x["etapa"] else None) for x in dias},
-        "cidade_dia": CIDADE_DIA, "avisos": AVISOS, "iphone": IPHONE, "mirante": _replano.MIRANTE,
+        "cidade_dia": CIDADE_DIA, "avisos": AVISOS, "iphone": None, "mirante": _replano.MIRANTE,
         "icones": ICONES,
         "plano_vulcao": _replano.PLANO_VULCAO, "base_bi": _replano.BASE_BI,
         "plano_vulcao_dia": _replano.PLANO_VULCAO_DIA, "chance_bi": d.get("chance_bi"), "chance_noites": d.get("chance_noites") or {},
@@ -2811,6 +2811,7 @@ background:#B42318;color:#fff;font-weight:650;font-size:14px;cursor:pointer}
 .kf-n[data-info]{cursor:pointer;text-decoration:underline dotted}
 .chip-erup[data-info] .sig{font-weight:600}
 .mud[data-info]{cursor:pointer}
+.cambio .iph:empty{display:none}
 .cambio .iph{display:inline-flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 .cambio .iph a{color:inherit}
 """

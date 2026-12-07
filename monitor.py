@@ -606,8 +606,7 @@ REFEICOES = [
        "nova inspeção, sem tempo de comer. Levar um lanche para o trecho até Los Angeles."),
     _r("2026-12-21", "Jantar", "Chipotle", "La Tijera Blvd, a 3 km do hotel",
        "Chipotle, 6719 La Tijera Blvd, Los Angeles, CA 90045", 35,
-       "Aberto até 23h. Faz entrega no hotel, se chegarem cansados. Alternativa dos locais: "
-       "In-N-Out da Sepulveda Blvd, o hambúrguer da Califórnia, a 4 km.", plano=True),
+       "Aberto até 23h. Faz entrega no hotel, se chegarem cansados.", plano=True),
     # 22/12
     _r("2026-12-22", "Café da manhã", "No Holiday Inn LAX", "Incluído para os dois",
        "Holiday Inn Los Angeles LAX Airport, 9901 S La Cienega Blvd, Los Angeles, CA", 0,
@@ -645,10 +644,7 @@ REFEICOES = [
        "de almoçar no aeroporto. Burritos e quesadillas aguentam melhor as horas de estrada "
        "do que tacos crocantes. Se às 7h a loja só servir o cardápio de café da manhã, comprar "
        "o almoço no Taco Bell de Buellton (191 E Highway 246), que abre às 9h, na parada das "
-       "8h50. Comida sólida passa na inspeção do aeroporto; bebida não. Única alternativa "
-       "à altura, só com folga: o In-N-Out da Sepulveda (9149 S Sepulveda Blvd), a 5 min da "
-       "Alamo, com os aviões pousando por cima. Só vale chegando ali antes das 11h40, porque "
-       "a fila do drive-thru passa de 20 min."),
+       "8h50. Comida sólida passa na inspeção do aeroporto; bebida não."),
     _r("2026-12-24", "Jantar", "Musubi Cafe Iyasume", "Kūhiō Ave, 12 min a pé do hotel",
        "Musubi Cafe Iyasume, 2427 Kuhio Ave, Honolulu, HI", 25,
        "Chegada ao hotel perto de 20h30. Musubi e onigiri dos locais, só dinheiro. As fontes "
