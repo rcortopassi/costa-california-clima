@@ -18,7 +18,7 @@ VERSAO = "8"   # 8: nomes das abas e mudanca para /honeymoon/      # mudar isto 
 
 SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira",
           "sexta-feira", "sábado", "domingo"]
-NOME_REG = {"ca": "Golden Coast", "oahu": "Oʻahu", "bi": "Hawaiʻi"}
+NOME_REG = {"go": "Brasil", "ca": "Golden Coast", "oahu": "Oʻahu", "bi": "Hawaiʻi"}
 MOTIVOS = [("wildfire", "Incêndio"), ("fire", "Incêndio"), ("slide", "Deslizamento"),
            ("slip", "Deslizamento"), ("flood", "Alagamento"), ("snow", "Neve"),
            ("ice", "Gelo"), ("collision", "Acidente"), ("accident", "Acidente"),

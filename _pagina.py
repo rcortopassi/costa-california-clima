@@ -45,7 +45,7 @@ CSS = r"""
   --fundo:#F7F5F0; --cartao:#FFFFFF; --tinta:#1C2A30; --tinta2:#57656B;
   --linha:#E2DCD1; --linha2:#EEE9E1;
   --azul:#0B3B54; --azul2:#15678A; --sobre-azul:#FFFFFF; --laranja:#B9590B;
-  --r-ca:#D08A2E; --r-oahu:#2F89B5; --r-bi:#B4543F;
+  --r-go:#5E8C3A; --r-ca:#D08A2E; --r-oahu:#2F89B5; --r-bi:#B4543F;
   --ok:#4F7440; --ok-bg:rgba(85,122,69,.13);
   --at:#8F540F; --at-bg:rgba(226,150,40,.18);
   --ru:#B23A28; --ru-bg:rgba(200,70,50,.13);
@@ -55,7 +55,7 @@ CSS = r"""
   --fundo:#0E1820; --cartao:#15232E; --tinta:#E9E3D9; --tinta2:#A0ABB2;
   --linha:#2A3A45; --linha2:#1E2C36;
   --azul:#8CC8E6; --azul2:#7BBEE0; --sobre-azul:#0E1820; --laranja:#F3A155;
-  --r-ca:#E3A451; --r-oahu:#63B2DA; --r-bi:#DA7F66;
+  --r-go:#8DBB63; --r-ca:#E3A451; --r-oahu:#63B2DA; --r-bi:#DA7F66;
   --ok:#A5C08F; --ok-bg:rgba(157,172,136,.16);
   --at:#F2BE6A; --at-bg:rgba(245,187,92,.14);
   --ru:#EE8672; --ru-bg:rgba(232,107,84,.16);
@@ -65,7 +65,7 @@ CSS = r"""
   --fundo:#0E1820; --cartao:#15232E; --tinta:#E9E3D9; --tinta2:#A0ABB2;
   --linha:#2A3A45; --linha2:#1E2C36;
   --azul:#8CC8E6; --azul2:#7BBEE0; --sobre-azul:#0E1820; --laranja:#F3A155;
-  --r-ca:#E3A451; --r-oahu:#63B2DA; --r-bi:#DA7F66;
+  --r-go:#8DBB63; --r-ca:#E3A451; --r-oahu:#63B2DA; --r-bi:#DA7F66;
   --ok:#A5C08F; --ok-bg:rgba(157,172,136,.16);
   --at:#F2BE6A; --at-bg:rgba(245,187,92,.14);
   --ru:#EE8672; --ru-bg:rgba(232,107,84,.16);
@@ -76,7 +76,7 @@ body{margin:0;background:var(--fundo);color:var(--tinta);
   font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .env{max-width:1100px;margin:0 auto;padding:0 14px}
 a{color:var(--azul2)}
-.r-ca{--rc:var(--r-ca)} .r-oahu{--rc:var(--r-oahu)} .r-bi{--rc:var(--r-bi)}
+.r-go{--rc:var(--r-go)} .r-ca{--rc:var(--r-ca)} .r-oahu{--rc:var(--r-oahu)} .r-bi{--rc:var(--r-bi)}
 
 /* ---------- cabecalho baixo ---------- */
 header.topo{border-bottom:1px solid var(--linha);background:var(--cartao)}
@@ -522,13 +522,14 @@ function iniciaGrade(reg){
   if (inicial) abre(inicial);
 }
 
-const SLUGS = {"golden-coast": "ca", "oahu": "oahu", "hawaii": "bi"};
+const SLUGS = {"brasil": "go", "golden-coast": "ca", "oahu": "oahu", "hawaii": "bi"};
 const LISTA = D.dias.map(function(x){ return x.dia; });
-const INICIO = Date.parse("2026-12-20T00:00:00-03:00");
+const INICIO = Date.parse("2026-12-12T00:00:00-03:00");
 const FIM = Date.parse("2027-01-07T00:00:00-03:00");
 
 /* Onde voces estao num instante: decide o fuso do "hoje". */
 function regiaoDaData(t){
+  if (t < Date.parse("2026-12-21T02:00:00-03:00")) return "go";
   if (t >= Date.parse("2027-01-04T14:00:00-10:00")) return "ca";
   if (t >= Date.parse("2026-12-28T10:00:00-10:00")) return "bi";
   if (t >= Date.parse("2026-12-24T15:18:00-08:00")) return "oahu";
@@ -1030,8 +1031,8 @@ VER = {
 }
 DICA_VER = {"bom": ("pode ir", "podem ir"), "atencao": ("com ressalva", "com ressalva"),
             "ruim": ("não vá", "não vá"), "espera": ("regra armada", "regras armadas")}
-NOME_REG = {"ca": "Golden Coast", "oahu": "Oʻahu", "bi": "Hawaiʻi"}
-SLUG_REG = {"ca": "golden-coast", "oahu": "oahu", "bi": "hawaii"}
+NOME_REG = {"go": "Brasil", "ca": "Golden Coast", "oahu": "Oʻahu", "bi": "Hawaiʻi"}
+SLUG_REG = {"go": "brasil", "ca": "golden-coast", "oahu": "oahu", "bi": "hawaii"}
 SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira",
           "sábado", "domingo"]
 SEMANA_CURTA = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
@@ -1699,7 +1700,11 @@ def _resumo_mudancas(d):
 # Onde voces estao em cada dia, para o clima de "agora" (30/11/2026). Nos dias de
 # deslocamento a cidade troca no horario do voo ou da estrada.
 CIDADE_DIA = {
-    "2026-12-20": [["", "lax"]], "2026-12-21": [["", "lax"]],
+    "2026-12-12": [["", "bsb"]], "2026-12-13": [["", "bsb"]],
+    "2026-12-14": [["", "bsb"], ["2026-12-14T12:00:00-03:00", "altop"]],
+    "2026-12-15": [["", "altop"]], "2026-12-16": [["", "altop"]],
+    "2026-12-17": [["", "altop"], ["2026-12-17T12:00:00-03:00", "bsb"]],
+    "2026-12-20": [["", "bsb"]], "2026-12-21": [["", "lax"]],
     "2026-12-22": [["", "lax"], ["2026-12-22T11:00:00-08:00", "pg"]],
     "2026-12-23": [["", "pg"]],
     "2026-12-24": [["", "pg"], ["2026-12-24T09:30:00-08:00", "lax"], ["2026-12-24T15:18:00-08:00", "waikiki"]],
@@ -2063,6 +2068,7 @@ LEG = {
                   "até o Mauna Kea Summit, e fecha por gelo: a regra do cume, em Ir ou não ir, "
                   "antecipa isso pelo nível de congelamento.",
     "hist": {
+        "go": "Médias de 12 a 18 de dezembro, 2000 a 2025: auge da estação das chuvas no Cerrado.",
         "ca": "Médias de 21 a 24 de dezembro, 1995 a 2025, e o pôr do sol na semana do solstício.",
         "oahu": "Médias de 26/12 a 05/01, 2000 a 2025, e o pôr do sol.",
         "bi": "Médias de 26/12 a 05/01, 2000 a 2025, e o pôr do sol. O Mauna Kea Summit fica "
@@ -2105,7 +2111,7 @@ def _painel(d, reg, aberto):
         sec("Estrada", "Mauna Kea Access Road", '<p class="vazio">' + _e(LEG["estrada_bi"]) + "</p>")
 
     avisos = [a for a in d["alertas"] if reg in a.get("regioes", [])]
-    sec("Avisos oficiais",
+    if reg != "go": sec("Avisos oficiais",
         _plural(len(avisos), "ativo", "ativos") if avisos
         else ("a partir de 13/12" if d.get("avisos_silenciados") else "nenhum"),
         _bloco_avisos(avisos) if avisos else
@@ -2210,9 +2216,9 @@ def monta(d):
 
     regs_nav = "".join(
         '<button class="reg r-' + r + '" role="tab" id="t-' + r + '" data-reg="' + r
-        + '" aria-controls="p-' + SLUG_REG[r] + '" aria-selected="' + ("true" if r == "ca" else "false")
-        + '">' + _e(NOME_REG[r]) + "</button>" for r in ("ca", "oahu", "bi"))
-    paineis = "".join(_painel(d, r, r == "ca") for r in ("ca", "oahu", "bi"))
+        + '" aria-controls="p-' + SLUG_REG[r] + '" aria-selected="' + ("true" if r == "go" else "false")
+        + '">' + _e(NOME_REG[r]) + "</button>" for r in ("go", "ca", "oahu", "bi"))
+    paineis = "".join(_painel(d, r, r == "go") for r in ("go", "ca", "oahu", "bi"))
     cartoes = "".join(_cartao_dia(x, d) for x in dias)
     g_data, g_hora = _gerado(d["gerado"])
     b_data, b_hora = _gerado(d["gerado_brt"])
@@ -2248,8 +2254,8 @@ HTML = """<!DOCTYPE html>
   <div class="t-linha">
     <div>
       <p class="t-sup">Honeymoon · Rafael e Ana Cecília</p>
-      <h1>California &amp; Hawaii</h1>
-      <p class="t-datas">20/12/2026 a 06/01/2027 · <span class="contagem" id="contagem"></span></p>
+      <h1>Chapada, California &amp; Hawaii</h1>
+      <p class="t-datas">12/12/2026 a 06/01/2027 · <span class="contagem" id="contagem"></span></p>
     </div>
     <button class="tema" id="bt-tema" aria-label="Alternar tema claro ou escuro" title="tema">&#9680;</button>
   </div>
@@ -2297,7 +2303,7 @@ HTML = """<!DOCTYPE html>
 {{RESERVAS}}
 <p class="meta">Atualizado {{GERADO}} na costa, {{GERADO_BRT}} em Brasília.</p>
 <footer>
-  <p>Rafael e Ana Cecília, 20/12/2026 a 06/01/2027. Golden Coast em PST
+  <p>Rafael e Ana Cecília, 12/12/2026 a 06/01/2027. Golden Coast em PST
   <span class="nw">(UTC-8)</span>; Oʻahu e Hawaiʻi em HST <span class="nw">(UTC-10)</span>.</p>
   <p>Missas conferidas nos sites das paróquias e nos diretórios das dioceses de Los Angeles,
   Monterey e Honolulu em 13/09/2026. Tempo: <a href="https://open-meteo.com/">Open-Meteo</a>.
@@ -2522,8 +2528,8 @@ function mostraAba(nome){
   });
   window.scrollTo(0, 0);
 }
-const TZ_REG = {ca: -8, oahu: -10, bi: -10};
-const NOME_R = {ca: "Golden Coast", oahu: "Oʻahu", bi: "Hawaiʻi"};
+const TZ_REG = {go: -3, ca: -8, oahu: -10, bi: -10};
+const NOME_R = {go: "Brasil", ca: "Golden Coast", oahu: "Oʻahu", bi: "Hawaiʻi"};
 const COND = {sol: "Ensolarado", lua: "Céu limpo", parcial: "Parcialmente nublado",
   parcial_noite: "Parcialmente nublado", nublado: "Nublado", chuva: "Chuva"};
 function iconeDe(c, pr, mm, noite){
@@ -2602,7 +2608,7 @@ function pintaClima(id){
   const hoje = porDia[dia0];
   const k0 = ic(i0);
   let html = '<div class="cw-top"><select id="clima-lugar" aria-label="Lugar">';
-  ["ca", "oahu", "bi"].forEach(function(reg){
+  ["go", "ca", "oahu", "bi"].forEach(function(reg){
     html += '<optgroup label="' + NOME_R[reg] + '">';
     D.pontos.filter(function(x){ return x.regiao === reg; }).forEach(function(x){
       html += '<option value="' + x.id + '"' + (x.id === p.id ? " selected" : "") + ">" + x.nome + "</option>";

@@ -82,6 +82,7 @@ VIAGEM = {
 }
 
 REGIOES = [
+    ("go", "Brasil", "America/Sao_Paulo", -3),
     ("ca", "Golden Coast", "America/Los_Angeles", -8),
     ("oahu", "Oʻahu", "Pacific/Honolulu", -10),
     ("bi", "Hawaiʻi", "Pacific/Honolulu", -10),
@@ -90,6 +91,15 @@ REGIOES = [
 # id, nome, lat, lon, elevacao forcada (None = modelo decide), regiao, papel,
 # normal climatologica da janela daquela regiao, mar (pede dado de onda)
 PONTOS = [
+    # ---- Brasilia e Chapada dos Veadeiros: 12 a 17 de dezembro, normais 2000-2025 (Open-Meteo,
+    # janela 12 a 18/12), calculadas em 07/12/2026
+    ("bsb", "Brasília (Royal Tulip)", -15.7877, -47.8292, None, "go", "Noite de núpcias",
+     {"tmax": 26.9, "tmin": 18.9, "mm": 7.8, "pct": 71, "forte": 53}, False),
+    ("altop", "Alto Paraíso de Goiás", -14.1306, -47.5103, None, "go", "Chapada, 14 a 17/12",
+     {"tmax": 25.3, "tmin": 18.6, "mm": 11.5, "pct": 76, "forte": 60}, False),
+    ("saojorge", "São Jorge", -14.1747, -47.8167, None, "go", "Vila e portaria do parque nacional",
+     {"tmax": 26.1, "tmin": 19.1, "mm": 10.1, "pct": 80, "forte": 62}, False),
+
     # ---- California: 21 a 24 de dezembro, normais 1995-2025
     ("lax", "Los Angeles", 33.9425, -118.4081, 40, "ca", "Hotel e aeroporto",
      {"tmax": 17.3, "tmin": 7.3, "mm": 3.5, "pct": 24, "forte": 15}, False),
@@ -163,6 +173,21 @@ PONTOS = [
 
 # dia, regiao, titulo, resumo, pontos (o ultimo e o destino), dirige
 ETAPAS = [
+    ("2026-12-12", "go", "Casamento e noite de núpcias",
+     "Depois da festa, Royal Tulip Brasília Alvorada, à beira do lago. Chegada avisada ao hotel "
+     "entre 21h e 22h.", ["bsb"], False),
+    ("2026-12-13", "go", "Domingo em Brasília",
+     "Café da manhã no hotel, saída até o meio-dia e a missa do 3º Domingo do Advento.",
+     ["bsb"], False),
+    ("2026-12-14", "go", "Brasília à Chapada dos Veadeiros",
+     "Cerca de 230 km e 3h de carro, pela BR-020 e pela GO-118, até Alto Paraíso de Goiás. "
+     "Airbnb até quinta.", ["bsb", "altop"], True),
+    ("2026-12-15", "go", "Chapada dos Veadeiros",
+     "Dia livre na Chapada. Missa às 19h em Alto Paraíso.", ["altop"], False),
+    ("2026-12-16", "go", "Chapada dos Veadeiros",
+     "Dia livre na Chapada. Missa às 19h em Alto Paraíso.", ["altop"], False),
+    ("2026-12-17", "go", "Chapada a Brasília",
+     "Saída do Airbnb e volta a Brasília, cerca de 3h de carro.", ["altop", "bsb"], True),
     ("2026-12-21", "ca", "Chegada a Los Angeles",
      "Três voos, pelo Panamá e por Houston, até Los Angeles às 18h10. Transfer do "
      "Holiday Inn. Sem carro.", ["lax"], False),
@@ -579,7 +604,12 @@ _H_AMB = ("The Ambassador of Waikiki", "The Ambassador Hotel of Waikiki, 2040 Ku
 _H_HILO = ("Hilo Hawaiian Hotel", "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI")
 _H_KONA = ("Outrigger Kona Resort & Spa", "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI")
 # hotel onde se dorme na noite de cada dia (as datas da lista "Honeymoon" do Maps)
-HOTEIS = {"2026-12-21": _H_LAX, "2026-12-22": _H_GOSBY, "2026-12-23": _H_GOSBY,
+_H_TULIP = ("Royal Tulip Brasília Alvorada",
+            "Royal Tulip Brasilia Alvorada, SHTN Trecho 1 Conjunto 1B Bloco C, Brasilia, DF")
+_H_CHAPADA = ("Airbnb na Chapada (endereço a receber)", "Alto Paraíso de Goiás, GO")
+HOTEIS = {"2026-12-12": _H_TULIP, "2026-12-14": _H_CHAPADA, "2026-12-15": _H_CHAPADA,
+          "2026-12-16": _H_CHAPADA,
+          "2026-12-21": _H_LAX, "2026-12-22": _H_GOSBY, "2026-12-23": _H_GOSBY,
           "2026-12-24": _H_AMB, "2026-12-25": _H_AMB, "2026-12-26": _H_AMB, "2026-12-27": _H_AMB,
           "2026-12-28": _H_HILO, "2026-12-29": _H_HILO, "2026-12-30": _H_HILO,
           "2026-12-31": _H_KONA, "2027-01-01": _H_KONA, "2027-01-02": _H_KONA, "2027-01-03": _H_KONA,
@@ -906,6 +936,32 @@ for _r_ in REFEICOES:
 # Waikiki. Natal e Ano Novo de 2026 ainda nao foram publicados: onde aparece
 # "2025", e o horario do ano passado, a confirmar em dezembro.
 IGREJAS = {
+    "apmatriz": {
+        "nome": "Matriz Nossa Senhora das Graças", "lugar": "Rua do Moinho, 131, Alto Paraíso",
+        "horarios": "quinta 19h · domingo 7h30 e 19h · confissão terça, quinta e domingo 18h",
+        "busca": "Paróquia Nossa Senhora das Graças, Rua do Moinho 131, Alto Paraíso de Goiás",
+        "fonte": "https://www.pnsdasgracas.com.br/secretaria/"},
+    "apsebastiao": {
+        "nome": "Capela São Sebastião e São Francisco", "lugar": "Alto Paraíso",
+        "horarios": "terça 19h",
+        "busca": "Capela São Sebastião, Alto Paraíso de Goiás",
+        "fonte": "https://www.pnsdasgracas.com.br/"},
+    "apsaojose": {
+        "nome": "Centro Catequético São José Operário", "lugar": "Cidade Alta, Alto Paraíso",
+        "horarios": "quarta 19h",
+        "busca": "Centro Catequético São José, Alto Paraíso de Goiás",
+        "fonte": "https://www.pnsdasgracas.com.br/comunidades/"},
+    "saojorgecap": {
+        "nome": "Capela São Jorge", "lugar": "Vila de São Jorge",
+        "horarios": "sábado 19h30 · hora santa quinta 19h30",
+        "busca": "Capela São Jorge, Rua São Jorge, São Jorge, Alto Paraíso de Goiás",
+        "fonte": "https://www.pnsdasgracas.com.br/comunidades/"},
+    "colinas": {
+        "nome": "Paróquia Sagrado Coração de Jesus", "lugar": "Colinas do Sul",
+        "horarios": "terça a sexta 7h · quinta 19h · domingo 8h30 e 19h (app Horários de Missa, "
+                    "confirmado em 21/06/2025)",
+        "busca": "Paróquia Sagrado Coração de Jesus, Rua Anhanguera 6, Colinas do Sul, GO",
+        "fonte": "https://www.horariodemissa.com.br/"},
     "visitation": {
         "nome": "Church of the Visitation", "lugar": "Westchester, Los Angeles",
         "horarios": "segunda a sexta 8h · sábado 17h · domingo 8h, 9h30 e 11h",
@@ -1056,7 +1112,34 @@ IGREJAS = {
 # rec: a que encaixa melhor no dia. alts: as outras possiveis. sem: quando
 # nenhuma cabe, e por que. confirmar: horario de 2025 ou nao publicado.
 MISSAS = [
-    {"dia": "2026-12-20", "regiao": "ca", "liturgia": "4º Domingo do Advento", "preceito": True,
+    {"dia": "2026-12-12", "regiao": "go", "liturgia": "Nossa Senhora de Guadalupe",
+     "sem": "A missa do dia é a do casamento."},
+    {"dia": "2026-12-13", "regiao": "go", "liturgia": "3º Domingo do Advento", "preceito": True,
+     "rec": {"hora": "18h", "igreja": "catedralbsb", "dist": "9 km do Royal Tulip",
+             "porque": "Sem correr contra o check-out do meio-dia. A das 10h30 também cabe, "
+                       "deixando as malas na recepção."},
+     "alts": [{"hora": "8h, 11h, 18h ou 19h30", "igreja": "domboscobsb", "nota": ""},
+              {"hora": "9h30 ou 19h30", "igreja": "nazarebsb", "nota": ""}]},
+    {"dia": "2026-12-14", "regiao": "go", "liturgia": "São João da Cruz",
+     "sem": "Segunda-feira não tem missa em Alto Paraíso nem em São Jorge. A única no caminho é a "
+            "das 7h do Santuário Dom Bosco, antes de pegar a estrada.",
+     "alts": [{"hora": "7h", "igreja": "domboscobsb", "nota": "Antes da estrada."}]},
+    {"dia": "2026-12-15", "regiao": "go", "liturgia": "Advento",
+     "rec": {"hora": "19h", "igreja": "apsebastiao", "dist": "em Alto Paraíso",
+             "porque": "A missa de terça da paróquia de Alto Paraíso, depois do dia de passeio. "
+                       "Confissão às 18h, na matriz."},
+     "alts": [{"hora": "7h", "igreja": "colinas", "nota": "Do lado de São Jorge, mais longe."}]},
+    {"dia": "2026-12-16", "regiao": "go", "liturgia": "Advento",
+     "rec": {"hora": "19h", "igreja": "apsaojose", "dist": "na Cidade Alta, Alto Paraíso",
+             "porque": "A missa de quarta da paróquia."},
+     "alts": [{"hora": "7h", "igreja": "colinas", "nota": ""}]},
+    {"dia": "2026-12-17", "regiao": "go", "liturgia": "Advento",
+     "rec": {"hora": "12h15", "igreja": "catedralbsb", "dist": "na chegada a Brasília",
+             "porque": "Saindo da Chapada às 8h30, dá para chegar à missa do meio-dia da Catedral."},
+     "sem": "A missa de quinta em Alto Paraíso é às 19h, na matriz: só serve se vocês voltarem à "
+            "noite, com 3h de estrada no escuro.",
+     "alts": [{"hora": "19h", "igreja": "apmatriz", "nota": "Volta à noite."}]},
+    {"dia": "2026-12-20", "regiao": "go", "liturgia": "4º Domingo do Advento", "preceito": True,
      "rec": {"hora": "19h30", "igreja": "nazarebsb", "dist": "11 km do aeroporto de Brasília",
              "porque": "O voo para o Panamá sai às 2h de 21/12. Missa, jantar e aeroporto às 23h, "
                        "com folga."},
@@ -2194,7 +2277,7 @@ def main():
     print(f"kilauea: {(kil or {}).get('cor')}/{(kil or {}).get('nivel')}")
 
     fusos = {r[0]: r[3] for r in REGIOES}
-    dia_ref = {"ca": "2026-12-23", "oahu": "2026-12-27", "bi": "2026-12-30"}
+    dia_ref = {"go": "2026-12-15", "ca": "2026-12-23", "oahu": "2026-12-27", "bi": "2026-12-30"}
     pontos = []
     for (pid, nome, lat, lon, elev, reg, papel, normal, tem_mar) in PONTOS:
         pr = prev.get(pid)

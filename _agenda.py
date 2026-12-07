@@ -21,6 +21,8 @@ _C_LAX = _drive("1s8xjGMdgUh9uXVvrKVzWfTRW7YHGAZaa")
 _C_HNL = _drive("1MROvfMthJrH8NPeKDllWP7bx61Yrnc9_")
 _C_BI = _drive("1O7Rk1F-Ij7aA-n6DAAS6uWKMkURcBF8S")
 COMPROVANTE = {
+    ("hotel", "Royal Tulip Brasília Alvorada", ""): _drive("1tvhZz6dmus0ibgJaU6OpnNj1fFPdlqaJ"),
+    ("hotel", "Saída do Royal Tulip", ""): _drive("1tvhZz6dmus0ibgJaU6OpnNj1fFPdlqaJ"),
     ("hotel", "Holiday Inn Los Angeles - LAX Airport", "2026-12-21"): _LAX,
     ("hotel", "Holiday Inn Los Angeles - LAX Airport", "2027-01-04"): _drive("1edL3lfvjD-QPdagAB8koxFQEq4jJvCxi"),
     ("carro", "Retirada do carro", "2026-12-22"): _C_LAX,
@@ -65,6 +67,17 @@ _CARRO = "Pré-pago na Mobility: seguros, taxas e segundo motorista incluídos."
 _DOCS = ("Levar a CNH física (a locadora não aceita CNH digital nem cópia), o passaporte e o cartão "
          "de crédito no nome do Rafael. O voucher recomenda também a habilitação internacional.")
 NOTAS = {
+    ("hotel", "Royal Tulip Brasília Alvorada", "21:00"): [
+        "Reserva pelo Booking no nome da Ana Cecília. Quarto Duplo Deluxe, cama king, varanda com "
+        "vista do lago. Café da manhã incluído.",
+        "Check-in a partir das 15h; o hotel foi avisado da chegada entre 21h e 22h e do pedido de "
+        "preparar o quarto para a noite de núpcias.",
+        "Pagamento no hotel, R$ 1.688,17 com taxas. Sem pré-pagamento.",
+        "Cancelamento grátis até 10/12 às 23h59; depois, multa de R$ 1.534,70. Não dá para mudar a data.",
+        "Levar documento com foto e cartão de crédito. Estacionamento R$ 30 por dia, sem reserva.",
+        "Telefone do hotel: (61) 3424-7018."],
+    ("hotel", "Saída do Royal Tulip", "12:00"): [
+        "Check-out até o meio-dia. Café da manhã incluído."],
     ("hotel", "Holiday Inn Los Angeles - LAX Airport", ""): [
         "Check-in às 15h, checkout ao meio-dia.",
         "Café da manhã incluído para os dois, na ida e na volta.",
@@ -144,6 +157,15 @@ NOTAS = {
 
 
 AGENDA = {
+    "2026-12-12": [
+        item("hotel", "21:00", "Royal Tulip Brasília Alvorada",
+             "1 noite · check-in a partir das 15h · café da manhã incluído",
+             "Royal Tulip Brasilia Alvorada, SHTN Trecho 1 Conjunto 1B Bloco C, Brasilia, DF"),
+    ],
+    "2026-12-13": [
+        item("hotel", "12:00", "Saída do Royal Tulip", "check-out até 12h",
+             "Royal Tulip Brasilia Alvorada, SHTN Trecho 1 Conjunto 1B Bloco C, Brasilia, DF"),
+    ],
     "2026-12-21": [
         voo("CM 204", "Copa", "Brasília", "BSB", "02:00", "Panamá", "PTY", "06:01", "6h01"),
         voo("UA 1031", "United", "Panamá", "PTY", "11:35", "Houston", "IAH", "14:55", "4h20"),
