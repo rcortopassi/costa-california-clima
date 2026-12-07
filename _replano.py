@@ -82,7 +82,7 @@ SO_INFORMA = {"kilauea", "northshore"}
 # Dias na Big Island e onde voces dormem: decide de onde sai a ida ao vulcao.
 BASE_BI = {"2026-12-28": "Hilo", "2026-12-29": "Hilo", "2026-12-30": "Hilo",
            "2026-12-31": "Kona", "2027-01-01": "Kona", "2027-01-02": "Kona",
-           "2027-01-03": "Kona"}
+           "2027-01-03": "Kona", "2027-01-04": "Kona"}
 
 PLANO_VULCAO = {
     "Hilo": "Ir agora: 47 km e 45 minutos pela SR-11 até o mirante de Uēkahuna. Ficar enquanto "
@@ -96,25 +96,46 @@ PLANO_VULCAO = {
 # Plano por dia quando o Kilauea entra em erupcao (simulacao de 30/11/2026 mostrou
 # que um plano unico por base batia com o Mauna Kea de 30/12 e com a mudanca
 # para Kona em 31/12). Episodios de fonte costumam durar de horas a um dia.
+# Regra do Rafael (07/12/2026): erupcao em qualquer dia da Big Island faz daquele dia o
+# dia do parque, com o programa antigo; o programa perdido vai para o dia que estava
+# reservado ao parque (31/12) ou, nos dias de Kona, para 01/01, o dia livre.
+PARQUE_COMPLETO = ("Crater Rim e os mirantes (Uēkahuna, Kīlauea Overlook, Steam Vents), Nāhuku, a "
+                   "Chain of Craters até o mar e o mirante de Uēkahuna até o escuro, com jantar no "
+                   "The Rim, na Volcano House (reserva pelo (808) 930-6910)")
 PLANO_VULCAO_DIA = {
     "2026-12-28": "Ir agora: assim que pegar o Jeep em Hilo, direto para o mirante de Uēkahuna "
                   "(45 min pela SR-11). Ficar enquanto a fonte durar e voltar a Hilo para o "
-                  "check-in e o jantar; o hotel recebe a qualquer hora.",
-    "2026-12-29": "Ir agora: de Hilo ou da praia ao mirante de Uēkahuna são 45 min pela SR-11. "
-                  "Largar o snorkel e ficar enquanto a fonte durar; aproveitar Nāhuku e a Chain of "
-                  "Craters. O snorkel passa para a manhã de 31/12, antes de seguir para Kona.",
-    "2026-12-30": "Ir agora: de Hilo ao mirante de Uēkahuna são 45 min pela SR-11. Ficar enquanto a "
-                  "fonte durar e depois retomar o roteiro de onde parou: jardim botânico (abre "
-                  "das 10h às 18h, última entrada às 17h, ingresso do dia), Akaka Falls (até 17h), "
-                  "e Waipiʻo e Waimea só se couber. O Mauna Kea à noite continua de pé: da cratera "
-                  "à VIS são cerca de 1h45, por Hilo e pela Saddle Road.",
-    "2026-12-31": "Ir agora: de Hilo ao mirante de Uēkahuna são 45 min, e é o caminho para Kona. "
-                  "Ficar enquanto a fonte durar e seguir para Kona por Punaluʻu; check-in às 16h "
-                  "e PIKO às 20h30 mantidos (do parque a Kona são 2h15).",
+                  "check-in e o jantar; o hotel recebe a qualquer hora. O resto da Big Island "
+                  "segue como está.",
+    "2026-12-29": "Hoje vira o dia do parque: " + PARQUE_COMPLETO + ". De Hilo são 45 min. O "
+                  "snorkel de hoje (Carlsmith e Richardson) passa para 31/12, no lugar do parque: "
+                  "das 8h às 10h30, e depois Kona por Punaluʻu, só com uma parada no Kīlauea "
+                  "Overlook.",
+    "2026-12-30": "Hoje vira o dia do parque: " + PARQUE_COMPLETO + ". De Hilo são 45 min. O "
+                  "programa de hoje passa para 31/12, no lugar do parque: jardim botânico, Akaka "
+                  "Falls e Waipiʻo, almoço em Waimea e descida para Kona, que já é o caminho, com "
+                  "check-in no fim da tarde. O ingresso do jardim é para 30/12: ligar para trocar "
+                  "a data, (808) 964-5233. O Mauna Kea à noite não cabe em 31/12 (PIKO às 20h30): "
+                  "vai para a noite de 01/01, a 1h30 de Kona pela Saddle Road.",
+    "2026-12-31": "Hoje já é o dia do parque, a caminho de Kona: ficar no mirante de Uēkahuna "
+                  "enquanto a fonte durar. Para o PIKO às 20h30, sair do parque até 17h45 (2h15 "
+                  "até Kona); se a fonte estiver forte, pular a Chain of Craters e Punaluʻu.",
+    "2027-01-01": "Hoje vira o dia do parque, saindo de Kona: " + PARQUE_COMPLETO + ". São 2h15 "
+                  "pela SR-11, tanque cheio antes. Missa das 7h na Painted Church, que fica no "
+                  "caminho. Nada se perde: hoje era o dia livre.",
+    "2027-01-02": "Hoje vira o dia do parque, saindo de Kona (2h15 pela SR-11, tanque cheio): "
+                  "Crater Rim, Nāhuku e o mirante enquanto a fonte durar. Missa: a das 18h em "
+                  "St. John the Baptist, em Kealakekua, que fica no caminho da volta (sair do "
+                  "parque até 15h45). As mantas às 20h15 continuam. O snorkel em Kahaluʻu passa "
+                  "para amanhã de manhã, antes de Hāpuna, ou para 01/01 se ainda não passou.",
+    "2027-01-03": "Hoje vira o dia do parque, saindo de Kona (2h15 pela SR-11, tanque cheio): "
+                  "Crater Rim, Nāhuku e o mirante enquanto a fonte durar. Missa de preceito antes "
+                  "de sair: a das 7h na St. Michael, com saída às 8h. As praias de Kohala e "
+                  "Hāpuna passam para 01/01, se ainda não passou; senão, ficam para trás.",
+    "2027-01-04": "Hoje não dá para ir: o carro volta às 14h no aeroporto de Kona e o parque fica "
+                  "a 2h15. Ver pela câmera ao vivo.",
 }
 
-MESES_PT = {"janeiro": 1, "fevereiro": 2, "março": 3, "abril": 4, "maio": 5, "junho": 6,
-            "julho": 7, "agosto": 8, "setembro": 9, "outubro": 10, "novembro": 11, "dezembro": 12}
 PARQUE = ("2026-12-29", "2026-12-31")   # dia do parque e a ultima passagem (ida a Kona)
 
 
@@ -212,7 +233,8 @@ def vulcao(k, hoje):
                        "Atividade precursora: a fonte costuma vir em horas")
                       + (f", episódio {ep}." if ep else "."),
             "plano": PLANO_VULCAO_DIA.get(hoje, PLANO_VULCAO[base])
-                     + (" A fonte dura poucas horas: largar o que estiver fazendo." if fonte else
+                     + ("" if hoje == "2027-01-04" else
+                        " A fonte dura poucas horas: largar o que estiver fazendo." if fonte else
                         " Ainda não é a fonte: ficar perto do carro com a câmera ao vivo aberta e "
                         "sair quando ela começar.")}
 

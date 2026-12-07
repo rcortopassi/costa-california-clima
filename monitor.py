@@ -447,7 +447,10 @@ ROTEIRO = [
      "Uēkahuna. O brilho da cratera só existe em erupção", "1h30 ida e volta"),
   ],
   "notas": [
-    "Com erupção, o parque vem antes. Se o Kīlauea estiver em fonte de lava, ou com erupção "
+    "Regra para toda a Big Island: se houver erupção em qualquer dia, aquele dia vira o dia "
+    "do parque, e o programa dele passa para 31/12, o dia reservado ao parque (nos dias de "
+    "Kona, para 01/01, o dia livre). O painel mostra a troca do dia e avisa no Telegram.",
+    "Hoje, com erupção, o parque vem antes. Se o Kīlauea estiver em fonte de lava, ou com erupção "
     "prevista para estes dias, trocar: parque hoje (Crater Rim, Nāhuku, Chain of Craters e "
     "o mirante até o escuro, jantar no The Rim) e snorkel na manhã de 31/12, antes de seguir "
     "para Kona. Com a fonte acontecendo, ir na hora, de qualquer dia de Hilo: são 45 minutos. "
