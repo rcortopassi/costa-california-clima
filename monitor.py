@@ -1221,8 +1221,12 @@ MISSAS = [
              "porque": "No meio do caminho: saída às 4h de Pacific Grove, missa às 8h, Taco Bell "
                        "de Buellton às 8h40 e o resto da estrada como antes, com o carro de volta "
                        "às 12h10. É missa do Advento; a de Natal é a Missa do Galo em Honolulu."},
-     "aviso": "Boletim de 06/12/2026: missa de segunda a sábado às 8h. O horário de Natal ainda "
-              "não saiu; conferir nos boletins de 13 e 20/12 ou pelo (805) 688-4815.",
+     "aviso": "Não confirmada para 24/12. O horário de Natal de 2026 ainda não saiu. Em 2024 o "
+              "quadro de Natal do boletim só trazia as missas da noite de 24/12 (16h, 18h, 20h e "
+              "meia-noite); a lista de intenções do mesmo boletim punha missa às 8h no dia 24, mas "
+              "também no dia 25, que não teve missa às 8h. Confirmar pelo (805) 688-4815 ou "
+              "office@missionsantaines.org (secretaria de segunda a sexta, 9h às 16h). Se não "
+              "houver, a saída volta para as 5h e a missa do dia fica para Honolulu.",
      "descartadas": "St. Rose of Lima, em Paso Robles, às 8h30, e San Carlos, em Monterey, às "
                     "7h30: com qualquer uma das duas a devolução do carro passaria das 14h. A Old "
                     "Mission de San Luis Obispo e a St. Patrick de Arroyo Grande têm missa às 7h "
