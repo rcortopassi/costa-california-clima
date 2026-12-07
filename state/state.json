@@ -1,5 +1,5 @@
 {
- "rodada_utc": "2026-12-07T12:37:18+00:00",
+ "rodada_utc": "2026-12-07T12:44:14+00:00",
  "kilauea_cor": "YELLOW",
  "vistos": [
   "urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.004.1",
@@ -425,15 +425,15 @@
   "nws_4e13e1dee125": "539830c0cb",
   "nws_f1a9faa0b417": "b02f522c6f",
   "nws_6e76f7ea7909": "aa79736617",
-  "nws_4029464cb393": "0b8447224a",
   "nws_40a06f99bd82": "d7d5d54b6e",
+  "nws_4029464cb393": "0b8447224a",
   "nws_ef2007e72850": "5fc7a2c5a0",
   "nws_24f91513b21e": "fb6cf4e3ca",
   "nws_0e8a390d12a2": "0f391ff212",
   "nws_03c253e516f9": "0e6cc4ec9e",
   "resumo_ca": "3e5641cc56",
   "resumo_oahu": "4838d25d3a",
-  "resumo_bi": "2e8cc7edb5"
+  "resumo_bi": "604df3c7a6"
  },
- "resumo_utc": "2026-12-07T12:37:18+00:00"
+ "resumo_utc": "2026-12-07T12:44:14+00:00"
 }
