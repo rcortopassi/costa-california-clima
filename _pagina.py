@@ -224,6 +224,26 @@ details[open]>summary:before{transform:rotate(45deg)}
 
 /* o dia */
 p.dia-cab2{margin:0 0 4px;font-size:14px;color:var(--tinta2)}
+.opc{margin:10px 0 14px;padding:12px;border:1px solid var(--linha,#d9dde3);border-radius:14px;background:rgba(47,111,214,.05)}
+.opc-t{margin:0 0 4px;font-weight:700;font-size:16px;cursor:pointer}
+.opc-cred{margin:10px 0 0;font-size:11.5px;color:var(--tinta2)}
+.opc-i{margin:0 0 10px;font-size:14px;color:var(--tinta2)}
+.opc-g{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.opc-g{grid-template-columns:1fr 1fr}}
+.opc-c{min-width:0;padding:12px;border-radius:12px;background:var(--cartao,#fff);border:1px solid var(--linha,#d9dde3)}
+.opc-com{margin-top:12px}
+.opc-c h4{margin:0 0 4px;font-size:15px}
+.opc-r{margin:0 0 10px;font-size:13.5px;color:var(--tinta2)}
+.opc-c ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+@media(min-width:760px){.opc-com ol{grid-template-columns:1fr 1fr}}
+.opc-c li{min-width:0}
+.opc-f{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#ddd;margin-bottom:6px}
+.opc-p{display:flex;gap:8px;align-items:baseline;font-size:14.5px}
+.opc-p .h{font-variant-numeric:tabular-nums;color:var(--tinta2);font-size:13px}
+.opc-c li p{margin:2px 0 0;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+.opc-gp{margin:10px 0 0;font-size:13.5px}
+.opc-av{margin:12px 0 0;padding-left:18px;font-size:13px;color:var(--tinta2)}
+.opc-av li{margin:4px 0}
 ol.horas{list-style:none;margin:0;padding:0}
 ol.horas li{display:flex;gap:10px;padding:3px 0;font-size:16px;line-height:1.4}
 ol.horas .h{flex:0 0 3.1em;font-weight:700;color:var(--azul);font-variant-numeric:tabular-nums}
@@ -1244,6 +1264,41 @@ def _bloco_missa(x, igrejas):
     return "".join(h)
 
 
+def _opc_parada(hora, nome, wiki, src, texto):
+    img = ""
+    if src:
+        img = '<img class="opc-f" loading="lazy" alt="' + _e(nome) + '" src="' + _e(src) + '">'
+    elif wiki:
+        img = '<img class="opc-f" hidden alt="' + _e(nome) + '" data-w="' + _e(wiki) + '">'
+    return ('<li>' + img + '<div class="opc-p"><span class="h">' + _e(hora) + "</span><b>"
+            + _e(nome) + "</b></div><p>" + _e(texto) + "</p></li>")
+
+
+def _opcoes(o):
+    """Duas versoes do dia para o casal escolher, com foto e descricao de cada parada."""
+    if not o:
+        return ""
+    h = ['<details class="opc" open><summary class="opc-t">' + _e(o["titulo"])
+         + '</summary><p class="opc-i">' + _e(o["intro"]) + '</p><div class="opc-g">']
+    for c in o["lista"]:
+        h.append('<article class="opc-c"><h4>' + _e(c["nome"]) + '</h4><p class="opc-r">'
+                 + _e(c["resumo"]) + '</p><ol>')
+        for hora, nome, wiki, texto in c["paradas"]:
+            h.append(_opc_parada(hora, nome, wiki, "", texto))
+        h.append('</ol><p class="opc-gp"><b>Ganha:</b> ' + _e(c["ganha"]) + '</p>'
+                 '<p class="opc-gp"><b>Fica de fora:</b> ' + _e(c["perde"]) + "</p></article>")
+    h.append('</div><article class="opc-c opc-com"><h4>' + _e(o["comum_titulo"]) + "</h4><ol>")
+    for hora, nome, wiki, rest, texto in o["comum"]:
+        src = rest if rest.startswith("http") else _fotos.RESTAURANTES.get(rest, "")
+        h.append(_opc_parada(hora, nome, wiki, src, texto))
+    h.append("</ol></article>")
+    if o.get("avisos"):
+        h.append('<ul class="opc-av">' + "".join("<li>" + _e(a) + "</li>" for a in o["avisos"])
+                 + "</ul>")
+    h.append('<p class="opc-cred">Fotos: Wikipedia e Wikimedia Commons</p></details>')
+    return "".join(h)
+
+
 def _bloco_o_dia(x):
     p, e = x["perna"], x["etapa"]
     if p:
@@ -1750,6 +1805,7 @@ def _cartao_dia(x, d):
             + _chip_erupcao(dia, d)
             + ('<h2 class="dia-tit">' + _e(titulo) + "</h2>" if titulo else "")
             + resumo + _bloco_mudancas(x, d)
+            + _opcoes((x.get("perna") or {}).get("opcoes"))
             + ('<div class="tl">' + "".join(itens) + "</div>" if itens else "")
             + _bloco_mesa(x, d)
             + '<details class="dia-mais"><summary>Detalhes do dia</summary>' + detalhes
@@ -2700,6 +2756,17 @@ JS += r"""
   const dlg = document.getElementById("ficha");
   if (!dlg || !dlg.showModal) return;
   const $ = function(c){ return dlg.querySelector(c); };
+  document.querySelectorAll("img[data-w]").forEach(function(im){
+    fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"
+        + encodeURIComponent(im.dataset.w.replace(/ /g, "_")))
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        const t = j && j.thumbnail && j.thumbnail.source;
+        if (!t) return;
+        im.onload = function(){ im.hidden = false; };
+        im.src = t.replace(/\/\d+px-/, "/960px-");
+      }).catch(function(){});
+  });
   const cacheFoto = {};
   function foto(w){
     const box = $(".fi-foto"), img = box.querySelector("img");

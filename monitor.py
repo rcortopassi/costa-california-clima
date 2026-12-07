@@ -272,6 +272,74 @@ ROTEIRO = [
 
  {"dia": "2026-12-23", "regiao": "ca", "titulo": "Carmel, o pedaço de Big Sur e o Mission Ranch",
   "cabecalho": "cerca de 110 km no dia inteiro, poente às 16:58 em Carmel",
+  "opcoes": {
+    "titulo": "A decidir: a manhã do dia 23",
+    "intro": "Duas formas de usar a manhã. O brunch, os doces, o Mission Ranch e o jantar "
+             "são os mesmos nas duas. Os horários abaixo seguem a opção 1 até vocês escolherem.",
+    "lista": [
+      {"nome": "Opção 1: península e Point Lobos",
+       "resumo": "Mais paradas e menos estrada. Cerca de 110 km no dia, tudo a até 30 min "
+                 "da pousada.",
+       "paradas": [
+         ("08:40", "Monarch Grove Sanctuary", "Monarch Grove Sanctuary",
+          "Bosque de eucaliptos em Pacific Grove onde as borboletas-monarca passam o "
+          "inverno. De manhã cedo elas ficam agrupadas nos galhos. Grátis, 15 min."),
+         ("09:00", "17-Mile Drive", "Lone Cypress",
+          "Estrada particular pela orla de Pebble Beach, entre Pacific Grove e Carmel: o "
+          "Lone Cypress sobre a pedra, as focas de Bird Rock e os campos de golfe à beira "
+          "do mar. US$ 12,25 por carro, 1h15."),
+         ("10:50", "Bixby Bridge", "Bixby Creek Bridge",
+          "A ponte em arco de 1932, cartão-postal de Big Sur, a 25 min de Carmel. Parada "
+          "no mirante do lado norte, com a luz da manhã. 20 min."),
+         ("11:50", "Point Lobos", "Point Lobos",
+          "Reserva estadual na saída de Carmel: enseadas de água verde, ciprestes e, com "
+          "sorte, lontras e focas. US$ 10 por carro, 45 min."),
+       ],
+       "ganha": "17-Mile Drive, as borboletas e Point Lobos com calma.",
+       "perde": "A McWay Falls e o trecho mais bonito de Big Sur, ao sul da Bixby."},
+      {"nome": "Opção 2: Big Sur até a McWay Falls",
+       "resumo": "Menos paradas e mais costa. Cerca de 160 km no dia, com 2h30 de estrada "
+                 "só na manhã, ida e volta pela Highway 1.",
+       "paradas": [
+         ("09:15", "Bixby Bridge", "Bixby Creek Bridge",
+          "A mesma ponte, mais cedo e mais vazia. Saída da pousada às 8h40, direto para o "
+          "sul. 15 min."),
+         ("10:30", "McWay Falls", "McWay Falls",
+          "Cachoeira de 24 m que cai direto na areia de uma enseada turquesa, no Julia "
+          "Pfeiffer Burns State Park, 60 km ao sul de Carmel. Vê-se de cima: não há "
+          "descida para a praia. US$ 10 por carro, 30 min."),
+         ("11:00", "A volta pela Highway 1", "Big Sur",
+          "A mesma estrada no sentido norte, com as falésias de Big Sur pela frente. "
+          "Chegada a Carmel por volta de 12h15. Point Lobos só entra, por 20 min, se a "
+          "estrada não atrasar."),
+       ],
+       "ganha": "A McWay Falls e 45 km a mais de Big Sur, com a Bixby na ida.",
+       "perde": "A 17-Mile Drive e as borboletas. Point Lobos vira opcional."},
+    ],
+    "comum_titulo": "Igual nas duas opções",
+    "comum": [
+      ("12:45", "Brunch no Stationæry", "", "",
+       "Em San Carlos Square, Carmel. Na opção 2, reservar para as 13h, por causa da "
+       "volta de Big Sur."),
+      ("14:00", "Doces e casinhas da Ocean Avenue", "",
+       "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Cottage_of_Sweets_in_downtown_Carmel%2C_California_LCCN2013632170.tif/lossy-page1-960px-Cottage_of_Sweets_in_downtown_Carmel%2C_California_LCCN2013632170.tif.jpg",
+       "Cottage of Sweets, Carmel Bakery e Lula's Chocolates, a pé, entre as casas de "
+       "conto de fadas."),
+      ("15:20", "Mission Ranch", "",
+       "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Mission_Ranch_building_and_sheep_grazing_area.jpg/960px-Mission_Ranch_building_and_sheep_grazing_area.jpg",
+       "Antiga fazenda ao lado da Missão de Carmel, com pasto de ovelhas e vista para o "
+       "mar. Vinho no pátio para o pôr do sol das 16h58."),
+      ("20:15", "Jantar no La Bicyclette", "", "La Bicyclette",
+       "Mesa reservada às 20h15, em Carmel."),
+    ],
+    "avisos": [
+      "Opção 2: a Highway 1 tinha três trechos de pare e siga entre Carmel e a cachoeira "
+      "no boletim da Caltrans de 07/12/2026. Cada um pode segurar de 10 a 20 min.",
+      "Opção 2: a trilha do mirante da McWay Falls constava fechada por obra até 2026, e a "
+      "cachoeira era vista de um recuo na beira da Highway 1. Não consegui confirmar a "
+      "situação de dezembro: ligar para o parque, (831) 667-1112.",
+      "Se a estrada fechar por chuva, vale a opção 1.",
+    ]},
   "trechos": [
     ("08:40", "Monarch Grove Sanctuary", "Depois da missa das 7h30 em Monterey e do café na "
      "pousada. Borboletas-monarca no pico em dezembro, grátis, a 1,5 km. Passada rápida: de "
@@ -2089,7 +2157,8 @@ def resumo_texto(d):
         L += ["", "DIAS JA COM PREVISAO"]
         for et in d["etapas"]:
             pv = d["prev_por_dia"].get(et["dia"])
-            if pv:
+            # na borda dos 16 dias o modelo devolve o dia com campos vazios (None)
+            if pv and None not in (pv.get("tmax"), pv.get("tmin"), pv.get("mm")):
                 L.append(f"  {et['dia'][8:10]}/{et['dia'][5:7]} {et['titulo'][:32]:<32} "
                          f"{pv['tmax']:.0f}/{pv['tmin']:.0f}C  {pv['mm']:.1f} mm  {pv['prob']}%")
     else:
@@ -2225,6 +2294,9 @@ def main():
         dl = p["daily"]
         if et["dia"] in dl["time"]:
             j = dl["time"].index(et["dia"])
+            # na borda dos 16 dias o modelo lista o dia, mas com a temperatura vazia
+            if dl["temperature_2m_max"][j] is None or dl["temperature_2m_min"][j] is None:
+                continue
             prev_por_dia[et["dia"]] = {
                 "tmax": dl["temperature_2m_max"][j], "tmin": dl["temperature_2m_min"][j],
                 "mm": dl["precipitation_sum"][j] or 0,
