@@ -10,7 +10,7 @@ def _drive(i):
     return "https://drive.google.com/file/d/" + i + "/view"
 
 
-_VOOS_INT = _drive("1EbYs29yafkt3KJqyjwlclZYHLonnlEPz")
+_VOOS_INT = _drive("13Zl7hgZreQbqPStjmSvl9CcJ4oakCkn_")  # bilhete "Atualizado" (06/12/2026)
 COMPROVANTE_VOO = {"CM 204": _VOOS_INT, "UA 1031": _VOOS_INT, "UA 1743": _VOOS_INT,
                    "UA 491": _VOOS_INT, "UA 1916": _VOOS_INT, "CM 205": _VOOS_INT,
                    "AA 143": _drive("1zPSM1t8X3XNgetGbq8dTwh0JM6F9v_aZ"),
@@ -62,17 +62,21 @@ def item(tipo, hora, titulo, sub="", busca=""):
 
 # Detalhes que aparecem ao tocar no item (vouchers lidos em 30/11/2026).
 _CARRO = "Pré-pago na Mobility: seguros, taxas e segundo motorista incluídos."
-_DOCS = "Levar CNH, passaporte e o cartão de crédito no nome do Rafael."
+_DOCS = ("Levar a CNH física (a locadora não aceita CNH digital nem cópia), o passaporte e o cartão "
+         "de crédito no nome do Rafael. O voucher recomenda também a habilitação internacional.")
 NOTAS = {
     ("hotel", "Holiday Inn Los Angeles - LAX Airport", ""): [
         "Check-in às 15h, checkout ao meio-dia.",
         "Café da manhã incluído para os dois, na ida e na volta.",
-        "Transfer gratuito do aeroporto: ônibus azul do Holiday Inn, na faixa de shuttles de hotel."],
+        "Transfer gratuito do aeroporto: ônibus azul do Holiday Inn, na faixa de shuttles de hotel.",
+        "O hotel pede um depósito no cartão na chegada, devolvido na saída."],
     ("carro", "Retirada do carro", "09:00"): [
         _CARRO, _DOCS, "Nissan Rogue ou similar. Gasolina por conta de vocês: devolver cheio.",
         "A loja fica fora do terminal: shuttle da Alamo na faixa roxa de Rental Cars."],
     ("hotel", "Gosby House Inn", ""): [
-        "Recepção só das 9h às 18h: a chegada é por volta de 18h25, avisar antes.",
+        "Recepção só das 9h às 18h, e a chegada é por volta de 18h25. O voucher exige preencher antes "
+        "o formulário de pré-registro que a pousada envia por e-mail: é por ele que chegam as "
+        "instruções para entrar depois das 18h. Se o e-mail não chegar até 18/12, pedir à agência.",
         "Café da manhã incluído. Quarto The Elmarie.",
         "Casa vitoriana de 1887, a duas quadras do mar de Pacific Grove."],
     ("mesa", "La Bicyclette", "20:15"): [
@@ -81,7 +85,9 @@ NOTAS = {
         "Estacionamento na rua, grátis à noite."],
     ("carro", "Devolução do carro", "13:00"): [
         "Abastecer no posto perto do aeroporto (parada das 12h10).",
-        "Do balcão, shuttle da Alamo até o terminal da American."],
+        "Do balcão, shuttle da Alamo até o terminal da American.",
+        "O voucher impresso ainda diz devolução às 15h; o horário atualizado no app é 13h. "
+        "Devolver antes não gera cobrança."],
     ("hotel", "The Ambassador Hotel Waikiki", ""): [
         "Check-in a partir de 12h de 24/12, checkout às 11h de 28/12.",
         "Só quarto, sem café da manhã.",
@@ -106,6 +112,8 @@ NOTAS = {
         "Loja do terminal do HNL, 300 Rodgers Blvd. Devolver com tanque cheio."],
     ("carro", "Retirada do Jeep Wrangler 4x4", "16:00"): [
         _CARRO, _DOCS, "7 diárias; devolução em Kona, não em Hilo.",
+        "O voucher garante \"Jeep Wrangler 2 portas ou similar\" e não escreve 4x4: no balcão, "
+        "confirmar que o carro entregue tem tração 4x4 (4WD). Sem ela não se sobe ao cume do Mauna Kea.",
         "A Saddle Road não tem posto: sair de Waimea com tanque cheio no dia do Mauna Kea."],
     ("hotel", "Hilo Hawaiian Hotel", ""): [
         "Só quarto, sem café da manhã. Quarto Banyan King com vista para a baía.",
@@ -117,8 +125,9 @@ NOTAS = {
         "não importa que o Jeep esteja alugado no nome do Rafael. Ela precisa estar no carro, "
         "com documento com foto; o Rafael sozinho não entra com ele.",
         "Mostrar na entrada pelo celular: baixar o PDF antes, porque o sinal no parque é fraco."],
-    ("ingresso", "Hawaii Tropical Botanical Garden", "08:30"): [
-        "Entrada geral, 2 ingressos já pagos (US$ 35 cada).",
+    ("ingresso", "Hawaii Tropical Botanical Garden", "10:00"): [
+        "Entrada geral, 2 ingressos já pagos (US$ 35 cada), sem hora marcada.",
+        "O jardim abre às 10h e a última entrada é às 17h. Por isso Akaka Falls vem antes, às 8h30.",
         "Trilha íngreme e molhada até a baía de Onomea: tênis com sola boa.",
         "Cerca de 1h30 dentro do jardim."],
     ("hotel", "Outrigger Kona Resort & Spa", "16:00"): [
@@ -190,7 +199,7 @@ AGENDA = {
              "Kilauea Visitor Center, Hawaii Volcanoes National Park, HI"),
     ],
     "2026-12-30": [
-        item("ingresso", "08:30", "Hawaii Tropical Botanical Garden", "Entrada geral, 2 ingressos",
+        item("ingresso", "10:00", "Hawaii Tropical Botanical Garden", "Entrada geral, 2 ingressos",
              "Hawaii Tropical Botanical Garden, 27-717 Old Mamalahoa Hwy, Papaikou, HI"),
     ],
     "2026-12-31": [

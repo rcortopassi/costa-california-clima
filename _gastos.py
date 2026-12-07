@@ -39,7 +39,7 @@ FIXOS = [
     g("2027-01-04", "Hotéis: taxas no local", "Resort fee do Outrigger Kona, 4 noites", 174,
       nota="O voucher diz US$ 166,20 não incluídos na diária, mais imposto."),
     # ---- bagagem despachada (30/11/2026). Pelos bilhetes: internacionais (Economy) e
-    # AA 143 (Main Plus) ja incluem 1 mala por pessoa. AS 1072 e AA 58: bilhete nao lido.
+    # AA 143 e AA 58 (Main Plus) ja incluem 1 mala por pessoa. AS 1072 (Main): nao inclui.
     g("2026-12-28", "Bagagem", "Mala despachada no AS 1072, Honolulu a Hilo, 2 malas", 60, "estimado",
       "O bilhete confirma: tarifa Main, sem mala. Cerca de US$ 30 por mala no balcão. Internacionais, "
       "AA 143 e AA 58 já incluem 1 mala por pessoa."),
@@ -51,7 +51,13 @@ FIXOS = [
       nota="US$ 30 por noite mais imposto (site do Outrigger)."),
     g("2026-12-30", "Estacionamento", "Hilo Hawaiian, 3 noites", 45, "estimado",
       "O voucher não traz o valor; conferir no check-in."),
-    g("2026-12-29", "Estacionamento", "Akaka Falls", 10, nota="US$ 10 por carro."),
+    g("2026-12-30", "Ingressos e passeios", "Akaka Falls", 20,
+      nota="US$ 5 por pessoa mais US$ 10 de estacionamento, só no cartão (site do parque estadual)."),
+    g("2027-01-02", "Estacionamento", "Kahaluʻu Beach Park", 12, nota="US$ 12 por 4 horas para não residente."),
+    g("2027-01-03", "Ingressos e passeios", "Hāpuna ou Kua Bay", 20,
+      nota="US$ 5 por pessoa mais US$ 10 de estacionamento, só no cartão."),
+    g("2026-12-29", "Ingressos e passeios", "Aluguel de máscara e snorkel em Hilo, 2 pessoas", 30, "opcional",
+      "Só no Plano B de Hilo (Carlsmith Beach Park). Cerca de US$ 15 por pessoa por 24 horas."),
     # ---- gasolina (Alamo entrega cheio e cobra se nao voltar cheio)
     g("2026-12-24", "Gasolina", "Nissan Rogue, Los Angeles e costa", 150, "estimado",
       "Cerca de 1.300 km, 28 milhas por galão."),
@@ -61,10 +67,10 @@ FIXOS = [
       "Cerca de 1.000 km, 18 milhas por galão; Mauna Kea gasta mais."),
     # ---- ingressos e passeios do roteiro, ainda nao pagos
     g("2026-12-22", "Ingressos e passeios", "El Matador State Beach", 10, nota="Por carro."),
-    g("2026-12-23", "Ingressos e passeios", "17-Mile Drive", 12.75, nota="Por carro."),
+    g("2026-12-23", "Ingressos e passeios", "17-Mile Drive", 12.25, nota="Por carro."),
     g("2026-12-23", "Ingressos e passeios", "Point Lobos", 10, nota="Por carro."),
     g("2026-12-27", "Ingressos e passeios", "Hanauma Bay, 2 ingressos", 50,
-      nota="Autorizado à agência em 27/11; ainda não cobrado."),
+      nota="Ainda não comprado: a venda para 27/12 abre em 25/12 às 7h do Havaí e é com vocês, no site."),
     g("2026-12-26", "Gorjetas e extras", "Protetor solar mineral, 8 tubos", 60, "estimado",
       "Equate Baby Zinc FPS 50, US$ 6,88 o tubo de 89 ml, mais imposto; um na ABC Store."),
     # ---- transporte sem carro

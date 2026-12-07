@@ -100,8 +100,9 @@ PLANO_VULCAO_DIA = {
                   "roteiro de onde parou (Nāhuku e Chain of Craters).",
     "2026-12-30": "Ir agora: de Hilo ao mirante de Uēkahuna são 45 min pela SR-11. Ficar enquanto a "
                   "fonte durar e depois retomar o roteiro de onde parou: jardim botânico (abre "
-                  "até 16h, ingresso do dia), Akaka Falls, e Waipiʻo e Waimea só se couber. O "
-                  "Mauna Kea à noite continua de pé: da cratera à VIS são 1h20 pela Saddle Road.",
+                  "das 10h às 18h, última entrada às 17h, ingresso do dia), Akaka Falls (até 17h), "
+                  "e Waipiʻo e Waimea só se couber. O Mauna Kea à noite continua de pé: da cratera "
+                  "à VIS são cerca de 1h45, por Hilo e pela Saddle Road.",
     "2026-12-31": "Ir agora: de Hilo ao mirante de Uēkahuna são 45 min, e é o caminho para Kona. "
                   "Ficar enquanto a fonte durar e seguir para Kona por Punaluʻu; check-in às 16h "
                   "e PIKO às 20h30 mantidos (do parque a Kona são 2h15).",
@@ -116,7 +117,9 @@ def janela_prevista(texto):
     """'entre 4 e 10 de dezembro' / 'entre 30 de dezembro e 2 de janeiro' -> (ini, fim)."""
     import re
     t = (texto or "").lower()
-    m = re.search(r"entre (\d{1,2})(?: de (\w+))? e (\d{1,2}) de (\w+)", t)
+    # aceita "entre 4 e 10 de dezembro" e "de 8 a 13 de dezembro" (o HVO varia a frase)
+    MES = "janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro"
+    m = re.search(r"(?:entre|de) (\d{1,2})(?: de (" + MES + r"))? (?:e|a|até) (\d{1,2}) de (" + MES + ")", t)
     if not m:
         return None
     d1, m1, d2, m2 = m.group(1), m.group(2) or m.group(4), m.group(3), m.group(4)
@@ -124,6 +127,24 @@ def janela_prevista(texto):
         return None
     ano = lambda mes: 2027 if MESES_PT[mes] <= 6 else 2026
     return (f"{ano(m1)}-{MESES_PT[m1]:02d}-{int(d1):02d}", f"{ano(m2)}-{MESES_PT[m2]:02d}-{int(d2):02d}")
+
+
+# Plano B de Hilo (pedido do Rafael em 06/12/2026): sem erupcao, o dia do parque vira dia
+# de mar em Carlsmith Beach Park. Fontes: Love Big Island (salva-vidas, estrutura) e
+# Hilo Ocean Adventures (aluguel). Coconut Island esta fechada desde nov/2025 (ponte).
+PLANO_B_HILO = (
+    "Plano B de Hilo, sem erupção: trocar o parque por um dia de mar e de cidade. Às 8h, "
+    "Rainbow Falls (o arco-íris aparece com o sol da manhã) e Boiling Pots. Das 9h30 às 11h30, "
+    "mar em Carlsmith Beach Park (Four Mile), a 10 min do hotel: lagoa protegida pelo recife, "
+    "de fundo de areia, com entrada por escada, tartarugas e água calma mesmo com mar grosso "
+    "lá fora. Tem salva-vidas das 9h30 às 16h45, banheiro e chuveiro; estacionar ao lado, no "
+    "James Kealoha. Só vale sem chuva forte, que turva a água; os bolsões de água fria de "
+    "nascente são normais. Máscara e snorkel: Hilo Ocean Adventures, na esquina da Banyan "
+    "Drive com a Kamehameha Ave, cerca de US$ 15 por 24 horas (alugar em 28/12 até 17h). "
+    "Almoço no Cafe Pesto, Liliʻuokalani Gardens à tarde, poente em Richardson Ocean Park, a "
+    "5 min de Carlsmith, e jantar no Hilo Bay Cafe. Coconut Island está fechada. O parque "
+    "continua possível em 31/12: a estrada para Kona passa na porta (Crater Rim e Nāhuku em "
+    "2h). Se o vulcão acordar, o painel muda o roteiro do dia e avisa no Telegram.")
 
 
 def parque_sem_erupcao(k, hoje):
@@ -145,11 +166,7 @@ def parque_sem_erupcao(k, hoje):
             "motivo": ("O HVO prevê o próximo episódio " + _janela_txt(jan) + ", fora dos dias de "
                        "vocês." if jan else "O Kīlauea está em pausa e o HVO não prevê episódio "
                        "para estes dias."),
-            "plano": "Trocar o parque por um dia leve em Hilo: Rainbow Falls e Boiling Pots de "
-                     "manhã, almoço no Hilo Bay Cafe, Liliʻuokalani Gardens e Coconut Island à "
-                     "tarde, poente na Richardson Ocean Park. O parque continua possível em 31/12: "
-                     "a estrada para Kona passa na porta (Crater Rim e Nāhuku em 2h). Se o vulcão "
-                     "acordar, o painel muda o roteiro do dia e avisa no Telegram."}
+            "plano": PLANO_B_HILO}
 
 
 def _janela_txt(jan):
@@ -350,11 +367,7 @@ def parque_por_chance(k, hoje, pn):
         return {"id": "parque_sem_erupcao", "dia": PARQUE[0], "gravidade": "troca",
                 "titulo": f"Parque dos vulcões: só {max(p29, p30, p31)}% de chance de erupção",
                 "motivo": num + prev,
-                "plano": "Trocar o parque por um dia leve em Hilo: Rainbow Falls e Boiling Pots de "
-                         "manhã, almoço no Hilo Bay Cafe, Liliʻuokalani Gardens e Coconut Island à "
-                         "tarde, poente na Richardson Ocean Park. O parque continua possível em "
-                         "31/12: a estrada para Kona passa na porta (Crater Rim e Nāhuku em 2h). "
-                         "Se o vulcão acordar, o painel muda o roteiro do dia e avisa no Telegram."}
+                "plano": PLANO_B_HILO}
     return {"id": "parque_meio", "dia": PARQUE[0], "gravidade": "ajuste",
             "titulo": f"Parque dos vulcões: chance média de erupção ({max(p29, p30)}%)",
             "motivo": num + prev,
@@ -379,14 +392,17 @@ MIRANTE = {
           "onde ficava o antigo museu Jaggar, de frente para Halemaʻumaʻu. Estacionamento "
           "próprio; à noite o brilho e a fonte aparecem inteiros.",
           "Se o estacionamento lotar: Kīlauea Overlook, 600 m antes na mesma estrada, ou "
-          "Kūpinaʻi Pali, atrás da Volcano House, do outro lado da caldeira.",
+          "Kūpinaʻi Pali, do outro lado da caldeira: 20 min a pé (800 m) a partir do "
+          "estacionamento do Kīlauea Visitor Center, sem estacionamento próprio.",
           "O lado de Keanakākoʻi está fechado pelo parque desde outubro de 2026: não ir por lá.",
           "Em erupção o parque lota e o estacionamento enche cedo. Lanterna, agasalho, capa e "
           "o passe do carro (titular: Ana Cecília).",
           "Antes de sair, conferir no site do parque se Uēkahuna está aberto e abrir a câmera "
           "ao vivo: a fonte pode durar só algumas horas."],
-    "l": [["Rota até o mirante de Uēkahuna (alternativa)", _rota(19.4163, -155.2857)],
-          ["Rota até o Kūpinaʻi Pali (alternativa)", _rota(19.4183, -155.2650)],
+    "l": [["Rota até o Kīlauea Overlook (alternativa)",
+           "https://www.google.com/maps/dir/?api=1&destination=Kilauea+Overlook%2C+Hawaii+Volcanoes+National+Park"],
+          ["Rota até o Kīlauea Visitor Center (para o Kūpinaʻi Pali, a pé)",
+           "https://www.google.com/maps/dir/?api=1&destination=Kilauea+Visitor+Center%2C+Hawaii+Volcanoes+National+Park"],
           ["Mirantes abertos hoje (site do parque)", "https://www.nps.gov/havo/planyourvisit/eruption-viewing.htm"],
           ["Câmera ao vivo da cratera", "https://www.youtube.com/watch?v=HggWKlZv9yk"]],
 }

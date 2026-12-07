@@ -88,7 +88,7 @@ DOIS = [
 
 DOCUMENTOS = [
     ("Passaportes com o visto americano", "", ""),
-    ("CNH do Rafael e cartão de crédito no nome dele", "", "exigidos nas três locadoras"),
+    ("CNH física do Rafael e cartão de crédito no nome dele", "", "exigidos nas três locadoras; CNH digital ou cópia não é aceita"),
     ("Documento com foto da Ana Cecília", "", "titular do passe do parque dos vulcões"),
     ("Cartão da Wise e US$ 300 em notas de 1, 5 e 10", "", "gorjetas, ofertório e o Musubi"),
     ("Comprovantes baixados no celular", "", "pasta do Drive disponível off-line"),

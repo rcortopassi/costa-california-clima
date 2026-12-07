@@ -28,6 +28,8 @@ import time
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import _replano  # PLANO_B_HILO entra nas notas do dia 29/12
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
@@ -184,7 +186,8 @@ ETAPAS = [
      ["hilo"], True),
     ("2026-12-29", "bi", "Hawaii Volcanoes National Park",
      "Crater Rim, Nāhuku, Chain of Craters. Voltar ao anoitecer se houver "
-     "atividade na cratera.", ["kilauea"], True),
+     "atividade na cratera. Plano B de Hilo, sem erupção: mar em Carlsmith Beach Park.",
+     ["kilauea"], True),
     ("2026-12-30", "bi", "Hamakua Coast e Mauna Kea",
      "Jardim tropical (ingressos comprados), Akaka Falls, Waipiʻo Valley Lookout. À noite, o "
      "Mauna Kea Summit para o poente e as estrelas.",
@@ -204,7 +207,7 @@ ETAPAS = [
      "Carro de volta às 14h em Kona, voo AA 58 às 16h30, pouso em Los Angeles às 23h59. "
      "Transfer do Holiday Inn.", ["kona", "lax"], True),
     ("2027-01-05", "ca", "Último dia em Los Angeles",
-     "Dia livre a pé ou de aplicativo. Saída para o aeroporto às 20h: voo UA 491 para "
+     "Dia livre a pé ou de aplicativo. Saída para o aeroporto às 22h: voo UA 491 para "
      "Houston à 0h59 de 06/01, Panamá e Brasília (pouso à 0h50 de 07/01).",
      ["lax"], False),
 ]
@@ -217,7 +220,7 @@ ROTEIRO = [
  {"dia": "2026-12-22", "regiao": "ca", "titulo": "Ida: Los Angeles a Pacific Grove",
   "cabecalho": "563 km e 6h40 de volante, poente às 16h49 no sul e 16h57 no norte",
   "trechos": [
-    ("09:00", "Retirar o carro na Alamo", "Terminal do LAX. Conferir o tanque e a "
+    ("09:00", "Retirar o carro na Alamo", "5251 W 98th St, de shuttle. Conferir o tanque e a "
      "franquia antes de sair", "20 min"),
     ("09:20", "LAX até El Matador, em Malibu", "Lincoln Blvd norte, I-10 oeste, "
      "SR-1 (Pacific Coast Highway). Oceano à esquerda de Santa Monica em diante",
@@ -244,8 +247,9 @@ ROTEIRO = [
   ],
   "notas": [
     "O dia todo tem 9 horas e o plano cheio pede 9h25. A saída não é cortar "
-    "parada: é pedir à agência para avisar a Gosby House que vocês chegam entre "
-    "18h30 e 19h. A própria confirmação diz que basta avisar antes.",
+    "parada: é avisar a Gosby House que vocês chegam entre 18h30 e 19h. O voucher "
+    "exige preencher antes o formulário de pré-registro que a pousada envia por e-mail; é "
+    "por ele que chegam as instruções de entrada depois das 18h.",
     "A ordem foi montada para o escuro cair no trecho feio. Tudo o que tem "
     "paisagem acontece antes das 16h; os últimos 257 km de 101 são retão de "
     "quatro pistas e não perdem nada por serem à noite.",
@@ -265,7 +269,7 @@ ROTEIRO = [
      "leões-marinhos no Coast Guard Pier", "2h"),
     ("12:30", "Almoço em Monterey", "Monterey's Fish House, 5 minutos de carro", "1h15"),
     ("14:00", "17-Mile Drive", "Entrar pelo Pacific Grove Gate e sair pelo Carmel "
-     "Gate, no sentido do relógio. USD 12,75 por veículo", "1h15"),
+     "Gate, no sentido do relógio. USD 12,25 por veículo", "1h15"),
     ("15:15", "Point Lobos", "USD 10 por veículo. Fecha ao anoitecer. Trilha curta "
      "da Cypress Grove", "30 min"),
     ("15:45", "Carmel até Bixby Bridge", "SR-1 sul. Passa por Hurricane Point e "
@@ -299,8 +303,9 @@ ROTEIRO = [
      "15 min"),
     ("07:20", "Paso Robles até Buellton", "US-101 por San Luis Obispo, Cuesta Grade e "
      "Santa Maria", "146 km, 1h30"),
-    ("08:50", "Buellton, a parada de comida", "Café da manhã de verdade. Depois daqui não "
-     "para mais", "30 min"),
+    ("08:50", "Buellton e Solvang, a parada de comida", "Café da manhã de verdade. A "
+     "Mortensen's, em Solvang, abre às 9h: pedir para viagem. Depois daqui não para mais",
+     "30 min"),
     ("09:20", "Buellton até Santa Barbara pela orla", "US-101 por Gaviota e Refugio. A CA "
      "154 corta caminho e economiza uns 20 minutos: só se o dia apertar e não houver aviso "
      "de vento ou chuva na serra", "73 km, 45 min"),
@@ -342,15 +347,18 @@ ROTEIRO = [
      "a vista das ilhas Mānana", "30 min"),
     ("13:15", "Waimānalo e Kailua", "SR-72 e depois SR-61. Praia de areia branca e "
      "água rasa", "30 min"),
-    ("13:45", "Almoço em Kailua e Lanikai", "Estacionar em Kailua e caminhar; "
-     "Lanikai é bairro residencial com vaga escassa", "1h15"),
-    ("15:00", "Kualoa", "Kamehameha Hwy (SR-83), a estrada da Windward Coast. "
-     "Mokoliʻi (Chinaman's Hat) e os vales do Kualoa Ranch", "1h"),
-    ("16:15", "Sunset Beach e Waimea Bay", "SR-83 até o North Shore. Ondas gigantes "
-     "de inverno. Ver de cima, não entrar", "45 min"),
-    ("17:30", "Poente e jantar em Haleʻiwa", "Food trucks e o camarão de Kahuku no "
-     "caminho. Poente às 17:58", "1h30"),
-    ("19:30", "Volta a Waikiki", "H-2 sul e H-1 leste, pelo centro da ilha",
+    ("13:45", "Almoço em Kailua", "Kalapawai Market, ao lado da praia. Almoço curto: a "
+     "tarde é apertada", "45 min"),
+    ("14:30", "Kailua até Kualoa", "Kamehameha Hwy (SR-83), a estrada da Windward Coast",
+     "35 min"),
+    ("15:05", "Kualoa", "Mokoliʻi (Chinaman's Hat) e os vales do Kualoa Ranch, do parque "
+     "da praia", "25 min"),
+    ("15:30", "Kualoa até Kahuku", "SR-83 para o norte. Parada no Giovanni's Shrimp Truck "
+     "por volta das 16h", "30 min de estrada e 30 de parada"),
+    ("16:40", "Sunset Beach e Waimea Bay", "SR-83 pelo North Shore. Ondas gigantes "
+     "de inverno. Ver de cima, não entrar", "40 min"),
+    ("17:30", "Poente e jantar leve em Haleʻiwa", "Food trucks. Poente às 17:58", "1h15"),
+    ("18:45", "Volta a Waikiki", "H-2 sul e H-1 leste, pelo centro da ilha",
      "60 km, 1h"),
   ],
   "notas": [
@@ -378,13 +386,14 @@ ROTEIRO = [
      "meio-dia", "45 min"),
     ("13:00", "Chain of Craters Road até o mar", "60 km ida e volta, descendo 1.100 m "
      "até a costa. Sem posto, sem água, sem sinal", "2h30"),
-    ("16:00", "Volta a Hilo, jantar e descanso", "SR-11", "45 min"),
+    ("16:00", "Volta a Hilo, jantar e descanso", "SR-11. Jantar no Hilo Bay Cafe, das "
+     "17h às 20h30", "45 min"),
     ("19:00", "Se houver episódio ativo: voltar", "SR-11 outra vez, agora no escuro. "
      "O brilho da cratera só existe em erupção", "1h30 ida e volta"),
   ],
   "notas": [
-    "Hoje o Kilauea está em ORANGE/WATCH e a sequência episódica iniciada em "
-    "dezembro de 2024 continua. Cada episódio dura horas e as pausas duram dias, "
+    "A sequência episódica do Kīlauea, iniciada em dezembro de 2024, continua (o estado "
+    "de hoje aparece no cabeçalho). Cada episódio dura horas e as pausas duram dias, "
     "então nenhuma agenda alcança: o monitor do vulcão que já existe manda push "
     "quando uma fonte de lava começa.",
     "Esta é a decisão a proteger no roteiro. De Hilo o mirante fica a 45 minutos; "
@@ -392,6 +401,7 @@ ROTEIRO = [
     "2h15 por trecho. Na prática só as noites de 28, 29 e 30 servem.",
     "O ingresso vale sete dias e vocês ficam na ilha até 4 de janeiro, então o "
     "bilhete não é o limite. A geografia é.",
+    _replano.PLANO_B_HILO,
     "Hilo chove em 72% dos dias desta janela, a maior taxa do roteiro inteiro. "
     "Nuvem encobrindo a cratera não é motivo para desistir: abre e fecha em "
     "minutos.",
@@ -400,20 +410,23 @@ ROTEIRO = [
  {"dia": "2026-12-30", "regiao": "bi", "titulo": "Hamakua Coast de dia, Mauna Kea de noite",
   "cabecalho": "o cume a 4.207 m, poente às 17:53, e 4x4 obrigatório acima da VIS",
   "trechos": [
-    ("08:30", "Hawaii Tropical Bioreserve Garden", "SR-19 norte, na Scenic Route de "
-     "Onomea. Ingressos comprados (USD 35 por pessoa, entrada geral), no Meu Agente",
+    ("08:05", "Hilo até Akaka Falls", "SR-19 norte até Honomū e subir", "25 min"),
+    ("08:30", "Akaka Falls", "Abre às 8h30. US$ 5 por pessoa mais US$ 10 de "
+     "estacionamento, só no cartão. Trilha de 600 m em laço", "40 min"),
+    ("09:10", "Akaka Falls até o jardim", "Descer a Honomū e pegar a Scenic Route de "
+     "Onomea", "25 min, com folga"),
+    ("10:00", "Hawaii Tropical Bioreserve Garden", "Abre às 10h (última entrada às 17h). "
+     "Ingressos comprados (USD 35 por pessoa, entrada geral, sem hora marcada), no Meu Agente",
      "1h30"),
-    ("10:20", "Akaka Falls", "SR-19 até Honomū e subir. USD 10 por veículo. Trilha "
-     "de 600 m em laço", "40 min"),
-    ("11:00", "Akaka Falls até Waipiʻo Valley Lookout", "SR-19 até Honokaʻa e SR-240. A "
+    ("11:30", "Jardim até Waipiʻo Valley Lookout", "SR-19 até Honokaʻa e SR-240. A "
      "descida do vale está fechada a quem não mora lá desde 2022: o mirante é o destino",
-     "67 km, 1h10"),
-    ("12:10", "Waipiʻo Valley Lookout", "Mirante sobre o vale e o mar", "40 min"),
-    ("12:50", "Waipiʻo até Waimea", "SR-240 e SR-19 oeste. Em vez de voltar a Hilo, "
+     "75 km, 1h10"),
+    ("12:40", "Waipiʻo Valley Lookout", "Mirante sobre o vale e o mar", "25 min"),
+    ("13:05", "Waipiʻo até Waimea", "SR-240 e SR-19 oeste. Em vez de voltar a Hilo, "
      "seguir para o lado de lá da montanha", "36 km, 40 min"),
-    ("13:30", "Almoço e posto em Waimea", "Último posto de gasolina antes da Saddle "
+    ("13:45", "Almoço e posto em Waimea", "Último posto de gasolina antes da Saddle "
      "Road. Comer e beber água: subir ao cume desidratado e de estômago vazio é "
-     "como a altitude derruba as pessoas", "1h15"),
+     "como a altitude derruba as pessoas. Comprar no Foodland o jantar para viagem", "1h"),
     ("14:45", "Waimea até a Mauna Kea VIS", "HI 190 (Mamalahoa Highway) por 22 km, HI 200 "
      "(Daniel K. Inouye Highway, a Saddle Road) por 38 km e Mauna Kea Access Road",
      "70 km, 1h15"),
@@ -423,11 +436,11 @@ ROTEIRO = [
      "e em rampa de 15%. Tração nas quatro rodas exigida, e o Wrangler da reserva "
      "atende", "30 min"),
     ("17:53", "Poente no cume", "Acima das nuvens, com a sombra da montanha se "
-     "projetando no mar de nuvens a leste", "40 min"),
-    ("18:30", "Descer para a VIS e olhar estrelas", "O cume tem de ser desocupado "
-     "meia hora depois do poente. A observação de estrelas é na VIS, não lá em "
-     "cima", "1h30"),
-    ("20:00", "Volta a Hilo", "HI 200 (Saddle Road) leste, no escuro e sem iluminação",
+     "projetando no mar de nuvens a leste", "30 min"),
+    ("18:20", "Descer para a VIS, jantar e olhar estrelas", "O cume tem de ser desocupado "
+     "até meia hora depois do poente, ou seja, 18h23. A observação de estrelas é na VIS "
+     "(aberta até 21h), não lá em cima; o jantar é o que veio de Waimea", "1h10"),
+    ("19:30", "Volta a Hilo", "HI 200 (Saddle Road) leste, no escuro e sem iluminação",
      "73 km, 1h30"),
   ],
   "notas": [
@@ -453,9 +466,12 @@ ROTEIRO = [
   "cabecalho": "200 km pelo caminho mais bonito, cerca de 4 horas com paradas",
   "trechos": [
     ("09:00", "Sair de Hilo", "SR-11 sudoeste, passando de novo pela borda do "
-     "parque", "saída"),
-    ("10:30", "Punaluʻu Black Sand Beach", "Areia vulcânica preta. Tartarugas verdes "
-     "descansando ao sol são comuns, e é proibido tocar ou chegar perto", "1h"),
+     "parque. Parada de 10 min em Volcano, na Kilauea General Store, para comprar o almoço",
+     "saída"),
+    ("10:40", "Punaluʻu Black Sand Beach", "Areia vulcânica preta. Tartarugas verdes "
+     "descansando ao sol são comuns, e é proibido tocar ou chegar perto. O parque do "
+     "condado está fechado desde 29/08/2026: a areia segue acessível, mas pode não haver "
+     "estacionamento oficial nem banheiro. Almoço na praia", "1h"),
     ("11:45", "Desvio opcional a Ka Lae, o South Point", "20 km de estrada secundária "
      "cada trecho. O ponto mais ao sul dos Estados Unidos", "1h30 extra"),
     ("13:00", "Subida pela Kona Coast", "SR-11 pelos cafezais de Captain Cook e "
@@ -557,7 +573,7 @@ RESERVAS = [
         "Abre em 25/12 às 7h do Hawaii, dois dias antes",
         "Esgota em minutos: estar com a página aberta às 6h55. US$ 25 por pessoa e US$ 3 de "
         "estacionamento. Entrada só até 13h30.",
-        "https://pros8.hnl.info/hanauma-bay"),
+        "https://web5.hnl.info/pros-ticketing/event/hbay-online-reservation"),
 ]
 
 # ---------------------------------------------------------------- refeicoes
@@ -576,9 +592,10 @@ def _r(dia, ref, nome, onde, busca, preco, nota="", plano=False, hora="", bom=Fa
 
 REFEICOES = [
     # 21/12, chegada a LA
-    _r("2026-12-21", "Almoço", "Aeroporto de Houston (IAH)", "Na conexão para o UA 1743",
-       "George Bush Intercontinental Airport, Houston, TX", 40,
-       "Conexão de 1h25 com imigração em Houston: comer perto do portão, sem sair da área."),
+    _r("2026-12-21", "Almoço", "Aeroporto do Panamá (PTY)", "Na escala, antes do UA 1031 das 11h35",
+       "Aeropuerto Internacional de Tocumen, Panamá", 40,
+       "Almoçar no Panamá, por volta das 10h30: a conexão em Houston tem 1h25 com imigração e "
+       "nova inspeção, sem tempo de comer. Levar um lanche para o trecho até Los Angeles."),
     _r("2026-12-21", "Jantar", "Chipotle", "La Tijera Blvd, a 3 km do hotel",
        "Chipotle, 6719 La Tijera Blvd, Los Angeles, CA 90045", 35,
        "Aberto até 23h. Faz entrega no hotel, se chegarem cansados. Alternativa dos locais: "
@@ -598,7 +615,8 @@ REFEICOES = [
        "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA", 0),
     _r("2026-12-23", "Almoço", "Monterey's Fish House", "Monterey",
        "Monterey's Fish House, 2114 Del Monte Ave, Monterey, CA", 70,
-       "Peixe dos pescadores locais, a 5 minutos de carro de Cannery Row."),
+       "Peixe dos pescadores locais, a 5 minutos de carro de Cannery Row. Almoço das 11h30 às 14h; "
+       "reserva recomendada."),
     _r("2026-12-23", "Jantar", "La Bicyclette", "Carmel-by-the-Sea",
        "La Bicyclette, Dolores St and 7th Ave, Carmel-by-the-Sea, CA", 200,
        "No dia 24 a saída é às 5h: não esticar a noite.",
@@ -608,15 +626,18 @@ REFEICOES = [
     # 24/12
     _r("2026-12-24", "Café da manhã", "Mortensen's Danish Bakery", "Solvang, a 5 min de Buellton",
        "Mortensen's Danish Bakery, 1588 Mission Dr, Solvang, CA", 30,
-       "Café para viagem em Paso Robles na parada das 7h05; o café de verdade na parada "
-       "das 8h50. Alternativa sem sair da 101: Ellen's Danish Pancake House, em Buellton."),
+       "Café para viagem em Paso Robles na parada das 7h05. A Mortensen's só abre às 9h (site "
+       "oficial): chegar na abertura, pedir para viagem e sair até 9h20; Solvang fica 5 min "
+       "fora da 101. Alternativa sem sair da estrada: Ellen's Danish Pancake House, em "
+       "Buellton, (805) 688-5312, que guias dão como aberta desde as 6h (confirmar na véspera)."),
     _r("2026-12-24", "Almoço", "No LAX antes do voo", "Terminal da American",
        "Los Angeles International Airport", 50, "Voo às 15h18: almoçar já no terminal."),
     _r("2026-12-24", "Jantar", "Musubi Cafe Iyasume", "Kūhiō Ave, 12 min a pé do hotel",
        "Musubi Cafe Iyasume, 2427 Kuhio Ave, Honolulu, HI", 25,
-       "Chegada ao hotel perto de 20h30. Musubi e onigiri dos locais, só dinheiro. Se já "
-       "tiver fechado: a Cheesecake Factory do Royal Hawaiian Center abre até 23h. Missa do "
-       "Galo à meia-noite."),
+       "Chegada ao hotel perto de 20h30. Musubi e onigiri dos locais, só dinheiro. As fontes "
+       "divergem sobre o fechamento (20h ou 21h), e é véspera de Natal: se estiver fechado, a "
+       "Cheesecake Factory do Royal Hawaiian Center costuma abrir até 23h (conferir na "
+       "véspera). Missa do Galo à meia-noite."),
     # 25/12, Natal em Waikiki
     _r("2026-12-25", "Café da manhã", "Eggs 'n Things", "Saratoga Rd, 8 min a pé",
        "Eggs 'n Things, 343 Saratoga Rd, Honolulu, HI", 50,
@@ -637,7 +658,8 @@ REFEICOES = [
        "Head. A pé, perto do hotel: onigiri do Musubi Cafe Iyasume, que abre às 6h30."),
     _r("2026-12-26", "Almoço", "Alicia's Market", "Kalihi, 15 min de Pearl Harbor",
        "Alicia's Market, 267 Mokauea St, Honolulu, HI", 40,
-       "Poke e assados. Sábado das 8h às 18h. De aplicativo.", plano=True),
+       "Poke e assados. De aplicativo. Almoçar entre 11h e 13h: a fonte mais recente indica "
+       "funcionamento só das 10h às 14h. Confirmar na véspera: (808) 841-1921.", plano=True),
     _r("2026-12-26", "Jantar", "Heavenly Island Lifestyle", "Seaside Ave, 10 min a pé",
        "Heavenly Island Lifestyle, 342 Seaside Ave, Honolulu, HI", 70,
        "Comida havaiana com produtos locais."),
@@ -649,52 +671,62 @@ REFEICOES = [
        "Kalapawai Market, 306 S Kalaheo Ave, Kailua, HI", 40, "Sanduíches, ao lado da praia."),
     _r("2026-12-27", "Lanche", "Giovanni's Shrimp Truck", "Kahuku, entre Kualoa e Sunset Beach",
        "Giovanni's Shrimp Truck, 56-505 Kamehameha Hwy, Kahuku, HI", 40,
-       "O camarão no alho do North Shore, por volta das 16h. O de Kahuku fica aberto até "
-       "18h30; o de Haleʻiwa fecha às 17h. Conferir no dia."),
-    _r("2026-12-27", "Jantar", "Rainbow Drive-In", "Kapahulu, na volta, de carro",
-       "Rainbow Drive-In, 3308 Kanaina Ave, Honolulu, HI", 30,
-       "O plate lunch mais tradicional de Honolulu: loco moco e mixed plate. Aberto até 21h; "
-       "estacionamento próprio."),
+       "O camarão no alho do North Shore, por volta das 16h. As fontes divergem sobre o "
+       "fechamento em Kahuku (17h ou 18h30): chegar antes das 16h30. Tel. (808) 293-1839."),
+    _r("2026-12-27", "Jantar", "Food trucks de Haleʻiwa", "Haleʻiwa, no poente",
+       "Haleiwa food trucks, Kamehameha Hwy, Haleiwa, HI", 35,
+       "Jantar leve no poente (17h58), antes de voltar. O Rainbow Drive-In, plano anterior, "
+       "fecha às 20h no domingo, antes da chegada a Waikiki."),
     # 28/12
     _r("2026-12-28", "Café da manhã", "Liliha Bakery", "International Market Place, 11 min a pé",
        "Liliha Bakery, International Market Place, 2330 Kalakaua Ave, Honolulu, HI", 35,
        "Cedo, antes de levar o carro ao aeroporto às 10h. Se preferirem outro: Eggs 'n Things."),
     _r("2026-12-28", "Almoço", "Aeroporto HNL", "Antes do voo das 14h25",
        "Daniel K. Inouye International Airport, Honolulu, HI", 40),
-    _r("2026-12-28", "Jantar", "Hilo Bay Cafe", "Hilo Bay, 5 min de carro do hotel",
-       "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI", 80,
-       "O melhor de Hilo sem ser caro: peixe local e sushi, de frente para a baía.", bom=True),
+    _r("2026-12-28", "Jantar", "Cafe Pesto Hilo Bay", "Centro de Hilo, 5 min de carro do hotel",
+       "Cafe Pesto Hilo Bay, 308 Kamehameha Ave, Hilo, HI", 80,
+       "Aberto todos os dias das 11h às 20h30 (site oficial). O Hilo Bay Cafe fecha às "
+       "segundas e ficou para 29/12."),
     # 29/12, parque do vulcao
     _r("2026-12-29", "Café da manhã", "Ken's House of Pancakes", "Hilo, 5 min de carro",
        "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 35,
        "Instituição de Hilo, abre cedo. De lá, 45 min até o parque."),
     _r("2026-12-29", "Almoço", "Kilauea General Store", "Volcano",
        "Kilauea General Store, Volcano, HI", 40, "Lanche rápido para o dia no parque."),
-    _r("2026-12-29", "Jantar", "The Rim, na Volcano House", "Hawaiʻi Volcanoes National Park",
-       "The Rim at Volcano House, Hawaii Volcanoes National Park, HI", 130,
-       "Janta e espera o brilho da cratera ali, sem voltar a Hilo. Jantar das 17h às 20h30; "
-       "reserva pelo (808) 930-6910.", plano=True),
+    _r("2026-12-29", "Jantar", "Hilo Bay Cafe", "Hilo Bay, 5 min de carro do hotel",
+       "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI", 80,
+       "O bom de Hilo: peixe local e sushi, de frente para a baía. Abre de terça a sábado; "
+       "jantar das 17h às 20h30, reserva recomendada. Se houver erupção e vocês ficarem no "
+       "parque, o jantar passa a ser no The Rim, na Volcano House (17h às 20h30, reserva "
+       "obrigatória pelo (808) 930-6910, cerca de US$ 130).", bom=True),
     # 30/12, Hamakua e Mauna Kea
     _r("2026-12-30", "Café da manhã", "Hawaiian Style Cafe", "Hilo, Manono St, 5 min de carro",
        "Hawaiian Style Cafe, 681 Manono St, Hilo, HI", 35,
-       "Panquecas enormes e kalua hash, onde os locais tomam café. Jardim às 8h30, a 15 min."),
+       "Panquecas enormes e kalua hash, onde os locais tomam café. Sair até 8h05 para Akaka Falls."),
     _r("2026-12-30", "Almoço", "Big Island Brewhaus", "Waimea",
        "Big Island Brewhaus, 64-1066 Mamalahoa Hwy, Waimea, HI", 50,
        "Rápido. Comprar lanche e água no Foodland de Waimea para o cume."),
-    _r("2026-12-30", "Jantar", "Ken's House of Pancakes", "Hilo, na volta do Mauna Kea",
-       "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 45,
-       "Volta por volta de 21h: é o que fica aberto tarde em Hilo. Confirmar o horário."),
+    _r("2026-12-30", "Jantar", "Para viagem, do Foodland de Waimea", "Para comer na VIS, vendo as estrelas",
+       "Foodland Waimea, 67-1185 Mamalahoa Hwy, Waimea, HI", 35,
+       "Comprar o jantar (poke, bentô, sanduíches) junto com o lanche e a água, depois do "
+       "almoço em Waimea. A volta a Hilo é perto das 21h, quando o Ken's fecha."),
     # 31/12
-    _r("2026-12-31", "Café da manhã", "Café 100", "Hilo, Kilauea Ave, 5 min de carro",
-       "Cafe 100, 969 Kilauea Ave, Hilo, HI", 20, "Onde nasceu o loco moco. Barato e rápido."),
-    _r("2026-12-31", "Almoço", "Punaluʻu Bake Shop", "Nāʻālehu",
-       "Punaluu Bake Shop, Naalehu, HI", 25, "A padaria mais ao sul dos EUA, no caminho."),
+    _r("2026-12-31", "Café da manhã", "Ken's House of Pancakes", "Hilo, 5 min de carro",
+       "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 35,
+       "Aberto das 6h às 21h. O Café 100 hoje só abre às 11h."),
+    _r("2026-12-31", "Almoço", "Kilauea General Store", "Volcano, a 45 min de Hilo, no caminho",
+       "Kilauea General Store, Volcano, HI", 30,
+       "Comprar o almoço para viagem na passagem por Volcano, por volta das 9h45, e comer em "
+       "Punaluʻu. A Punaluʻu Bake Shop está fechada por tempo indeterminado (danos do furacão "
+       "Lala, em agosto de 2026)."),
     _r("2026-12-31", "Jantar", "Aha ʻAina, réveillon no PIKO", "Outrigger Kona",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 370,
        "US$ 149 por pessoa com vinhos. O menu tem chowder: pedir troca.",
        plano=True, hora="20h30",
        reserva="Mesa para 2, OpenTable 214390 (vale o horário do voucher)."),
     # 01/01
+    _r("2027-01-01", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
+       "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
     _r("2027-01-01", "Almoço", "Island Lava Java", "Aliʻi Drive, 15 min de carro",
        "Island Lava Java, 75-5799 Alii Dr, Kailua-Kona, HI", 60,
        "Brunch de frente para o mar, bom para o dia sem despertador."),
@@ -703,30 +735,39 @@ REFEICOES = [
        "Escolha de vocês.", plano=True, hora="20h",
        reserva="Mesa para 2, reservada pela agência, sem cartão de garantia."),
     # 02/01
-    _r("2027-01-02", "Almoço", "Da Poke Shack", "Kailua-Kona",
-       "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI", 35,
-       "O poke mais famoso da ilha, num balcão simples na Aliʻi Drive, a 10 min de Kahaluʻu. "
-       "Ir logo depois da praia: o peixe do dia costuma acabar no começo da tarde."),
+    _r("2027-01-02", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
+       "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
+    _r("2027-01-02", "Almoço", "Umekes Fish Market Bar & Grill", "Kailua-Kona, 15 min de Kahaluʻu",
+       "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 60,
+       "O bom de Kona: o poke dos locais, com pratos quentes, peixe grelhado e lugar para "
+       "sentar. Aberto todo dia das 11h às 21h. Depois da praia.", bom=True),
     _r("2027-01-02", "Jantar", "Kona Brewing Hawaii", "Kailua-Kona",
        "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI", 70,
-       "Jantar cedo, às 17h30: snorkel com as mantas às 20h15. O pub pode abrir só de terça a "
-       "sábado; por isso fica no sábado, 02/01. Sem reserva."),
+       "Jantar cedo, às 17h30, depois da missa das 16h: snorkel com as mantas às 20h15. "
+       "Aberto todo dia das 11h às 21h. Sem reserva."),
     # 03/01
+    _r("2027-01-03", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
+       "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
     _r("2027-01-03", "Almoço", "Kawaihae, perto de Hāpuna", "Kohala",
        "Kawaihae Harbor, HI", 40,
        "Lanche simples no porto de Kawaihae, a 10 min de Hāpuna. Conferir no dia o que está "
        "aberto; plano B: Foodland de Waimea."),
-    _r("2027-01-03", "Jantar", "Umekes Fish Market Bar & Grill", "Kailua-Kona",
-       "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 60,
-       "O bom de Kona: o poke dos locais, com pratos quentes, peixe grelhado e lugar para "
-       "sentar. Abre todo dia até 21h, inclusive domingo.", bom=True),
+    _r("2027-01-03", "Jantar", "Kona Brewing Hawaii", "Kailua-Kona, depois da missa das 16h",
+       "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI", 70,
+       "Aberto todo dia das 11h às 21h, ao lado do Umekes. Se preferirem repetir o Umekes, "
+       "também abre no domingo."),
     # 04/01
-    _r("2027-01-04", "Almoço", "Pine Tree Cafe", "Perto do aeroporto de Kona",
-       "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI", 35,
-       "Plate lunch dos locais a 5 min do aeroporto. Antes de devolver o Jeep às 14h."),
+    _r("2027-01-04", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
+       "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
+    _r("2027-01-04", "Almoço", "Da Poke Shack", "Aliʻi Drive, 10 min do hotel",
+       "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI", 35,
+       "O poke mais famoso da ilha, num balcão simples. Fecha sábado e domingo; na segunda abre "
+       "das 10h30 às 16h, ou até acabar o peixe. Ir por volta das 11h e seguir para o aeroporto "
+       "(30 min) para devolver o Jeep às 14h. Plano B: Pine Tree Cafe, a 5 min do aeroporto, "
+       "aberto das 6h às 19h."),
     _r("2027-01-04", "Jantar", "No aeroporto de Kona", "Antes do AA 58 das 16h30",
        "Ellison Onizuka Kona International Airport, Kailua-Kona, HI", 30,
-       "Voo de 5h29 sem refeição: comprar algo no aeroporto ou levar um poke do Pine Tree."),
+       "Voo de 5h29 sem refeição: comprar algo no aeroporto ou levar um prato do Pine Tree Cafe."),
     # 05/01, ultimo dia em LA
     _r("2027-01-05", "Café da manhã", "République", "La Brea",
        "Republique, 624 S La Brea Ave, Los Angeles, CA", 60,
@@ -735,7 +776,7 @@ REFEICOES = [
     _r("2027-01-05", "Almoço", "Grand Central Market", "Downtown Los Angeles",
        "Grand Central Market, 317 S Broadway, Los Angeles, CA", 45),
     _r("2027-01-05", "Jantar", "Versailles", "Culver City, a caminho do LAX",
-       "Versailles, 10319 Venice Blvd, Los Angeles, CA", 55, "Cubano. Aeroporto às 22h."),
+       "Versailles, 10319 Venice Blvd, Los Angeles, CA", 55, "Cubano. Saída para o aeroporto às 22h."),
 ]
 
 # Cardapios (30/11/2026): (link, tem preco na pagina). Paginas da Toast pedem
@@ -754,7 +795,8 @@ CARDAPIOS = {
     "Leonard's Bakery": ("https://leonardshawaii.com/menu/", False),
     "Alicia's Market": ("https://www.aliciasmarket.com/menu", False),
     "Heavenly Island Lifestyle": ("https://www.heavenly-waikiki.com/menu", False),
-    "Island Vintage Coffee": ("https://www.islandvintagecoffee.com/menu", False),
+    "Island Vintage Coffee": ("https://www.toasttab.com/local/order/ivcroyalhawaiian", True),
+    "Cafe Pesto Hilo Bay": ("https://www.cafepesto.com/hilo-bay", True),
     "Kalapawai Market": ("https://www.toasttab.com/local/order/kalapawai-market/r-4cbfb3fe-ff69-4fcf-bf38-5f7f22290fce", True),
     "Rainbow Drive-In": ("https://www.rainbowdrivein.com/menu-kapahulu", True),
     "Hilo Bay Cafe": ("https://hilobaycafe.com/menus/", False),
@@ -778,6 +820,8 @@ PRECO_SEM_CARDAPIO = {
     "Giovanni's Shrimp Truck": "Sem cardápio online: prato de camarão com arroz cerca de US$ 17,50; só a janela do caminhão.",
     "Kilauea General Store": "Sem cardápio online: sanduíches da deli Big O's a partir de cerca de US$ 7,50.",
     "Pine Tree Cafe": "Sem cardápio online: plate lunch e loco moco, balcão; preço na parede.",
+    "Food trucks de Haleʻiwa": "Sem cardápio único: pratos de US$ 12 a 20 nos caminhões.",
+    "Para viagem, do Foodland de Waimea": "Balcão de poke e pratos prontos do mercado: US$ 10 a 18 por pessoa.",
     "Aha ʻAina, réveillon no PIKO": "Menu fechado de réveillon: US$ 149 por pessoa com vinhos.",
 }
 for _r_ in REFEICOES:
@@ -1022,7 +1066,9 @@ MISSAS = [
     {"dia": "2026-12-26", "regiao": "oahu", "liturgia": "Santo Estêvão",
      "rec": {"hora": "17h", "igreja": "augustine", "dist": "2 km a pé",
              "porque": "Vigília da Sagrada Família, na volta de Pearl Harbor. Já vale pelo "
-                       "domingo e mantém o Diamond Head às 6h."},
+                       "domingo e deixa a manhã livre para o Diamond Head (entrada das 8h às 9h). O "
+                       "programa do USS Arizona das 15h15 termina por volta das 16h15; de aplicativo, "
+                       "chega-se à igreja perto das 16h50, sem folga."},
      "alts": [{"hora": "7h", "igreja": "augustine",
                "nota": "Cabe: o ingresso do Diamond Head é das 8h às 9h. Missa às 7h, malasada "
                        "no Leonard's e trilha às 8h15."}]},

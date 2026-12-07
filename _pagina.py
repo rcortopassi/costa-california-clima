@@ -821,7 +821,7 @@ function pintaKilFaixa(k){
   if (k.fase !== "fonte"){
     const MES = {janeiro:"jan", fevereiro:"fev", "março":"mar", abril:"abr", maio:"mai", junho:"jun",
                  julho:"jul", agosto:"ago", setembro:"set", outubro:"out", novembro:"nov", dezembro:"dez"};
-    const m = (k.previsao || "").toLowerCase().match(/entre (\d{1,2})(?: de (\S+?))? e (\d{1,2}) de (\S+?)(?=[.,\s]|$)/);
+    const m = (k.previsao || "").toLowerCase().match(/(?:entre|de) (\d{1,2})(?: de (janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro))? (?:e|a|até) (\d{1,2}) de (janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)/);
     if (m){
       const m1 = MES[m[2] || m[4]] || "", m2 = MES[m[4]] || "";
       prev = "Próx. " + m[1] + (m1 !== m2 ? " " + m1 : "") + "-" + m[3] + " " + m2;
@@ -1525,10 +1525,16 @@ NOTAS_VOO = {
                "Era às 17h43; mudou por falta de voo. Chega no Terminal 2 de Honolulu."],
     "AS 1072": ["Tarifa Main, operado pela Hawaiian: mala despachada NÃO incluída, cerca de US$ 30 "
                 "por mala no balcão. Assentos 11A e 11B.",
-                "O bilhete de maio diz 14h17; o Meu Agente, atualizado, 14h25. Conferir no check-in."],
+                "O check-in é no balcão da Hawaiian Airlines, Terminal 1 de Honolulu, não no da Alaska.",
+                "O PDF do bilhete, de maio, diz 14h17; o horário atual é 14h25 (app da agência em "
+                "30/11 e programação pública em 06/12)."],
     "AA 58": ["Tarifa Main Plus: 1 mala despachada por pessoa incluída. Assentos 17B e 17C.",
+              "O PDF do bilhete, de maio, diz 16h24; o horário atual é 16h30 (app da agência em "
+              "30/11 e programação pública em 06/12).",
               "Voo sem refeição: comer antes."],
-    "UA 491": ["Sair do hotel às 22h de 05/01. Chegar 3h antes (internacional)."],
+    "UA 491": ["Sair do hotel às 22h de 05/01. Chegar 3h antes (internacional).",
+               "Reconferir o horário na véspera: a United reaproveita este número em outras rotas, "
+               "o comprovante ligado aqui já é o bilhete atualizado."],
     "UA 1916": ["Escala de 3h18 em Houston."],
     "CM 205": ["Escala de 1h42 no Panamá, em bilhetes separados: confirmar em Los Angeles que a "
                "mala vai até Brasília."],
@@ -1676,7 +1682,7 @@ AVISOS = [
      "texto": "A venda para 27/12 abre em 25/12 às 7h do Havaí (14h em Brasília) e esgota em "
               "minutos. Estar com a página aberta e logado às 6h55. US$ 25 por pessoa e US$ 3 de "
               "estacionamento; entrada até 13h30.",
-     "link": "https://pros8.hnl.info/hanauma-bay", "rotulo": "Abrir a página de compra"},
+     "link": "https://web5.hnl.info/pros-ticketing/event/hbay-online-reservation", "rotulo": "Abrir a página de compra"},
 ]
 
 
@@ -2761,7 +2767,9 @@ CSS += r"""
 CSS += r"""
 .mala{margin:18px 0}.mala h2{font-size:20px;margin:0 0 4px}
 .mala-l{list-style:none;margin:0;padding:0}
-.mala-l li{border-top:1px solid var(--linha)}
+.mala-l li{border-top:1px solid var(--linha);display:block !important;padding:0 !important}
+.mala-l label>span{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.mala-l label b{white-space:normal !important}
 .mala-l label{display:flex;gap:10px;align-items:flex-start;padding:9px 14px;cursor:pointer;font-size:14px}
 .mala-l input{margin-top:3px;width:18px;height:18px;flex:0 0 18px}
 .mala-l small{display:block;color:var(--tinta2);font-size:12px;font-weight:400}
