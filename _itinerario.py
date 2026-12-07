@@ -29,7 +29,7 @@ FIXOS = {
                          _HLAX])],
     "2026-12-24": [
         ("Pacific Grove a LAX", [
-            _GOSBY, ("Taco Bell, Paso Robles", "Taco Bell, 191 Niblick Rd, Paso Robles, CA"),
+            _GOSBY, ("Missa · Missão Santa Inés", "Old Mission Santa Ines, 1760 Mission Dr, Solvang, CA"),
             ("Taco Bell, Buellton", "Taco Bell, 191 E Highway 246, Buellton, CA"),
             ("Devolver o carro", "Alamo Rent A Car, 5251 W 98th St, Los Angeles, CA")]),
         ("Honolulu", [

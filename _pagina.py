@@ -1253,6 +1253,10 @@ def _bloco_missa(x, igrejas):
         info.append("<h4>" + _e(rot) + "</h4>")
         if o.get("sem"):
             info.append("<p>" + _e(o["sem"]) + "</p>")
+        if o.get("rec") and o["rec"].get("porque"):
+            info.append("<p>" + _e(o["rec"]["porque"]) + "</p>")
+        if o.get("aviso"):
+            h.append('<p class="sem aviso-missa">' + _e(o["aviso"]) + "</p>")
         notas = [(a["hora"], a["igreja"], a["nota"]) for a in o.get("alts", [])]
         if notas:
             info.append("<ul>" + "".join("<li><b>" + _e(hr) + ", " + _e(igrejas[k]["nome"]) + ":</b> "
