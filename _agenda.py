@@ -213,16 +213,14 @@ AGENDA = {
         item("hotel", "", "Hilo Hawaiian Hotel", "3 noites · 71 Banyan Dr",
              "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI"),
     ],
-    "2026-12-29": [
-        item("ingresso", "", "Passe do Hawaiʻi Volcanoes National Park",
-             "Vale de 28/12 a 03/01 · titular Ana Cecília",
-             "Kilauea Visitor Center, Hawaii Volcanoes National Park, HI"),
-    ],
     "2026-12-30": [
         item("ingresso", "10:00", "Hawaii Tropical Botanical Garden", "Entrada geral, 2 ingressos",
              "Hawaii Tropical Botanical Garden, 27-717 Old Mamalahoa Hwy, Papaikou, HI"),
     ],
     "2026-12-31": [
+        item("ingresso", "", "Passe do Hawaiʻi Volcanoes National Park",
+             "Vale de 28/12 a 03/01 · titular Ana Cecília",
+             "Kilauea Visitor Center, Hawaii Volcanoes National Park, HI"),
         item("hotel", "16:00", "Outrigger Kona Resort & Spa", "4 noites · Keauhou",
              "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI"),
         item("mesa", "20:30", "PIKO, réveillon", "No resort · mesa para 2 · confirmação 214390",

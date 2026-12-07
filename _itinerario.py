@@ -65,11 +65,19 @@ FIXOS = {
         ("Foodland de Waimea", "Foodland Waimea, 67-1185 Mamalahoa Hwy, Waimea, HI"),
         ("Mauna Kea VIS", "Mauna Kea Visitor Information Station, HI"),
         ("Cume do Mauna Kea", "Mauna Kea Summit, HI"), _HILO])],
+    "2026-12-29": [("", [
+        _HILO, _STJOSEPH, ("Ken's House of Pancakes", "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI"),
+        ("Rainbow Falls", "Rainbow Falls, Hilo, HI"),
+        ("Carlsmith Beach Park", "Carlsmith Beach Park, Hilo, HI"),
+        ("Suisan Fish Market", "Suisan Fish Market, 93 Lihiwai St, Hilo, HI"),
+        ("Richardson Ocean Park", "Richardson Ocean Park, Hilo, HI"), _HILO])],
     "2026-12-31": [("", [
         _HILO, _STJOSEPH, ("Ken's House of Pancakes", "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI"),
         ("Kilauea General Store", "Kilauea General Store, Volcano, HI"),
-        ("Punaluʻu", "Punaluu Black Sand Beach, Pahala, HI"),
-        ("Centro de Kailua-Kona", "Kailua Pier, Kailua-Kona, HI"), _KONA])],
+        ("Kīlauea Overlook", "Kilauea Overlook, Hawaii Volcanoes National Park, HI"),
+        ("Nāhuku", "Nahuku Thurston Lava Tube, Hawaii Volcanoes National Park, HI"),
+        ("Hōlei Sea Arch", "Holei Sea Arch, Hawaii Volcanoes National Park, HI"),
+        ("Punaluʻu", "Punaluu Black Sand Beach, Pahala, HI"), _KONA])],
     "2027-01-02": [("", [
         _KONA, ("Kahaluʻu Bay", "Kahaluu Beach Park, 78-6710 Alii Dr, Kailua-Kona, HI"),
         ("Umekes", "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI"),

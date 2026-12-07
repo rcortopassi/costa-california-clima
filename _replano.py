@@ -58,15 +58,19 @@ PLANO_B = {
                 "(o ingresso é de US$ 5) e ir cedo a Pearl Harbor, que abre às 7h; o horário "
                 "do memorial continua 15h15.",
         "atencao": "Tênis com sola boa e capa leve. O ingresso não troca de horário: 8h às 9h."},
+    "snorkel_hilo": {
+        "ruim": "Sem Richardson. Carlsmith só se o salva-vidas liberar; senão, Rainbow Falls, "
+                "Liliʻuokalani Gardens e o centro de Hilo.",
+        "atencao": "Só Carlsmith, a lagoa protegida pelo recife. Richardson só se o "
+                   "salva-vidas liberar."},
     "parque_vulcao": {
-        "ruim": "Trocar com 30/12: Hamakua e Mauna Kea em 29/12, parque em 30/12. O ingresso "
-                "do parque vale 7 dias.",
+        "ruim": "Encurtar o parque: Crater Rim e Nāhuku, sem a Chain of Craters, e seguir "
+                "para Punaluʻu e Kona.",
         "atencao": "Ir mesmo assim, com capa: a cratera abre e fecha em minutos. Nāhuku e a "
                    "Chain of Craters funcionam na chuva."},
     "punaluu": {
-        "ruim": "Travessia sem paradas longas: Punaluʻu só se estiver seco na hora, almoço na "
-                "Punaluʻu Bake Shop e direto para Kona.",
-        "atencao": "Parada curta em Punaluʻu; South Point só com tempo firme."},
+        "ruim": "Punaluʻu só se estiver seco na hora; senão, almoço no carro e direto para Kona.",
+        "atencao": "Parada curta em Punaluʻu."},
     "praias_kona": {
         "ruim": "Trocar com 01/01: praias de Kona e Kohala no dia 1º, dia de resort em 03/01.",
         "atencao": "Preferir Hāpuna, mais protegida, e evitar Magic Sands com mar grande."},
@@ -96,9 +100,9 @@ PLANO_VULCAO_DIA = {
     "2026-12-28": "Ir agora: assim que pegar o Jeep em Hilo, direto para o mirante de Uēkahuna "
                   "(45 min pela SR-11). Ficar enquanto a fonte durar e voltar a Hilo para o "
                   "check-in e o jantar; o hotel recebe a qualquer hora.",
-    "2026-12-29": "Ir agora para o mirante de Uēkahuna (ou o Kīlauea Overlook, ao lado): o dia já é no parque, é só "
-                  "largar o que estiver fazendo. Ficar enquanto a fonte durar e depois retomar o "
-                  "roteiro de onde parou (Nāhuku e Chain of Craters).",
+    "2026-12-29": "Ir agora: de Hilo ou da praia ao mirante de Uēkahuna são 45 min pela SR-11. "
+                  "Largar o snorkel e ficar enquanto a fonte durar; aproveitar Nāhuku e a Chain of "
+                  "Craters. O snorkel passa para a manhã de 31/12, antes de seguir para Kona.",
     "2026-12-30": "Ir agora: de Hilo ao mirante de Uēkahuna são 45 min pela SR-11. Ficar enquanto a "
                   "fonte durar e depois retomar o roteiro de onde parou: jardim botânico (abre "
                   "das 10h às 18h, última entrada às 17h, ingresso do dia), Akaka Falls (até 17h), "
@@ -130,48 +134,28 @@ def janela_prevista(texto):
     return (f"{ano(m1)}-{MESES_PT[m1]:02d}-{int(d1):02d}", f"{ano(m2)}-{MESES_PT[m2]:02d}-{int(d2):02d}")
 
 
-# Plano B de Hilo (pedido do Rafael em 06/12/2026): sem erupcao, o dia do parque vira dia
-# de mar em Carlsmith Beach Park. Fontes: Love Big Island (salva-vidas, estrutura) e
-# Hilo Ocean Adventures (aluguel). Coconut Island esta fechada desde nov/2025 (ponte).
-PLANO_B_HILO = (
-    "Plano B de Hilo, sem erupção: trocar o parque por um dia de mar e de cidade. Às 8h, "
-    "Rainbow Falls (o arco-íris aparece com o sol da manhã) e Boiling Pots. Das 9h30 às 11h, "
-    "mar em Carlsmith Beach Park (Four Mile), a 10 min do hotel: lagoa protegida pelo recife, "
-    "de fundo de areia, com entrada por escada, tartarugas e água calma mesmo com mar grosso "
-    "lá fora. Tem salva-vidas das 9h30 às 16h45, banheiro e chuveiro; estacionar ao lado, no "
-    "James Kealoha. Só vale sem chuva forte, que turva a água; os bolsões de água fria de "
-    "nascente são normais. Máscara e snorkel: Hilo Ocean Adventures, na esquina da Banyan "
-    "Drive com a Kamehameha Ave, cerca de US$ 15 por 24 horas (alugar em 28/12 até 17h). "
-    "Das 11h10 às 11h55, segunda parada de mar em Richardson Ocean Park, 5 min adiante, no "
-    "fim da Kalanianaʻole Ave: o melhor snorkel de Hilo, com mais peixe e coral, areia preta, "
-    "salva-vidas e chuveiro. Só com mar calmo: é mais aberto que Carlsmith, então ficar na "
-    "parte protegida pelas pedras, perguntar ao salva-vidas antes de entrar e pular a parada "
-    "se houver onda ou aviso de mar alto. Almoço às 12h30 no Cafe Pesto, Liliʻuokalani "
-    "Gardens à tarde e jantar no Hilo Bay Cafe. Coconut Island está fechada. O parque "
-    "continua possível em 31/12: a estrada para Kona passa na porta (Crater Rim e Nāhuku em "
-    "2h). Se o vulcão acordar, o painel muda o roteiro do dia e avisa no Telegram.")
+# Base desde 07/12/2026 (pedido do Rafael): 29/12 e dia de snorkel em Hilo (Carlsmith e
+# Richardson) e o parque fica para 31/12, no caminho para Kona. Com erupcao, o parque vem antes.
+PLANO_PARQUE_29 = (
+    "Trocar 29/12: parque hoje. Crater Rim, Nāhuku e Chain of Craters de dia, e o mirante de "
+    "Uēkahuna até o escuro; jantar no The Rim, na Volcano House (reserva pelo (808) 930-6910). "
+    "O snorkel em Carlsmith e Richardson passa para a manhã de 31/12 (8h às 10h30), e a ida a "
+    "Kona segue direto por Punaluʻu, com só uma parada no Kīlauea Overlook.")
 
 
 def parque_sem_erupcao(k, hoje):
-    """Regra do Rafael (30/11/2026): sem erupcao proxima, nao ir ao parque em 29/12.
-    Vale de 27/12 ate o proprio dia 29; depois disso o dia ja passou."""
+    """Sem percentual: so traz o parque para 29/12 se o HVO previr episodio nestes dias."""
     if not k or not k.get("fase") or hoje > PARQUE[0] or hoje < "2026-12-27":
         return None
     if k["fase"] in ("fonte", "precursor"):
         return None                        # vulcao() cuida: e para ir
     jan = janela_prevista(k.get("previsao"))
-    if jan and jan[0] <= PARQUE[1] and jan[1] >= PARQUE[0]:
-        return {"id": "parque_previsto", "dia": PARQUE[0], "gravidade": "ajuste",
+    if jan and jan[0] <= "2026-12-30" and jan[1] >= PARQUE[0]:
+        return {"id": "parque_previsto", "dia": PARQUE[0], "gravidade": "troca",
                 "titulo": "Parque dos vulcões: erupção prevista para estes dias",
                 "motivo": "O HVO prevê o próximo episódio " + _janela_txt(jan) + ".",
-                "plano": "Manter o parque em 29/12 e ficar até o escuro. Se a fonte não vier, "
-                         "há nova chance em 31/12, no caminho para Kona, e o painel avisa na hora."}
-    return {"id": "parque_sem_erupcao", "dia": PARQUE[0], "gravidade": "troca",
-            "titulo": "Parque dos vulcões sem erupção à vista",
-            "motivo": ("O HVO prevê o próximo episódio " + _janela_txt(jan) + ", fora dos dias de "
-                       "vocês." if jan else "O Kīlauea está em pausa e o HVO não prevê episódio "
-                       "para estes dias."),
-            "plano": PLANO_B_HILO}
+                "plano": PLANO_PARQUE_29}
+    return None
 
 
 def _janela_txt(jan):
@@ -355,30 +339,16 @@ def parque_por_chance(k, hoje, pn):
     prev = (" O HVO prevê o próximo episódio " + _janela_txt(jan) + ".") if jan else ""
     num = f"Chance de fonte de lava: {p29}% em 29/12, {p30}% em 30/12 e {p31}% em 31/12, a caminho de Kona."
     if p29 >= 40:
-        return {"id": "parque_manter", "dia": PARQUE[0], "gravidade": "ajuste",
-                "titulo": f"Parque dos vulcões: {p29}% de chance de erupção no dia",
+        return {"id": "parque_antes", "dia": PARQUE[0], "gravidade": "troca",
+                "titulo": f"Parque dos vulcões em 29/12: {p29}% de chance de erupção no dia",
+                "motivo": num + prev, "plano": PLANO_PARQUE_29}
+    if max(p29, p30) >= 20:
+        return {"id": "parque_meio", "dia": PARQUE[0], "gravidade": "ajuste",
+                "titulo": f"Kīlauea: chance média de erupção ({max(p29, p30)}%)",
                 "motivo": num + prev,
-                "plano": "Manter o parque em 29/12 e ficar até o escuro no mirante de Uēkahuna; "
-                         "jantar no The Rim. Se a fonte começar antes, o painel avisa na hora."}
-    if p30 >= 40 and p30 >= p29 + 15:
-        return {"id": "parque_inverter", "dia": PARQUE[0], "gravidade": "troca",
-                "titulo": f"Inverter 29 e 30/12: erupção mais provável no dia 30 ({p30}%)",
-                "motivo": num + prev,
-                "plano": "Fazer em 29/12 o dia de Hamakua (jardim botânico, Akaka, Waipiʻo e o "
-                         "Mauna Kea) e o parque em 30/12. O ingresso do jardim é para 30/12: "
-                         "ligar para trocar a data, (808) 964-5233; se não der, manter o jardim "
-                         "em 30/12 de manhã e ir ao parque à tarde."}
-    if max(p29, p30, p31) < 20:
-        return {"id": "parque_sem_erupcao", "dia": PARQUE[0], "gravidade": "troca",
-                "titulo": f"Parque dos vulcões: só {max(p29, p30, p31)}% de chance de erupção",
-                "motivo": num + prev,
-                "plano": PLANO_B_HILO}
-    return {"id": "parque_meio", "dia": PARQUE[0], "gravidade": "ajuste",
-            "titulo": f"Parque dos vulcões: chance média de erupção ({max(p29, p30)}%)",
-            "motivo": num + prev,
-            "plano": "Manter o parque de dia (Crater Rim, Nāhuku, Chain of Craters). Ficar até o "
-                     "escuro só se o painel mostrar a fonte começando; senão, jantar e voltar "
-                     "cedo a Hilo para o dia longo de 30/12."}
+                "plano": "Manter o snorkel em 29/12. Se a fonte começar, largar tudo e ir: de Hilo "
+                         "ao mirante são 45 min. Sem erupção, o parque fica para 31/12."}
+    return None
 
 
 # ---------------------------------------------------------------- onde ver a erupcao

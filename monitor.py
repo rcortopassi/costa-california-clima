@@ -29,7 +29,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import _replano  # PLANO_B_HILO entra nas notas do dia 29/12
+import _replano  # regras do parque dos vulcoes e planos B
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
@@ -144,10 +144,10 @@ PONTOS = [
     ("hilo", "Hilo", 19.7070, -155.0850, 12, "bi", "Hotel, 3 noites",
      {"tmax": 23.1, "tmin": 17.7, "mm": 5.0, "pct": 72, "forte": 29}, False),
     ("carlsmith", "Carlsmith Beach Park", 19.7335, -155.0277, 3, "bi",
-     "Plano B de Hilo: lagoa calma, com tartarugas",
+     "Snorkel 1 de 29/12: lagoa calma, com tartarugas",
      {"tmax": 23.1, "tmin": 17.7, "mm": 5.0, "pct": 72, "forte": 29}, True),
     ("richardson", "Richardson Ocean Park", 19.7356, -155.0134, 3, "bi",
-     "Plano B de Hilo: melhor snorkel, só com mar calmo",
+     "Snorkel 2 de 29/12: o melhor de Hilo, só com mar calmo",
      {"tmax": 23.1, "tmin": 17.7, "mm": 5.0, "pct": 72, "forte": 29}, True),
     ("kilauea", "Kilauea / HVNP", 19.4200, -155.2870, 1150, "bi", "Cratera e Chain of Craters",
      {"tmax": 19.4, "tmin": 13.7, "mm": 4.4, "pct": 59, "forte": 21}, False),
@@ -217,17 +217,18 @@ ETAPAS = [
      "Carro devolvido às 10h no HNL, voo AS 1072 para Hilo às 14h25, pouso às 15h21. Jeep 4x4 "
      "às 16h no aeroporto de Hilo.",
      ["hilo"], True),
-    ("2026-12-29", "bi", "Hawaii Volcanoes National Park",
-     "Crater Rim, Nāhuku, Chain of Craters. Voltar ao anoitecer se houver "
-     "atividade na cratera. Plano B de Hilo, sem erupção: mar em Carlsmith Beach Park e Richardson Ocean Park.",
-     ["kilauea"], True),
+    ("2026-12-29", "bi", "Snorkel em Hilo",
+     "Rainbow Falls cedo, snorkel em Carlsmith Beach Park e em Richardson Ocean Park, poke no "
+     "Suisan. Com erupção, o parque dos vulcões vem para hoje e o snorkel vai para 31/12.",
+     ["carlsmith", "richardson"], True),
     ("2026-12-30", "bi", "Hamakua Coast e Mauna Kea",
      "Jardim tropical (ingressos comprados), Akaka Falls, Waipiʻo Valley Lookout. À noite, o "
      "Mauna Kea Summit para o poente e as estrelas.",
      ["akaka", "waipio", "mk_vis", "mk_cume"], True),
-    ("2026-12-31", "bi", "Hilo a Kona pelo sul",
-     "Travessia pelo sul com parada em Punaluʻu. Check-in às 16h, réveillon "
-     "no PIKO às 20h30.", ["punaluu", "kona"], True),
+    ("2026-12-31", "bi", "Hilo a Kona pelo parque dos vulcões",
+     "Hawaii Volcanoes National Park no caminho: Crater Rim, Nāhuku e Chain of Craters. "
+     "Punaluʻu, check-in em Kona por volta das 17h e réveillon no PIKO às 20h30.",
+     ["kilauea", "punaluu", "kona"], True),
     ("2027-01-01", "bi", "Primeiro dia do ano em Keauhou",
      "Dia de resort, sem despertador.", ["kona"], False),
     ("2027-01-02", "bi", "Mar e vida marinha em Kona",
@@ -424,36 +425,40 @@ ROTEIRO = [
     "diferentes na reserva: retirada em Ala Moana, devolução no HNL.",
   ]},
 
- {"dia": "2026-12-29", "regiao": "bi", "titulo": "Kilauea, e a noite que decide",
-  "cabecalho": "45 minutos de Hilo, ingresso de USD 30 por veículo e vale 7 dias",
+ {"dia": "2026-12-29", "regiao": "bi", "titulo": "Snorkel em Hilo: Carlsmith e Richardson",
+  "cabecalho": "Dois snorkels a 10 minutos do hotel, com a cachoeira de manhã e o poke no almoço",
   "trechos": [
-    ("08:30", "Hilo até o parque", "SR-11 (Hawaii Belt Road) sudoeste", "47 km, 45 min"),
-    ("09:15", "Crater Rim Drive e os mirantes", "Uēkahuna, Kīlauea Overlook e "
-     "Steam Vents, de frente para Halemaʻumaʻu, o palco dos episódios. O lado de "
-     "Keanakākoʻi está fechado desde out/2026", "2h"),
-    ("11:30", "Nāhuku (Thurston Lava Tube)", "Estacionamento lota cedo; ir antes do "
-     "meio-dia", "45 min"),
-    ("13:00", "Chain of Craters Road até o mar", "60 km ida e volta, descendo 1.100 m "
-     "até a costa. Sem posto, sem água, sem sinal", "2h30"),
-    ("16:00", "Volta a Hilo, jantar e descanso", "SR-11. Jantar no Hilo Bay Cafe, das "
-     "17h às 20h30", "45 min"),
-    ("19:00", "Se houver episódio ativo: voltar", "SR-11 outra vez, agora no escuro. "
-     "O brilho da cratera só existe em erupção", "1h30 ida e volta"),
+    ("07:45", "Rainbow Falls e Boiling Pots", "Depois da missa das 6h e do café no Ken's. O "
+     "arco-íris aparece com o sol da manhã", "45 min"),
+    ("09:30", "Snorkel 1: Carlsmith Beach Park (Four Mile)", "Lagoa protegida pelo recife, "
+     "fundo de areia, entrada por escada e tartarugas; água calma mesmo com mar grosso lá "
+     "fora. Salva-vidas das 9h30 às 16h45, banheiro e chuveiro; estacionar no James Kealoha. "
+     "Os bolsões de água fria de nascente são normais", "1h45"),
+    ("11:20", "Almoço: poke no Suisan Fish Market", "Lihiwai St, na beira da baía. Terça das 9h "
+     "às 15h. Comer na grama do Liliʻuokalani Gardens, em frente", "45 min"),
+    ("12:15", "Snorkel 2: Richardson Ocean Park", "No fim da Kalanianaʻole Ave, 10 min do "
+     "Suisan. O melhor snorkel de Hilo, com mais peixe e coral, areia preta, salva-vidas e "
+     "chuveiro. É mais aberto que Carlsmith: ficar na parte protegida pelas pedras e "
+     "perguntar ao salva-vidas antes de entrar", "2h"),
+    ("14:30", "Liliʻuokalani Gardens e Banyan Drive", "Jardim japonês na baía, ao lado do "
+     "hotel. Banho e descanso", "2h30"),
+    ("17:00", "Jantar no Hilo Bay Cafe", "Peixe local e sushi, de frente para a baía", "1h30"),
+    ("19:00", "Se houver episódio ativo: ir ao parque", "SR-11, 45 min até o mirante de "
+     "Uēkahuna. O brilho da cratera só existe em erupção", "1h30 ida e volta"),
   ],
   "notas": [
-    "A sequência episódica do Kīlauea, iniciada em dezembro de 2024, continua (o estado "
-    "de hoje aparece no cabeçalho). Cada episódio dura horas e as pausas duram dias, "
-    "então nenhuma agenda alcança: o monitor do vulcão que já existe manda push "
-    "quando uma fonte de lava começa.",
-    "Esta é a decisão a proteger no roteiro. De Hilo o mirante fica a 45 minutos; "
-    "depois da mudança para Kona, no dia 31, a mesma ida noturna passa a custar "
-    "2h15 por trecho. Na prática só as noites de 28, 29 e 30 servem.",
-    "O ingresso vale sete dias e vocês ficam na ilha até 4 de janeiro, então o "
-    "bilhete não é o limite. A geografia é.",
-    _replano.PLANO_B_HILO,
-    "Hilo chove em 72% dos dias desta janela, a maior taxa do roteiro inteiro. "
-    "Nuvem encobrindo a cratera não é motivo para desistir: abre e fecha em "
-    "minutos.",
+    "Com erupção, o parque vem antes. Se o Kīlauea estiver em fonte de lava, ou com erupção "
+    "prevista para estes dias, trocar: parque hoje (Crater Rim, Nāhuku, Chain of Craters e "
+    "o mirante até o escuro, jantar no The Rim) e snorkel na manhã de 31/12, antes de seguir "
+    "para Kona. Com a fonte acontecendo, ir na hora, de qualquer dia de Hilo: são 45 minutos. "
+    "O painel avisa no Telegram.",
+    "Sem erupção, o parque fica para 31/12, no caminho de Hilo a Kona.",
+    "Máscara e snorkel: Hilo Ocean Adventures, na esquina da Banyan Drive com a Kamehameha "
+    "Ave, cerca de US$ 15 por 24 horas. Alugar em 28/12, até as 17h, na chegada.",
+    "Os dois dependem do mar. Com onda acima de 1,5 m ou aviso de mar alto, pular Richardson "
+    "e ficar em Carlsmith, que é protegida; chuva forte turva a água nos dois. O painel "
+    "avisa na véspera. Coconut Island está fechada desde nov/2025 (ponte).",
+    "Hilo chove em 72% dos dias desta janela. Chuva fraca não atrapalha o snorkel.",
   ]},
 
  {"dia": "2026-12-30", "regiao": "bi", "titulo": "Hamakua Coast de dia, Mauna Kea de noite",
@@ -511,31 +516,37 @@ ROTEIRO = [
     "razão é essa.",
   ]},
 
- {"dia": "2026-12-31", "regiao": "bi", "titulo": "Travessia pelo sul, Hilo a Kona",
-  "cabecalho": "200 km pelo caminho mais bonito, cerca de 4 horas com paradas",
+ {"dia": "2026-12-31", "regiao": "bi", "titulo": "Hilo a Kona pelo parque dos vulcões",
+  "cabecalho": "260 km com o Hawaii Volcanoes National Park no caminho, cerca de 9h30 com paradas",
   "trechos": [
-    ("09:00", "Sair de Hilo", "SR-11 sudoeste, passando de novo pela borda do "
-     "parque. Parada de 10 min em Volcano, na Kilauea General Store, para comprar o almoço",
-     "saída"),
-    ("10:40", "Punaluʻu Black Sand Beach", "Areia vulcânica preta. Tartarugas verdes "
-     "descansando ao sol são comuns, e é proibido tocar ou chegar perto. O parque do "
-     "condado está fechado desde 29/08/2026: a areia segue acessível, mas pode não haver "
-     "estacionamento oficial nem banheiro. Almoço na praia", "1h"),
-    ("11:45", "Desvio opcional a Ka Lae, o South Point", "20 km de estrada secundária "
-     "cada trecho. O ponto mais ao sul dos Estados Unidos", "1h30 extra"),
-    ("13:00", "Subida pela Kona Coast", "SR-11 pelos cafezais de Captain Cook e "
-     "Kealakekua", "1h30"),
-    ("15:00", "Kailua-Kona e o centro histórico", "Antes do check-in, se sobrar "
-     "tempo", "1h"),
-    ("16:00", "Check-in no Outrigger Kona, em Keauhou", "Jantar de réveillon "
-     "no PIKO às 20h30, confirmação OpenTable 214390",
-     "chegada"),
+    ("07:40", "Sair de Hilo", "Depois da missa das 6h e do café no Ken's. SR-11 sudoeste; "
+     "parada de 10 min em Volcano, na Kilauea General Store, para comprar o almoço",
+     "47 km, 50 min"),
+    ("08:30", "Crater Rim Drive e os mirantes", "Uēkahuna, Kīlauea Overlook e Steam Vents, de "
+     "frente para Halemaʻumaʻu, o palco dos episódios. O lado de Keanakākoʻi está fechado "
+     "desde out/2026", "1h30"),
+    ("10:00", "Nāhuku (Thurston Lava Tube)", "O estacionamento lota no fim da manhã", "45 min"),
+    ("10:45", "Chain of Craters Road até o mar", "60 km ida e volta, descendo 1.100 m até o "
+     "Hōlei Sea Arch. Sem posto, sem água, sem sinal. Se o dia apertar, é o trecho que sai",
+     "2h30"),
+    ("13:15", "Parque até Punaluʻu", "SR-11 sul por Pāhala", "50 km, 50 min"),
+    ("14:05", "Punaluʻu Black Sand Beach", "Areia vulcânica preta. Tartarugas verdes "
+     "descansando ao sol são comuns, e é proibido tocar ou chegar perto. O parque do condado "
+     "está fechado desde 29/08/2026: a areia segue acessível, mas pode não haver "
+     "estacionamento oficial nem banheiro. Almoço na praia", "45 min"),
+    ("14:50", "Punaluʻu até Keauhou", "SR-11 por Nāʻālehu, Ocean View e os cafezais de "
+     "Captain Cook e Kealakekua", "150 km, 2h15"),
+    ("17:05", "Check-in no Outrigger Kona, em Keauhou", "Jantar de réveillon no PIKO às "
+     "20h30, confirmação OpenTable 214390", "chegada"),
   ],
   "notas": [
-    "Se a noite do Kilauea não aconteceu nos dias 28, 29 ou 30, hoje é a última "
-    "chance barata: o parque fica no caminho, a 1h30 de Hilo, e dá para parar no "
-    "fim da tarde antes de seguir para Kona. Depois disso a ida passa a custar 4h30 "
-    "de carro, saindo do resort.",
+    "Sem erupção, o parque é hoje, na passagem. O passe (titular Ana Cecília) vale de 28/12 "
+    "a 03/01.",
+    "Se a erupção levou vocês ao parque em 29/12, hoje é o dia do snorkel: Carlsmith e "
+    "Richardson das 8h às 10h30, e depois direto a Kona por Punaluʻu, com só uma parada no "
+    "Kīlauea Overlook.",
+    "Depois de Kona, a ida noturna à cratera passa a custar 2h15 por trecho.",
+    "O South Point (Ka Lae) e o centro de Kailua-Kona não cabem mais neste dia.",
   ]},
 ]
 
@@ -574,11 +585,12 @@ DESTINOS = {
         "17:30": "Haleiwa, HI",
         "19:30": "The Ambassador Hotel of Waikiki, Honolulu, HI"},
     "2026-12-29": {
-        "08:30": "Kilauea Visitor Center, Hawaii Volcanoes National Park",
-        "09:15": "Kilauea Overlook, Hawaii Volcanoes National Park",
-        "11:30": "Nahuku Thurston Lava Tube, Hawaii Volcanoes National Park",
-        "13:00": "Holei Sea Arch, Hawaii Volcanoes National Park",
-        "16:00": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
+        "07:45": "Rainbow Falls, Hilo, HI",
+        "09:30": "Carlsmith Beach Park, Hilo, HI",
+        "11:20": "Suisan Fish Market, 93 Lihiwai St, Hilo, HI",
+        "12:15": "Richardson Ocean Park, Hilo, HI",
+        "14:30": "Liliuokalani Gardens, Hilo, HI",
+        "17:00": "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI",
         "19:00": "Kilauea Overlook, Hawaii Volcanoes National Park"},
     "2026-12-30": {
         "08:30": "Hawaii Tropical Bioreserve and Garden, Papaikou, HI",
@@ -591,10 +603,12 @@ DESTINOS = {
         "17:53": "Mauna Kea Summit, HI",
         "20:00": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI"},
     "2026-12-31": {
-        "10:30": "Punaluu Black Sand Beach, HI",
-        "11:45": "Ka Lae South Point, HI",
-        "15:00": "Kailua Pier, Kailua-Kona, HI",
-        "16:00": "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI"},
+        "07:40": "Kilauea General Store, Volcano, HI",
+        "08:30": "Kilauea Overlook, Hawaii Volcanoes National Park",
+        "10:00": "Nahuku Thurston Lava Tube, Hawaii Volcanoes National Park",
+        "10:45": "Holei Sea Arch, Hawaii Volcanoes National Park",
+        "14:05": "Punaluu Black Sand Beach, HI",
+        "17:05": "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI"},
 }
 for _p in ROTEIRO:
     _p["destinos"] = DESTINOS.get(_p["dia"], {})
@@ -770,17 +784,19 @@ REFEICOES = [
        "Cafe Pesto Hilo Bay, 308 Kamehameha Ave, Hilo, HI", 80,
        "Aberto todos os dias das 11h às 20h30 (site oficial). O Hilo Bay Cafe fecha às "
        "segundas e ficou para 29/12."),
-    # 29/12, parque do vulcao
+    # 29/12, snorkel em Hilo
     _r("2026-12-29", "Café da manhã", "Ken's House of Pancakes", "Hilo, 5 min de carro",
        "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 35,
-       "Depois da missa das 6h (jejum eucarístico). Instituição de Hilo, abre cedo. De lá, 45 min até o parque."),
-    _r("2026-12-29", "Almoço", "Kilauea General Store", "Volcano",
-       "Kilauea General Store, Volcano, HI", 40, "Lanche rápido para o dia no parque."),
+       "Depois da missa das 6h (jejum eucarístico). Instituição de Hilo, abre cedo. Rainbow Falls fica a 5 min."),
+    _r("2026-12-29", "Almoço", "Suisan Fish Market", "Lihiwai St, entre os dois snorkels",
+       "Suisan Fish Market, 93 Lihiwai St, Hilo, HI", 35,
+       "Poke do peixe do dia, no tradicional mercado de peixe da baía de Hilo. Terça das 9h às 15h "
+       "(site oficial); fecha domingo e quarta. Comer no Liliʻuokalani Gardens, em frente."),
     _r("2026-12-29", "Jantar", "Hilo Bay Cafe", "Hilo Bay, 5 min de carro do hotel",
        "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI", 80,
        "O bom de Hilo: peixe local e sushi, de frente para a baía. Abre de terça a sábado; "
-       "jantar das 17h às 20h30, reserva recomendada. Se houver erupção e vocês ficarem no "
-       "parque, o jantar passa a ser no The Rim, na Volcano House (17h às 20h30, reserva "
+       "jantar das 17h às 20h30, reserva recomendada. Se a erupção trouxer o parque para "
+       "hoje, o jantar passa a ser no The Rim, na Volcano House (17h às 20h30, reserva "
        "obrigatória pelo (808) 930-6910, cerca de US$ 130).", bom=True),
     # 30/12, Hamakua e Mauna Kea
     _r("2026-12-30", "Café da manhã", "Hawaiian Style Cafe", "Hilo, Manono St, 5 min de carro",
@@ -799,7 +815,7 @@ REFEICOES = [
        "Depois da missa das 6h (jejum eucarístico). Aberto das 6h às 21h. O Café 100 hoje só abre às 11h."),
     _r("2026-12-31", "Almoço", "Kilauea General Store", "Volcano, a 45 min de Hilo, no caminho",
        "Kilauea General Store, Volcano, HI", 30,
-       "Comprar o almoço para viagem na passagem por Volcano, por volta das 9h45, e comer em "
+       "Comprar o almoço para viagem na passagem por Volcano, por volta das 8h20, e comer em "
        "Punaluʻu. A Punaluʻu Bake Shop está fechada por tempo indeterminado (danos do furacão "
        "Lala, em agosto de 2026)."),
     _r("2026-12-31", "Jantar", "Aha ʻAina, réveillon no PIKO", "Outrigger Kona",
@@ -1291,10 +1307,10 @@ MISSAS = [
 
     {"dia": "2026-12-29", "regiao": "bi", "liturgia": "Oitava do Natal",
      "rec": {"hora": "6h", "igreja": "joseph", "dist": "3 km do Hilo Hawaiian Hotel",
-             "porque": "Café depois e saída para o Hawaii Volcanoes National Park às 8h30. "
+             "porque": "Café depois e Rainbow Falls às 7h45, antes do snorkel. "
                        "Seis da manhã em Hilo são oito no relógio que vocês trazem da Golden Coast."},
      "alts": [{"hora": "12h15", "igreja": "joseph",
-               "nota": "Só se o dia no parque for encurtado."},
+               "nota": "Se a erupção puser o parque no dia, na saída de Hilo não cabe; só se voltarem cedo."},
               {"hora": "17h15", "igreja": "maliapuka",
                "nota": "Se a noite anterior no vulcão for longa: dorme mais e vai à tarde, na volta do parque."}]},
     {"dia": "2026-12-30", "regiao": "bi", "liturgia": "Oitava do Natal",
@@ -1303,7 +1319,7 @@ MISSAS = [
                        "Mauna Kea Summit, com volta a Hilo por volta de 20h."}},
     {"dia": "2026-12-31", "regiao": "bi", "liturgia": "Oitava do Natal",
      "rec": {"hora": "6h", "igreja": "joseph", "dist": "3 km",
-             "porque": "Antes da saída para Kona pelo sul, às 9h."}},
+             "porque": "Antes da saída para Kona pelo parque dos vulcões, às 7h40."}},
     {"dia": "2027-01-01", "regiao": "bi", "liturgia": "Santa Maria, Mãe de Deus",
      "preceito": True, "confirmar": True,
      "rec": {"hora": "7h", "igreja": "benedict", "dist": "14 km ao sul do Outrigger",
@@ -1380,12 +1396,12 @@ ROTAS = {
                     (21.5130, -157.8367, "Kualoa Regional Park"), (21.6708, -158.0457, "Sunset Beach"),
                     (21.6414, -158.0668, "Waimea Bay"), (21.5936, -158.1045, "Haleʻiwa"),
                     (21.2842, -157.8323, "The Ambassador Hotel Waikiki")]},
-    "kilauea_2912": {
+    "snorkel_2912": {
         "dia": "2026-12-29", "regiao": "bi", "trajeto": True,
-        "titulo": "Hawaii Volcanoes National Park",
-        "resumo": "SR 11 até o parque, Crater Rim Drive e Chain of Craters Road até o mar",
-        "paradas": [_HILO, (19.4296, -155.2571, "Kīlauea Visitor Center"),
-                    (19.4145, -155.2373, "Nāhuku"), (19.2958, -155.0957, "Hōlei Sea Arch"), _HILO]},
+        "titulo": "Snorkel em Hilo",
+        "resumo": "Rainbow Falls, Carlsmith Beach Park, Suisan e Richardson Ocean Park, todos a 10 minutos do hotel",
+        "paradas": [_HILO, (19.7192, -155.1084, "Rainbow Falls"), (19.7335, -155.0277, "Carlsmith Beach Park"),
+                    (19.7253, -155.0807, "Suisan Fish Market"), (19.7356, -155.0134, "Richardson Ocean Park"), _HILO]},
     "hamakua_3012": {
         "dia": "2026-12-30", "regiao": "bi", "trajeto": True,
         "titulo": "Hamakua Coast e Mauna Kea Summit",
@@ -1395,9 +1411,10 @@ ROTAS = {
                     (19.7607, -155.4563, "Mauna Kea VIS"), (19.8207, -155.4681, "Mauna Kea Summit"), _HILO]},
     "sul_3112": {
         "dia": "2026-12-31", "regiao": "bi", "trajeto": True,
-        "titulo": "Hilo até Kona pelo sul",
-        "resumo": "SR 11 contornando o sul da ilha, passando pela entrada do parque",
-        "paradas": [_HILO, (19.1361, -155.5046, "Punaluʻu Black Sand Beach"),
+        "titulo": "Hilo até Kona pelo parque dos vulcões",
+        "resumo": "SR 11 até o parque, Crater Rim, Nāhuku e Chain of Craters, depois o sul da ilha até Kona",
+        "paradas": [_HILO, (19.4296, -155.2571, "Kīlauea Visitor Center"), (19.4145, -155.2373, "Nāhuku"),
+                    (19.2958, -155.0957, "Hōlei Sea Arch"), (19.1361, -155.5046, "Punaluʻu Black Sand Beach"),
                     (19.5584, -155.9647, "Outrigger Kona Resort")]},
     # recortes das decisoes
     "bixby": {
@@ -2142,30 +2159,34 @@ def decisoes(prev, mar, kil):
                   "Trilha seca e mirante aberto."),
         "Ingresso das 8h às 9h, comprado. Pearl Harbor às 15h15 independe do tempo.")
 
-    p29, p30 = J("kilauea", "2026-12-29", 9, 16), J("akaka", "2026-12-30", 9, 13)
+    def av_snorkel_hilo(w):
+        onda = w.get("onda")
+        num = ((f"onda {onda:.1f} m" if onda is not None else "sem dado de onda")
+               + f", chuva {w['chuva'] or 0:.1f} mm")
+        if onda is not None and onda > 2.5:
+            return "ruim", "Mar grande em Hilo. Richardson fechada para snorkel; Carlsmith só se o salva-vidas liberar.", num
+        if (onda is not None and onda > 1.5) or (w["chuva"] or 0) > 15:
+            return "atencao", "Mar mexido ou chuva forte: só Carlsmith, a lagoa protegida.", num
+        return "bom", "Mar calmo: os dois snorkels.", num
 
-    def av_parque(w):
-        mm = w["chuva"] or 0
-        mm30 = (p30 or {}).get("chuva")
-        num = f"chuva no parque {mm:.1f} mm" + (f", Hamakua em 30/12 {mm30:.1f} mm"
-                                                  if mm30 is not None else "")
-        if mm > 15 and mm30 is not None and mm30 + 5 < mm:
-            return "ruim", "Muito mais chuva no parque em 29/12 do que na Hamakua em 30/12.", num
-        if mm > 15:
-            return "atencao", "Dia molhado no parque, e 30/12 não está melhor.", num
-        return "bom", "Dia de parque.", num
+    add("snorkel_hilo", "Snorkel em Carlsmith e Richardson", "2026-12-29", "9h30 às 14h15",
+        "Onda acima de 1,5 m tira Richardson; acima de 2,5 m, só com o salva-vidas liberando.",
+        J("richardson", "2026-12-29", 9, 15), av_snorkel_hilo,
+        "Carlsmith é lagoa protegida pelo recife; Richardson é mais aberta, com mais peixe.")
 
-    add("parque_vulcao", "Hawaii Volcanoes National Park de dia", "2026-12-29", "9h às 16h",
-        "Troca com o dia da Hamakua se o parque tiver mais de 15 mm e 30/12 estiver mais seco.",
-        p29, av_parque,
+    add("parque_vulcao", "Hawaii Volcanoes National Park, na ida a Kona", "2026-12-31", "8h30 às 13h15",
+        "Mais de 15 mm no parque corta a Chain of Craters.",
+        J("kilauea", "2026-12-31", 8, 13),
+        chuva_dia(15, 5, "Chuva forte no parque.", "Pancadas no parque: capa e seguir.",
+                  "Parque com tempo firme."),
         "Hilo chove em 72% dos dias desta janela. Chuva moderada não é motivo para desistir.")
 
-    add("punaluu", "Travessia pelo sul e Punaluʻu", "2026-12-31", "9h às 14h",
-        "Mais de 10 mm no caminho corta as paradas longas.",
-        J("punaluu", "2026-12-31", 9, 14),
+    add("punaluu", "Punaluʻu, a caminho de Kona", "2026-12-31", "14h às 15h",
+        "Mais de 10 mm no caminho corta a parada.",
+        J("punaluu", "2026-12-31", 14, 15),
         chuva_dia(10, 3, "Chuva forte na travessia.", "Pancadas no caminho.",
                   "Travessia com tempo bom."),
-        "200 km, cerca de 4 horas com paradas. Check-in em Kona às 16h.")
+        "260 km, cerca de 9h30 com o parque. Check-in em Kona a partir das 16h.")
 
     k3, k1 = J("hapuna", "2027-01-03", 10, 16), J("hapuna", "2027-01-01", 10, 16)
 
@@ -2393,7 +2414,7 @@ def main():
     for dec in d["decisoes"]:
         rid = ROTA_DA_DECISAO.get(dec["id"])
         dec["regiao"] = (ROTAS[rid]["regiao"] if rid in ROTAS else
-                         {"praia_waikiki": "oahu", "diamond": "oahu", "parque_vulcao": "bi",
+                         {"praia_waikiki": "oahu", "diamond": "oahu", "parque_vulcao": "bi", "snorkel_hilo": "bi",
                           "punaluu": "bi", "praias_kona": "bi"}.get(dec["id"], "ca"))
 
     # Cotacao do dolar (e do canadense) para o cartao no cabecalho. Publicada a
