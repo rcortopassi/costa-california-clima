@@ -1069,6 +1069,7 @@ import json as _json
 import unicodedata as _ud
 import _fotos
 import _escolhas
+import _itinerario
 
 # palavra-chave no nome do lugar -> artigo da Wikipedia (em ingles) com a foto
 WIKI = [
@@ -1767,6 +1768,24 @@ def _foto_item(i):
     return ""
 
 
+def _bloco_itinerario(x, d, ag):
+    """Botao ao lado de "Detalhes do dia": o dia inteiro como rota no Google Maps."""
+    dia = x["dia"]
+    r = (_missa_do_dia(x) or {}).get("rec")
+    ig = d["igrejas"].get(r["igreja"]) if r else None
+    missa = (r["hora"], ig["nome"], ig["busca"]) if ig else None
+    refs = [f for f in d.get("refeicoes", []) if f["dia"] == dia]
+    ls = _itinerario.links(_itinerario.paradas(dia, x.get("perna"), ag, missa, refs,
+                                               d.get("hoteis", {})))
+    if not ls:
+        return ""
+    h = ['<div class="dia-rota">']
+    for rot, url, nomes in ls:
+        h.append(_link(url, _e(rot), cls="bt-rota", rotulo=rot + " de " + _br(dia))
+                 + '<p class="rota-l">' + _e(" › ".join(nomes)) + "</p>")
+    return "".join(h) + "</div>"
+
+
 def _cartao_dia(x, d):
     import _agenda
     dia = x["dia"]
@@ -1809,6 +1828,7 @@ def _cartao_dia(x, d):
             + _opcoes((x.get("perna") or {}).get("opcoes") or _escolhas.OPCOES.get(dia))
             + ('<div class="tl">' + "".join(itens) + "</div>" if itens else "")
             + _bloco_mesa(x, d)
+            + _bloco_itinerario(x, d, ag)
             + '<details class="dia-mais"><summary>Detalhes do dia</summary>' + detalhes
             + "</details></article>")
 
@@ -2421,6 +2441,9 @@ a.it-rota{margin-left:auto;flex:none;font-size:12.5px;font-weight:600;color:var(
 .voo-rod .ok{background:#12A150;color:#fff;font-size:10.5px;font-weight:700;text-transform:uppercase;
   letter-spacing:.04em;border-radius:999px;padding:3px 10px}
 details.dia-mais{margin:8px 2px 0}
+.dia-rota{margin:10px 2px 0}
+a.bt-rota{display:inline-block;margin:6px 0 0;padding:8px 14px;border-radius:999px;border:1px solid var(--acento);color:var(--acento);font-size:14px;font-weight:600;text-decoration:none}
+.rota-l{margin:6px 2px 0;font-size:12.5px;line-height:1.45;color:var(--tinta2);overflow-wrap:anywhere}
 details.dia-mais>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--acento);padding:6px 2px}
 details.dia-mais[open]{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:4px 14px 12px}
 .mud{display:flex;flex-direction:column;gap:3px;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:14px;line-height:1.4}
