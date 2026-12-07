@@ -1242,18 +1242,15 @@ MISSAS = [
      "alts": [{"hora": "6h, 8h ou 17h", "igreja": "augustine",
                "nota": "Horários de 2025, a confirmar em dezembro."}]},
     {"dia": "2026-12-26", "regiao": "oahu", "liturgia": "Santo Estêvão",
-     "rec": {"hora": "17h", "igreja": "augustine", "dist": "2 km a pé",
-             "porque": "Vigília da Sagrada Família, na volta de Pearl Harbor. Já vale pelo "
-                       "domingo e deixa a manhã livre para o Diamond Head (entrada das 8h às 9h). O "
-                       "programa do USS Arizona das 15h15 termina por volta das 16h15; de aplicativo, "
-                       "chega-se à igreja perto das 16h50, sem folga."},
-     "alts": [{"hora": "7h", "igreja": "augustine",
-               "nota": "Cabe: o ingresso do Diamond Head é das 8h às 9h. Missa às 7h, malasada "
-                       "no Leonard's e trilha às 8h15."}]},
+     "rec": {"hora": "7h", "igreja": "augustine", "dist": "2 km a pé",
+             "porque": "Antes do Diamond Head (entrada das 8h às 9h): missa às 7h, malasada no "
+                       "Leonard's e trilha às 8h15."},
+     "alts": [{"hora": "17h", "igreja": "augustine",
+               "nota": "Vigília da Sagrada Família, na volta de Pearl Harbor, sem folga: o USS "
+                       "Arizona termina por volta das 16h15."}]},
     {"dia": "2026-12-27", "regiao": "oahu", "liturgia": "Sagrada Família", "preceito": True,
      "rec": {"hora": "8h", "igreja": "augustine", "dist": "2 km a pé",
-             "porque": "Antes de pegar o carro às 10h na Ala Moana Blvd. O preceito já está "
-                       "cumprido na vigília; esta é a missa do dia."},
+             "porque": "Missa do domingo, antes de pegar o carro às 10h na Ala Moana Blvd."},
      "alts": [{"hora": "6h", "igreja": "augustine", "nota": "Se preferirem começar mais cedo."}]},
     {"dia": "2026-12-28", "regiao": "oahu", "liturgia": "Santos Inocentes",
      "rec": {"hora": "6h30", "igreja": "catedralhnl", "dist": "5 km, já de carro e com as malas",
