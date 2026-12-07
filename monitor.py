@@ -93,6 +93,8 @@ PONTOS = [
     # ---- California: 21 a 24 de dezembro, normais 1995-2025
     ("lax", "Los Angeles", 33.9425, -118.4081, 40, "ca", "Hotel e aeroporto",
      {"tmax": 17.3, "tmin": 7.3, "mm": 3.5, "pct": 24, "forte": 15}, False),
+    ("venice", "Venice Beach e Santa Monica", 33.9850, -118.4695, 5, "ca", "Último dia da viagem",
+     {"tmax": 17.3, "tmin": 7.3, "mm": 3.5, "pct": 24, "forte": 15}, True),
     ("malibu", "Malibu / El Matador", 34.0387, -118.8747, 10, "ca", "Primeira parada da PCH",
      {"tmax": 17.3, "tmin": 7.3, "mm": 3.5, "pct": 24, "forte": 15}, False),
     ("sb", "Santa Barbara", 34.4208, -119.6982, 15, "ca", "Almoço do dia 22",
@@ -212,10 +214,12 @@ ETAPAS = [
     ("2027-01-04", "ca", "Kona a Los Angeles",
      "Carro de volta às 14h em Kona, voo AA 58 às 16h30, pouso em Los Angeles às 23h59. "
      "Transfer do Holiday Inn.", ["kona", "lax"], True),
-    ("2027-01-05", "ca", "Último dia em Los Angeles",
-     "Dia livre a pé ou de aplicativo. Saída para o aeroporto às 22h: voo UA 491 para "
-     "Houston à 0h59 de 06/01, Panamá e Brasília (pouso à 0h50 de 07/01).",
-     ["lax"], False),
+    ("2027-01-05", "ca", "Último dia: Venice Beach e Santa Monica",
+     "De aplicativo, sem carro. Café no Gjusta às 9h, calçadão e canais de Venice, missa das "
+     "12h10 em St. Monica, almoço no Gjelina às 13h15, Abbot Kinney, píer de Santa Monica no "
+     "poente (16h58) e jantar no Versailles às 18h. Saída para o aeroporto às 22h: voo UA 491 "
+     "para Houston à 0h59 de 06/01, Panamá e Brasília (pouso à 0h50 de 07/01).",
+     ["venice", "lax"], False),
 ]
 
 # ---------------------------------------------------------------- roteiro
@@ -814,20 +818,35 @@ REFEICOES = [
        "Ellison Onizuka Kona International Airport, Kailua-Kona, HI", 30,
        "Voo de 5h29 sem refeição: comprar algo no aeroporto ou levar um prato do Pine Tree Cafe."),
     # 05/01, ultimo dia em LA
-    _r("2027-01-05", "Café da manhã", "République", "La Brea",
-       "Republique, 624 S La Brea Ave, Los Angeles, CA", 60,
-       "O bom de Los Angeles: padaria e café num prédio de 1928. O Holiday Inn inclui café da "
-       "manhã: République vale como passeio, não como necessidade.", bom=True),
-    _r("2027-01-05", "Almoço", "Grand Central Market", "Downtown Los Angeles",
-       "Grand Central Market, 317 S Broadway, Los Angeles, CA", 45),
-    _r("2027-01-05", "Jantar", "Versailles", "Culver City, a caminho do LAX",
-       "Versailles, 10319 Venice Blvd, Los Angeles, CA", 55, "Cubano. Saída para o aeroporto às 22h."),
+    _r("2027-01-05", "Café da manhã", "Gjusta", "Sunset Ave, Venice, a 3 quadras da praia",
+       "Gjusta, 320 Sunset Ave, Venice, CA", 50,
+       "O bom de Los Angeles: padaria e delicatéssen num galpão, das 7h às 16h. Pega-se a senha "
+       "na chegada, pede-se no balcão e a mesa do pátio vem depois. Sair do hotel às 8h30, 25 min "
+       "de aplicativo. Tel. (310) 314-0320.", bom=True, hora="9h"),
+    _r("2027-01-05", "Almoço", "Gjelina", "Abbot Kinney Blvd, Venice",
+       "Gjelina, 1429 Abbot Kinney Blvd, Venice, CA", 90,
+       "Pizzas de forno a lenha e pratos de legumes para dividir. Almoço das 11h30 às 14h30: "
+       "chegar às 13h15, vindo da missa das 12h10 em St. Monica (15 min de aplicativo). Ainda "
+       "sem reserva: reservar pelo site (SevenRooms). Tel. (310) 450-1429. Opção barata: Teddy's "
+       "Red Tacos, 46 Windward Ave, tacos de birria; conferir no Google Maps se a loja segue "
+       "aberta.", plano=True, hora="13h15"),
+    _r("2027-01-05", "Lanche", "Salt & Straw", "Abbot Kinney Blvd, a 2 quadras do Gjelina",
+       "Salt & Straw, 1357 Abbot Kinney Blvd, Venice, CA", 15,
+       "Sorvete artesanal, aberto das 12h às 23h. Depois do almoço, passeando pela Abbot Kinney."),
+    _r("2027-01-05", "Jantar", "Versailles", "Venice Blvd, a caminho do hotel",
+       "Versailles, 10319 Venice Blvd, Los Angeles, CA", 55,
+       "Cubano, famoso pelo frango ao alho. Listagens dão aberto das 11h às 21h, por ordem de "
+       "chegada: jantar às 18h, 25 min de aplicativo desde o píer. Tel. (310) 558-3168. Depois, "
+       "hotel e saída para o aeroporto às 22h.", hora="18h"),
 ]
 
 # Cardapios (30/11/2026): (link, tem preco na pagina). Paginas da Toast pedem
 # uma verificacao anti-robo que o celular passa sozinho.
 CARDAPIOS = {
     "Chipotle": ("https://www.chipotle.com/order", True),
+    "Gjusta": ("https://gjusta.com/", False),
+    "Gjelina": ("https://www.gjelina.com/", False),
+    "Salt & Straw": ("https://saltandstraw.com/pages/abbot-kinney", False),
     "Brophy Bros": ("https://www.brophybros.com/menu", False),
     "Passionfish": ("https://passionfish.net/menu/", False),
     "Stationæry": ("https://www.stationaerycarmel.com/", False),
@@ -1078,15 +1097,13 @@ MISSAS = [
                     "7h30: com qualquer uma das duas a devolução do carro passaria das 14h. O LAX "
                     "não tem capela."},
     {"dia": "2027-01-05", "regiao": "ca", "liturgia": "São João Neumann",
-     "rec": {"hora": "12h10", "igreja": "olacatedral", "dist": "de aplicativo, sem carro",
-             "porque": "Para o programa Griffith Observatory ao pôr do sol: missa na catedral, "
-                       "almoço no Grand Central Market e Griffith à tarde, tudo do mesmo lado "
-                       "da cidade."},
-     "alts": [{"hora": "12h10", "igreja": "monica",
-               "nota": "Se o programa for Santa Monica e Venice Beach."},
+     "rec": {"hora": "12h10", "igreja": "monica", "dist": "15 min de aplicativo, desde Venice",
+             "porque": "O dia é em Venice e Santa Monica: missa ao meio-dia em St. Monica, entre "
+                       "a manhã no calçadão e o almoço no Gjelina, às 13h15."},
+     "alts": [{"hora": "7h", "igreja": "monica",
+               "nota": "Antes do café no Gjusta, se acordarem cedo."},
               {"hora": "8h", "igreja": "visitation",
-               "nota": "Se o programa for o Getty Center, que abre às 10h. Perto do hotel."},
-              {"hora": "7h", "igreja": "olacatedral", "nota": "Também às 7h em St. Monica."}]},
+               "nota": "Perto do hotel, antes de sair para Venice."}]},
     {"dia": "2027-01-06", "regiao": "ca", "liturgia": "Tempo do Natal", "confirmar": True,
      "rec": {"hora": "7h", "igreja": "stgregoryhou", "dist": "20 km do aeroporto IAH",
              "porque": "Pouso em Houston às 6h16 (UA 491, horário novo) e embarque para o Panamá "

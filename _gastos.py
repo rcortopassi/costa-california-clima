@@ -77,8 +77,8 @@ FIXOS = [
     g("2026-12-26", "Transporte local", "Aplicativo: Diamond Head e Pearl Harbor", 90, "estimado",
       "Ida e volta ao Diamond Head (US$ 15 cada) e ida e volta a Pearl Harbor com o almoço em Kalihi."),
     g("2026-12-27", "Transporte local", "Aplicativo até a Alamo do centro", 12, "estimado"),
-    g("2027-01-05", "Transporte local", "Aplicativo em Los Angeles e até o LAX", 110, "estimado",
-      "La Brea, centro, Culver City e aeroporto."),
+    g("2027-01-05", "Transporte local", "Aplicativo em Los Angeles e até o LAX", 140, "estimado",
+      "Venice, Santa Monica, Versailles, hotel e aeroporto: cerca de sete corridas."),
     # ---- gorjetas e extras
     g("2026-12-21", "Gorjetas e extras", "Camareira, 16 noites", 80, "estimado",
       "US$ 5 por noite, deixados no quarto."),
