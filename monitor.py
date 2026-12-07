@@ -168,9 +168,9 @@ ETAPAS = [
      "Carro às 9h no LAX. PCH até Malibu, 101 pela orla até Santa Barbara, "
      "101 pelo interior até Pacific Grove. Recepção fecha às 18h.",
      ["lax", "malibu", "sb", "pismo", "paso", "salinas", "pg"], True),
-    ("2026-12-23", "ca", "Monterey Peninsula",
-     "Borboletas-monarca, Cannery Row, 17-Mile Drive, Carmel, Point Lobos. "
-     "Sobra tempo para uma ida e volta até Bixby Bridge.",
+    ("2026-12-23", "ca", "Carmel-by-the-Sea e Big Sur",
+     "17-Mile Drive, Bixby Bridge de manhã, Point Lobos, brunch no Stationæry, doces da "
+     "Ocean Avenue e o poente no Mission Ranch. Jantar no La Bicyclette às 20h15.",
      ["pg", "carmel", "bixby"], True),
     ("2026-12-24", "ca", "Pacific Grove a Los Angeles",
      "Saída às 5h, sem parada para missa. Carro de volta na Alamo às 13h, voo AA 143 "
@@ -266,36 +266,44 @@ ROTEIRO = [
     "jogaria a falésia toda para depois do poente.",
   ]},
 
- {"dia": "2026-12-23", "regiao": "ca", "titulo": "Monterey Peninsula e o pedaço de Big Sur",
-  "cabecalho": "menos de 100 km no dia inteiro, poente às 16:57 em Carmel",
+ {"dia": "2026-12-23", "regiao": "ca", "titulo": "Carmel, o pedaço de Big Sur e o Mission Ranch",
+  "cabecalho": "cerca de 110 km no dia inteiro, poente às 16:58 em Carmel",
   "trechos": [
-    ("09:30", "Monarch Grove Sanctuary", "Borboletas-monarca no pico em dezembro, grátis, a "
-     "1,5 km da pousada. Melhor quando o sol esquenta os galhos", "45 min"),
-    ("10:30", "Cannery Row e Old Fisherman's Wharf", "A pé pela orla de Monterey; "
-     "leões-marinhos no Coast Guard Pier", "2h"),
-    ("12:30", "Almoço em Monterey", "Monterey's Fish House, 5 minutos de carro", "1h15"),
-    ("14:00", "17-Mile Drive", "Entrar pelo Pacific Grove Gate e sair pelo Carmel "
+    ("08:40", "Monarch Grove Sanctuary", "Depois da missa das 7h30 em Monterey e do café na "
+     "pousada. Borboletas-monarca no pico em dezembro, grátis, a 1,5 km. Passada rápida: de "
+     "manhã cedo elas ficam agrupadas nos galhos", "15 min"),
+    ("09:00", "17-Mile Drive", "Entrar pelo Pacific Grove Gate e sair pelo Carmel "
      "Gate, no sentido do relógio. USD 12,25 por veículo", "1h15"),
-    ("15:15", "Point Lobos", "USD 10 por veículo. Fecha ao anoitecer. Trilha curta "
-     "da Cypress Grove", "30 min"),
-    ("15:45", "Carmel até Bixby Bridge", "SR-1 sul. Passa por Hurricane Point e "
-     "Rocky Creek antes da ponte", "24 km, 35 min"),
-    ("16:30", "Bixby Bridge no poente", "O mirante do lado norte olha para a ponte "
-     "e para o sul. Poente às 16:57", "45 min"),
-    ("17:30", "Volta a Pacific Grove", "SR-1 norte no escuro. É o trecho manso, não "
-     "a falésia exposta", "40 min"),
+    ("10:15", "Carmel até Bixby Bridge", "SR-1 sul. Passa por Rocky Creek antes da ponte",
+     "24 km, 35 min"),
+    ("10:50", "Bixby Bridge", "O mirante do lado norte olha para a ponte e para o sul, "
+     "com o sol da manhã iluminando o arco", "30 min"),
+    ("11:20", "Bixby até Point Lobos", "SR-1 norte", "20 km, 30 min"),
+    ("11:50", "Point Lobos", "USD 10 por veículo. Trilha curta da Cypress Grove", "40 min"),
+    ("12:45", "Brunch no Stationæry", "San Carlos Square, Carmel. Estacionar uma vez e "
+     "fazer o resto a pé. Brunch servido até 15h", "1h15"),
+    ("14:00", "Ocean Avenue: doces e casinhas", "Cottage of Sweets, Carmel Bakery e Lula's "
+     "Chocolates, mais as casinhas de conto de fadas (Hansel e Gretel, na Torres com a 6th)",
+     "1h15"),
+    ("15:20", "Mission Ranch", "5 min de carro, na Dolores St. Chegar antes de o bar abrir, "
+     "às 16h, para pegar mesa no pátio: vinho e entrada olhando o pasto das ovelhas e o mar. "
+     "Poente às 16:58", "2h15"),
+    ("17:45", "Volta a Pacific Grove", "20 min. Descansar e trocar de roupa", "2h"),
+    ("19:45", "Sair para o La Bicyclette", "Mesa às 20h15, em Carmel. Tolerância de 15 min",
+     "20 min"),
   ],
   "notas": [
-    "Este é o dia que ganha o pedaço de Big Sur que a viagem não teria de outra "
-    "forma. A ida e volta a Bixby custa 1h30 contando as paradas e entrega a "
-    "vista mais fotografada da costa inteira.",
-    "A versão cautelosa inverte: Bixby de manhã, das 8h às 10h30, e Cannery Row "
-    "depois do almoço. Troca a luz dourada na ponte por não dirigir a SR-1 no "
-    "escuro. Nenhuma das duas está errada.",
-    "O Monterey Bay Aquarium saiu do roteiro em 30/11/2026, a pedido de vocês: "
-    "a manhã ficou com as borboletas e a orla de Monterey, sem ingresso.",
-    "Lovers Point, o poente que o roteiro original sugeria, fica a sete minutos a "
-    "pé da pousada e continua disponível em qualquer uma das duas noites.",
+    "O dia foi refeito em 06/12/2026, a pedido de vocês, para caber o Stationæry, os doces "
+    "de Carmel e o poente no Mission Ranch. Saíram Cannery Row, o Old Fisherman's Wharf e "
+    "o almoço no Monterey's Fish House.",
+    "Bixby Bridge passou do poente para a manhã, porque o pôr do sol agora é no Mission "
+    "Ranch. Na ida, em 22/12, não cabe: a chegada é pela US 101, já no escuro.",
+    "O Mission Ranch não aceita reserva, segundo as avaliações, e a fila do jantar começa às "
+    "17h. O horário do bar (16h) vem de um jornal local, e o site oficial não abriu: ligar "
+    "na véspera. Se o pátio estiver cheio, vinho e entrada no salão, como no vídeo.",
+    "A Missão de Carmel fica a 5 min do Mission Ranch e abre das 10h às 16h (US$ 15). Só "
+    "cabe trocando por parte do tempo na Ocean Avenue.",
+    "Lovers Point, a sete minutos a pé da pousada, continua disponível nas duas noites.",
   ]},
 
  {"dia": "2026-12-24", "regiao": "ca", "titulo": "Volta: Pacific Grove ao LAX",
@@ -507,13 +515,15 @@ DESTINOS = {
         "15:10": "Pismo State Beach Monarch Butterfly Grove, Pismo Beach, CA",
         "18:25": "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA"},
     "2026-12-23": {
-        "09:30": "Monarch Grove Sanctuary, 250 Ridge Rd, Pacific Grove, CA",
-        "10:30": "Cannery Row, Monterey, CA",
-        "12:30": "Monterey's Fish House, 2114 Del Monte Ave, Monterey, CA",
-        "14:00": "17-Mile Drive Pacific Grove Gate, Pacific Grove, CA",
-        "15:15": "Point Lobos State Natural Reserve, Carmel, CA",
-        "16:30": "Bixby Creek Bridge, Big Sur, CA",
-        "17:30": "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA"},
+        "08:40": "Monarch Grove Sanctuary, 250 Ridge Rd, Pacific Grove, CA",
+        "09:00": "17-Mile Drive Pacific Grove Gate, Pacific Grove, CA",
+        "10:50": "Bixby Creek Bridge, Big Sur, CA",
+        "11:50": "Point Lobos State Natural Reserve, Carmel, CA",
+        "12:45": "Stationaery, San Carlos Square, Carmel-by-the-Sea, CA",
+        "14:00": "Cottage of Sweets, Ocean Ave, Carmel-by-the-Sea, CA",
+        "15:20": "Mission Ranch Restaurant, 26270 Dolores St, Carmel, CA",
+        "17:45": "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA",
+        "19:45": "La Bicyclette, Dolores St and 7th Ave, Carmel-by-the-Sea, CA"},
     "2026-12-24": {
         "07:05": "Taco Bell, 191 Niblick Rd, Paso Robles, CA",
         "08:50": "Taco Bell, 191 E Highway 246, Buellton, CA",
@@ -615,14 +625,29 @@ REFEICOES = [
        plano=True),
     _r("2026-12-22", "Jantar", "Passionfish", "Pacific Grove, a uma quadra da Gosby House",
        "Passionfish, 701 Lighthouse Ave, Pacific Grove, CA", 140,
-       "Chega, larga o carro e vai a pé. O mexicano barato dos locais (Peppers) fecha às terças."),
+       "Chega, larga o carro e vai a pé. O mexicano barato dos locais (Peppers) fecha às terças. "
+       "Sobremesa, se houver fôlego: Revival Ice Cream, 463 Alvarado St, Monterey, a 10 min de "
+       "carro, o sorvete com cobertura de marshmallow do vídeo. Uma listagem dá aberto até 21h; "
+       "horário de inverno a confirmar, (831) 747-2113."),
     # 23/12
     _r("2026-12-23", "Café da manhã", "Na Gosby House", "Pacific Grove",
        "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA", 0),
-    _r("2026-12-23", "Almoço", "Monterey's Fish House", "Monterey",
-       "Monterey's Fish House, 2114 Del Monte Ave, Monterey, CA", 70,
-       "Peixe dos pescadores locais, a 5 minutos de carro de Cannery Row. Almoço das 11h30 às 14h; "
-       "reserva recomendada."),
+    _r("2026-12-23", "Almoço", "Stationæry", "San Carlos Square, Carmel",
+       "Stationaery, San Carlos St, Carmel-by-the-Sea, CA", 80,
+       "O brunch mais falado de Carmel, servido todo dia das 8h às 15h. O cinnamon roll é o "
+       "prato famoso e, segundo o vídeo, pode acabar ainda de manhã: perguntar ao reservar. "
+       "Tel. (831) 250-7183. Ainda sem reserva: reservar pelo Tock.", plano=True, hora="12h45"),
+    _r("2026-12-23", "Lanche", "Doces da Ocean Avenue", "Carmel, a pé depois do brunch",
+       "Cottage of Sweets, Ocean Ave, Carmel-by-the-Sea, CA", 30,
+       "Cottage of Sweets (fudge e balas inglesas, 10h às 20h), Carmel Bakery (a padaria de "
+       "1906, 7h às 19h) e Lula's Chocolates, na Carmel Plaza (caramelos, 10h às 18h, horário "
+       "de um agregador). Também há a It's All About the Chocolate, na Dolores com a 7th."),
+    _r("2026-12-23", "Lanche", "Mission Ranch", "Dolores St, Carmel, 5 min de carro",
+       "Mission Ranch Restaurant, 26270 Dolores St, Carmel, CA", 70,
+       "O rancho do Clint Eastwood: vinho e uma entrada no pátio, com as ovelhas no pasto e o "
+       "mar ao fundo, no poente das 16h58. Não aceita reserva: chegar às 15h30, antes de o bar "
+       "abrir às 16h. Não jantar aqui: a mesa do La Bicyclette é às 20h15.",
+       plano=True, hora="15h30"),
     _r("2026-12-23", "Jantar", "La Bicyclette", "Carmel-by-the-Sea",
        "La Bicyclette, Dolores St and 7th Ave, Carmel-by-the-Sea, CA", 200,
        "No dia 24 a saída é às 5h: não esticar a noite.",
@@ -672,9 +697,12 @@ REFEICOES = [
        "Alicia's Market, 267 Mokauea St, Honolulu, HI", 40,
        "Poke e assados. De aplicativo. Almoçar entre 11h e 13h: a fonte mais recente indica "
        "funcionamento só das 10h às 14h. Confirmar na véspera: (808) 841-1921.", plano=True),
-    _r("2026-12-26", "Jantar", "Heavenly Island Lifestyle", "Seaside Ave, 10 min a pé",
-       "Heavenly Island Lifestyle, 342 Seaside Ave, Honolulu, HI", 70,
-       "Comida havaiana com produtos locais."),
+    _r("2026-12-26", "Jantar", "Side Street Inn on Da Strip", "Kapahulu Ave, 10 min de aplicativo",
+       "Side Street Inn on Da Strip, 614 Kapahulu Ave, Honolulu, HI", 80,
+       "O favorito dos moradores: porções grandes para dividir, com o arroz frito e as "
+       "costeletas de porco da casa. Sábado das 11h às 21h. Reserva recomendada pelo site ou "
+       "pelo (808) 739-3939; ainda sem reserva. Sem carro: cerca de US$ 12 de aplicativo por "
+       "trecho."),
     # 27/12, dia com carro
     _r("2026-12-27", "Café da manhã", "Island Vintage Coffee", "Royal Hawaiian Center, 10 min a pé",
        "Island Vintage Coffee, Royal Hawaiian Center, Honolulu, HI", 35,
@@ -747,9 +775,9 @@ REFEICOES = [
        "Em cima da praia de Magic Sands: chegar às 17h30 para o pôr do sol, perto das 17h55. "
        "Sexta tem música ao vivo das 16h30 às 19h30. Aberto das 11h às 20h30. "
        "Tel. (808) 662-4427. Segunda opção: Huggo's, com mesas sobre a água, jantar das 17h "
-       "às 21h, reserva pelo OpenTable.", plano=True, hora="17h30",
-       reserva="Ainda sem reserva: reservar pelo site do Magics e pedir à agência o "
-               "cancelamento da mesa do Big Kahuna Beach Grill (20h, sem cartão de garantia)."),
+       "às 21h, reserva pelo OpenTable. Ainda sem reserva: reservar pelo site do Magics e pedir "
+       "à agência o cancelamento da mesa do Big Kahuna Beach Grill (20h, sem cartão de "
+       "garantia).", plano=True, hora="17h30"),
     # 02/01
     _r("2027-01-02", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
@@ -773,8 +801,7 @@ REFEICOES = [
        "Carnes e peixe, um dos mais procurados de Kona; sem vista para o mar. Abre todo dia às "
        "15h30, último horário às 20h15. Pratos de US$ 32 a 60. Reserva recomendada, pelo "
        "OpenTable. Tel. (808) 327-0209. Opção mais barata: Kona Brewing, das 11h às 21h, "
-       "sem reserva.", plano=True, hora="17h30",
-       reserva="Ainda sem reserva: reservar pelo OpenTable."),
+       "sem reserva. Ainda sem mesa reservada no Jackie Rey's.", plano=True, hora="17h30"),
     _r("2027-01-04", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
     _r("2027-01-04", "Almoço", "Da Poke Shack", "Aliʻi Drive, 10 min do hotel",
@@ -803,7 +830,8 @@ CARDAPIOS = {
     "Chipotle": ("https://www.chipotle.com/order", True),
     "Brophy Bros": ("https://www.brophybros.com/menu", False),
     "Passionfish": ("https://passionfish.net/menu/", False),
-    "Monterey's Fish House": ("https://montereyfishhouse.com/", False),
+    "Stationæry": ("https://www.stationaerycarmel.com/", False),
+    "Side Street Inn on Da Strip": ("https://sidestreetinn.com/in-house-dining-menu/", False),
     "La Bicyclette": ("https://www.labicycletterestaurant.com/", False),
     "Taco Bell (drive-thru)": ("https://www.tacobell.com/food/breakfast", True),
     "Taco Bell para viagem": ("https://www.tacobell.com/food", True),
@@ -813,7 +841,6 @@ CARDAPIOS = {
     "Duke's Waikiki": ("https://www.dukeswaikiki.com/menus/", False),
     "Leonard's Bakery": ("https://leonardshawaii.com/menu/", False),
     "Alicia's Market": ("https://www.aliciasmarket.com/menu", False),
-    "Heavenly Island Lifestyle": ("https://www.heavenly-waikiki.com/menu", False),
     "Island Vintage Coffee": ("https://www.toasttab.com/local/order/ivcroyalhawaiian", True),
     "Cafe Pesto Hilo Bay": ("https://www.cafepesto.com/hilo-bay", True),
     "Kalapawai Market": ("https://www.toasttab.com/local/order/kalapawai-market/r-4cbfb3fe-ff69-4fcf-bf38-5f7f22290fce", True),
@@ -1177,12 +1204,12 @@ ROTAS = {
         "passagens": [(35.6266, -120.6910, "Paso Robles"), (36.6777, -121.6555, "Salinas")]},
     "peninsula_2312": {
         "dia": "2026-12-23", "regiao": "ca", "trajeto": True,
-        "titulo": "Monterey Peninsula e Bixby Bridge",
-        "resumo": "17-Mile Drive, Carmel-by-the-Sea, Point Lobos e SR 1 até Bixby Bridge",
-        "paradas": [_GOSBY, (36.6155, -121.8999, "Cannery Row"),
-                    (36.5687, -121.9652, "Lone Cypress"), (36.5147, -121.9428, "Point Lobos"),
-                    (36.3716, -121.9019, "Bixby Bridge"), _GOSBY],
-        "passagens": [(36.5552, -121.9233, "Carmel-by-the-Sea")]},
+        "titulo": "17-Mile Drive, Bixby Bridge e Carmel",
+        "resumo": "17-Mile Drive, SR 1 até Bixby Bridge, Point Lobos e Carmel-by-the-Sea",
+        "paradas": [_GOSBY, (36.5687, -121.9652, "Lone Cypress"),
+                    (36.3716, -121.9019, "Bixby Bridge"), (36.5147, -121.9428, "Point Lobos"),
+                    (36.5552, -121.9233, "Carmel-by-the-Sea"), _GOSBY],
+        "passagens": []},
     "volta_2412": {
         "dia": "2026-12-24", "regiao": "ca", "trajeto": True,
         "titulo": "Pacific Grove até LAX",
@@ -1891,14 +1918,14 @@ def decisoes(prev, mar, kil):
             return "ruim", "Chuva e vento na falésia. Ficar na península.", num
         if (w["nuv"] or 0) > 80:
             return "atencao", "Encoberto. A ponte aparece, o horizonte não.", num
-        return "bom", "Tarde boa para o trecho norte de Big Sur.", num
+        return "bom", "Manhã boa para o trecho norte de Big Sur.", num
 
-    add("bixby", "Ida e volta de Carmel a Bixby Bridge", "2026-12-23", "14h às 17h",
-        "Desiste se a chuva da tarde passar de 5 mm ou a rajada de 35 nós.",
-        J("bixby", "2026-12-23", 14, 17), av_bixby,
+    add("bixby", "Ida e volta de Carmel a Bixby Bridge", "2026-12-23", "10h às 12h",
+        "Desiste se a chuva da manhã passar de 5 mm ou a rajada de 35 nós.",
+        J("bixby", "2026-12-23", 10, 12), av_bixby,
         "24 km ao sul de Carmel, 35 minutos de carro, no trecho que ficou aberto "
-        "depois dos incêndios. É o pedaço de Big Sur que cabe nesta viagem. Poente "
-        "às 16h57: saindo de Point Lobos às 15h30 a luz dourada pega a ponte.")
+        "depois dos incêndios. É o pedaço de Big Sur que cabe nesta viagem. De "
+        "manhã, saindo da 17-Mile Drive às 10h15; o poente fica para o Mission Ranch.")
 
     # 7. Snorkel em Kealakekua.
     def av_snorkel(w):
