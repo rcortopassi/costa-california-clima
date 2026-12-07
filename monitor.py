@@ -705,9 +705,8 @@ REFEICOES = [
     # 02/01
     _r("2027-01-02", "Almoço", "Da Poke Shack", "Kailua-Kona",
        "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI", 35,
-       "O bom de Kona: o poke mais famoso da ilha, num balcão simples na Aliʻi Drive, a 10 min "
-       "de Kahaluʻu. Ir logo depois da praia: o peixe do dia costuma acabar no começo da tarde.",
-       bom=True),
+       "O poke mais famoso da ilha, num balcão simples na Aliʻi Drive, a 10 min de Kahaluʻu. "
+       "Ir logo depois da praia: o peixe do dia costuma acabar no começo da tarde."),
     _r("2027-01-02", "Jantar", "Kona Brewing Hawaii", "Kailua-Kona",
        "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI", 70,
        "Jantar cedo, às 17h30: snorkel com as mantas às 20h15. O pub pode abrir só de terça a "
@@ -719,7 +718,8 @@ REFEICOES = [
        "aberto; plano B: Foodland de Waimea."),
     _r("2027-01-03", "Jantar", "Umekes Fish Market Bar & Grill", "Kailua-Kona",
        "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 60,
-       "O poke dos locais, com pratos quentes. Abre todo dia até 21h, inclusive domingo."),
+       "O bom de Kona: o poke dos locais, com pratos quentes, peixe grelhado e lugar para "
+       "sentar. Abre todo dia até 21h, inclusive domingo.", bom=True),
     # 04/01
     _r("2027-01-04", "Almoço", "Pine Tree Cafe", "Perto do aeroporto de Kona",
        "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI", 35,
