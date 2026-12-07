@@ -137,8 +137,6 @@ NOTAS = {
     ("mesa", "PIKO, réveillon", "20:30"): [
         "Jantar de réveillon Aha ʻAina, US$ 149 por pessoa com vinhos.",
         "O menu tem chowder: pedir troca."],
-    ("mesa", "Big Kahuna Beach Grill", "20:00"): [
-        "Reserva feita pela agência, sem cartão de garantia."],
     ("carro", "Devolução do Jeep", "14:00"): [
         "Abastecer antes de entrar no aeroporto de Kona. Pine Tree Cafe fica no caminho."],
 }
@@ -207,10 +205,6 @@ AGENDA = {
              "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI"),
         item("mesa", "20:30", "PIKO, réveillon", "No resort · mesa para 2 · confirmação 214390",
              "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI"),
-    ],
-    "2027-01-01": [
-        item("mesa", "20:00", "Big Kahuna Beach Grill", "Kailua-Kona · mesa para 2 · reservada pela agência",
-             "Big Kahuna Beach Grill, 75-5663 Palani Rd, Kailua-Kona, HI"),
     ],
     "2027-01-04": [
         item("carro", "14:00", "Devolução do Jeep", "Aeroporto de Kona",

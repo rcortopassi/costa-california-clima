@@ -2386,6 +2386,12 @@ details.dia-mais[open]{background:var(--cartao);border:1px solid var(--linha);bo
   border:1px solid var(--linha);border-radius:999px;padding:5px 10px;max-width:62%}
 .cw-main{display:flex;align-items:center;gap:14px;margin:8px 0 4px}
 .cw-main svg{width:84px;height:84px;flex:none}
+.cw-levar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.cw-lt{flex:1 0 100%;font-size:12px;color:var(--tinta2)}
+.cw-lv{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border:1px solid var(--linha);border-radius:999px;font-size:13px;line-height:1.2}
+.cw-lv svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cw-lv b{font-weight:600}
+.cw-lv small{color:var(--tinta2);font-size:11.5px}
 .cw-temp{font-size:54px;font-weight:300;line-height:1}
 .cw-cond{display:flex;flex-direction:column;font-size:14px;color:var(--tinta2);line-height:1.4}
 .cw-cond b{color:var(--tinta);font-size:16px;font-weight:600}
@@ -2447,6 +2453,47 @@ function iconeDe(c, pr, mm, noite){
   return noite ? "lua" : "sol";
 }
 let climaId = "";
+/* O que levar (06/12/2026): desenho + rotulo curto, pelas proximas 12 horas do lugar escolhido */
+const IC_LEVAR = {
+  chuva: '<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/>',
+  casaco: '<path d="M9 3 4 6v14h5v-9M15 3l5 3v14h-5v-9M9 3l3 4 3-4M12 7v13"/>',
+  blusa: '<path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a3 3 0 0 1-6 0z"/>',
+  gorro: '<path d="M5 16a7 7 0 0 1 14 0z"/><path d="M4 16h16v3H4z"/><circle cx="12" cy="6" r="1.5"/>',
+  vento: '<path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7"/>',
+  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  agua: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+  farol: '<path d="M3 8h6l3 3v2l-3 3H3z"/><path d="M15 8h6M15 12h6M15 16h6"/>'
+};
+function oQueLevar(p, v, i0, n, hr){
+  let tmin = 99, tmax = -99, pr = 0, mm = 0, raj = 0, sol = false, neb = false;
+  for (let i = i0; i <= i0 + 4 && i < n; i++){
+    const te = v("temperature_2m", i);
+    if (te !== null){ tmin = Math.min(tmin, te); tmax = Math.max(tmax, te); }
+    pr = Math.max(pr, v("precipitation_probability", i) || 0);
+    mm += v("precipitation", i) || 0;
+    raj = Math.max(raj, v("wind_gusts_10m", i) || 0, v("wind_speed_10m", i) || 0);
+    const x = hr(i);
+    if (x >= 9 && x <= 16 && (v("cloud_cover", i) || 0) < 80) sol = true;
+    const vis = v("visibility", i);
+    if (vis !== null && vis < 1000) neb = true;
+  }
+  const o = [];
+  if (pr >= 50 || mm >= 2) o.push(["chuva", "Guarda-chuva", "chuva " + Math.round(pr) + "%"]);
+  else if (pr >= 30) o.push(["chuva", "Guarda-chuva na bolsa", "chuva " + Math.round(pr) + "%"]);
+  if (tmin < 8) o.push(["gorro", "Casaco, gorro e luvas", "mín " + Math.round(tmin) + "°"]);
+  else if (tmin < 15) o.push(["casaco", "Casaco", "mín " + Math.round(tmin) + "°"]);
+  else if (tmin < 20) o.push(["blusa", "Blusa leve", "mín " + Math.round(tmin) + "°"]);
+  if (raj >= 22) o.push(["vento", "Corta-vento", "rajada " + Math.round(raj) + " nós"]);
+  if (sol) o.push(["sol", p.regiao === "ca" ? "Protetor e óculos de sol" : "Protetor mineral e chapéu", "sol do dia"]);
+  if (tmax >= 27) o.push(["agua", "Garrafa de água", "máx " + Math.round(tmax) + "°"]);
+  if (neb) o.push(["farol", "Farol baixo na estrada", "neblina"]);
+  if (!o.length) return "";
+  return '<div class="cw-levar"><span class="cw-lt">Para as próximas 12 horas</span>'
+    + o.map(function(x){
+        return '<span class="cw-lv"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC_LEVAR[x[0]]
+          + "</svg><b>" + x[1] + "</b><small>" + x[2] + "</small></span>"; }).join("") + "</div>";
+}
+
 function pintaClima(id){
   const el = document.getElementById("clima-w");
   const p = D.pontos.find(function(x){ return x.id === id; }) || D.pontos[0];
@@ -2487,6 +2534,7 @@ function pintaClima(id){
        + '°</span><span class="cw-cond"><b>' + COND[k0] + "</b>"
        + "máx " + r(hoje.max) + "° · mín " + r(hoje.min) + "°<br>chuva " + r(v("precipitation_probability", i0))
        + "% · vento " + r(v("wind_speed_10m", i0)) + " nós</span></div>";
+  html += oQueLevar(p, v, i0, n, hr);
   html += '<div class="cw-horas">';
   for (let k = 0; k <= 8 && i0 + k < n; k++){
     const i = i0 + k, pr = v("precipitation_probability", i);

@@ -306,26 +306,25 @@ ROTEIRO = [
     ("05:35", "Salinas Valley", "US-101 sul. É aqui que mora o único risco de neblina da viagem, "
      "e é neblina de vale, não de costa", "153 km, 1h30"),
     ("07:05", "Paso Robles, Taco Bell no drive-thru", "Saída Niblick Rd da 101, loja a "
-     "2 min (191 Niblick Rd). O drive-thru abre às 7h: pedir o café da manhã e o almoço para viagem, "
-     "comer no carro e usar o banheiro", "15 min"),
+     "2 min (191 Niblick Rd). O drive-thru abre às 7h: pedir o café da manhã para comer no carro e usar "
+     "o banheiro. O almoço se compra em Buellton", "15 min"),
     ("07:20", "Paso Robles até Buellton", "US-101 por San Luis Obispo, Cuesta Grade e "
      "Santa Maria", "146 km, 1h30"),
-    ("08:50", "Buellton, parada rápida", "Só banheiro e esticar as pernas, na saída da "
-     "CA 246. Se o almoço não saiu em Paso Robles, o Taco Bell daqui (191 E Highway 246) "
-     "abre às 9h. Não precisa entrar em Solvang",
-     "10 min"),
-    ("09:00", "Buellton até Santa Barbara pela orla", "US-101 por Gaviota e Refugio. A CA "
+    ("08:50", "Buellton, Taco Bell do almoço", "Saída da CA 246, loja a 1 min da 101 "
+     "(191 E Highway 246). Banheiro primeiro; o drive-thru abre às 9h: pedir o almoço para "
+     "viagem. Não precisa entrar em Solvang", "15 min"),
+    ("09:05", "Buellton até Santa Barbara pela orla", "US-101 por Gaviota e Refugio. A CA "
      "154 corta caminho e economiza uns 20 minutos: só se o dia apertar e não houver aviso "
      "de vento ou chuva na serra", "73 km, 45 min"),
-    ("09:45", "Santa Barbara até Ventura", "US-101 na praia", "44 km, 30 min"),
-    ("10:15", "Ventura até Woodland Hills", "US-101 pelo San Fernando Valley, já com "
+    ("09:50", "Santa Barbara até Ventura", "US-101 na praia", "44 km, 30 min"),
+    ("10:20", "Ventura até Woodland Hills", "US-101 pelo San Fernando Valley, já com "
      "trânsito de véspera de Natal", "70 km, 50 min"),
-    ("11:05", "Woodland Hills até o LAX", "I-405 sul pela Sepulveda Pass, o trecho que "
+    ("11:10", "Woodland Hills até o LAX", "I-405 sul pela Sepulveda Pass, o trecho que "
      "mais trava. Não passar pelo centro", "41 km, 45 min"),
-    ("11:50", "Abastecer perto do aeroporto", "A Alamo cobra caro pelo tanque. Posto na "
+    ("11:55", "Abastecer perto do aeroporto", "A Alamo cobra caro pelo tanque. Posto na "
      "Century Blvd ou na Sepulveda", "15 min"),
-    ("12:05", "Devolver o carro", "Alamo, 5251 W 98th St. Devolução marcada para 13h, "
-     "depois o ônibus da locadora até o terminal", "folga de 55 min"),
+    ("12:10", "Devolver o carro", "Alamo, 5251 W 98th St. Devolução marcada para 13h, "
+     "depois o ônibus da locadora até o terminal", "folga de 50 min"),
     ("15:18", "Voo AA 143 para Honolulu", "Chegada às 19h22, e cerca de 30 minutos de "
      "aplicativo até Waikiki", "—"),
   ],
@@ -517,9 +516,9 @@ DESTINOS = {
         "17:30": "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA"},
     "2026-12-24": {
         "07:05": "Taco Bell, 191 Niblick Rd, Paso Robles, CA",
-        "08:50": "Buellton, CA",
-        "11:50": "gas station near Los Angeles International Airport",
-        "12:05": "Alamo Rent A Car, 5251 W 98th St, Los Angeles, CA",
+        "08:50": "Taco Bell, 191 E Highway 246, Buellton, CA",
+        "11:55": "gas station near Los Angeles International Airport",
+        "12:10": "Alamo Rent A Car, 5251 W 98th St, Los Angeles, CA",
         "15:18": "Los Angeles International Airport"},
     "2026-12-27": {
         "10:00": "1778 Ala Moana Blvd, Honolulu, HI",
@@ -638,13 +637,13 @@ REFEICOES = [
        "nenhuma loja abre antes das 7h, e a saída é às 5h. Se a véspera de Natal atrasar a "
        "abertura, a loja de Atascadero (7385 El Camino Real) fica 20 min adiante, também na "
        "101. Tel. (805) 238-6528."),
-    _r("2026-12-24", "Almoço", "Taco Bell para viagem", "Comprado em Paso Robles, na parada das 7h05",
-       "Taco Bell, 191 Niblick Rd, Paso Robles, CA", 22,
-       "Comprar junto com o café da manhã e comer no carro ou no portão de embarque, em vez "
-       "de almoçar no aeroporto. Burritos e quesadillas aguentam melhor as horas de estrada "
-       "do que tacos crocantes. Se às 7h a loja só servir o cardápio de café da manhã, comprar "
-       "o almoço no Taco Bell de Buellton (191 E Highway 246), que abre às 9h, na parada das "
-       "8h50. Comida sólida passa na inspeção do aeroporto; bebida não."),
+    _r("2026-12-24", "Almoço", "Taco Bell para viagem", "Comprado em Buellton, na parada das 8h50",
+       "Taco Bell, 191 E Highway 246, Buellton, CA", 22,
+       "O drive-thru abre às 9h: pedir assim que abrir e comer no carro ou no portão de "
+       "embarque, em vez de almoçar no aeroporto. Burritos e quesadillas aguentam melhor a "
+       "estrada do que tacos crocantes. Comida sólida passa na inspeção do aeroporto; bebida "
+       "não. Tel. (805) 688-6683. Se a loja atrasar na véspera de Natal, seguir viagem e "
+       "almoçar no terminal."),
     _r("2026-12-24", "Jantar", "Musubi Cafe Iyasume", "Kūhiō Ave, 12 min a pé do hotel",
        "Musubi Cafe Iyasume, 2427 Kuhio Ave, Honolulu, HI", 25,
        "Chegada ao hotel perto de 20h30. Musubi e onigiri dos locais, só dinheiro. As fontes "
@@ -743,10 +742,14 @@ REFEICOES = [
     _r("2027-01-01", "Almoço", "Island Lava Java", "Aliʻi Drive, 15 min de carro",
        "Island Lava Java, 75-5799 Alii Dr, Kailua-Kona, HI", 60,
        "Brunch de frente para o mar, bom para o dia sem despertador."),
-    _r("2027-01-01", "Jantar", "Big Kahuna Beach Grill", "Kailua-Kona, 15 min de carro",
-       "Big Kahuna Beach Grill, 75-5663 Palani Rd, Kailua-Kona, HI", 130,
-       "Escolha de vocês.", plano=True, hora="20h",
-       reserva="Mesa para 2, reservada pela agência, sem cartão de garantia."),
+    _r("2027-01-01", "Jantar", "Magics Beach Grill", "Magic Sands, Aliʻi Drive, 10 min do hotel",
+       "Magics Beach Grill, 77-6452 Alii Dr, Kailua-Kona, HI", 130,
+       "Em cima da praia de Magic Sands: chegar às 17h30 para o pôr do sol, perto das 17h55. "
+       "Sexta tem música ao vivo das 16h30 às 19h30. Aberto das 11h às 20h30. "
+       "Tel. (808) 662-4427. Segunda opção: Huggo's, com mesas sobre a água, jantar das 17h "
+       "às 21h, reserva pelo OpenTable.", plano=True, hora="17h30",
+       reserva="Ainda sem reserva: reservar pelo site do Magics e pedir à agência o "
+               "cancelamento da mesa do Big Kahuna Beach Grill (20h, sem cartão de garantia)."),
     # 02/01
     _r("2027-01-02", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
@@ -765,11 +768,13 @@ REFEICOES = [
        "Kawaihae Harbor, HI", 40,
        "Lanche simples no porto de Kawaihae, a 10 min de Hāpuna. Conferir no dia o que está "
        "aberto; plano B: Foodland de Waimea."),
-    _r("2027-01-03", "Jantar", "Kona Brewing Hawaii", "Kailua-Kona, depois da missa das 16h",
-       "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI", 70,
-       "Aberto todo dia das 11h às 21h, ao lado do Umekes. Se preferirem repetir o Umekes, "
-       "também abre no domingo."),
-    # 04/01
+    _r("2027-01-03", "Jantar", "Jackie Rey's Kona", "Kuakini Hwy, depois da missa das 16h",
+       "Jackie Rey's, 75-5995 Kuakini Hwy, Kailua-Kona, HI", 130,
+       "Carnes e peixe, um dos mais procurados de Kona; sem vista para o mar. Abre todo dia às "
+       "15h30, último horário às 20h15. Pratos de US$ 32 a 60. Reserva recomendada, pelo "
+       "OpenTable. Tel. (808) 327-0209. Opção mais barata: Kona Brewing, das 11h às 21h, "
+       "sem reserva.", plano=True, hora="17h30",
+       reserva="Ainda sem reserva: reservar pelo OpenTable."),
     _r("2027-01-04", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
     _r("2027-01-04", "Almoço", "Da Poke Shack", "Aliʻi Drive, 10 min do hotel",
@@ -821,7 +826,8 @@ CARDAPIOS = {
     "Café 100": ("https://cafe100.com/menu/", False),
     "Punaluʻu Bake Shop": ("https://www.bakeshophawaii.com/", False),
     "Island Lava Java": ("https://order.toasttab.com/online/island-lava-java", True),
-    "Big Kahuna Beach Grill": ("https://www.bigkahunabeachgrill.com/menu", False),
+    "Magics Beach Grill": ("https://magicsbeachgrill.com/", False),
+    "Jackie Rey's Kona": ("https://www.jackiereyskona.com/menu", True),
     "Da Poke Shack": ("https://dapokeshack.com/menu/", False),
     "Umekes Fish Market Bar & Grill": ("https://umekes.com/", True),
     "Kona Brewing Hawaii": ("https://konabrewinghawaii.com/assets/resources/locations/menus/Kona-Pub/Kona-Pub-Menu-2026.pdf", True),
