@@ -692,7 +692,7 @@ REFEICOES = [
     _r("2026-12-31", "Jantar", "Aha ʻAina, réveillon no PIKO", "Outrigger Kona",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 370,
        "US$ 149 por pessoa com vinhos. O menu tem chowder: pedir troca.",
-       plano=True, hora="20h30", bom=True,
+       plano=True, hora="20h30",
        reserva="Mesa para 2, OpenTable 214390 (vale o horário do voucher)."),
     # 01/01
     _r("2027-01-01", "Almoço", "Island Lava Java", "Aliʻi Drive, 15 min de carro",
@@ -704,7 +704,10 @@ REFEICOES = [
        reserva="Mesa para 2, reservada pela agência, sem cartão de garantia."),
     # 02/01
     _r("2027-01-02", "Almoço", "Da Poke Shack", "Kailua-Kona",
-       "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI", 35, "Depois da praia."),
+       "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI", 35,
+       "O bom de Kona: o poke mais famoso da ilha, num balcão simples na Aliʻi Drive, a 10 min "
+       "de Kahaluʻu. Ir logo depois da praia: o peixe do dia costuma acabar no começo da tarde.",
+       bom=True),
     _r("2027-01-02", "Jantar", "Kona Brewing Hawaii", "Kailua-Kona",
        "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI", 70,
        "Jantar cedo, às 17h30: snorkel com as mantas às 20h15. O pub pode abrir só de terça a "
