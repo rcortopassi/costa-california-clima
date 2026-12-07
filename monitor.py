@@ -299,25 +299,26 @@ ROTEIRO = [
      "Farol baixo se houver neblina", "37 km, 35 min"),
     ("05:35", "Salinas Valley", "US-101 sul. É aqui que mora o único risco de neblina da viagem, "
      "e é neblina de vale, não de costa", "153 km, 1h30"),
-    ("07:05", "Paso Robles, parada curta", "Banheiro e café para viagem, sem sair da 101",
-     "15 min"),
+    ("07:05", "Paso Robles, Taco Bell no drive-thru", "Saída Niblick Rd da 101, loja a "
+     "2 min (191 Niblick Rd). O drive-thru abre às 7h: pedir o café da manhã para comer "
+     "no carro e usar o banheiro", "15 min"),
     ("07:20", "Paso Robles até Buellton", "US-101 por San Luis Obispo, Cuesta Grade e "
      "Santa Maria", "146 km, 1h30"),
-    ("08:50", "Buellton e Solvang, a parada de comida", "Café da manhã de verdade. A "
-     "Mortensen's, em Solvang, abre às 9h: pedir para viagem. Depois daqui não para mais",
-     "30 min"),
-    ("09:20", "Buellton até Santa Barbara pela orla", "US-101 por Gaviota e Refugio. A CA "
+    ("08:50", "Buellton, parada rápida", "Só banheiro e esticar as pernas, na saída da "
+     "CA 246. Com a comida já comprada em Paso Robles, não precisa entrar em Solvang",
+     "10 min"),
+    ("09:00", "Buellton até Santa Barbara pela orla", "US-101 por Gaviota e Refugio. A CA "
      "154 corta caminho e economiza uns 20 minutos: só se o dia apertar e não houver aviso "
      "de vento ou chuva na serra", "73 km, 45 min"),
-    ("10:05", "Santa Barbara até Ventura", "US-101 na praia", "44 km, 30 min"),
-    ("10:35", "Ventura até Woodland Hills", "US-101 pelo San Fernando Valley, já com "
+    ("09:45", "Santa Barbara até Ventura", "US-101 na praia", "44 km, 30 min"),
+    ("10:15", "Ventura até Woodland Hills", "US-101 pelo San Fernando Valley, já com "
      "trânsito de véspera de Natal", "70 km, 50 min"),
-    ("11:25", "Woodland Hills até o LAX", "I-405 sul pela Sepulveda Pass, o trecho que "
+    ("11:05", "Woodland Hills até o LAX", "I-405 sul pela Sepulveda Pass, o trecho que "
      "mais trava. Não passar pelo centro", "41 km, 45 min"),
-    ("12:10", "Abastecer perto do aeroporto", "A Alamo cobra caro pelo tanque. Posto na "
+    ("11:50", "Abastecer perto do aeroporto", "A Alamo cobra caro pelo tanque. Posto na "
      "Century Blvd ou na Sepulveda", "15 min"),
-    ("12:25", "Devolver o carro", "Alamo, 5251 W 98th St. Devolução marcada para 13h, "
-     "depois o ônibus da locadora até o terminal", "folga de 35 min"),
+    ("12:05", "Devolver o carro", "Alamo, 5251 W 98th St. Devolução marcada para 13h, "
+     "depois o ônibus da locadora até o terminal", "folga de 55 min"),
     ("15:18", "Voo AA 143 para Honolulu", "Chegada às 19h22, e cerca de 30 minutos de "
      "aplicativo até Waikiki", "—"),
   ],
@@ -508,10 +509,10 @@ DESTINOS = {
         "16:30": "Bixby Creek Bridge, Big Sur, CA",
         "17:30": "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA"},
     "2026-12-24": {
-        "07:05": "Paso Robles, CA",
+        "07:05": "Taco Bell, 191 Niblick Rd, Paso Robles, CA",
         "08:50": "Buellton, CA",
-        "12:10": "gas station near Los Angeles International Airport",
-        "12:25": "Alamo Rent A Car, 5251 W 98th St, Los Angeles, CA",
+        "11:50": "gas station near Los Angeles International Airport",
+        "12:05": "Alamo Rent A Car, 5251 W 98th St, Los Angeles, CA",
         "15:18": "Los Angeles International Airport"},
     "2026-12-27": {
         "10:00": "1778 Ala Moana Blvd, Honolulu, HI",
@@ -624,12 +625,13 @@ REFEICOES = [
        reserva="Mesa para 2, OpenTable 43012. Tolerância de 15 min; faltar ou cancelar com "
                "menos de 24h custa US$ 30 por pessoa."),
     # 24/12
-    _r("2026-12-24", "Café da manhã", "Mortensen's Danish Bakery", "Solvang, a 5 min de Buellton",
-       "Mortensen's Danish Bakery, 1588 Mission Dr, Solvang, CA", 30,
-       "Café para viagem em Paso Robles na parada das 7h05. A Mortensen's só abre às 9h (site "
-       "oficial): chegar na abertura, pedir para viagem e sair até 9h20; Solvang fica 5 min "
-       "fora da 101. Alternativa sem sair da estrada: Ellen's Danish Pancake House, em "
-       "Buellton, (805) 688-5312, que guias dão como aberta desde as 6h (confirmar na véspera)."),
+    _r("2026-12-24", "Café da manhã", "Taco Bell (drive-thru)", "Paso Robles, saída Niblick Rd da 101",
+       "Taco Bell, 191 Niblick Rd, Paso Robles, CA", 18,
+       "Para comer no carro, sem perder tempo: o drive-thru abre às 7h e a chegada é às 7h05. "
+       "Burritos de café da manhã e Breakfast Crunchwrap viajam bem. Em Monterey e Seaside "
+       "nenhuma loja abre antes das 7h, e a saída é às 5h. Se a véspera de Natal atrasar a "
+       "abertura, a loja de Atascadero (7385 El Camino Real) fica 20 min adiante, também na "
+       "101. Tel. (805) 238-6528."),
     _r("2026-12-24", "Almoço", "No LAX antes do voo", "Terminal da American",
        "Los Angeles International Airport", 50, "Voo às 15h18: almoçar já no terminal."),
     _r("2026-12-24", "Jantar", "Musubi Cafe Iyasume", "Kūhiō Ave, 12 min a pé do hotel",
@@ -787,7 +789,7 @@ CARDAPIOS = {
     "Passionfish": ("https://passionfish.net/menu/", False),
     "Monterey's Fish House": ("https://montereyfishhouse.com/", False),
     "La Bicyclette": ("https://www.labicycletterestaurant.com/", False),
-    "Mortensen's Danish Bakery": ("https://mortensensbakery.com/", False),
+    "Taco Bell (drive-thru)": ("https://www.tacobell.com/food/breakfast", True),
     "Musubi Cafe Iyasume": ("https://iyasumehawaii.com/menu/", False),
     "Eggs 'n Things": ("https://www.eggsnthings.com/menu", False),
     "Liliha Bakery": ("https://www.lilihabakery.com/_files/ugd/eac7c2_6a148f2a2e054f07b438b7265dfbdb92.pdf", True),
