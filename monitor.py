@@ -941,6 +941,11 @@ IGREJAS = {
         "horarios": "segunda a sábado 7h · quarta 19h",
         "busca": "Paróquia Rainha da Paz, AOS 3/8 Área Especial, Octogonal, Brasília",
         "fonte": "https://arqbrasilia.com.br/todas_paroquias/rainha-da-paz/"},
+    "saojudas": {
+        "nome": "Paróquia São Judas Tadeu", "lugar": "908 Sul, Brasília",
+        "horarios": "domingo 12h15 (informado pelo Rafael)",
+        "busca": "Paróquia São Judas Tadeu, SGAS 908, Asa Sul, Brasília",
+        "fonte": "https://arqbrasilia.com.br/todas_paroquias/"},
     "curadars": {
         "nome": "Paróquia Santo Cura d'Ars", "lugar": "914 Sul, Brasília",
         "horarios": "segunda a sexta 8h, 12h15 e 18h30",
@@ -1135,10 +1140,10 @@ MISSAS = [
     {"dia": "2026-12-12", "regiao": "go", "liturgia": "Nossa Senhora de Guadalupe",
      "sem": "A missa do dia é a do casamento."},
     {"dia": "2026-12-13", "regiao": "go", "liturgia": "3º Domingo do Advento", "preceito": True,
-     "rec": {"hora": "18h", "igreja": "catedralbsb", "dist": "9 km do Royal Tulip",
-             "porque": "Sem correr contra o check-out do meio-dia. A das 10h30 também cabe, "
-                       "deixando as malas na recepção."},
-     "alts": [{"hora": "8h, 11h, 18h ou 19h30", "igreja": "domboscobsb", "nota": ""},
+     "rec": {"hora": "12h15", "igreja": "saojudas", "dist": "908 Sul",
+             "porque": "Depois do check-out do Royal Tulip, que é até 12h."},
+     "alts": [{"hora": "18h", "igreja": "catedralbsb", "nota": ""},
+              {"hora": "8h, 11h, 18h ou 19h30", "igreja": "domboscobsb", "nota": ""},
               {"hora": "9h30 ou 19h30", "igreja": "nazarebsb", "nota": ""}]},
     {"dia": "2026-12-14", "regiao": "go", "liturgia": "São João da Cruz",
      "rec": {"hora": "7h", "igreja": "rainhapaz", "dist": "na Octogonal, ao lado do Sudoeste",
