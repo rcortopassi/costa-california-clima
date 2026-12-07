@@ -85,7 +85,7 @@ FIXOS = {
     "2027-01-03": [("", [
         _KONA, ("Hāpuna Beach", "Hapuna Beach State Recreation Area, Waimea, HI"),
         ("Almoço em Kawaihae", "Kawaihae Harbor, HI"), _STMICHAEL,
-        ("Jackie Rey's Kona", "Jackie Rey's, 75-5995 Kuakini Hwy, Kailua-Kona, HI"), _KONA])],
+        ("Umekes", "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI"), _KONA])],
     "2027-01-04": [("Kona", [
         _KONA, _STMICHAEL, ("Da Poke Shack", "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI"),
         ("Devolver o Jeep", "Ellison Onizuka Kona International Airport, Kailua-Kona, HI")])],

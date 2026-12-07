@@ -833,13 +833,11 @@ REFEICOES = [
     _r("2027-01-01", "Almoço", "Island Lava Java", "Aliʻi Drive, 15 min de carro",
        "Island Lava Java, 75-5799 Alii Dr, Kailua-Kona, HI", 60,
        "Brunch de frente para o mar, bom para o dia sem despertador."),
-    _r("2027-01-01", "Jantar", "Magics Beach Grill", "Magic Sands, Aliʻi Drive, 10 min do hotel",
-       "Magics Beach Grill, 77-6452 Alii Dr, Kailua-Kona, HI", 130,
-       "Em cima da praia de Magic Sands: chegar às 17h30 para o pôr do sol, perto das 17h55. "
-       "Sexta tem música ao vivo das 16h30 às 19h30. Aberto das 11h às 20h30. "
-       "Tel. (808) 662-4427. Segunda opção: Huggo's, com mesas sobre a água, jantar das 17h "
-       "às 21h, reserva pelo OpenTable. Ainda sem reserva: reservar pelo site do Magics e pedir "
-       "à agência o cancelamento da mesa do Big Kahuna Beach Grill (20h, sem cartão de "
+    _r("2027-01-01", "Jantar", "Umekes Fish Market Bar & Grill", "Kailua-Kona, 15 min do hotel",
+       "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 65,
+       "Poke dos locais, pratos quentes e peixe grelhado, com lugar para sentar. Aberto todo dia "
+       "das 11h às 21h, sem reserva; no feriado de 1º de janeiro, conferir o horário no dia. "
+       "Pedir à agência o cancelamento da mesa do Big Kahuna Beach Grill (20h, sem cartão de "
        "garantia).", plano=True, hora="17h30"),
     # 02/01
     _r("2027-01-02", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
@@ -859,12 +857,10 @@ REFEICOES = [
        "Kawaihae Harbor, HI", 40,
        "Lanche simples no porto de Kawaihae, a 10 min de Hāpuna. Conferir no dia o que está "
        "aberto; plano B: Foodland de Waimea."),
-    _r("2027-01-03", "Jantar", "Jackie Rey's Kona", "Kuakini Hwy, depois da missa das 16h",
-       "Jackie Rey's, 75-5995 Kuakini Hwy, Kailua-Kona, HI", 130,
-       "Carnes e peixe, um dos mais procurados de Kona; sem vista para o mar. Abre todo dia às "
-       "15h30, último horário às 20h15. Pratos de US$ 32 a 60. Reserva recomendada, pelo "
-       "OpenTable. Tel. (808) 327-0209. Opção mais barata: Kona Brewing, das 11h às 21h, "
-       "sem reserva. Ainda sem mesa reservada no Jackie Rey's.", plano=True, hora="17h30"),
+    _r("2027-01-03", "Jantar", "Umekes Fish Market Bar & Grill", "Kailua-Kona, depois da missa das 16h",
+       "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 65,
+       "A 5 min da St. Michael. Aberto todo dia das 11h às 21h, sem reserva. Para variar do "
+       "dia 1º: um poke bowl diferente ou o peixe do dia grelhado.", plano=True, hora="17h30"),
     _r("2027-01-04", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0,
        "Depois da missa das 7h (jejum eucarístico)."),
@@ -932,8 +928,6 @@ CARDAPIOS = {
     "Café 100": ("https://cafe100.com/menu/", False),
     "Punaluʻu Bake Shop": ("https://www.bakeshophawaii.com/", False),
     "Island Lava Java": ("https://order.toasttab.com/online/island-lava-java", True),
-    "Magics Beach Grill": ("https://magicsbeachgrill.com/", False),
-    "Jackie Rey's Kona": ("https://www.jackiereyskona.com/menu", True),
     "Da Poke Shack": ("https://dapokeshack.com/menu/", False),
     "Umekes Fish Market Bar & Grill": ("https://umekes.com/", True),
     "Kona Brewing Hawaii": ("https://konabrewinghawaii.com/assets/resources/locations/menus/Kona-Pub/Kona-Pub-Menu-2026.pdf", True),
