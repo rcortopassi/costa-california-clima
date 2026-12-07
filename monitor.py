@@ -306,8 +306,9 @@ ROTEIRO = [
           "sul. 15 min."),
          ("10:30", "McWay Falls", "McWay Falls",
           "Cachoeira de 24 m que cai direto na areia de uma enseada turquesa, no Julia "
-          "Pfeiffer Burns State Park, 60 km ao sul de Carmel. Vê-se de cima: não há "
-          "descida para a praia. US$ 10 por carro, 30 min."),
+          "Pfeiffer Burns State Park, 60 km ao sul de Carmel. Atenção: o mirante e o "
+          "estacionamento do parque estarão fechados por obra a partir de 14/12. Sobra só a "
+          "vista de longe, da beira da estrada."),
          ("11:00", "A volta pela Highway 1", "Big Sur",
           "A mesma estrada no sentido norte, com as falésias de Big Sur pela frente. "
           "Chegada a Carmel por volta de 12h15. Point Lobos só entra, por 20 min, se a "
@@ -335,9 +336,11 @@ ROTEIRO = [
     "avisos": [
       "Opção 2: a Highway 1 tinha três trechos de pare e siga entre Carmel e a cachoeira "
       "no boletim da Caltrans de 07/12/2026. Cada um pode segurar de 10 a 20 min.",
-      "Opção 2: a trilha do mirante da McWay Falls constava fechada por obra até 2026, e a "
-      "cachoeira era vista de um recuo na beira da Highway 1. Não consegui confirmar a "
-      "situação de dezembro: ligar para o parque, (831) 667-1112.",
+      "Opção 2: o mirante da McWay Falls estará FECHADO. Aviso oficial do parque, de "
+      "29/11/2026: obra de emergência na ponte da entrada a partir de 14/12, com o parque "
+      "fechado a carros e pedestres, incluídos a trilha do mirante, o estacionamento e os "
+      "banheiros. O aviso não traz data de reabertura. Resta, no máximo, a vista de longe "
+      "a partir de um recuo da Highway 1, que o parque não menciona. Telefone: (831) 667-1112.",
       "Se a estrada fechar por chuva, vale a opção 1.",
     ]},
   "trechos": [
