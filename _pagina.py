@@ -1068,6 +1068,7 @@ def _link(href, texto, cls="bt-mapa", rotulo=""):
 import json as _json
 import unicodedata as _ud
 import _fotos
+import _escolhas
 
 # palavra-chave no nome do lugar -> artigo da Wikipedia (em ingles) com a foto
 WIKI = [
@@ -1283,8 +1284,8 @@ def _opcoes(o):
     for c in o["lista"]:
         h.append('<article class="opc-c"><h4>' + _e(c["nome"]) + '</h4><p class="opc-r">'
                  + _e(c["resumo"]) + '</p><ol>')
-        for hora, nome, wiki, texto in c["paradas"]:
-            h.append(_opc_parada(hora, nome, wiki, "", texto))
+        for hora, nome, wiki, texto, *src in c["paradas"]:
+            h.append(_opc_parada(hora, nome, wiki, src[0] if src else "", texto))
         h.append('</ol><p class="opc-gp"><b>Ganha:</b> ' + _e(c["ganha"]) + '</p>'
                  '<p class="opc-gp"><b>Fica de fora:</b> ' + _e(c["perde"]) + "</p></article>")
     h.append('</div><article class="opc-c opc-com"><h4>' + _e(o["comum_titulo"]) + "</h4><ol>")
@@ -1805,7 +1806,7 @@ def _cartao_dia(x, d):
             + _chip_erupcao(dia, d)
             + ('<h2 class="dia-tit">' + _e(titulo) + "</h2>" if titulo else "")
             + resumo + _bloco_mudancas(x, d)
-            + _opcoes((x.get("perna") or {}).get("opcoes"))
+            + _opcoes((x.get("perna") or {}).get("opcoes") or _escolhas.OPCOES.get(dia))
             + ('<div class="tl">' + "".join(itens) + "</div>" if itens else "")
             + _bloco_mesa(x, d)
             + '<details class="dia-mais"><summary>Detalhes do dia</summary>' + detalhes
