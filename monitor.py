@@ -654,7 +654,8 @@ REFEICOES = [
        "nova inspeção, sem tempo de comer. Levar um lanche para o trecho até Los Angeles."),
     _r("2026-12-21", "Jantar", "Chipotle", "La Tijera Blvd, a 3 km do hotel",
        "Chipotle, 6719 La Tijera Blvd, Los Angeles, CA 90045", 35,
-       "Aberto até 23h. Faz entrega no hotel, se chegarem cansados.", plano=True),
+       "Terminar até 20h15, uma hora antes da comunhão da missa das 21h (jejum eucarístico). "
+       "Se o voo atrasar, jantar depois da missa: aberto até 23h. Faz entrega no hotel.", plano=True),
     # 22/12
     _r("2026-12-22", "Café da manhã", "No Holiday Inn LAX", "Incluído para os dois",
        "Holiday Inn Los Angeles LAX Airport, 9901 S La Cienega Blvd, Los Angeles, CA", 0,
@@ -670,7 +671,8 @@ REFEICOES = [
        "horário de inverno a confirmar, (831) 747-2113."),
     # 23/12
     _r("2026-12-23", "Café da manhã", "Na Gosby House", "Pacific Grove",
-       "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA", 0),
+       "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA", 0,
+       "Depois da missa das 7h30 em San Carlos (jejum eucarístico)."),
     _r("2026-12-23", "Almoço", "Stationæry", "San Carlos Square, Carmel",
        "Stationaery, San Carlos St, Carmel-by-the-Sea, CA", 80,
        "O brunch mais falado de Carmel, servido todo dia das 8h às 15h. O cinnamon roll é o "
@@ -716,7 +718,7 @@ REFEICOES = [
     # 25/12, Natal em Waikiki
     _r("2026-12-25", "Café da manhã", "Eggs 'n Things", "Saratoga Rd, 8 min a pé",
        "Eggs 'n Things, 343 Saratoga Rd, Honolulu, HI", 50,
-       "Panquecas, clássico de Waikiki, abre às 6h. Fila no Natal: chegar antes das 8h."),
+       "Panquecas, clássico de Waikiki, abre às 6h. Fila no Natal: chegar antes das 8h e terminar até 9h30, uma hora antes da comunhão da missa das 10h (jejum eucarístico)."),
     _r("2026-12-25", "Almoço", "Liliha Bakery", "International Market Place, 11 min a pé",
        "Liliha Bakery, International Market Place, 2330 Kalakaua Ave, Honolulu, HI", 45,
        "Padaria e lanchonete de 1950 que os locais adoram: loco moco e coco puffs. "
@@ -729,7 +731,7 @@ REFEICOES = [
     # 26/12
     _r("2026-12-26", "Café da manhã", "Leonard's Bakery", "Kapahulu, a caminho do Diamond Head",
        "Leonard's Bakery, 933 Kapahulu Ave, Honolulu, HI", 25,
-       "Malasadas; abre às 5h30. Não dá a pé (2,5 km): aplicativo até lá e de lá ao Diamond "
+       "Depois da missa das 7h (jejum eucarístico). Malasadas; abre às 5h30. Não dá a pé (2,5 km): aplicativo até lá e de lá ao Diamond "
        "Head. A pé, perto do hotel: onigiri do Musubi Cafe Iyasume, que abre às 6h30."),
     _r("2026-12-26", "Almoço", "Alicia's Market", "Kalihi, 15 min de Pearl Harbor",
        "Alicia's Market, 267 Mokauea St, Honolulu, HI", 40,
@@ -744,7 +746,7 @@ REFEICOES = [
     # 27/12, dia com carro
     _r("2026-12-27", "Café da manhã", "Island Vintage Coffee", "Royal Hawaiian Center, 10 min a pé",
        "Island Vintage Coffee, Royal Hawaiian Center, Honolulu, HI", 35,
-       "Açaí e café de Kona. Antes do carro às 10h."),
+       "Depois da missa das 8h (jejum eucarístico) e antes do carro às 10h. Açaí e café de Kona."),
     _r("2026-12-27", "Almoço", "Kalapawai Market", "Kailua",
        "Kalapawai Market, 306 S Kalaheo Ave, Kailua, HI", 40, "Sanduíches, ao lado da praia."),
     _r("2026-12-27", "Lanche", "Giovanni's Shrimp Truck", "Kahuku, entre Kualoa e Sunset Beach",
@@ -756,9 +758,12 @@ REFEICOES = [
        "Jantar leve no poente (17h58), antes de voltar. O Rainbow Drive-In, plano anterior, "
        "fecha às 20h no domingo, antes da chegada a Waikiki."),
     # 28/12
-    _r("2026-12-28", "Café da manhã", "Liliha Bakery", "International Market Place, 11 min a pé",
-       "Liliha Bakery, International Market Place, 2330 Kalakaua Ave, Honolulu, HI", 35,
-       "Cedo, antes de levar o carro ao aeroporto às 10h. Se preferirem outro: Eggs 'n Things."),
+    _r("2026-12-28", "Café da manhã", "Nico's Pier 38", "Pier 38, Nimitz Hwy, depois da missa",
+       "Nico's Pier 38, 1129 N Nimitz Hwy, Honolulu, HI", 40,
+       "Depois da missa das 6h30 (jejum eucarístico). Da catedral são 5 min pela Nimitz, no "
+       "caminho do aeroporto; abre às 6h30. O restaurante do porto de pesca, ao lado do leilão "
+       "de peixe: loco moco e omelete de peixe fresco. Se não quiserem: Liliha Bakery da "
+       "Nimitz Hwy (580 N Nimitz), no mesmo caminho."),
     _r("2026-12-28", "Almoço", "Aeroporto HNL", "Antes do voo das 14h25",
        "Daniel K. Inouye International Airport, Honolulu, HI", 40),
     _r("2026-12-28", "Jantar", "Cafe Pesto Hilo Bay", "Centro de Hilo, 5 min de carro do hotel",
@@ -768,7 +773,7 @@ REFEICOES = [
     # 29/12, parque do vulcao
     _r("2026-12-29", "Café da manhã", "Ken's House of Pancakes", "Hilo, 5 min de carro",
        "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 35,
-       "Instituição de Hilo, abre cedo. De lá, 45 min até o parque."),
+       "Depois da missa das 6h (jejum eucarístico). Instituição de Hilo, abre cedo. De lá, 45 min até o parque."),
     _r("2026-12-29", "Almoço", "Kilauea General Store", "Volcano",
        "Kilauea General Store, Volcano, HI", 40, "Lanche rápido para o dia no parque."),
     _r("2026-12-29", "Jantar", "Hilo Bay Cafe", "Hilo Bay, 5 min de carro do hotel",
@@ -780,7 +785,7 @@ REFEICOES = [
     # 30/12, Hamakua e Mauna Kea
     _r("2026-12-30", "Café da manhã", "Hawaiian Style Cafe", "Hilo, Manono St, 5 min de carro",
        "Hawaiian Style Cafe, 681 Manono St, Hilo, HI", 35,
-       "Panquecas enormes e kalua hash, onde os locais tomam café. Sair até 8h05 para Akaka Falls."),
+       "Depois da missa das 6h (jejum eucarístico). Panquecas enormes e kalua hash, onde os locais tomam café. Sair até 8h05 para Akaka Falls."),
     _r("2026-12-30", "Almoço", "Big Island Brewhaus", "Waimea",
        "Big Island Brewhaus, 64-1066 Mamalahoa Hwy, Waimea, HI", 50,
        "Rápido. Comprar lanche e água no Foodland de Waimea para o cume."),
@@ -791,7 +796,7 @@ REFEICOES = [
     # 31/12
     _r("2026-12-31", "Café da manhã", "Ken's House of Pancakes", "Hilo, 5 min de carro",
        "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 35,
-       "Aberto das 6h às 21h. O Café 100 hoje só abre às 11h."),
+       "Depois da missa das 6h (jejum eucarístico). Aberto das 6h às 21h. O Café 100 hoje só abre às 11h."),
     _r("2026-12-31", "Almoço", "Kilauea General Store", "Volcano, a 45 min de Hilo, no caminho",
        "Kilauea General Store, Volcano, HI", 30,
        "Comprar o almoço para viagem na passagem por Volcano, por volta das 9h45, e comer em "
@@ -804,7 +809,8 @@ REFEICOES = [
        reserva="Mesa para 2, OpenTable 214390 (vale o horário do voucher)."),
     # 01/01
     _r("2027-01-01", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
-       "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
+       "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0,
+       "Depois da missa das 7h (jejum eucarístico)."),
     _r("2027-01-01", "Almoço", "Island Lava Java", "Aliʻi Drive, 15 min de carro",
        "Island Lava Java, 75-5799 Alii Dr, Kailua-Kona, HI", 60,
        "Brunch de frente para o mar, bom para o dia sem despertador."),
@@ -841,7 +847,8 @@ REFEICOES = [
        "OpenTable. Tel. (808) 327-0209. Opção mais barata: Kona Brewing, das 11h às 21h, "
        "sem reserva. Ainda sem mesa reservada no Jackie Rey's.", plano=True, hora="17h30"),
     _r("2027-01-04", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
-       "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
+       "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0,
+       "Depois da missa das 7h (jejum eucarístico)."),
     _r("2027-01-04", "Almoço", "Da Poke Shack", "Aliʻi Drive, 10 min do hotel",
        "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI", 35,
        "O poke mais famoso da ilha, num balcão simples. Fecha sábado e domingo; na segunda abre "
@@ -1237,7 +1244,8 @@ MISSAS = [
                        "segurança. É a única missa possível no dia: no "
                        "Panamá a escala é de 1h42 e a chegada a Brasília já é 07/01."},
      "aviso": "Com o pouso às 6h16 a missa das 7h fica no limite: só sair do aeroporto se o voo "
-              "pousar no horário. Confirmar em dezembro se há missa mais tarde perto do IAH."},
+              "pousar no horário. Confirmar em dezembro se há missa mais tarde perto do IAH. Jejum "
+              "eucarístico: o lanche de bordo só até 6h15."},
     {"dia": "2026-12-24", "regiao": "oahu", "liturgia": "Noite de Natal", "confirmar": True,
      "rec": {"hora": "0h (cânticos às 23h30)", "igreja": "catedralhnl", "dist": "5 km do hotel, de táxi",
              "porque": "A Missa do Galo: pouso às 19h22, check-in, jantar e catedral. As missas "
