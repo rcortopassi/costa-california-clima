@@ -1,11 +1,7 @@
 {
- "rodada_utc": "2026-12-07T01:44:11+00:00",
+ "rodada_utc": "2026-12-07T01:45:42+00:00",
  "kilauea_cor": "YELLOW",
  "vistos": [
-  "urn:oid:2.49.0.1.840.0.9b3a26257ef40914a56667bcb901796c7228285b.001.2",
-  "urn:oid:2.49.0.1.840.0.9b3a26257ef40914a56667bcb901796c7228285b.001.3",
-  "urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.001.1",
-  "urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.002.1",
   "urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.003.1",
   "urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.004.1",
   "urn:oid:2.49.0.1.840.0.9d9c107d4aed6df67051bb7a8ab40057930fe75f.003.1",
@@ -66,6 +62,10 @@
   "urn:oid:2.49.0.1.840.0.ae77d4e511dd65edc60f24be59fb6a711b2b6e62.002.2",
   "urn:oid:2.49.0.1.840.0.ae77d4e511dd65edc60f24be59fb6a711b2b6e62.003.1",
   "urn:oid:2.49.0.1.840.0.ae77d4e511dd65edc60f24be59fb6a711b2b6e62.004.1",
+  "urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.001.2",
+  "urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.002.1",
+  "urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.003.1",
+  "urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.004.1",
   "urn:oid:2.49.0.1.840.0.af220166c9165a0402cfbf194cba29aa3df52b9e.001.1",
   "urn:oid:2.49.0.1.840.0.afb3fce9f19a166ae1007655bd06ad192191a449.001.1",
   "urn:oid:2.49.0.1.840.0.afb3fce9f19a166ae1007655bd06ad192191a449.001.2",
@@ -426,12 +426,15 @@
   "nws_ea4b5dd600b5": "cbe22be6c9",
   "nws_6e76f7ea7909": "9eb9961b6a",
   "nws_98e1641e6a56": "2093cfc5f5",
+  "nws_40a06f99bd82": "d7d5d54b6e",
+  "nws_ef2007e72850": "5fc7a2c5a0",
+  "nws_4029464cb393": "a408013cd1",
+  "nws_24f91513b21e": "fb6cf4e3ca",
   "nws_0e8a390d12a2": "0f391ff212",
   "nws_03c253e516f9": "0e6cc4ec9e",
-  "nws_b66ee59b0b15": "7496c882ec",
   "resumo_ca": "bf02bc5d13",
-  "resumo_oahu": "6dcb00cf00",
-  "resumo_bi": "61f6ee0d06"
+  "resumo_oahu": "4838d25d3a",
+  "resumo_bi": "604df3c7a6"
  },
- "resumo_utc": "2026-12-07T01:44:11+00:00"
+ "resumo_utc": "2026-12-07T01:45:42+00:00"
 }
