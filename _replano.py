@@ -134,15 +134,19 @@ def janela_prevista(texto):
 # Hilo Ocean Adventures (aluguel). Coconut Island esta fechada desde nov/2025 (ponte).
 PLANO_B_HILO = (
     "Plano B de Hilo, sem erupção: trocar o parque por um dia de mar e de cidade. Às 8h, "
-    "Rainbow Falls (o arco-íris aparece com o sol da manhã) e Boiling Pots. Das 9h30 às 11h30, "
+    "Rainbow Falls (o arco-íris aparece com o sol da manhã) e Boiling Pots. Das 9h30 às 11h, "
     "mar em Carlsmith Beach Park (Four Mile), a 10 min do hotel: lagoa protegida pelo recife, "
     "de fundo de areia, com entrada por escada, tartarugas e água calma mesmo com mar grosso "
     "lá fora. Tem salva-vidas das 9h30 às 16h45, banheiro e chuveiro; estacionar ao lado, no "
     "James Kealoha. Só vale sem chuva forte, que turva a água; os bolsões de água fria de "
     "nascente são normais. Máscara e snorkel: Hilo Ocean Adventures, na esquina da Banyan "
     "Drive com a Kamehameha Ave, cerca de US$ 15 por 24 horas (alugar em 28/12 até 17h). "
-    "Almoço no Cafe Pesto, Liliʻuokalani Gardens à tarde, poente em Richardson Ocean Park, a "
-    "5 min de Carlsmith, e jantar no Hilo Bay Cafe. Coconut Island está fechada. O parque "
+    "Das 11h10 às 11h55, segunda parada de mar em Richardson Ocean Park, 5 min adiante, no "
+    "fim da Kalanianaʻole Ave: o melhor snorkel de Hilo, com mais peixe e coral, areia preta, "
+    "salva-vidas e chuveiro. Só com mar calmo: é mais aberto que Carlsmith, então ficar na "
+    "parte protegida pelas pedras, perguntar ao salva-vidas antes de entrar e pular a parada "
+    "se houver onda ou aviso de mar alto. Almoço às 12h30 no Cafe Pesto, Liliʻuokalani "
+    "Gardens à tarde e jantar no Hilo Bay Cafe. Coconut Island está fechada. O parque "
     "continua possível em 31/12: a estrada para Kona passa na porta (Crater Rim e Nāhuku em "
     "2h). Se o vulcão acordar, o painel muda o roteiro do dia e avisa no Telegram.")
 

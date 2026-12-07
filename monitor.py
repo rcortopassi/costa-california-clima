@@ -131,6 +131,12 @@ PONTOS = [
     # ---- Big Island
     ("hilo", "Hilo", 19.7070, -155.0850, 12, "bi", "Hotel, 3 noites",
      {"tmax": 23.1, "tmin": 17.7, "mm": 5.0, "pct": 72, "forte": 29}, False),
+    ("carlsmith", "Carlsmith Beach Park", 19.7335, -155.0277, 3, "bi",
+     "Plano B de Hilo: lagoa calma, com tartarugas",
+     {"tmax": 23.1, "tmin": 17.7, "mm": 5.0, "pct": 72, "forte": 29}, True),
+    ("richardson", "Richardson Ocean Park", 19.7356, -155.0134, 3, "bi",
+     "Plano B de Hilo: melhor snorkel, só com mar calmo",
+     {"tmax": 23.1, "tmin": 17.7, "mm": 5.0, "pct": 72, "forte": 29}, True),
     ("kilauea", "Kilauea / HVNP", 19.4200, -155.2870, 1150, "bi", "Cratera e Chain of Craters",
      {"tmax": 19.4, "tmin": 13.7, "mm": 4.4, "pct": 59, "forte": 21}, False),
     ("mk_vis", "Mauna Kea VIS", 19.7600, -155.4560, 2804, "bi",
@@ -186,7 +192,7 @@ ETAPAS = [
      ["hilo"], True),
     ("2026-12-29", "bi", "Hawaii Volcanoes National Park",
      "Crater Rim, Nāhuku, Chain of Craters. Voltar ao anoitecer se houver "
-     "atividade na cratera. Plano B de Hilo, sem erupção: mar em Carlsmith Beach Park.",
+     "atividade na cratera. Plano B de Hilo, sem erupção: mar em Carlsmith Beach Park e Richardson Ocean Park.",
      ["kilauea"], True),
     ("2026-12-30", "bi", "Hamakua Coast e Mauna Kea",
      "Jardim tropical (ingressos comprados), Akaka Falls, Waipiʻo Valley Lookout. À noite, o "
@@ -300,12 +306,13 @@ ROTEIRO = [
     ("05:35", "Salinas Valley", "US-101 sul. É aqui que mora o único risco de neblina da viagem, "
      "e é neblina de vale, não de costa", "153 km, 1h30"),
     ("07:05", "Paso Robles, Taco Bell no drive-thru", "Saída Niblick Rd da 101, loja a "
-     "2 min (191 Niblick Rd). O drive-thru abre às 7h: pedir o café da manhã para comer "
-     "no carro e usar o banheiro", "15 min"),
+     "2 min (191 Niblick Rd). O drive-thru abre às 7h: pedir o café da manhã e o almoço para viagem, "
+     "comer no carro e usar o banheiro", "15 min"),
     ("07:20", "Paso Robles até Buellton", "US-101 por San Luis Obispo, Cuesta Grade e "
      "Santa Maria", "146 km, 1h30"),
     ("08:50", "Buellton, parada rápida", "Só banheiro e esticar as pernas, na saída da "
-     "CA 246. Com a comida já comprada em Paso Robles, não precisa entrar em Solvang",
+     "CA 246. Se o almoço não saiu em Paso Robles, o Taco Bell daqui (191 E Highway 246) "
+     "abre às 9h. Não precisa entrar em Solvang",
      "10 min"),
     ("09:00", "Buellton até Santa Barbara pela orla", "US-101 por Gaviota e Refugio. A CA "
      "154 corta caminho e economiza uns 20 minutos: só se o dia apertar e não houver aviso "
@@ -632,8 +639,16 @@ REFEICOES = [
        "nenhuma loja abre antes das 7h, e a saída é às 5h. Se a véspera de Natal atrasar a "
        "abertura, a loja de Atascadero (7385 El Camino Real) fica 20 min adiante, também na "
        "101. Tel. (805) 238-6528."),
-    _r("2026-12-24", "Almoço", "No LAX antes do voo", "Terminal da American",
-       "Los Angeles International Airport", 50, "Voo às 15h18: almoçar já no terminal."),
+    _r("2026-12-24", "Almoço", "Taco Bell para viagem", "Comprado em Paso Robles, na parada das 7h05",
+       "Taco Bell, 191 Niblick Rd, Paso Robles, CA", 22,
+       "Comprar junto com o café da manhã e comer no carro ou no portão de embarque, em vez "
+       "de almoçar no aeroporto. Burritos e quesadillas aguentam melhor as horas de estrada "
+       "do que tacos crocantes. Se às 7h a loja só servir o cardápio de café da manhã, comprar "
+       "o almoço no Taco Bell de Buellton (191 E Highway 246), que abre às 9h, na parada das "
+       "8h50. Comida sólida passa na inspeção do aeroporto; bebida não. Única alternativa "
+       "à altura, só com folga: o In-N-Out da Sepulveda (9149 S Sepulveda Blvd), a 5 min da "
+       "Alamo, com os aviões pousando por cima. Só vale chegando ali antes das 11h40, porque "
+       "a fila do drive-thru passa de 20 min."),
     _r("2026-12-24", "Jantar", "Musubi Cafe Iyasume", "Kūhiō Ave, 12 min a pé do hotel",
        "Musubi Cafe Iyasume, 2427 Kuhio Ave, Honolulu, HI", 25,
        "Chegada ao hotel perto de 20h30. Musubi e onigiri dos locais, só dinheiro. As fontes "
@@ -790,6 +805,7 @@ CARDAPIOS = {
     "Monterey's Fish House": ("https://montereyfishhouse.com/", False),
     "La Bicyclette": ("https://www.labicycletterestaurant.com/", False),
     "Taco Bell (drive-thru)": ("https://www.tacobell.com/food/breakfast", True),
+    "Taco Bell para viagem": ("https://www.tacobell.com/food", True),
     "Musubi Cafe Iyasume": ("https://iyasumehawaii.com/menu/", False),
     "Eggs 'n Things": ("https://www.eggsnthings.com/menu", False),
     "Liliha Bakery": ("https://www.lilihabakery.com/_files/ugd/eac7c2_6a148f2a2e054f07b438b7265dfbdb92.pdf", True),

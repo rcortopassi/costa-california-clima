@@ -57,7 +57,7 @@ FIXOS = [
     g("2027-01-03", "Ingressos e passeios", "Hāpuna ou Kua Bay", 20,
       nota="US$ 5 por pessoa mais US$ 10 de estacionamento, só no cartão."),
     g("2026-12-29", "Ingressos e passeios", "Aluguel de máscara e snorkel em Hilo, 2 pessoas", 30, "opcional",
-      "Só no Plano B de Hilo (Carlsmith Beach Park). Cerca de US$ 15 por pessoa por 24 horas."),
+      "Só no Plano B de Hilo (Carlsmith e Richardson). Cerca de US$ 15 por pessoa por 24 horas."),
     # ---- gasolina (Alamo entrega cheio e cobra se nao voltar cheio)
     g("2026-12-24", "Gasolina", "Nissan Rogue, Los Angeles e costa", 150, "estimado",
       "Cerca de 1.300 km, 28 milhas por galão."),
