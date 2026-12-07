@@ -1,8 +1,7 @@
 {
- "rodada_utc": "2026-12-07T12:44:14+00:00",
+ "rodada_utc": "2026-12-07T14:36:51+00:00",
  "kilauea_cor": "YELLOW",
  "vistos": [
-  "urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.004.1",
   "urn:oid:2.49.0.1.840.0.9d9c107d4aed6df67051bb7a8ab40057930fe75f.003.1",
   "urn:oid:2.49.0.1.840.0.9db7aae8eba81971e399b2019ff631e4075346aa.001.1",
   "urn:oid:2.49.0.1.840.0.9db7aae8eba81971e399b2019ff631e4075346aa.002.1",
@@ -352,6 +351,7 @@
   "urn:oid:2.49.0.1.840.0.f3181b0e8a5a2c3b042e0aa663aaaa8d1a5d37a4.001.1",
   "urn:oid:2.49.0.1.840.0.f3181b0e8a5a2c3b042e0aa663aaaa8d1a5d37a4.002.1",
   "urn:oid:2.49.0.1.840.0.f3181b0e8a5a2c3b042e0aa663aaaa8d1a5d37a4.003.1",
+  "urn:oid:2.49.0.1.840.0.f41469e6ee6d71d639dc85817e1d14b77c882bcf.001.1",
   "urn:oid:2.49.0.1.840.0.f4ab6b397512efb13cd309e06040a727494e14bb.001.1",
   "urn:oid:2.49.0.1.840.0.f4ab6b397512efb13cd309e06040a727494e14bb.002.1",
   "urn:oid:2.49.0.1.840.0.f51a282a417c9d1746e190196a8785f59589ff9d.001.1",
@@ -416,24 +416,21 @@
   "via_851122d96731": "3e11fdc31e",
   "via_10d76155a245": "9905b8034a",
   "via_db3d1ba4fab4": "22f156683d",
-  "via_ac319cd9c294": "91a9b300b8",
   "nws_22afe56f0d84": "afe8e51b10",
-  "nws_2a754a0f6c8d": "71c2dccfb6",
   "nws_89c4155bc937": "eda184c158",
+  "nws_2a754a0f6c8d": "71c2dccfb6",
   "nws_d7f8c66b7a10": "0d29bfe284",
   "nws_31dbceb5f74f": "2aaaaf7019",
   "nws_4e13e1dee125": "539830c0cb",
   "nws_f1a9faa0b417": "b02f522c6f",
   "nws_6e76f7ea7909": "aa79736617",
-  "nws_40a06f99bd82": "d7d5d54b6e",
-  "nws_4029464cb393": "0b8447224a",
-  "nws_ef2007e72850": "5fc7a2c5a0",
-  "nws_24f91513b21e": "fb6cf4e3ca",
-  "nws_0e8a390d12a2": "0f391ff212",
-  "nws_03c253e516f9": "0e6cc4ec9e",
-  "resumo_ca": "3e5641cc56",
-  "resumo_oahu": "4838d25d3a",
-  "resumo_bi": "604df3c7a6"
+  "nws_fa534224ce27": "95a7538115",
+  "nws_363b0f70632b": "b26d04d37a",
+  "nws_fefb4954b0e7": "d7c80a130d",
+  "nws_522e110a99f9": "250efa045f",
+  "resumo_ca": "a4639e234b",
+  "resumo_oahu": "125bcc19d7",
+  "resumo_bi": "ad623217a6"
  },
- "resumo_utc": "2026-12-07T12:44:14+00:00"
+ "resumo_utc": "2026-12-07T14:36:51+00:00"
 }
