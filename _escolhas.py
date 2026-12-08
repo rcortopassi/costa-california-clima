@@ -51,7 +51,7 @@ OPCOES = {
        "St. Monica Catholic Church (Santa Monica, California)", "",
        "Em Santa Monica, a 15 min de aplicativo de Venice."),
       ("13:15", "Almoço no Gjelina", "", "",
-       "Pizzas de forno a lenha e pratos para dividir, na Abbot Kinney. Ainda sem reserva."),
+       "Pizzas de forno a lenha e pratos para dividir, na Abbot Kinney. Mesa para 2 reservada pela agência."),
       ("18:00", "Jantar no Versailles", "", "",
        "Cubano, por ordem de chegada. Depois, hotel e saída para o aeroporto às 22h."),
     ],
