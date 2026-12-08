@@ -693,8 +693,9 @@ REFEICOES = [
     _r("2026-12-23", "Almoço", "Stationæry", "San Carlos Square, Carmel",
        "Stationaery, San Carlos St, Carmel-by-the-Sea, CA", 80,
        "O brunch mais falado de Carmel, servido todo dia das 8h às 15h. O cinnamon roll é o "
-       "prato famoso e, segundo o vídeo, pode acabar ainda de manhã: perguntar ao reservar. "
-       "Tel. (831) 250-7183. Ainda sem reserva: reservar pelo Tock.", plano=True, hora="12h45"),
+       "prato famoso e, segundo o vídeo, pode acabar ainda de manhã: pedir logo ao sentar. "
+       "Tel. (831) 250-7183.", plano=True, hora="12h45",
+       reserva="Brunch para 2, reservado pela agência no Tock. Cancelar com 24 horas de antecedência."),
     _r("2026-12-23", "Lanche", "Doces da Ocean Avenue", "Carmel, a pé depois do brunch",
        "Cottage of Sweets, Ocean Ave, Carmel-by-the-Sea, CA", 30,
        "Cottage of Sweets (fudge e balas inglesas, 10h às 20h), Carmel Bakery (a padaria de "
@@ -882,10 +883,11 @@ REFEICOES = [
     _r("2027-01-05", "Almoço", "Gjelina", "Abbot Kinney Blvd, Venice",
        "Gjelina, 1429 Abbot Kinney Blvd, Venice, CA", 90,
        "Pizzas de forno a lenha e pratos de legumes para dividir. Almoço das 11h30 às 14h30: "
-       "chegar às 13h15, vindo da missa das 12h10 em St. Monica (15 min de aplicativo). Ainda "
-       "sem reserva: reservar pelo site (SevenRooms). Tel. (310) 450-1429. Opção barata: Teddy's "
+       "chegar às 13h15, vindo da missa das 12h10 em St. Monica (15 min de aplicativo). "
+       "Tel. (310) 450-1429. Opção barata: Teddy's "
        "Red Tacos, 46 Windward Ave, tacos de birria; conferir no Google Maps se a loja segue "
-       "aberta.", plano=True, hora="13h15"),
+       "aberta.", plano=True, hora="13h15",
+       reserva="Mesa para 2, reservada pela agência no SevenRooms. Avisar com 24 horas se mudar."),
     _r("2027-01-05", "Lanche", "Salt & Straw", "Abbot Kinney Blvd, a 2 quadras do Gjelina",
        "Salt & Straw, 1357 Abbot Kinney Blvd, Venice, CA", 15,
        "Sorvete artesanal, aberto das 12h às 23h. Depois do almoço, passeando pela Abbot Kinney."),

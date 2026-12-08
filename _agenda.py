@@ -41,6 +41,8 @@ COMPROVANTE = {
     ("ingresso", "Hawaii Tropical Botanical Garden", ""): _drive("1FGNwu7yYF1UrC5zlsuzDtzsSVbfdq7QH"),
     ("hotel", "Outrigger Kona Resort & Spa", ""): _drive("1sZLTJ7Bee8DBst6LQgGlq0ChpVujJcgT"),
     ("mesa", "PIKO, réveillon", ""): _drive("1llVnRDfQVVnPRJYg_n7YMVz0FlmBfqch"),
+    ("mesa", "Stationæry", ""): _drive("1lv6-qZdnphbnTxIuDcF7VK8A5Hq5UtyS"),
+    ("mesa", "Gjelina", ""): _drive("1QASTNJTKfLetM50xS5vbup29N9maDUWJ"),
 }
 
 
@@ -106,6 +108,12 @@ NOTAS = {
         "Só quarto, sem café da manhã.",
         "Resort fee de US$ 180 pela estadia, cobrado no hotel; dá 15% de desconto na comida e "
         "bebida do hotel.", "Valet de US$ 51 por noite (só na noite de 27/12, com carro)."],
+    ("mesa", "Stationæry", "12:45"): [
+        "Reserva confirmada pela agência no Tock (08/12/2026): brunch para 2.",
+        "Cancelamento sem custo, mas pedem aviso com 24 horas. Tel. +1 831-250-7183."],
+    ("mesa", "Gjelina", "13:15"): [
+        "Reserva confirmada pela agência no SevenRooms (08/12/2026): mesa para 2.",
+        "Se os planos mudarem, avisar com 24 horas. Tel. +1 310-450-1429."],
     ("mesa", "Duke's Waikiki", "21:15"): [
         "Reserva feita pela agência, sem cartão de garantia: era o único horário livre.",
         "Para o poente, o Barefoot Bar do próprio Duke's não reserva: chegar por volta de 17h30."],
@@ -180,6 +188,8 @@ AGENDA = {
              "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA"),
     ],
     "2026-12-23": [
+        item("mesa", "12:45", "Stationæry", "Carmel · brunch para 2 · reservado pela agência",
+             "Stationaery, 3 NE 6th Ave, Carmel-by-the-Sea, CA"),
         item("mesa", "20:15", "La Bicyclette", "Carmel · mesa para 2 · confirmação 43012 · faltar custa US$ 30 por pessoa",
              "La Bicyclette, Dolores St and 7th Ave, Carmel-by-the-Sea, CA"),
     ],
@@ -232,6 +242,10 @@ AGENDA = {
         voo("AA 58", "American", "Kona", "KOA", "16:30", "Los Angeles", "LAX", "23:59", "5h29"),
         item("hotel", "", "Holiday Inn Los Angeles - LAX Airport", "2 noites · transfer do aeroporto",
              "Holiday Inn Los Angeles LAX Airport, 9901 S La Cienega Blvd, Los Angeles, CA"),
+    ],
+    "2027-01-05": [
+        item("mesa", "13:15", "Gjelina", "Venice · mesa para 2 · reservada pela agência",
+             "Gjelina, 1429 Abbot Kinney Blvd, Venice, CA"),
     ],
     "2027-01-06": [
         voo("UA 491", "United", "Los Angeles", "LAX", "00:59", "Houston", "IAH", "06:16", "3h17"),
