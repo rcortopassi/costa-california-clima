@@ -278,14 +278,13 @@ ROTEIRO = [
     ("15:40", "Pismo até Pacific Grove", "US-101 por San Luis Obispo, Atascadero, "
      "Paso Robles e Salinas. Interior, quatro pistas, rápido e sem graça, e é de "
      "propósito: é o trecho que sobra para depois do escuro", "257 km, 2h45"),
-    ("18:25", "Gosby House Inn", "643 Lighthouse Ave. A recepção fecha às 18h",
+    ("18:25", "Gosby House Inn", "643 Lighthouse Ave. A pousada espera para o check-in presencial até as 21h",
      "chegada"),
   ],
   "notas": [
-    "O dia todo tem 9 horas e o plano cheio pede 9h25. A saída não é cortar "
-    "parada: é avisar a Gosby House que vocês chegam entre 18h30 e 19h. O voucher "
-    "exige preencher antes o formulário de pré-registro que a pousada envia por e-mail; é "
-    "por ele que chegam as instruções de entrada depois das 18h.",
+    "O dia todo tem 9 horas e o plano cheio pede 9h25. Não é preciso cortar parada: "
+    "a Gosby House avisou que espera para o check-in presencial até as 21h, então não "
+    "há pré-registro a fazer.",
     "A ordem foi montada para o escuro cair no trecho feio. Tudo o que tem "
     "paisagem acontece antes das 16h; os últimos 257 km de 101 são retão de "
     "quatro pistas e não perdem nada por serem à noite.",
@@ -838,8 +837,8 @@ REFEICOES = [
        "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 65,
        "Poke dos locais, pratos quentes e peixe grelhado, com lugar para sentar. Aberto todo dia "
        "das 11h às 21h, sem reserva; no feriado de 1º de janeiro, conferir o horário no dia. "
-       "Pedir à agência o cancelamento da mesa do Big Kahuna Beach Grill (20h, sem cartão de "
-       "garantia).", plano=True, hora="17h30"),
+       "A mesa do Big Kahuna Beach Grill (20h) fica sem uso: não tem cartão de garantia "
+       "nem multa.", plano=True, hora="17h30"),
     # 02/01
     _r("2027-01-02", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),

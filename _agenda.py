@@ -90,9 +90,8 @@ NOTAS = {
         _CARRO, _DOCS, "Nissan Rogue ou similar. Gasolina por conta de vocês: devolver cheio.",
         "A loja fica fora do terminal: shuttle da Alamo na faixa roxa de Rental Cars."],
     ("hotel", "Gosby House Inn", ""): [
-        "Recepção só das 9h às 18h, e a chegada é por volta de 18h25. O voucher exige preencher antes "
-        "o formulário de pré-registro que a pousada envia por e-mail: é por ele que chegam as "
-        "instruções para entrar depois das 18h. Se o e-mail não chegar até 18/12, pedir à agência.",
+        "Recepção das 9h às 18h, mas a pousada avisou à agência que espera para o check-in "
+        "presencial até as 21h. A chegada é por volta de 18h25. Sem pré-registro.",
         "Café da manhã incluído. Quarto The Elmarie.",
         "Casa vitoriana de 1887, a duas quadras do mar de Pacific Grove."],
     ("mesa", "La Bicyclette", "20:15"): [
@@ -189,7 +188,7 @@ AGENDA = {
     "2026-12-22": [
         item("carro", "09:00", "Retirada do carro", "Alamo · Nissan Rogue ou similar · 5251 W 98th St",
              "Alamo Rent A Car, 5251 W 98th St, Los Angeles, CA"),
-        item("hotel", "", "Gosby House Inn", "2 noites · recepção das 9h às 18h · Pacific Grove",
+        item("hotel", "", "Gosby House Inn", "2 noites · check-in presencial até 21h · Pacific Grove",
              "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA"),
     ],
     "2026-12-23": [
