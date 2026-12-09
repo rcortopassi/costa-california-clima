@@ -8,10 +8,12 @@ Waikiki, ou em 01/01, em Kona). Bagagem: 1 mala despachada por pessoa no AA 143
 
 CLIMA = [
     ("Califórnia, 21 a 24/12 e 04 a 06/01", "6 a 17 °C, vento no litoral e chance de chuva. "
-     "Noite fria em Bixby e na estrada de madrugada."),
+     "Manhã fria em Bixby e na estrada de madrugada do dia 24 (saída às 4h)."),
     ("Waikiki e Kona", "22 a 28 °C, sol forte e pancadas curtas. Praia e snorkel."),
-    ("Hilo", "19 a 26 °C e a cidade mais chuvosa dos EUA: chuva quase todo dia, rápida."),
-    ("Parque dos vulcões, 1.200 m", "10 a 18 °C de dia, uns 8 °C à noite, garoa e névoa."),
+    ("Hilo", "19 a 26 °C e a cidade mais chuvosa dos EUA: chuva quase todo dia, rápida. "
+     "Mar a uns 24 °C para o snorkel do dia 29."),
+    ("Parque dos vulcões, 1.200 m", "Passagem de dia em 31/12, a caminho de Kona: 10 a 18 °C, garoa e névoa. "
+     "Só se houver erupção a visita vira noturna, com uns 8 °C."),
     ("Cume do Mauna Kea, 4.200 m", "−2 a 3 °C no poente, com vento forte (sensação de −10 °C). "
      "É o único momento que pede todas as camadas juntas."),
     ("Missa todo dia, Natal, La Bicyclette e réveillon", "Uma roupa um pouco melhor, que sirva "
@@ -71,7 +73,7 @@ CECI = [
 
 DOIS = [
     ("Gorro e luvas, um par de cada por pessoa", "", "Mauna Kea; ocupam pouco"),
-    ("Lanterna de cabeça com luz vermelha", "1", "cratera à noite e estrelas na VIS"),
+    ("Lanterna de cabeça com luz vermelha", "1", "estrelas na VIS e a cratera à noite, se houver erupção"),
     ("Protetor solar mineral (só óxido de zinco ou dióxido de titânio)", "8 tubos de 89 ml",
      "Equate Baby Zinc FPS 50, US$ 6,88 no Walmart. Comprar lá: no Brasil o mineral custa 5 vezes "
      "mais. Um tubo na ABC Store de Waikiki em 24/12 e o resto no Walmart da Keʻeaumoku em 26/12. "
