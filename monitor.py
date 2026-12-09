@@ -755,12 +755,12 @@ REFEICOES = [
        "Alicia's Market, 267 Mokauea St, Honolulu, HI", 40,
        "Poke e assados. De aplicativo. Almoçar entre 11h e 13h: a fonte mais recente indica "
        "funcionamento só das 10h às 14h. Confirmar na véspera: (808) 841-1921.", plano=True),
-    _r("2026-12-26", "Jantar", "Side Street Inn on Da Strip", "Kapahulu Ave, 10 min de aplicativo",
-       "Side Street Inn on Da Strip, 614 Kapahulu Ave, Honolulu, HI", 80,
+    _r("2026-12-26", "Jantar", "Side Street Inn on Beach Walk", "280 Beach Walk Ave, em Waikiki, a pé",
+       "Side Street Inn, 280 Beach Walk Ave, Honolulu, HI", 80,
        "O favorito dos moradores: porções grandes para dividir, com o arroz frito e as "
-       "costeletas de porco da casa. Sábado das 11h às 21h. Reserva recomendada pelo site ou "
-       "pelo (808) 739-3939; ainda sem reserva. Sem carro: cerca de US$ 12 de aplicativo por "
-       "trecho."),
+       "costeletas de porco da casa. É a unidade de Waikiki, não a da Kapahulu. A casa limita "
+       "a mesa a 2 horas. Tel. (808) 739-3939.", plano=True, hora="19h30",
+       reserva="Mesa para 2, reservada pela agência. Limite de 2 horas na mesa."),
     # 27/12, dia com carro
     _r("2026-12-27", "Café da manhã", "Island Vintage Coffee", "Royal Hawaiian Center, 10 min a pé",
        "Island Vintage Coffee, Royal Hawaiian Center, Honolulu, HI", 35,
@@ -908,7 +908,7 @@ CARDAPIOS = {
     "Brophy Bros": ("https://www.brophybros.com/menu", False),
     "Passionfish": ("https://passionfish.net/menu/", False),
     "Stationæry": ("https://www.stationaerycarmel.com/", False),
-    "Side Street Inn on Da Strip": ("https://sidestreetinn.com/in-house-dining-menu/", False),
+    "Side Street Inn on Beach Walk": ("https://sidestreetinn.com/in-house-dining-menu/", False),
     "La Bicyclette": ("https://www.labicycletterestaurant.com/", False),
     "Taco Bell (drive-thru)": ("https://www.tacobell.com/food/breakfast", True),
     "Taco Bell para viagem": ("https://www.tacobell.com/food", True),

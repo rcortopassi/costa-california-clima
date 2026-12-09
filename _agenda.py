@@ -41,6 +41,7 @@ COMPROVANTE = {
     ("ingresso", "Hawaii Tropical Botanical Garden", ""): _drive("1FGNwu7yYF1UrC5zlsuzDtzsSVbfdq7QH"),
     ("hotel", "Outrigger Kona Resort & Spa", ""): _drive("1sZLTJ7Bee8DBst6LQgGlq0ChpVujJcgT"),
     ("mesa", "PIKO, réveillon", ""): _drive("1llVnRDfQVVnPRJYg_n7YMVz0FlmBfqch"),
+    ("mesa", "Side Street Inn on Beach Walk", ""): _drive("1IS_7pjucKIlcXM_wKk1nxywzDOoFBIrm"),
     ("mesa", "Stationæry", ""): _drive("1lv6-qZdnphbnTxIuDcF7VK8A5Hq5UtyS"),
     ("mesa", "Gjelina", ""): _drive("1QASTNJTKfLetM50xS5vbup29N9maDUWJ"),
 }
@@ -111,6 +112,10 @@ NOTAS = {
     ("mesa", "Stationæry", "12:45"): [
         "Reserva confirmada pela agência no Tock (08/12/2026): brunch para 2.",
         "Cancelamento sem custo, mas pedem aviso com 24 horas. Tel. +1 831-250-7183."],
+    ("mesa", "Side Street Inn on Beach Walk", "19:30"): [
+        "Reserva confirmada pela agência (09/12/2026): mesa para 2 no sábado, 26/12, às 19h30.",
+        "Unidade de Waikiki, 280 Beach Walk Ave, Ste 107. Limite de 2 horas na mesa.",
+        "Tel. (808) 739-3939."],
     ("mesa", "Gjelina", "13:15"): [
         "Reserva confirmada pela agência no SevenRooms (08/12/2026): mesa para 2.",
         "Se os planos mudarem, avisar com 24 horas. Tel. +1 310-450-1429."],
@@ -209,6 +214,8 @@ AGENDA = {
              "Diamond Head State Monument, Honolulu, HI"),
         item("ingresso", "15:15", "USS Arizona Memorial", "Chegar às 14h15 · sem bolsas · 2 ingressos",
              "Pearl Harbor Visitor Center, 1 Arizona Memorial Pl, Honolulu, HI"),
+        item("mesa", "19:30", "Side Street Inn on Beach Walk", "Waikiki · mesa para 2 · reservado pela agência",
+             "Side Street Inn, 280 Beach Walk Ave, Honolulu, HI"),
     ],
     "2026-12-27": [
         item("carro", "10:00", "Retirada do carro", "1778 Ala Moana Blvd · devolução no aeroporto",
