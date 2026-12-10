@@ -1,10 +1,7 @@
 {
- "rodada_utc": "2026-12-10T06:26:12+00:00",
+ "rodada_utc": "2026-12-10T23:28:59+00:00",
  "kilauea_cor": "ORANGE",
  "vistos": [
-  "urn:oid:2.49.0.1.840.0.a61aba836cd49262d84bbbf9b027eea42d910bf4.001.1",
-  "urn:oid:2.49.0.1.840.0.a67d3adbfafc92dec01743c677908e9fe428b4df.001.1",
-  "urn:oid:2.49.0.1.840.0.a67d3adbfafc92dec01743c677908e9fe428b4df.001.2",
   "urn:oid:2.49.0.1.840.0.a67d3adbfafc92dec01743c677908e9fe428b4df.002.1",
   "urn:oid:2.49.0.1.840.0.a83e130c2d84400d0abc57e184bd5fa32180bde1.001.2",
   "urn:oid:2.49.0.1.840.0.a83e130c2d84400d0abc57e184bd5fa32180bde1.002.2",
@@ -113,6 +110,7 @@
   "urn:oid:2.49.0.1.840.0.bcb6edc0d99723f9dfc1c1010a8a281f2c6e7eaa.001.1",
   "urn:oid:2.49.0.1.840.0.bcc4eaf790b7af1e47aaba69759d8b060b28ae83.001.1",
   "urn:oid:2.49.0.1.840.0.bdc5ee59b026f6af1593db39b815ea2027cfebf0.001.1",
+  "urn:oid:2.49.0.1.840.0.bef6772fa7b8cb9662ac5a429f48b3a56d6b86fb.002.1",
   "urn:oid:2.49.0.1.840.0.bf6424c41beb0065a6cc6618ae3c054fe71fcc1b.001.1",
   "urn:oid:2.49.0.1.840.0.c05020705d5663127ced9775a7c991b0a52929cc.001.1",
   "urn:oid:2.49.0.1.840.0.c10399172ae73bcfd51f00f03d344fabb339251b.001.2",
@@ -319,6 +317,7 @@
   "urn:oid:2.49.0.1.840.0.e7b4878205c4d0254fa751ac10250ab8a916d209.004.1",
   "urn:oid:2.49.0.1.840.0.e7b4878205c4d0254fa751ac10250ab8a916d209.005.1",
   "urn:oid:2.49.0.1.840.0.e8f1d92194a95e5bc157d8498d7f3fc5071818fb.001.1",
+  "urn:oid:2.49.0.1.840.0.e9d933122a8b79b59517ec1d718e6e50545a5545.002.1",
   "urn:oid:2.49.0.1.840.0.e9e28e2653a0f27fa04391883214410f20e7e93f.001.1",
   "urn:oid:2.49.0.1.840.0.e9f115ff84328dfd351b2666efb663e419cd93ab.001.1",
   "urn:oid:2.49.0.1.840.0.e9f115ff84328dfd351b2666efb663e419cd93ab.002.1",
@@ -374,6 +373,7 @@
   "urn:oid:2.49.0.1.840.0.feed9223f4e1f0aa6fa02bd51c5e84bfba59facf.002.1",
   "urn:oid:2.49.0.1.840.0.feed9223f4e1f0aa6fa02bd51c5e84bfba59facf.002.2",
   "urn:oid:2.49.0.1.840.0.feed9223f4e1f0aa6fa02bd51c5e84bfba59facf.004.1",
+  "urn:oid:2.49.0.1.840.0.ff709791e900b366e17cf00c4248d0c427a886f1.002.1",
   "via:-6420877876578995145",
   "via:-7673635007394386922",
   "via:-9183819857089647446",
@@ -403,7 +403,7 @@
   "via:e4b784692a8a",
   "via:ea5b61cc9ed3"
  ],
- "dias_para": 12,
+ "dias_para": 11,
  "mapas": {
   "trajeto_ida_2212": "90a95efbb8",
   "trajeto_peninsula_2312": "1d97a50731",
@@ -416,14 +416,14 @@
   "via_851122d96731": "2820a1e539",
   "via_10d76155a245": "18e1512f89",
   "via_db3d1ba4fab4": "e7dc23d64e",
-  "nws_0630891eed87": "cfe696200b",
-  "nws_9f8584131b8a": "2922b00471",
-  "nws_ebc04e644753": "97bef756b5",
-  "nws_6df07d5c9a39": "bdad9b98c3",
-  "nws_de07d7323e0e": "1147c55d38",
-  "nws_5f7e223e3671": "d84fd8eebf",
+  "nws_2776e758638e": "cfe696200b",
+  "nws_e7702f3f07b5": "2922b00471",
+  "nws_854413d8c35d": "97bef756b5",
+  "nws_30c59dbeb431": "bb3f2fb038",
+  "nws_a52753265f36": "65103e7583",
   "resumo_ca": "97c8471a9f",
-  "resumo_oahu": "e5b193cba3"
+  "resumo_oahu": "78a7f77ec4",
+  "resumo_bi": "5009638157"
  },
  "resumo_utc": "2026-12-09T15:11:42+00:00"
 }
