@@ -1,9 +1,7 @@
 {
- "rodada_utc": "2026-12-11T12:18:11+00:00",
+ "rodada_utc": "2026-12-11T19:59:01+00:00",
  "kilauea_cor": "ORANGE",
  "vistos": [
-  "urn:oid:2.49.0.1.840.0.aaa3742406865941224d445b556f7686eedf4f02.001.1",
-  "urn:oid:2.49.0.1.840.0.aaa3742406865941224d445b556f7686eedf4f02.002.1",
   "urn:oid:2.49.0.1.840.0.aaa3742406865941224d445b556f7686eedf4f02.003.1",
   "urn:oid:2.49.0.1.840.0.aaa3742406865941224d445b556f7686eedf4f02.004.1",
   "urn:oid:2.49.0.1.840.0.aaa3742406865941224d445b556f7686eedf4f02.005.1",
@@ -367,6 +365,8 @@
   "urn:oid:2.49.0.1.840.0.fb8afd177caed945ae4fcc8265bd506a08c9e7cf.002.1",
   "urn:oid:2.49.0.1.840.0.fbdd92110340e947af761573a8fbecf5bd3c7078.001.1",
   "urn:oid:2.49.0.1.840.0.fc2f5056d410408471696af892ccd8171733a58c.001.1",
+  "urn:oid:2.49.0.1.840.0.fc6facdb786636769cd2510f43941ce3c088434c.001.1",
+  "urn:oid:2.49.0.1.840.0.fc6facdb786636769cd2510f43941ce3c088434c.002.1",
   "urn:oid:2.49.0.1.840.0.fdc25b368d8c3a78ef2cdd87c6891b3445885f2a.001.1",
   "urn:oid:2.49.0.1.840.0.fdc25b368d8c3a78ef2cdd87c6891b3445885f2a.002.1",
   "urn:oid:2.49.0.1.840.0.feed9223f4e1f0aa6fa02bd51c5e84bfba59facf.002.1",
@@ -403,7 +403,7 @@
   "via:e4b784692a8a",
   "via:ea5b61cc9ed3"
  ],
- "dias_para": 11,
+ "dias_para": 10,
  "mapas": {
   "trajeto_ida_2212": "90a95efbb8",
   "trajeto_peninsula_2312": "1d97a50731",
@@ -416,19 +416,16 @@
   "via_851122d96731": "2820a1e539",
   "via_10d76155a245": "18e1512f89",
   "via_db3d1ba4fab4": "e7dc23d64e",
-  "via_d42646c6e1a3": "bb1ec5fe06",
-  "nws_7aff7f0d2799": "46ab3ec9bb",
-  "nws_7a612176604e": "db629c4f95",
-  "nws_6eb2c075f16c": "0d02bfc961",
-  "nws_473dcb0638b8": "2922b00471",
-  "nws_de278ac6d836": "97bef756b5",
-  "nws_b9c6d1045890": "cfe696200b",
+  "nws_1f8fb6296b5a": "cfe696200b",
+  "nws_a309bdad55b6": "2922b00471",
+  "nws_aba585d52493": "97bef756b5",
+  "nws_a671ba8feb8e": "46ab3ec9bb",
+  "nws_aad48ba4361e": "0d02bfc961",
+  "nws_72119d0f5a1a": "db629c4f95",
   "nws_26898502a64c": "49ebdad09b",
-  "nws_f024768c10ad": "bb3f2fb038",
-  "nws_61b777064894": "bc85dc2fb7",
-  "resumo_ca": "c716fa739d",
-  "resumo_oahu": "78a7f77ec4",
-  "resumo_bi": "004676ef38"
+  "nws_ca875a05fcdc": "78b7bb3210",
+  "resumo_ca": "efc1d92188",
+  "resumo_oahu": "78a7f77ec4"
  },
- "resumo_utc": "2026-12-09T15:11:42+00:00"
+ "resumo_utc": "2026-12-11T19:59:01+00:00"
 }
