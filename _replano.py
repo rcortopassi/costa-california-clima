@@ -172,7 +172,7 @@ def parque_sem_erupcao(k, hoje):
         return None
     if k["fase"] in ("fonte", "precursor"):
         return None                        # vulcao() cuida: e para ir
-    jan = janela_prevista(k.get("previsao"))
+    jan = janela_prevista(k.get("previsao") or k.get("sinopse"))
     if jan and jan[0] <= "2026-12-30" and jan[1] >= PARQUE[0]:
         return {"id": "parque_previsto", "dia": PARQUE[0], "gravidade": "troca",
                 "titulo": "Parque dos vulcões: erupção prevista para estes dias",
@@ -266,6 +266,18 @@ def ritmo(eps):
     return m, max(sd, 2.0)
 
 
+def _proximo(rnd, base, agora, m, sd):
+    """Inicio do proximo episodio, dado que ele ainda NAO aconteceu ate agora. Atraso nao
+    apaga o episodio: sorteia de novo ate cair depois de agora (antes, o modelo pulava o
+    episodio atrasado e empurrava a chance para o ciclo seguinte)."""
+    from datetime import timedelta
+    for _ in range(300):
+        t = base + timedelta(days=max(3.0, rnd.gauss(m, sd)))
+        if t >= agora:
+            return t
+    return agora + timedelta(days=rnd.expovariate(1 / 2.0))   # muito atrasado: iminente
+
+
 def chance_bi(k, hoje):
     """Probabilidade (0-100) de haver fonte de lava enquanto estiverem na Big Island."""
     import random
@@ -282,17 +294,16 @@ def chance_bi(k, hoje):
     base = datetime.fromisoformat(eps[ult])
     ini, fim = (datetime.fromisoformat(x) for x in ESTADIA_BI)
     agora = datetime.fromisoformat(hoje + "T12:00")
-    jan = janela_prevista(k.get("previsao")) if k.get("fase") != "fonte" else None
+    jan = janela_prevista(k.get("previsao") or k.get("sinopse")) if k.get("fase") != "fonte" else None
     rnd = random.Random(42)
     ok, N = 0, 20000
     for _ in range(N):
         if jan and jan[1] >= hoje and rnd.random() < 0.85:   # a janela do HVO as vezes erra
             a, b = datetime.fromisoformat(jan[0]), datetime.fromisoformat(jan[1] + "T23:59")
+            a = max(a, agora)
             t = a + (b - a) * rnd.random()
         else:
-            t = base + timedelta(days=max(3.0, rnd.gauss(m, sd)))
-            while t < agora:
-                t += timedelta(days=max(3.0, rnd.gauss(m, sd)))
+            t = _proximo(rnd, base, agora, m, sd)
         while t <= fim:
             if t >= ini:
                 ok += 1
@@ -328,7 +339,7 @@ def chance_noites(k, hoje):
     m, sd = ritmo(eps)
     base = datetime.fromisoformat(eps[max(eps)])
     agora = datetime.fromisoformat(hoje + "T12:00")
-    jan = janela_prevista(k.get("previsao"))
+    jan = janela_prevista(k.get("previsao") or k.get("sinopse"))
     jw = {d: tuple(datetime.fromisoformat(x) for x in v) for d, v in VER_NOITE.items()}
     fim = max(v[1] for v in jw.values())
     rnd = random.Random(7)
@@ -337,11 +348,10 @@ def chance_noites(k, hoje):
     for _ in range(N):
         if jan and jan[1] >= hoje and rnd.random() < 0.85:
             a, b = datetime.fromisoformat(jan[0]), datetime.fromisoformat(jan[1] + "T23:59")
+            a = max(a, agora)
             t = a + (b - a) * rnd.random()
         else:
-            t = base + timedelta(days=max(3.0, rnd.gauss(m, sd)))
-            while t < agora:
-                t += timedelta(days=max(3.0, rnd.gauss(m, sd)))
+            t = _proximo(rnd, base, agora, m, sd)
         if k.get("fase") == "precursor":
             t = min(t, agora + timedelta(hours=rnd.uniform(2, 48)))
         while t <= fim:
@@ -359,7 +369,7 @@ def parque_por_chance(k, hoje, pn):
     if k.get("fase") in ("fonte", "precursor") and hoje in VER_NOITE:
         return None                                    # vulcao() manda ir hoje
     p29, p30, p31 = pn["2026-12-29"], pn["2026-12-30"], pn["2026-12-31"]
-    jan = janela_prevista(k.get("previsao"))
+    jan = janela_prevista(k.get("previsao") or k.get("sinopse"))
     prev = (" O HVO prevê o próximo episódio " + _janela_txt(jan) + ".") if jan else ""
     num = f"Chance de fonte de lava: {p29}% em 29/12, {p30}% em 30/12 e {p31}% em 31/12, a caminho de Kona."
     if p29 >= 40:
@@ -426,7 +436,7 @@ def chance_curva(k, hoje, fim="2027-01-12"):
     m, sd = ritmo(eps)
     base = datetime.fromisoformat(eps[max(eps)])
     agora = datetime.fromisoformat(hoje + "T12:00")
-    jan = janela_prevista(k.get("previsao"))
+    jan = janela_prevista(k.get("previsao") or k.get("sinopse"))
     limite = datetime.combine(d1, datetime.min.time()) + timedelta(hours=21)
     rnd = random.Random(11)
     cont = {d: 0 for d in dias}
@@ -436,11 +446,10 @@ def chance_curva(k, hoje, fim="2027-01-12"):
             t = agora
         elif jan and jan[1] >= hoje and rnd.random() < 0.85:
             a, b = datetime.fromisoformat(jan[0]), datetime.fromisoformat(jan[1] + "T23:59")
+            a = max(a, agora)
             t = a + (b - a) * rnd.random()
         else:
-            t = base + timedelta(days=max(3.0, rnd.gauss(m, sd)))
-            while t < agora:
-                t += timedelta(days=max(3.0, rnd.gauss(m, sd)))
+            t = _proximo(rnd, base, agora, m, sd)
         vis = set()
         while t <= limite:
             d = (t + timedelta(hours=4)).date()     # comeca depois das 20h: conta na noite seguinte
