@@ -95,9 +95,9 @@ PONTOS = [
     # janela 12 a 18/12), calculadas em 07/12/2026
     ("bsb", "Brasília (Royal Tulip)", -15.7877, -47.8292, None, "go", "Noite de núpcias",
      {"tmax": 26.9, "tmin": 18.9, "mm": 7.8, "pct": 71, "forte": 53}, False),
-    ("altop", "Alto Paraíso de Goiás", -14.1306, -47.5103, None, "go", "Chapada, 14 a 17/12",
+    ("altop", "Alto Paraíso de Goiás", -14.1306, -47.5103, None, "go", "Missas de 15 e 16/12",
      {"tmax": 25.3, "tmin": 18.6, "mm": 11.5, "pct": 76, "forte": 60}, False),
-    ("saojorge", "São Jorge", -14.1747, -47.8167, None, "go", "Vila e portaria do parque nacional",
+    ("saojorge", "São Jorge", -14.1747, -47.8167, None, "go", "Chapada, 14 a 17/12 (Agra Refúgios)",
      {"tmax": 26.1, "tmin": 19.1, "mm": 10.1, "pct": 80, "forte": 62}, False),
 
     # ---- California: 21 a 24 de dezembro, normais 1995-2025
@@ -180,14 +180,18 @@ ETAPAS = [
      "Café da manhã no hotel, saída até o meio-dia e a missa do 3º Domingo do Advento.",
      ["bsb"], False),
     ("2026-12-14", "go", "Brasília à Chapada dos Veadeiros",
-     "Cerca de 230 km e 3h de carro, pela BR-020 e pela GO-118, até Alto Paraíso de Goiás. "
-     "Airbnb até quinta.", ["bsb", "altop"], True),
+     "Cerca de 270 km e 3h40 de carro: BR-020 e GO-118 até Alto Paraíso e mais 37 km pela "
+     "GO-239 até a Vila de São Jorge. Hospedagem na Agra Refúgios, casa Jacarandá, ao lado do "
+     "parque nacional, até quinta. Check-in das 15h às 19h.", ["bsb", "saojorge"], True),
     ("2026-12-15", "go", "Chapada dos Veadeiros",
-     "Dia livre na Chapada. Missa às 19h em Alto Paraíso.", ["altop"], False),
+     "Dia livre na Chapada. Missa às 19h em Alto Paraíso, a 37 km (40 min) da casa.",
+     ["saojorge", "altop"], False),
     ("2026-12-16", "go", "Chapada dos Veadeiros",
-     "Dia livre na Chapada. Missa às 19h em Alto Paraíso.", ["altop"], False),
+     "Dia livre na Chapada. Missa às 19h em Alto Paraíso, a 37 km (40 min) da casa.",
+     ["saojorge", "altop"], False),
     ("2026-12-17", "go", "Chapada a Brasília",
-     "Saída do Airbnb e volta a Brasília, cerca de 3h de carro.", ["altop", "bsb"], True),
+     "Check-out até 13h na Agra Refúgios (controle do portão sobre a mesa da sala) e volta a "
+     "Brasília, cerca de 3h40 de carro.", ["saojorge", "bsb"], True),
     ("2026-12-21", "ca", "Chegada a Los Angeles",
      "Três voos, pelo Panamá e por Houston, até Los Angeles às 18h10. Transfer do "
      "Holiday Inn. Sem carro: missa das 21h na USC de Uber.", ["lax"], False),
@@ -624,7 +628,7 @@ _H_KONA = ("Outrigger Kona Resort & Spa", "Outrigger Kona Resort and Spa, 78-128
 # hotel onde se dorme na noite de cada dia (as datas da lista "Honeymoon" do Maps)
 _H_TULIP = ("Royal Tulip Brasília Alvorada",
             "Royal Tulip Brasilia Alvorada, SHTN Trecho 1 Conjunto 1B Bloco C, Brasilia, DF")
-_H_CHAPADA = ("Airbnb na Chapada (endereço a receber)", "Alto Paraíso de Goiás, GO")
+_H_CHAPADA = ("Agra Refúgios · casa Jacarandá", "Agra Refúgios, São Jorge, Alto Paraíso de Goiás, GO")
 HOTEIS = {"2026-12-12": _H_TULIP, "2026-12-14": _H_CHAPADA, "2026-12-15": _H_CHAPADA,
           "2026-12-16": _H_CHAPADA,
           "2026-12-21": _H_LAX, "2026-12-22": _H_GOSBY, "2026-12-23": _H_GOSBY,
@@ -1179,12 +1183,12 @@ MISSAS = [
      "alts": [{"hora": "7h15", "igreja": "saude", "nota": ""},
               {"hora": "8h", "igreja": "curadars", "nota": ""}]},
     {"dia": "2026-12-15", "regiao": "go", "liturgia": "Advento",
-     "rec": {"hora": "19h", "igreja": "apsebastiao", "dist": "em Alto Paraíso",
+     "rec": {"hora": "19h", "igreja": "apsebastiao", "dist": "em Alto Paraíso, 37 km da casa",
              "porque": "A missa de terça da paróquia de Alto Paraíso, depois do dia de passeio. "
                        "Confissão às 18h, na matriz."},
      "alts": [{"hora": "7h", "igreja": "colinas", "nota": "Do lado de São Jorge, mais longe."}]},
     {"dia": "2026-12-16", "regiao": "go", "liturgia": "Advento",
-     "rec": {"hora": "19h", "igreja": "apsaojose", "dist": "na Cidade Alta, Alto Paraíso",
+     "rec": {"hora": "19h", "igreja": "apsaojose", "dist": "na Cidade Alta, Alto Paraíso, 37 km da casa",
              "porque": "A missa de quarta da paróquia."},
      "alts": [{"hora": "7h", "igreja": "colinas", "nota": ""}]},
     {"dia": "2026-12-17", "regiao": "go", "liturgia": "Advento",

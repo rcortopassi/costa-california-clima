@@ -21,6 +21,7 @@ _C_LAX = _drive("1s8xjGMdgUh9uXVvrKVzWfTRW7YHGAZaa")
 _C_HNL = _drive("1MROvfMthJrH8NPeKDllWP7bx61Yrnc9_")
 _C_BI = _drive("1O7Rk1F-Ij7aA-n6DAAS6uWKMkURcBF8S")
 COMPROVANTE = {
+    ("hotel", "Agra Refúgios · casa Jacarandá", ""): _drive("1x-MTpXnC3CMpLBAlPnVBLbutYnjTK0Ao"),
     ("hotel", "Royal Tulip Brasília Alvorada", ""): _drive("1tvhZz6dmus0ibgJaU6OpnNj1fFPdlqaJ"),
     ("hotel", "Saída do Royal Tulip", ""): _drive("1tvhZz6dmus0ibgJaU6OpnNj1fFPdlqaJ"),
     ("hotel", "Holiday Inn Los Angeles - LAX Airport", "2026-12-21"): _LAX,
@@ -70,6 +71,30 @@ _CARRO = "Pré-pago na Mobility: seguros, taxas e segundo motorista incluídos."
 _DOCS = ("Levar a CNH física (a locadora não aceita CNH digital nem cópia), o passaporte e o cartão "
          "de crédito no nome do Rafael. O voucher recomenda também a habilitação internacional.")
 NOTAS = {
+    ("hotel", "Agra Refúgios · casa Jacarandá", "15:00"): [
+        "Reserva pelo Airbnb; informações do Paulo, pai do Tomás, em 11/12/2026. Casa Jacarandá "
+        "(cama de casal e 2 de solteiro), piscina aquecida no deck, ar-condicionado, Wi-Fi.",
+        "Check-in das 15h às 19h. Depois das 19h, taxa de R$ 50 até 22h e de R$ 100 até meia-noite; "
+        "depois da meia-noite não entra. Avisar ao Paulo o horário aproximado de chegada.",
+        "Ao passar por São Jorge, telefonar para o Caio (o número está na mensagem do Paulo; não tem "
+        "WhatsApp): ele desce para abrir o portão. A senha da porta também está na mensagem.",
+        "Como chegar: na vila, seguir até a bifurcação do Parque Nacional (depois da Chapadaria e da "
+        "Pousada Baguá) e pegar à esquerda, sentido Mirante; 1,3 km depois, à direita. No lote, "
+        "seguir em frente na 1ª bifurcação, subir à direita na área de serviços e, no fim da "
+        "subida, esquerda e logo direita. Sinal de celular fraco.",
+        "Piscina a uns 30 °C: aquecimento solar ligado às 9h e o outro às 16h, até 21h. Manter a "
+        "capa fechada fora do uso. Sem copo de vidro na piscina.",
+        "Regras: não jogar papel no vaso (ecofossa), silêncio das 22h às 7h, sem caixa de som, "
+        "sem velas, sem eletrodomésticos de fora (energia solar). Sem limpeza diária.",
+        "Na casa: Nespresso, fogão com forno, frigobar, louça para 4, secador, lanterna, repelente "
+        "elétrico e toalhas de cachoeira (as de banho não saem da casa).",
+        "Dicas do anfitrião em São Jorge: Moringa (perto da Cachoeira do Segredo), Rústico "
+        "(parrilla, Rua 1), Na Mata (Rio da Lua, 6 km), Pizzaria Lua Nova (entrega), Risoteria "
+        "Santo Cerrado, Café das Delícias, Chapadaria e a Sorveteria Orangotango. Em época de "
+        "chuva, contratar guia antes das trilhas."],
+    ("hotel", "Saída da Agra Refúgios", "13:00"): [
+        "Check-out até 13h; deixar o controle do portão sobre a mesa da sala. Check-out tardio só "
+        "combinado antes."],
     ("hotel", "Royal Tulip Brasília Alvorada", "21:00"): [
         "Reserva pelo Booking no nome da Ana Cecília. Quarto Duplo Deluxe, cama king, varanda com "
         "vista do lago. Café da manhã incluído.",
@@ -177,6 +202,15 @@ AGENDA = {
     "2026-12-13": [
         item("hotel", "12:00", "Saída do Royal Tulip", "check-out até 12h",
              "Royal Tulip Brasilia Alvorada, SHTN Trecho 1 Conjunto 1B Bloco C, Brasilia, DF"),
+    ],
+    "2026-12-14": [
+        item("hotel", "15:00", "Agra Refúgios · casa Jacarandá",
+             "3 noites · check-in das 15h às 19h · Vila de São Jorge",
+             "Agra Refúgios, São Jorge, Alto Paraíso de Goiás, GO"),
+    ],
+    "2026-12-17": [
+        item("hotel", "13:00", "Saída da Agra Refúgios", "check-out até 13h",
+             "Agra Refúgios, São Jorge, Alto Paraíso de Goiás, GO"),
     ],
     "2026-12-21": [
         voo("CM 204", "Copa", "Brasília", "BSB", "02:00", "Panamá", "PTY", "06:01", "6h01"),
