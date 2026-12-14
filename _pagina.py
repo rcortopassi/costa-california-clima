@@ -1795,6 +1795,18 @@ def _bloco_itinerario(x, d, ag):
     return "".join(h) + "</div>"
 
 
+def _bloco_normas(dia):
+    """Plano de vida: horario sugerido das normas do dia (a missa ja esta na linha do tempo)."""
+    import _normas
+    ns = _normas.NORMAS.get(dia)
+    if not ns:
+        return ""
+    li = "".join("<li><b>" + _e(h.replace(":", "h").replace("h00", "h")) + "</b><span><strong>" + _e(n) + "</strong>"
+                 + ("<em>" + _e(o) + "</em>" if o else "") + "</span></li>" for h, n, o in ns)
+    return ('<details class="dia-mais normas"><summary>Plano de vida</summary>'
+            '<ul class="normas-l">' + li + "</ul></details>")
+
+
 def _cartao_dia(x, d):
     import _agenda
     dia = x["dia"]
@@ -1838,6 +1850,7 @@ def _cartao_dia(x, d):
             + ('<div class="tl">' + "".join(itens) + "</div>" if itens else "")
             + _bloco_mesa(x, d)
             + _bloco_itinerario(x, d, ag)
+            + _bloco_normas(dia)
             + '<details class="dia-mais"><summary>Detalhes do dia</summary>' + detalhes
             + "</details></article>")
 
@@ -2451,6 +2464,11 @@ a.it-rota{margin-left:auto;flex:none;font-size:12.5px;font-weight:600;color:var(
 .voo-rod .ok{background:#12A150;color:#fff;font-size:10.5px;font-weight:700;text-transform:uppercase;
   letter-spacing:.04em;border-radius:999px;padding:3px 10px}
 details.dia-mais{margin:8px 2px 0}
+.normas-l{list-style:none;margin:4px 0 0;padding:0}
+.normas-l li{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--linha);font-size:14px;line-height:1.4}
+.normas-l li:first-child{border-top:0}
+.normas-l b{flex:0 0 46px;font-variant-numeric:tabular-nums;color:var(--acento)}
+.normas-l strong{display:block;font-weight:600}.normas-l em{display:block;font-style:normal;color:var(--tinta2);font-size:13px}
 .dia-rota{margin:10px 2px 0}
 a.bt-rota{display:inline-block;margin:6px 0 0;padding:8px 14px;border-radius:999px;border:1px solid var(--acento);color:var(--acento);font-size:14px;font-weight:600;text-decoration:none}
 .rota-l{margin:6px 2px 0;font-size:12.5px;line-height:1.45;color:var(--tinta2);overflow-wrap:anywhere}
