@@ -1727,7 +1727,7 @@ CIDADE_DIA = {
 # (US$ 999,99 na Black Friday ate 30/11). So loja fisica; imposto da cidade da loja.
 # Big Island nao tem Best Buy.
 IPHONE = {
-    "modelo": "iPhone 17 Pro", "preco": 1099.99, "data": "30/11/2026", "melhor": "bb_hnl",
+    "modelo": "iPhone 17 Pro", "preco": 1099.99, "data": "14/12/2026", "melhor": "bb_hnl",
     "fonte": "Best Buy, 256 GB desbloqueado",
     "url": "https://www.bestbuy.com/product/apple-iphone-17-pro-256gb-unlocked-deep-blue/JJGCQLQJ5S",
     "lojas": {
@@ -2208,7 +2208,7 @@ def monta(d):
         "wise": d.get("wise") or {"pares": {}},
         "kilauea": d.get("kilauea_resumo") or {},
         "dia_ponto": {x["dia"]: (x["etapa"]["pontos"][-1] if x["etapa"] else None) for x in dias},
-        "cidade_dia": CIDADE_DIA, "avisos": AVISOS, "iphone": None, "mirante": _replano.MIRANTE,
+        "cidade_dia": CIDADE_DIA, "avisos": AVISOS, "iphone": IPHONE, "mirante": _replano.MIRANTE,
         "icones": ICONES,
         "plano_vulcao": _replano.PLANO_VULCAO, "base_bi": _replano.BASE_BI,
         "plano_vulcao_dia": _replano.PLANO_VULCAO_DIA, "chance_bi": d.get("chance_bi"), "chance_noites": d.get("chance_noites") or {},
