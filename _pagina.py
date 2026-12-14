@@ -3039,6 +3039,32 @@ svg.curva{width:100%;height:auto;display:block;touch-action:pan-y;--cv:#B42318}
 color:#B42318;font-weight:650;font-size:14px;cursor:pointer}
 """
 
+# Tema escuro para os blocos que tinham cor clara fixa (gastos, avisos, selos).
+_ESCURO = [
+    ("", "color-scheme:dark"),
+    (".g-folga", "background:#16281F;border-color:#2C4A3A"),
+    (".g-folga input[type=number]", "background:#0E1820;color:var(--tinta)"),
+    (".g-res.ok b", "color:#7FD6A0"), (".g-res.at b", "color:#F2BE6A"), (".g-res.ru b", "color:#EE8672"),
+    (".g-din", "background:#2A2213;border-color:#5A4720"),
+    (".g-din h3", "color:#F2BE6A"), (".g-din li", "border-top-color:#5A4720"),
+    (".prot-p", "background:#16281F"),
+    (".aviso-top", "background:#2E2408;border-color:#B98500;color:#F6E3B4"),
+    (".kf-on,.s-res,.ce-alta", "background:#4A1D1F;color:#FFB4AB"),
+    (".kf-pre,.s-bom,.ce-media", "background:#45340D;color:#F2BE6A"),
+    (".kf-off,.ce-baixa", "background:#26333D;color:#C3CCD3"),
+    (".s-plano", "background:#173A27;color:#8FDDAE"),
+    (".opc-f,.fi-foto", "background:#26333D"),
+]
+
+
+def _css_escuro(raiz):
+    return "".join(",".join((raiz + " " + s).strip() for s in sel.split(",")) + "{" + d + "}"
+                   for sel, d in _ESCURO)
+
+
+CSS += ("\n" + _css_escuro(':root[data-tema="escuro"]')
+        + "\n@media (prefers-color-scheme:dark){" + _css_escuro(':root:not([data-tema="claro"])') + "}\n")
+
 CSS += r"""
 .cv-tilt{margin:12px 0 0}.cv-tilt img{width:100%;height:auto;display:block;border:1px solid var(--linha);border-radius:10px;background:#fff}
 .cv-tilt figcaption{font-size:12px;color:var(--tinta2);margin-top:4px}
