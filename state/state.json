@@ -1,8 +1,7 @@
 {
- "rodada_utc": "2026-12-14T13:13:27+00:00",
- "kilauea_cor": "ORANGE",
+ "rodada_utc": "2026-12-14T22:46:11+00:00",
+ "kilauea_cor": "YELLOW",
  "vistos": [
-  "urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.003.1",
   "urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.004.1",
   "urn:oid:2.49.0.1.840.0.af220166c9165a0402cfbf194cba29aa3df52b9e.001.1",
   "urn:oid:2.49.0.1.840.0.afb3fce9f19a166ae1007655bd06ad192191a449.001.1",
@@ -390,6 +389,7 @@
   "via:a3287b8f5007",
   "via:a3d7d8a6d4ec",
   "via:a430737d18c1",
+  "via:aa17c913130a",
   "via:ac319cd9c294",
   "via:b081995a6e2e",
   "via:b8679f71cc60",
@@ -403,7 +403,7 @@
   "via:e4b784692a8a",
   "via:ea5b61cc9ed3"
  ],
- "dias_para": 8,
+ "dias_para": 7,
  "mapas": {
   "trajeto_ida_2212": "90a95efbb8",
   "trajeto_peninsula_2312": "1d97a50731",
@@ -418,13 +418,7 @@
   "via_10d76155a245": "18e1512f89",
   "via_db3d1ba4fab4": "e7dc23d64e",
   "nws_8439fcf695ce": "276edd45fb",
-  "nws_ce5ca205998e": "1dee1dc047",
-  "nws_35a746a4ef51": "023784690a",
-  "nws_835ffcd222bb": "f349e1ffd1",
-  "nws_e0f3fb92707b": "d5eec9ba39",
-  "nws_5bd5e9c3a052": "bf16f7c8f7",
-  "resumo_ca": "d75e8f3ea7",
-  "resumo_bi": "ff6c5d1740"
+  "resumo_bi": "df91ee7083"
  },
- "resumo_utc": "2026-12-14T13:13:27+00:00"
+ "resumo_utc": "2026-12-14T22:46:11+00:00"
 }
