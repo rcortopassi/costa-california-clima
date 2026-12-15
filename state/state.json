@@ -1,8 +1,7 @@
 {
- "rodada_utc": "2026-12-14T22:55:05+00:00",
+ "rodada_utc": "2026-12-15T11:56:36+00:00",
  "kilauea_cor": "YELLOW",
  "vistos": [
-  "urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.004.1",
   "urn:oid:2.49.0.1.840.0.af220166c9165a0402cfbf194cba29aa3df52b9e.001.1",
   "urn:oid:2.49.0.1.840.0.afb3fce9f19a166ae1007655bd06ad192191a449.001.1",
   "urn:oid:2.49.0.1.840.0.afb3fce9f19a166ae1007655bd06ad192191a449.001.2",
@@ -382,6 +381,7 @@
   "via:3d48ca7faf3a",
   "via:3e551d969b7e",
   "via:3f401545f646",
+  "via:47fb8a14637a",
   "via:5e26deea57a7",
   "via:6638256350534922170",
   "via:851122d96731",
@@ -412,18 +412,16 @@
   "trajeto_snorkel_2912": "c2edb3d3e3",
   "trajeto_hamakua_3012": "069e263c50",
   "trajeto_sul_3112": "b057069c8d",
-  "via_aa17c913130a": "fef86712de",
   "via_d8f3b15ade3c": "455cc7f409",
   "via_851122d96731": "2820a1e539",
-  "via_35ff893c6e9a": "cd63784228",
   "via_10d76155a245": "18e1512f89",
   "via_db3d1ba4fab4": "e7dc23d64e",
+  "nws_0864da3daf05": "c1d4faaaff",
   "nws_b635e52f617c": "f349e1ffd1",
   "nws_5f591becb776": "c349fdb265",
-  "nws_8439fcf695ce": "276edd45fb",
-  "nws_bdbc65728168": "d52e21f7b0",
-  "resumo_ca": "0533242ed6",
+  "nws_ff53042f8539": "d52e21f7b0",
+  "resumo_ca": "49c0032a2a",
   "resumo_bi": "df91ee7083"
  },
- "resumo_utc": "2026-12-14T22:55:05+00:00"
+ "resumo_utc": "2026-12-15T11:56:36+00:00"
 }
