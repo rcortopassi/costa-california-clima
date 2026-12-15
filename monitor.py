@@ -604,26 +604,30 @@ ROTEIRO = [
  {"dia": "2027-01-01", "regiao": "bi", "titulo": "Makalawena, a praia do dia livre",
   "cabecalho": "Areia branca e quase ninguém, a 45 minutos de carro e 25 de trilha",
   "trechos": [
-    ("08:30", "Café da manhã no Outrigger", "Depois da missa das 7h na Painted Church. Montar a "
-     "mochila: 3 litros de água, lanche, protetor, chapéu e calçado fechado", "1h"),
-    ("09:30", "Hotel até Kekaha Kai State Park", "Hwy 11 e Hwy 19 norte; entrada de Mahaiʻula "
+    ("07:30", "Café da manhã no Outrigger", "Montar a mochila: 3 litros de água, lanche, "
+     "protetor, chapéu e calçado fechado", "45 min"),
+    ("08:20", "Snorkel em Kahaluʻu Bay", "2 km do hotel. Entrada pela areia, água rasa, "
+     "tartarugas e muito peixe; fundo de pedra, usar sapatilha. De manhã cedo o mar é mais "
+     "calmo e a baía está vazia", "1h10"),
+    ("09:35", "Kahaluʻu até Kekaha Kai State Park", "Hwy 11 e Hwy 19 norte; entrada de Mahaiʻula "
      "entre as milhas 90 e 91, 4 km depois do aeroporto. Os últimos 2,4 km são de lava "
      "irregular: devagar, o Jeep passa", "50 min"),
-    ("10:20", "Trilha de Mahaiʻula a Makalawena", "Do estacionamento, pela areia de Mahaiʻula e "
+    ("10:25", "Trilha de Mahaiʻula a Makalawena", "Do estacionamento, pela areia de Mahaiʻula e "
      "pela trilha sobre a lava, para o norte. Sem sombra", "25 min"),
-    ("10:45", "Makalawena", "Três enseadas de areia branca com dunas. A do meio é a mais "
+    ("10:50", "Makalawena", "Três enseadas de areia branca com dunas. A do meio é a mais "
      "protegida para entrar na água. Sem salva-vidas, sem água e sem banheiro. Almoço de "
      "piquenique", "2h15"),
-    ("13:00", "Trilha de volta até Mahaiʻula", "Pela mesma trilha sobre a lava", "20 min"),
-    ("13:20", "Snorkel em Mahaiʻula", "Baía de areia ao lado do estacionamento, mais abrigada "
+    ("13:05", "Trilha de volta até Mahaiʻula", "Pela mesma trilha sobre a lava", "20 min"),
+    ("13:25", "Snorkel em Mahaiʻula", "Baía de areia ao lado do estacionamento, mais abrigada "
      "que Makalawena. Snorkel junto às pedras, só com mar calmo. Sem salva-vidas", "40 min"),
-    ("14:00", "Estrada de volta", "2,4 km de lava e Hwy 19 sul. O portão do parque fecha no fim "
+    ("14:05", "Estrada de volta", "2,4 km de lava e Hwy 19 sul. O portão do parque fecha no fim "
      "da tarde", "50 min"),
-    ("15:00", "Parada rápida no hotel", "Deixar as coisas e pegar a sapatilha", "25 min"),
-    ("15:30", "Snorkel em Kahaluʻu Bay", "2 km do hotel. Entrada pela areia, água rasa, "
-     "tartarugas e muito peixe; fundo de pedra. Ficar dentro da baía", "1h15"),
-    ("16:50", "Hotel: banho", "Sair às 17h15", "25 min"),
-    ("17:30", "Jantar no Umekes", "Kailua-Kona, 15 min do hotel", "1h30"),
+    ("15:00", "Hotel: banho e descanso", "Roupa de missa. Nada de comer depois das 16h30", "1h15"),
+    ("16:15", "Hotel até Holualoa", "Immaculate Conception, 76-5960 Mamalahoa Hwy, na encosta "
+     "acima de Kailua-Kona", "20 min"),
+    ("16:40", "Missa das 17h em Immaculate Conception", "Santa Maria, Mãe de Deus. Visita ao "
+     "Santíssimo antes", "1h30"),
+    ("18:30", "Jantar no Umekes", "Kailua-Kona, 15 min de Holualoa", "1h30"),
   ],
   "notas": [
     "Se o painel indicar sol e mar calmo, é o dia. Com onda acima de 2 m, Makalawena e Kua Bay "
@@ -633,8 +637,10 @@ ROTEIRO = [
     "até a areia e chuveiro. Mesma hora de saída.",
     "Conferir no contrato do Jeep se estrada sem asfalto é permitida. Se não for, deixar o "
     "carro em Kua Bay e ir a Makalawena a pé pela costa, 30 minutos para o sul.",
-    "Levar máscara e snorkel: em Mahaiʻula não há aluguel. Se o cansaço bater, Kahaluʻu às "
-    "15h30 é opcional e fica ao lado do hotel.",
+    "Levar máscara e snorkel: em Mahaiʻula não há aluguel.",
+    "A missa das 17h em Holualoa é o horário regular de sexta e não foi confirmada para o "
+    "feriado: ligar para a paróquia na véspera, (808) 326-7771. Se não houver, a alternativa "
+    "é a das 7h em St. Michael, empurrando o resto do dia em 1 hora.",
     "Feriado: comprar o piquenique na véspera, na chegada a Kona, ou conferir de manhã se o "
     "KTA do Keauhou Shopping Center, ao lado do hotel, está aberto.",
   ]},
@@ -756,10 +762,10 @@ DESTINOS = {
         "17:30": "Haleiwa, HI",
         "19:30": "The Ambassador Hotel of Waikiki, Honolulu, HI"},
     "2027-01-01": {
-        "09:30": "Mahaiula Beach, Kekaha Kai State Park, Kailua-Kona, HI",
+        "09:35": "Mahaiula Beach, Kekaha Kai State Park, Kailua-Kona, HI",
         "10:45": "Makalawena Beach, Kailua-Kona, HI",
-        "15:30": "Kahaluu Beach Park, Kailua-Kona, HI",
-        "17:30": "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI"},
+        "08:20": "Kahaluu Beach Park, Kailua-Kona, HI",
+        "18:30": "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI"},
     "2027-01-02": {
         "09:20": "Two Step, Honaunau Bay, Captain Cook, HI",
         "11:30": "Greenwell Farms, 81-6581 Mamalahoa Hwy, Kealakekua, HI",
@@ -1023,7 +1029,7 @@ REFEICOES = [
     # 01/01
     _r("2027-01-01", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0,
-       "Depois da missa das 7h (jejum eucarístico)."),
+       "Às 7h30: a missa do dia é às 17h."),
     _r("2027-01-01", "Almoço", "Piquenique em Makalawena", "Na praia, levado na mochila",
        "Makalawena Beach, Kailua-Kona, HI", 30,
        "Sanduíches, poke, fruta e 3 litros de água, comprados na véspera ou de manhã no KTA do "
@@ -1034,7 +1040,7 @@ REFEICOES = [
        "Poke dos locais, pratos quentes e peixe grelhado, com lugar para sentar. Aberto todo dia "
        "das 11h às 21h, sem reserva; no feriado de 1º de janeiro, conferir o horário no dia. "
        "A mesa do Big Kahuna Beach Grill (20h) fica sem uso: não tem cartão de garantia "
-       "nem multa.", plano=True, hora="17h30"),
+       "nem multa. Às 18h30, depois da missa das 17h.", plano=True, hora="18h30"),
     # 02/01
     _r("2027-01-02", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
@@ -1238,7 +1244,7 @@ IGREJAS = {
         "fonte": "https://olacathedral.org/mass-schedule"},
     "santaines": {
         "nome": "Old Mission Santa Inés", "lugar": "Solvang",
-        "horarios": "segunda a sábado 8h · sábado 17h e 19h (espanhol) · dias santos 8h e 12h",
+        "horarios": "segunda a sábado 8h (boletim de 13/12/2026) · sábado 17h e 19h (espanhol) · dias santos 8h e 12h",
         "busca": "Old Mission Santa Ines, 1760 Mission Dr, Solvang, CA",
         "fonte": "https://missionsantaines.org/bulletins"},
     "monica": {
@@ -1282,7 +1288,7 @@ IGREJAS = {
         "fonte": "app Horário de Missa, 01/12/2026"},
     "johnbaptist": {
         "nome": "St. John the Baptist", "lugar": "Kealakekua, 17 km ao sul de Kailua-Kona",
-        "horarios": "sábado 18h · domingo 10h · dias de preceito 19h",
+        "horarios": "sábado 18h · domingo 10h",
         "busca": "St. John the Baptist Catholic Mission, 81-6402 Mamalahoa Hwy, Kealakekua",
         "fonte": "app Horário de Missa, 01/12/2026"},
     "joseph": {
@@ -1293,9 +1299,16 @@ IGREJAS = {
         "fonte": "https://stjoehilo.com/"},
     "michael": {
         "nome": "St. Michael the Archangel", "lugar": "Aliʻi Drive, Kailua-Kona",
-        "horarios": "segunda a sexta 7h · sábado só 16h (sem missa de manhã, conferido no app "
-                    "Horário de Missa em 01/12/2026) · domingo 7h, 9h, 12h em espanhol e 16h",
+        "horarios": "segunda a sábado 7h, segundo o informativo de dez/2026 da paróquia (o app "
+                    "Horário de Missa não mostrava a de sábado de manhã) · sábado 16h · domingo "
+                    "7h, 9h, 12h em espanhol e 16h",
         "busca": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona",
+        "fonte": "https://saintmichaelparishkona.org/our-parish/mass-times-and-locations/"},
+    "immaculate": {
+        "nome": "Immaculate Conception", "lugar": "Holualoa, 20 min do Outrigger",
+        "horarios": "segunda, terça, quinta e sexta 17h · quarta 18h em espanhol (igreja da "
+                    "paróquia St. Michael)",
+        "busca": "Immaculate Conception Church, 76-5960 Mamalahoa Hwy, Holualoa, HI",
         "fonte": "https://saintmichaelparishkona.org/our-parish/mass-times-and-locations/"},
     "rose": {
         "nome": "St. Rose of Lima", "lugar": "Paso Robles, na US 101",
@@ -1515,18 +1528,20 @@ MISSAS = [
      "rec": {"hora": "6h", "igreja": "joseph", "dist": "3 km",
              "porque": "Antes da saída para Kona pelo parque dos vulcões, às 7h40."}},
     {"dia": "2027-01-01", "regiao": "bi", "liturgia": "Santa Maria, Mãe de Deus",
-     "preceito": True, "confirmar": True,
-     "rec": {"hora": "7h", "igreja": "benedict", "dist": "14 km ao sul do Outrigger",
-             "porque": "St. Michael não publicou horário de 1º de janeiro nem em 2025. A Painted "
-                       "Church celebra às 7h em dia de preceito, com vista para a Kealakekua Bay."},
-     "alts": [{"hora": "a confirmar", "igreja": "michael",
-               "nota": "Se houver missa mais tarde, combina melhor com o dia sem despertador."},
-              {"hora": "19h", "igreja": "johnbaptist",
-               "nota": "Horário de dia de preceito informado no app. Plano B seguro se a das 7h não acontecer."}]},
+     "confirmar": True,
+     "rec": {"hora": "17h", "igreja": "immaculate", "dist": "20 min do Outrigger, na encosta",
+             "porque": "À tarde, como vocês preferem: é a missa regular de sexta da paróquia St. "
+                       "Michael, celebrada em Holualoa. A paróquia não publicou horário de 1º de "
+                       "janeiro: confirmar na véspera pelo (808) 326-7771. Na Diocese de Honolulu "
+                       "o dia 1º não é de preceito (só 8 e 25 de dezembro), então pode valer o "
+                       "horário comum ou um horário especial."},
+     "alts": [{"hora": "7h", "igreja": "michael",
+               "nota": "Horário regular de segunda a sábado. Plano B se a das 17h não acontecer."},
+              {"hora": "7h", "igreja": "benedict",
+               "nota": "Horário regular de terça a sexta, com vista para a Kealakekua Bay."}]},
     {"dia": "2027-01-02", "regiao": "bi", "liturgia": "São Basílio e São Gregório",
      "rec": {"hora": "16h", "igreja": "michael", "dist": "12 km pela Aliʻi Drive",
-             "porque": "St. Michael não tem missa no sábado de manhã: só às 16h (app Horário de "
-                       "Missa, 01/12/2026). É a vigília da Epifania. A manhã fica livre para a "
+             "porque": "É a vigília da Epifania, às 16h. A manhã fica livre para a "
                        "praia."},
      "alts": [{"hora": "18h", "igreja": "johnbaptist",
                "nota": "Em Kealakekua, perto da Kealakekua Bay."}],

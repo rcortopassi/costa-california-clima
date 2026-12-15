@@ -272,6 +272,13 @@ def aplica(d, forcar=""):
         novas.append(r)
     d["refeicoes"] = novas
     d["normas_troca"] = t["normas"]
+    if noite == "2027-01-01":
+        # o cume ocupa a tarde: a missa volta para as 7h
+        d["missas"] = [dict(x, rec={"hora": "7h", "igreja": "benedict", "dist": "14 km ao sul do Outrigger",
+                                    "porque": "Com o Mauna Kea à tarde, a missa das 17h não cabe: "
+                                              "vale a das 7h na Painted Church."},
+                            alts=[{"hora": "7h", "igreja": "michael", "nota": "Horário regular de segunda a sábado."}])
+                       if x["dia"] == "2027-01-01" and x.get("rec") else x for x in d["missas"]]
     d["troca_mk"] = noite
     dias = sorted(t["pernas"])
     txt = ("A linha do tempo de " + " e de ".join(_br(x) for x in dias) + " já está trocada, hora a "
