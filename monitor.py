@@ -239,8 +239,8 @@ ETAPAS = [
      "Missa às 7h, café no resort e a praia mais bonita da ilha, Makalawena, por trilha de 25 "
      "minutos. Com mar grande, Kua Bay ou o resort.", ["kona"], True),
     ("2027-01-02", "bi", "Mar e vida marinha em Kona",
-     "Snorkel da areia em Kahaluʻu, com tartarugas, a 2 km do hotel; Magic Sands depois do "
-     "almoço, missa às 16h e jantar cedo, com a noite livre no resort.",
+     "Snorkel da areia em Kahaluʻu, com tartarugas, a 2 km do hotel; tour na fazenda de café "
+     "Greenwell ao meio-dia, almoço, missa às 16h e jantar cedo, com a noite livre no resort.",
      ["kahaluu", "kona"], False),
     ("2027-01-03", "bi", "Praias de Kona e Kohala",
      "Kaunaʻoa (Mauna Kea Beach) cedo e Hāpuna em seguida, as duas grandes praias de areia "
@@ -631,23 +631,30 @@ ROTEIRO = [
     "KTA do Keauhou Shopping Center, ao lado do hotel, está aberto.",
   ]},
 
- {"dia": "2027-01-02", "regiao": "bi", "titulo": "Kahaluʻu e Magic Sands",
-  "cabecalho": "Tudo a menos de 15 minutos do hotel, com missa às 16h e noite livre no resort",
+ {"dia": "2027-01-02", "regiao": "bi", "titulo": "Kahaluʻu e o café de Kona",
+  "cabecalho": "Snorkel cedo, fazenda de café ao meio-dia, missa às 16h e noite livre no resort",
   "trechos": [
-    ("08:00", "Café da manhã no Outrigger", "Sem pressa", "50 min"),
-    ("09:00", "Snorkel em Kahaluʻu Bay", "2 km do hotel. Entrada pela areia, tartarugas e muito "
-     "peixe; fundo de pedra, usar sapatilha. Ficar dentro da baía", "2h30"),
-    ("11:45", "Almoço no Umekes", "Kailua-Kona, 15 min", "1h15"),
-    ("13:15", "Magic Sands (Laʻaloa Beach)", "Praia de areia na Aliʻi Drive, com salva-vidas. Se "
-     "a ressaca tiver levado a areia, voltar para a piscina do hotel", "1h15"),
-    ("14:40", "Hotel: banho", "Roupa de missa", "50 min"),
-    ("15:40", "Missa das 16h em St. Michael", "12 km pela Aliʻi Drive", "1h20"),
+    ("08:00", "Café da manhã no Outrigger", "Sem demorar", "40 min"),
+    ("08:50", "Snorkel em Kahaluʻu Bay", "2 km do hotel. Entrada pela areia, tartarugas e muito "
+     "peixe; fundo de pedra, usar sapatilha. Ficar dentro da baía", "1h40"),
+    ("10:40", "Hotel: banho", "Já sair com a roupa de missa e sapato fechado para a fazenda", "40 min"),
+    ("11:20", "Estrada até a Greenwell Farms", "Cerca de 25 min ao sul, em Kealakekua, pela "
+     "Mamalahoa Highway. Chegar 10 a 15 min antes do tour", "25 min"),
+    ("12:00", "Tour na fazenda de café Greenwell", "Gratuito, guiado e sem reserva: cafezal e "
+     "beneficiamento. Sai um a cada 30 min, das 8h30 às 14h", "1h"),
+    ("13:00", "Degustação e loja da fazenda", "Provar os cafés e comprar para levar", "20 min"),
+    ("13:20", "Estrada até Kailua-Kona", "Cerca de 30 min", "30 min"),
+    ("13:50", "Almoço no Umekes", "Kailua-Kona, a 5 min de St. Michael", "1h15"),
+    ("15:10", "Carro até St. Michael e Aliʻi Drive a pé", "5 min de carro; estacionar na igreja e "
+     "caminhar pela orla até a hora da missa", "30 min"),
+    ("15:40", "Missa das 16h em St. Michael", "Visita ao Santíssimo antes", "1h20"),
     ("17:30", "Jantar no Kona Brewing", "Kailua-Kona, 10 min de St. Michael", "1h15"),
     ("19:00", "Volta ao Outrigger", "15 min. Noite livre: do deck do resort dá para ver as "
      "arraias-manta na água iluminada, sem entrar no mar", "livre"),
   ],
   "notas": [
-    "Almoço até 13h e nada depois: a comunhão é por volta de 16h30.",
+    "Terminar o almoço até 15h15 e nada depois: a comunhão é por volta de 16h30.",
+    "Se perder o tour das 12h, o das 12h30 ainda cabe; o último sai às 14h.",
     "Com mar grande em Kahaluʻu, o painel sugere trocar o snorkel de dia.",
   ]},
 
@@ -740,8 +747,8 @@ DESTINOS = {
         "10:45": "Makalawena Beach, Kailua-Kona, HI",
         "17:30": "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI"},
     "2027-01-02": {
-        "09:00": "Kahaluu Beach Park, Kailua-Kona, HI",
-        "13:15": "Magic Sands Beach Park, Kailua-Kona, HI",
+        "08:50": "Kahaluu Beach Park, Kailua-Kona, HI",
+        "12:00": "Greenwell Farms, 81-6581 Mamalahoa Hwy, Kealakekua, HI",
         "15:40": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI"},
     "2027-01-03": {
         "09:00": "Kaunaoa Beach, Mauna Kea Beach Hotel, Waimea, HI",
@@ -1017,10 +1024,10 @@ REFEICOES = [
     # 02/01
     _r("2027-01-02", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
-    _r("2027-01-02", "Almoço", "Umekes Fish Market Bar & Grill", "Kailua-Kona, 15 min de Kahaluʻu",
+    _r("2027-01-02", "Almoço", "Umekes Fish Market Bar & Grill", "Kailua-Kona, 30 min da fazenda de café",
        "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 60,
        "O bom de Kona: o poke dos locais, com pratos quentes, peixe grelhado e lugar para "
-       "sentar. Aberto todo dia das 11h às 21h. Depois da praia.", bom=True),
+       "sentar. Aberto todo dia das 11h às 21h. Às 13h50, depois do tour.", bom=True),
     _r("2027-01-02", "Jantar", "Kona Brewing Hawaii", "Kailua-Kona",
        "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI", 70,
        "Jantar cedo, às 17h30, depois da missa das 16h. "
@@ -2285,9 +2292,9 @@ def decisoes(prev, mar, kil):
             return "atencao", "Mar mexido. Água turva e corrente na saída da baía: só na parte rasa.", num
         return "bom", "Kahaluʻu calma, com tartarugas e peixes na parte rasa.", num
 
-    add("snorkel", "Snorkel da areia em Kahaluʻu", "2027-01-02", "9h às 12h",
+    add("snorkel", "Snorkel da areia em Kahaluʻu", "2027-01-02", "9h às 11h",
         "Mar acima de 2 m fecha a janela de visibilidade.",
-        J("kahaluu", "2027-01-02", 9, 12), av_snorkel,
+        J("kahaluu", "2027-01-02", 9, 11), av_snorkel,
         "Kahaluʻu Beach Park, a 2 km do Outrigger: entra-se pela areia, sem barco. "
         "Aluguel de máscara no local.")
 
@@ -2401,10 +2408,6 @@ def decisoes(prev, mar, kil):
         "Onda acima de 2 m ou chuva acima de 6 mm tira a praia do dia.",
         J("kuabay", "2027-01-01", 10, 14), av_praia("Makalawena"),
         "Sem salva-vidas: entrar só na enseada do meio, e só com mar calmo.")
-    add("praia_magic", "Magic Sands", "2027-01-02", "13h às 15h",
-        "Onda acima de 2 m ou chuva acima de 6 mm tira a praia do dia.",
-        J("kahaluu", "2027-01-02", 13, 15), av_praia("Magic Sands"),
-        "A areia some com ressaca; a piscina do hotel fica a 5 minutos.")
     add("praia_kua", "Kua Bay antes do voo", "2027-01-04", "11h às 13h",
         "Onda acima de 2 m ou chuva acima de 6 mm tira a praia do dia.",
         J("kuabay", "2027-01-04", 11, 13), av_praia("Kua Bay"),

@@ -169,7 +169,7 @@ NORMAS = {
     "2027-01-02": [
         ("07:00", _OF + ", " + _LE, "No lanai, antes do café."),
         ("07:30", _OM, "No lanai ou na beira do mar, antes de a praia encher."),
-        ("10:30", "Terço", "Na areia de Kahaluʻu, entre um mergulho e outro."),
+        ("11:20", "Terço", "No carro, a caminho da fazenda de café."),
         ("12:00", "Angelus", ""),
         ("15:40", _VI, "Antes da missa das 16h."),
         ("16:55", _OT, "Na igreja, logo depois da missa."),
