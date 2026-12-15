@@ -2263,6 +2263,12 @@ HTML = """<!DOCTYPE html>
 <meta name="robots" content="noindex">
 <title>Honeymoon &middot; Rafael e Ana Cecília</title>
 <link rel="icon" href="{{FAVICON}}">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#E8730F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Honeymoon">
+<link rel="apple-touch-icon" href="icon-192.png">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("cd-tema");if(t)document.documentElement.setAttribute("data-tema",t)}catch(e){}</script>
 <style>{{CSS}}</style>
 </head>
@@ -2344,6 +2350,38 @@ HTML = """<!DOCTYPE html>
   </div>
 </dialog>
 <script>{{JS}}</script>
+<div id="app-off" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:8px 14px;font:600 13px/1.35 system-ui,sans-serif;text-align:center;background:#3a2a14;color:#ffe3a1"></div>
+<script>
+(function () {
+  var faixa = document.getElementById("app-off");
+  function quando() {
+    var m = document.querySelector("p.meta");
+    return m ? m.textContent.replace(/^Atualizado\\s*/, "").replace(/\\.$/, "") : "";
+  }
+  function rede() {
+    if (navigator.onLine) { faixa.hidden = true; return; }
+    faixa.textContent = "Sem internet: esta é a versão guardada no aparelho, de " + quando() + ".";
+    faixa.hidden = false;
+  }
+  addEventListener("online", rede); addEventListener("offline", rede); rede();
+  if (!("serviceWorker" in navigator)) return;
+  function mapas() {
+    var s = document.documentElement.innerHTML, r = /mapas\\/[A-Za-z0-9_.-]+\\.jpg(?:\\?v=[A-Za-z0-9]+)?/g, v = {}, m;
+    while ((m = r.exec(s))) v[m[0]] = 1;
+    return Object.keys(v);
+  }
+  navigator.serviceWorker.register("sw.js").then(function () {
+    return navigator.serviceWorker.ready;
+  }).then(function (reg) {
+    if (navigator.onLine && reg.active) reg.active.postMessage({tipo: "guardar", urls: mapas()});
+  }).catch(function () {});
+  navigator.serviceWorker.addEventListener("message", function (e) {
+    if (e.data && e.data.tipo === "guardado") {
+      try { localStorage.setItem("hm-offline", JSON.stringify({em: Date.now(), mapas: e.data.total})); } catch (x) {}
+    }
+  });
+})();
+</script>
 </body>
 </html>
 """

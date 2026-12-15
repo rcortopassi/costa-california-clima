@@ -2960,6 +2960,13 @@ def main():
         upload_pa(json.dumps(resumo_indice(d), ensure_ascii=False,
                              separators=(",", ":")), "resumo.json")
         upload_pa(unquote(FAVICON.split(",", 1)[1]), "favicon.svg")
+        # o app instalavel (manifesto, icones e o service worker do modo sem internet)
+        for arq in ("manifest.json", "sw.js", "icon-192.png", "icon-512.png", "icon-maskable-512.png"):
+            try:
+                with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "app", arq), "rb") as f:
+                    upload_pa(f.read(), arq)
+            except OSError as e:
+                print(f"aviso: app/{arq} nao publicado ({e})")
         estado["mapas"] = publicados
 
     estado.update({
