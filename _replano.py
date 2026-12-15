@@ -72,8 +72,36 @@ PLANO_B = {
         "ruim": "Punaluʻu só se estiver seco na hora; senão, almoço no carro e direto para Kona.",
         "atencao": "Parada curta em Punaluʻu."},
     "praias_kona": {
-        "ruim": "Trocar com 01/01: praias de Kona e Kohala no dia 1º, dia de resort em 03/01.",
+        "ruim": "Trocar com 01/01: Kaunaʻoa e Hāpuna no dia 1º, e Makalawena em 03/01 (de manhã, "
+                "saindo até 14h para a missa das 16h) se o mar lá estiver melhor; senão, resort.",
         "atencao": "Preferir Hāpuna, mais protegida, e evitar Magic Sands com mar grande."},
+}
+
+PLANO_B.update({
+    "praia_mak": {
+        "ruim": "Sem Makalawena hoje. Se Hāpuna estiver melhor, trocar com 03/01: Kaunaʻoa e "
+                "Hāpuna hoje. Senão, piscina do resort e brunch no Island Lava Java.",
+        "atencao": "Ir a Kua Bay em vez de Makalawena: asfalto até a areia, e se o mar não "
+                   "deixar entrar a volta é rápida."},
+    "praia_magic": {
+        "ruim": "Pular Magic Sands: piscina do hotel até a missa das 16h.",
+        "atencao": "Magic Sands só para olhar e molhar os pés; banho na piscina do hotel."},
+    "praia_kua": {
+        "ruim": "Sem Kua Bay: manhã no resort, poke no Da Poke Shack às 11h e aeroporto.",
+        "atencao": "Ir, mas sem contar com banho de mar: com onda quebrando na areia, só "
+                   "molhar os pés."},
+})
+
+# Sol e mar calmo: a praia do dia entra sozinha como sugestao (pedido de 15/12/2026).
+DICA = {
+    "praia_mak": "É o dia de Makalawena: sair às 9h30, com água e piquenique. Roteiro hora a "
+                 "hora logo abaixo.",
+    "praia_magic": "Tarde livre com sol: Magic Sands às 13h15, a 5 minutos do hotel, antes da "
+                   "missa das 16h.",
+    "praias_kona": "Dia de Kaunaʻoa e Hāpuna: sair às 7h45 para pegar vaga em Kaunaʻoa. Roteiro "
+                   "hora a hora logo abaixo.",
+    "praia_kua": "Dá praia antes do voo: Kua Bay das 11h30 às 13h, com o poke para viagem. "
+                 "Jeep de volta às 14h.",
 }
 
 # Atencao que nao muda o roteiro: so informa (ex.: cratera sem erupcao).
@@ -202,6 +230,12 @@ def mudancas(decisoes, kilauea=None, hoje="", noites=None):
                     "gravidade": "troca" if ver == "ruim" else "ajuste",
                     "titulo": dec["titulo"], "motivo": dec.get("motivo", ""),
                     "plano": plano})
+    for dec in decisoes or []:
+        if dec.get("veredito") == "bom" and dec.get("id") in DICA:
+            out.append({"id": dec["id"] + "_sol", "dia": dec["dia"], "gravidade": "dica",
+                        "titulo": "Dia de sol: " + dec["titulo"],
+                        "motivo": dec.get("motivo", "") + " " + dec.get("numeros", "").capitalize() + ".",
+                        "plano": DICA[dec["id"]]})
     for dec in decisoes or []:
         cid = dec.get("id")
         orig = NOITE_ORIGINAL.get(cid)

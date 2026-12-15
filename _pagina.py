@@ -1684,7 +1684,7 @@ def _bloco_mudancas(x, d):
     return "".join(
         '<div class="mud m-' + m["gravidade"] + '"'
         + (_info_mirante() if m["id"].startswith(("vulcao", "parque")) else "") + '><b>'
-        + ("Mudar o roteiro" if m["gravidade"] == "troca" else "Ajuste") + ": " + _e(m["titulo"])
+        + {"troca": "Mudar o roteiro", "dica": "Sugestão do dia"}.get(m["gravidade"], "Ajuste") + ": " + _e(m["titulo"])
         + "</b><span>" + _e(m["motivo"]) + "</span>"
         + ('<span class="plano">' + _e(m["plano"]) + "</span>" if m["plano"] else "") + "</div>"
         for m in ms)
@@ -2476,6 +2476,7 @@ details.dia-mais>summary{cursor:pointer;font-size:14px;font-weight:600;color:var
 details.dia-mais[open]{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:4px 14px 12px}
 .mud{display:flex;flex-direction:column;gap:3px;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:14px;line-height:1.4}
 .mud.m-troca{background:color-mix(in srgb,#D64545 11%,var(--cartao));border-left:4px solid #D64545}
+.mud.m-dica{background:color-mix(in srgb,#2E9E5B 12%,var(--cartao));border-left:4px solid #2E9E5B}
 .mud.m-ajuste{background:color-mix(in srgb,#E8A317 13%,var(--cartao));border-left:4px solid #E8A317}
 .mud .plano{font-weight:600}
 .mudres{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:11px 14px;

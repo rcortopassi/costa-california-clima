@@ -169,6 +169,8 @@ PONTOS = [
      {"tmax": 27.0, "tmin": 20.0, "mm": 1.8, "pct": 40, "forte": 14}, True),
     ("hapuna", "Hāpuna Beach", 19.9930, -155.8250, 5, "bi", "Praia do dia livre",
      {"tmax": 27.0, "tmin": 20.0, "mm": 1.8, "pct": 40, "forte": 14}, True),
+    ("kuabay", "Kua Bay e Makalawena", 19.8103, -156.0060, 5, "bi", "Areia branca, ao norte do aeroporto",
+     {"tmax": 27.0, "tmin": 20.0, "mm": 1.8, "pct": 40, "forte": 14}, True),
 ]
 
 # dia, regiao, titulo, resumo, pontos (o ultimo e o destino), dirige
@@ -233,15 +235,18 @@ ETAPAS = [
      "Hawaii Volcanoes National Park no caminho: Crater Rim, Nāhuku e Chain of Craters. "
      "Punaluʻu, check-in em Kona por volta das 17h e réveillon no PIKO às 20h30.",
      ["kilauea", "punaluu", "kona"], True),
-    ("2027-01-01", "bi", "Primeiro dia do ano em Keauhou",
-     "Dia de resort, sem despertador.", ["kona"], False),
+    ("2027-01-01", "bi", "Primeiro dia do ano: Makalawena",
+     "Missa às 7h, café no resort e a praia mais bonita da ilha, Makalawena, por trilha de 25 "
+     "minutos. Com mar grande, Kua Bay ou o resort.", ["kona"], True),
     ("2027-01-02", "bi", "Mar e vida marinha em Kona",
-     "Manhã de praia e snorkel da areia em Kahaluʻu, com tartarugas, a 2 km do hotel; "
-     "snorkel noturno com arraias-manta.",
+     "Snorkel da areia em Kahaluʻu, com tartarugas, a 2 km do hotel; Magic Sands depois do "
+     "almoço, missa às 16h e snorkel noturno com arraias-manta.",
      ["kahaluu", "kona"], False),
     ("2027-01-03", "bi", "Praias de Kona e Kohala",
-     "Magic Sands, Kua Bay ou Hāpuna. Ritmo livre.", ["hapuna", "kona"], True),
+     "Kaunaʻoa (Mauna Kea Beach) cedo e Hāpuna em seguida, as duas grandes praias de areia "
+     "branca de Kohala. Volta para a missa das 16h.", ["hapuna", "kona"], True),
     ("2027-01-04", "ca", "Kona a Los Angeles",
+     "Kua Bay de manhã, a 10 minutos do aeroporto, com poke para viagem. "
      "Carro de volta às 14h em Kona, voo AA 58 às 16h30, pouso em Los Angeles às 23h59. "
      "Transfer do Holiday Inn.", ["kona", "lax"], True),
     ("2027-01-05", "ca", "Último dia: Venice Beach e Santa Monica",
@@ -595,6 +600,105 @@ ROTEIRO = [
     "Depois de Kona, a ida noturna à cratera passa a custar 2h15 por trecho.",
     "O South Point (Ka Lae) e o centro de Kailua-Kona não cabem mais neste dia.",
   ]},
+
+ {"dia": "2027-01-01", "regiao": "bi", "titulo": "Makalawena, a praia do dia livre",
+  "cabecalho": "Areia branca e quase ninguém, a 45 minutos de carro e 25 de trilha",
+  "trechos": [
+    ("08:30", "Café da manhã no Outrigger", "Depois da missa das 7h na Painted Church. Montar a "
+     "mochila: 3 litros de água, lanche, protetor, chapéu e calçado fechado", "1h"),
+    ("09:30", "Hotel até Kekaha Kai State Park", "Hwy 11 e Hwy 19 norte; entrada de Mahaiʻula "
+     "entre as milhas 90 e 91, 4 km depois do aeroporto. Os últimos 2,4 km são de lava "
+     "irregular: devagar, o Jeep passa", "50 min"),
+    ("10:20", "Trilha de Mahaiʻula a Makalawena", "Do estacionamento, pela areia de Mahaiʻula e "
+     "pela trilha sobre a lava, para o norte. Sem sombra", "25 min"),
+    ("10:45", "Makalawena", "Três enseadas de areia branca com dunas. A do meio é a mais "
+     "protegida para entrar na água. Sem salva-vidas, sem água e sem banheiro. Almoço de "
+     "piquenique", "3h"),
+    ("13:45", "Trilha de volta e estrada", "25 min a pé e 50 min até o hotel. O portão do "
+     "parque fecha no fim da tarde", "1h20"),
+    ("15:15", "Banho e descanso no resort", "Piscina ou lanai", "2h"),
+    ("17:30", "Jantar no Umekes", "Kailua-Kona, 15 min do hotel", "1h30"),
+  ],
+  "notas": [
+    "Se o painel indicar sol e mar calmo, é o dia. Com onda acima de 2 m, Makalawena e Kua Bay "
+    "ficam ruins juntas, porque são a mesma costa: trocar com 03/01 (Kaunaʻoa e Hāpuna hoje) "
+    "ou ficar no resort.",
+    "Sem vontade de trilha: Kua Bay (Maniniʻōwali), 5 km adiante na mesma estrada, com asfalto "
+    "até a areia e chuveiro. Mesma hora de saída.",
+    "Conferir no contrato do Jeep se estrada sem asfalto é permitida. Se não for, deixar o "
+    "carro em Kua Bay e ir a Makalawena a pé pela costa, 30 minutos para o sul.",
+    "Feriado: comprar o piquenique na véspera, na chegada a Kona, ou conferir de manhã se o "
+    "KTA do Keauhou Shopping Center, ao lado do hotel, está aberto.",
+  ]},
+
+ {"dia": "2027-01-02", "regiao": "bi", "titulo": "Kahaluʻu, Magic Sands e as mantas",
+  "cabecalho": "Tudo a menos de 15 minutos do hotel, com missa às 16h e snorkel noturno às 20h15",
+  "trechos": [
+    ("08:00", "Café da manhã no Outrigger", "Sem pressa", "50 min"),
+    ("09:00", "Snorkel em Kahaluʻu Bay", "2 km do hotel. Entrada pela areia, tartarugas e muito "
+     "peixe; fundo de pedra, usar sapatilha. Ficar dentro da baía", "2h30"),
+    ("11:45", "Almoço no Umekes", "Kailua-Kona, 15 min", "1h15"),
+    ("13:15", "Magic Sands (Laʻaloa Beach)", "Praia de areia na Aliʻi Drive, com salva-vidas. Se "
+     "a ressaca tiver levado a areia, voltar para a piscina do hotel", "1h15"),
+    ("14:40", "Hotel: banho", "Roupa de missa", "50 min"),
+    ("15:40", "Missa das 16h em St. Michael", "12 km pela Aliʻi Drive", "1h20"),
+    ("17:30", "Jantar no Kona Brewing", "Cedo e leve, por causa do snorkel", "1h15"),
+    ("19:45", "Snorkel noturno com as arraias-manta", "Saída às 20h15; chegar no horário e no "
+     "ponto de encontro do voucher. Levar toalha e agasalho para a volta", "1h30"),
+  ],
+  "notas": [
+    "Almoço até 13h e nada depois: a comunhão é por volta de 16h30.",
+    "Com mar grande em Kahaluʻu, o painel sugere trocar o snorkel de dia.",
+  ]},
+
+ {"dia": "2027-01-03", "regiao": "bi", "titulo": "Kaunaʻoa e Hāpuna",
+  "cabecalho": "As duas praias de areia branca de Kohala, a 1h10 do hotel, e missa às 16h em Kona",
+  "trechos": [
+    ("07:00", "Café da manhã no Outrigger", "Cedo: as vagas de Kaunaʻoa acabam antes das 9h", "40 min"),
+    ("07:45", "Hotel até o Mauna Kea Beach Hotel", "Hwy 19 norte, passando o aeroporto e Waikoloa",
+     "65 km, 1h10"),
+    ("08:55", "Passe de acesso público na guarita", "Pedir na guarita do hotel o passe de praia: "
+     "são poucas vagas. Se já acabaram, seguir direto para Hāpuna, a 5 min", "5 min"),
+    ("09:00", "Kaunaʻoa (Mauna Kea Beach)", "Meia-lua de areia branca, mar em geral calmo; "
+     "snorkel nas pedras das pontas. Chuveiro e banheiro públicos", "2h"),
+    ("11:10", "Almoço em Kawaihae", "Porto a 10 min. Lanche simples; conferir no dia o que está "
+     "aberto", "50 min"),
+    ("12:15", "Hāpuna Beach", "A maior praia de areia da ilha, com salva-vidas. Estacionamento "
+     "e entrada pagos, no cartão. Com onda, ficar perto do posto do salva-vidas e não dar as "
+     "costas ao mar", "2h"),
+    ("14:15", "Chuveiro e roupa de missa", "Trocar em Hāpuna: não há tempo de passar no hotel", "15 min"),
+    ("14:30", "Hāpuna até St. Michael", "Hwy 19 sul até Kailua-Kona", "55 km, 1h"),
+    ("16:00", "Missa em St. Michael", "Epifania, de preceito. Chegar 15h30 para a oração", "1h10"),
+    ("17:30", "Jantar no Umekes", "A 5 min da igreja", "1h30"),
+  ],
+  "notas": [
+    "Hāpuna e Kaunaʻoa são a alternativa quando o mar está grande em Makalawena e Kua Bay, e "
+    "vice-versa: o painel compara a onda dos dois trechos e sugere a troca com 01/01.",
+    "Almoço até 13h: a comunhão é por volta de 16h30.",
+  ]},
+
+ {"dia": "2027-01-04", "regiao": "bi", "titulo": "Kua Bay antes do voo",
+  "cabecalho": "Última praia, a 10 minutos do aeroporto, e o Jeep de volta às 14h",
+  "trechos": [
+    ("08:15", "Café da manhã no Outrigger", "Depois da missa das 7h em St. Michael", "45 min"),
+    ("09:15", "Fechar as malas e check-out", "Roupa de viagem separada por cima, numa sacola; "
+     "documentos e eletrônicos na mochila que vai para a areia", "45 min"),
+    ("10:15", "Abastecer e buscar o poke", "Posto em Kailua-Kona e Da Poke Shack, na Aliʻi "
+     "Drive, que abre às 10h30. Para viagem", "35 min"),
+    ("10:50", "Kailua-Kona até Kua Bay", "Hwy 19 norte, 4 km depois do aeroporto, entrada à "
+     "esquerda para Maniniʻōwali. Asfalto até o estacionamento", "35 min"),
+    ("11:30", "Kua Bay (Maniniʻōwali)", "Areia branca e água turquesa. Almoçar o poke na "
+     "chegada. Sem sombra: chapéu e protetor. Com onda quebrando na areia, só molhar os pés", "1h30"),
+    ("13:00", "Chuveiro e roupa de viagem", "No chuveiro da praia", "15 min"),
+    ("13:15", "Kua Bay até o aeroporto de Kona", "10 min", "15 min"),
+    ("13:30", "Devolver o Jeep", "A devolução é às 14h. Voo AA 58 às 16h30", "30 min"),
+  ],
+  "notas": [
+    "As malas ficam no Jeep durante a praia: nada à vista, e passaportes, carteiras e "
+    "eletrônicos vão com vocês para a areia. Se preferirem não arriscar, pular a praia e "
+    "almoçar no Da Poke Shack com calma.",
+    "Com mar grande ou chuva, o painel avisa na véspera: manhã no resort e poke às 11h.",
+  ]},
 ]
 
 # Destino de cada parada do roteiro, para o link "Rota" abrir o Google Maps
@@ -631,6 +735,23 @@ DESTINOS = {
         "16:15": "Waimea Bay Beach Park, Haleiwa, HI",
         "17:30": "Haleiwa, HI",
         "19:30": "The Ambassador Hotel of Waikiki, Honolulu, HI"},
+    "2027-01-01": {
+        "09:30": "Mahaiula Beach, Kekaha Kai State Park, Kailua-Kona, HI",
+        "10:45": "Makalawena Beach, Kailua-Kona, HI",
+        "17:30": "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI"},
+    "2027-01-02": {
+        "09:00": "Kahaluu Beach Park, Kailua-Kona, HI",
+        "13:15": "Magic Sands Beach Park, Kailua-Kona, HI",
+        "15:40": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI"},
+    "2027-01-03": {
+        "09:00": "Kaunaoa Beach, Mauna Kea Beach Hotel, Waimea, HI",
+        "11:10": "Kawaihae Harbor, Kawaihae, HI",
+        "12:15": "Hapuna Beach State Recreation Area, Waimea, HI",
+        "16:00": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI"},
+    "2027-01-04": {
+        "10:15": "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI",
+        "11:30": "Maniniowali Beach (Kua Bay), Kailua-Kona, HI",
+        "13:30": "Ellison Onizuka Kona International Airport, Kailua-Kona, HI"},
     "2026-12-28": {
         "07:40": "Nico's Pier 38, 1129 N Nimitz Hwy, Honolulu, HI",
         "09:15": "Daniel K. Inouye International Airport, Honolulu, HI",
@@ -882,9 +1003,11 @@ REFEICOES = [
     _r("2027-01-01", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0,
        "Depois da missa das 7h (jejum eucarístico)."),
-    _r("2027-01-01", "Almoço", "Island Lava Java", "Aliʻi Drive, 15 min de carro",
-       "Island Lava Java, 75-5799 Alii Dr, Kailua-Kona, HI", 60,
-       "Brunch de frente para o mar, bom para o dia sem despertador."),
+    _r("2027-01-01", "Almoço", "Piquenique em Makalawena", "Na praia, levado na mochila",
+       "Makalawena Beach, Kailua-Kona, HI", 30,
+       "Sanduíches, poke, fruta e 3 litros de água, comprados na véspera ou de manhã no KTA do "
+       "Keauhou Shopping Center, ao lado do hotel (conferir o horário de feriado). Se ficarem no "
+       "resort, brunch no Island Lava Java, na Aliʻi Drive."),
     _r("2027-01-01", "Jantar", "Umekes Fish Market Bar & Grill", "Kailua-Kona, 15 min do hotel",
        "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 65,
        "Poke dos locais, pratos quentes e peixe grelhado, com lugar para sentar. Aberto todo dia "
@@ -919,8 +1042,8 @@ REFEICOES = [
     _r("2027-01-04", "Almoço", "Da Poke Shack", "Aliʻi Drive, 10 min do hotel",
        "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI", 35,
        "O poke mais famoso da ilha, num balcão simples. Fecha sábado e domingo; na segunda abre "
-       "das 10h30 às 16h, ou até acabar o peixe. Ir por volta das 11h e seguir para o aeroporto "
-       "(30 min) para devolver o Jeep às 14h. Plano B: Pine Tree Cafe, a 5 min do aeroporto, "
+       "das 10h30 às 16h, ou até acabar o peixe. Buscar às 10h30, para viagem, e comer em Kua Bay, a "
+       "10 min do aeroporto, antes de devolver o Jeep às 14h. Plano B: Pine Tree Cafe, a 5 min do aeroporto, "
        "aberto das 6h às 19h."),
     _r("2027-01-04", "Jantar", "No aeroporto de Kona", "Antes do AA 58 das 16h30",
        "Ellison Onizuka Kona International Airport, Kailua-Kona, HI", 30,
@@ -2261,6 +2384,33 @@ def decisoes(prev, mar, kil):
         k3, av_kona,
         "Magic Sands some com mar grande; Hāpuna é a mais protegida.")
 
+    # Praias de areia de Kona (15/12/2026): com sol e mar calmo, a praia do dia entra
+    # como sugestao; com mar grande, o plano B. Kua Bay e Makalawena sao a mesma costa.
+    def av_praia(nome):
+        def f(w):
+            mm, onda, nuv = w["chuva"] or 0, w.get("onda"), w["nuv"] or 0
+            num = (f"nuvens {nuv:.0f}%, chuva {mm:.1f} mm"
+                   + (f", onda {onda:.1f} m" if onda is not None else ""))
+            if mm > 6 or (onda is not None and onda > 2.0):
+                return "ruim", f"Chuva ou mar grande em {nome}.", num
+            if mm > 1 or nuv > 70 or (onda is not None and onda > 1.2):
+                return "atencao", f"Céu encoberto, pancadas ou onda em {nome}.", num
+            return "bom", f"Sol e mar calmo em {nome}.", num
+        return f
+
+    add("praia_mak", "Makalawena", "2027-01-01", "10h às 14h",
+        "Onda acima de 2 m ou chuva acima de 6 mm tira a praia do dia.",
+        J("kuabay", "2027-01-01", 10, 14), av_praia("Makalawena"),
+        "Sem salva-vidas: entrar só na enseada do meio, e só com mar calmo.")
+    add("praia_magic", "Magic Sands", "2027-01-02", "13h às 15h",
+        "Onda acima de 2 m ou chuva acima de 6 mm tira a praia do dia.",
+        J("kahaluu", "2027-01-02", 13, 15), av_praia("Magic Sands"),
+        "A areia some com ressaca; a piscina do hotel fica a 5 minutos.")
+    add("praia_kua", "Kua Bay antes do voo", "2027-01-04", "11h às 13h",
+        "Onda acima de 2 m ou chuva acima de 6 mm tira a praia do dia.",
+        J("kuabay", "2027-01-04", 11, 13), av_praia("Kua Bay"),
+        "O Jeep volta às 14h, a 10 minutos da praia.")
+
     return out
 
 
@@ -2469,7 +2619,8 @@ def main():
         rid = ROTA_DA_DECISAO.get(dec["id"])
         dec["regiao"] = (ROTAS[rid]["regiao"] if rid in ROTAS else
                          {"praia_waikiki": "oahu", "diamond": "oahu", "parque_vulcao": "bi", "snorkel_hilo": "bi",
-                          "punaluu": "bi", "praias_kona": "bi"}.get(dec["id"], "ca"))
+                          "punaluu": "bi", "praias_kona": "bi", "praia_mak": "bi",
+                          "praia_magic": "bi", "praia_kua": "bi"}.get(dec["id"], "ca"))
 
     # Cotacao do dolar (e do canadense) para o cartao no cabecalho. Publicada a
     # parte, pelo repositorio precos-zfold8 (LaunchAgent do Mac de hora em hora
@@ -2614,7 +2765,7 @@ def main():
         marca = f"mud:{m['id']}:{m['dia']}:{m['gravidade']}"
         if marca not in vistos:
             novos_ids.append(marca)
-            rot = "MUDAR ROTEIRO" if m["gravidade"] == "troca" else "Ajuste"
+            rot = {"troca": "MUDAR ROTEIRO", "dica": "Sugestao do dia"}.get(m["gravidade"], "Ajuste")
             urgentes.append({"texto": f"{rot} {m['dia'][8:10]}/{m['dia'][5:7]}, {m['titulo']}: "
                                       f"{m['motivo']} {m['plano']}".strip(),
                              "mapa": None, "extra": ""})

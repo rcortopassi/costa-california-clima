@@ -134,7 +134,7 @@ def paradas(dia, perna, agenda, missa, refeicoes, hoteis):
         if r.get("busca"):
             t = _min(r.get("hora") or "")
             L.append((PADRAO_REF.get(r["ref"], 720) if t is None else t, 3, r["nome"], r["busca"]))
-    if hoteis.get(dia):
+    if hoteis.get(dia) and dia != "2027-01-04":     # 04/01 termina no aeroporto de Kona
         L.append((23 * 60 + 30, 4, hoteis[dia][0], hoteis[dia][1]))
     L.sort(key=lambda x: (x[0], x[1]))
     hotel = {_chave(h[1]) for h in (hoteis.get(ontem), hoteis.get(dia)) if h}
@@ -171,3 +171,8 @@ def links(trechos):
         rot = "Itinerário no mapa" if len(partes) == 1 else "Mapa: " + nome
         out.append((rot, u + "&travelmode=driving", [r for r, _ in p]))
     return out
+
+
+# 15/12/2026: os dias de Kona passaram a ter roteiro hora a hora (praias); a rota sai dele.
+for _d in ("2027-01-02", "2027-01-03", "2027-01-04"):
+    FIXOS.pop(_d, None)

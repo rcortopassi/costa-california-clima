@@ -176,23 +176,26 @@ TROCAS = {
                            "Akaka Falls, jardim tropical (ingressos comprados) e Waipiʻo Valley "
                            "Lookout, almoço em Waimea e volta a Hilo."),
             "2027-01-01": ("Primeiro dia do ano: resort e Mauna Kea",
-                           "Manhã de resort depois da missa. À tarde, Saddle Road até o Mauna Kea "
+                           "Kua Bay de manhã, depois da missa. À tarde, Saddle Road até o Mauna Kea "
                            "Summit para o poente e as estrelas."),
         },
         "pernas": {
             "2026-12-30": _P30_SEM_CUME,
             "2027-01-01": {
-                "dia": "2027-01-01", "regiao": "bi", "titulo": "Resort de manhã, Mauna Kea de noite",
-                "cabecalho": "manhã sem pressa em Keauhou e o cume a 4.207 m no poente",
+                "dia": "2027-01-01", "regiao": "bi", "titulo": "Kua Bay de manhã, Mauna Kea de noite",
+                "cabecalho": "praia de areia branca de manhã e o cume a 4.207 m no poente",
                 "trechos": [
                     ("08:30", "Café da manhã no Outrigger", "Depois da missa das 7h na Painted "
                      "Church, a 14 km. Incluído na diária", "1h"),
-                    ("09:30", "Piscina e mar no resort", "Manhã livre, sem carro", "2h45"),
-                    ("12:30", "Almoço no Island Lava Java", "Aliʻi Drive, 15 min de carro. Comer "
-                     "bem e beber água antes da altitude", "1h15"),
-                    ("13:45", "Roupa de frio, jantar para viagem e tanque cheio", "Passar no hotel "
-                     "para pegar casaco, gorro e luvas; Safeway da Henry St, em Kailua-Kona, e "
-                     "posto. Conferir o horário de feriado", "40 min"),
+                    ("09:20", "Hotel até Kua Bay", "Hwy 19 norte, 4 km depois do aeroporto. Já "
+                     "levar no carro casaco, gorro e luvas para a noite", "40 min"),
+                    ("10:00", "Kua Bay (Maniniʻōwali)", "Areia branca e água turquesa, no lugar de "
+                     "Makalawena, que não cabe com a subida. Chuveiro na saída", "1h45"),
+                    ("11:50", "Kua Bay até Kailua-Kona", "Hwy 19 sul", "35 min"),
+                    ("12:30", "Almoço no Island Lava Java", "Aliʻi Drive. Comer bem e beber água "
+                     "antes da altitude", "1h15"),
+                    ("13:45", "Jantar para viagem e tanque cheio", "Safeway da Henry St, em "
+                     "Kailua-Kona, e posto. Conferir o horário de feriado", "40 min"),
                     ("14:25", "Kona até a Mauna Kea VIS", "HI 190 (Mamalahoa Highway), HI 200 "
                      "(Saddle Road) e Mauna Kea Access Road", "105 km, 1h35"),
                 ] + _SUBIDA + [
@@ -203,7 +206,8 @@ TROCAS = {
                     "Feriado de 1º de janeiro: conferir de manhã, no site do Maunakea, se a VIS e "
                     "a estrada do cume estão abertas.",
                     "O Umekes, que era o jantar de hoje, fica de fora: o jantar é na VIS."],
-                "destinos": {"12:30": "Island Lava Java, 75-5799 Alii Dr, Kailua-Kona, HI",
+                "destinos": {"10:00": "Maniniowali Beach (Kua Bay), Kailua-Kona, HI",
+                             "12:30": "Island Lava Java, 75-5799 Alii Dr, Kailua-Kona, HI",
                              "13:45": "Safeway, 75-1027 Henry St, Kailua-Kona, HI",
                              "16:00": _VIS, "17:53": _CUME},
                 "troca": True,
@@ -216,6 +220,9 @@ TROCAS = {
             ("2026-12-30", "Jantar"): ("Ken's House of Pancakes", "Hilo, 5 min de carro",
                                        "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 45,
                                        "Aberto das 6h às 21h. O Hilo Bay Cafe já foi o jantar de 29/12."),
+            ("2027-01-01", "Almoço"): ("Island Lava Java", "Aliʻi Drive, na volta de Kua Bay",
+                                       "Island Lava Java, 75-5799 Alii Dr, Kailua-Kona, HI", 60,
+                                       "Brunch de frente para o mar. Comer bem antes da altitude."),
             ("2027-01-01", "Jantar"): ("Para viagem, do Safeway de Kailua-Kona", "Para comer na VIS, vendo as estrelas",
                                        "Safeway, 75-1027 Henry St, Kailua-Kona, HI", 35,
                                        "Comprar às 13h45, antes de pegar a estrada: poke, sanduíches "
@@ -227,9 +234,9 @@ TROCAS = {
                 ("06:15", _OF, ""),
                 ("06:45", _VI, "Chegando à Painted Church antes da missa das 7h."),
                 ("07:50", _OM, "Na igreja, logo depois da missa, com a vista da Kealakekua Bay."),
-                ("12:00", "Angelus", "No resort, antes de sair para o almoço."),
+                ("09:25", _LE, "No carro, a caminho de Kua Bay. " + _LER),
+                ("12:00", "Angelus", "No carro, voltando de Kua Bay."),
                 ("14:25", "Terço", "No carro, saindo de Kona."),
-                ("14:55", _LE, "No carro, na Saddle Road. " + _LER),
                 ("16:05", _OT, "Na VIS, durante a aclimatação de 50 minutos."),
                 ("21:30", _EX, "Ao chegar ao hotel."),
             ],
@@ -270,7 +277,8 @@ def aplica(d, forcar=""):
     txt = ("A linha do tempo de " + " e de ".join(_br(x) for x in dias) + " já está trocada, hora a "
            "hora, com as refeições e o plano de vida. Se a previsão mudar, a troca se desfaz.")
     motivo = f"A melhor noite para o cume agora é {_br(noite)}, não {_br(ORIGINAL)} como no roteiro."
-    ms = [m for m in d.get("mudancas", []) if m["id"] != "mk_cume_noite"]
+    fora = {"mk_cume_noite"} | ({"praia_mak_sol", "praia_mak"} if noite == "2027-01-01" else set())
+    ms = [m for m in d.get("mudancas", []) if m["id"] not in fora]
     for x in dias:
         ms.append({"id": "mk_cume_noite" if x == noite else "mk_cume_noite_" + x, "dia": x,
                    "gravidade": "troca", "titulo": "Mauna Kea Summit em " + _br(noite) + ": roteiro trocado",

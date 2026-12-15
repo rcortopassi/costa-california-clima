@@ -160,10 +160,10 @@ NORMAS = {
         ("06:15", _OF, ""),
         ("06:40", _VI, "Antes da missa das 7h."),
         ("07:45", _OM, "Na Painted Church, logo depois da missa. Café no hotel em seguida."),
-        ("10:30", _LE, "Na piscina ou na praia do hotel."),
+        ("09:35", "Terço", "No carro, a caminho de Makalawena."),
+        ("11:00", _LE, "Na areia de Makalawena."),
         ("12:00", "Angelus", ""),
         ("15:45", _OT, "No lanai do quarto, antes do jantar das 17h30."),
-        ("16:20", "Terço", "Caminhando pelo hotel, de frente para o mar."),
         ("21:30", _EX, ""),
     ],
     "2027-01-02": [
@@ -178,8 +178,8 @@ NORMAS = {
     "2027-01-03": [
         ("07:00", _OF + ", " + _LE, "No lanai, antes do café."),
         ("07:30", _OM, "No lanai ou na beira do mar."),
-        ("09:00", "Terço", "No carro, a caminho da praia."),
-        ("12:00", "Angelus", "Na praia."),
+        ("07:50", "Terço", "No carro, a caminho de Kaunaʻoa."),
+        ("12:00", "Angelus", "No almoço em Kawaihae."),
         ("15:10", _OT + " e visita", "Na igreja, antes da missa das 16h: o jantar das 17h30 não deixa tempo depois."),
         ("21:30", _EX, ""),
     ],
