@@ -38,9 +38,10 @@ PLANO_B = {
                    "tarde, Hanauma só se a reserva já estiver feita."},
     "northshore": {},
     "snorkel": {
-        "ruim": "Trocar o snorkel de Kahaluʻu para 03/01 e fazer as praias de Kohala hoje.",
-        "atencao": "Snorkel só na parte rasa de Kahaluʻu, longe da saída da baía. Se 03/01 "
-                   "estiver mais calmo, trocar os dias."},
+        "ruim": "Sem Two Step hoje: sair direto para o tour de café às 11h30, ou tentar a parte "
+                "rasa de Kahaluʻu, ao lado do hotel, antes de sair.",
+        "atencao": "Olhar o mar na chegada ao Two Step: se a entrada pelos degraus estiver "
+                   "batendo, não entrar e seguir para a fazenda de café."},
     "mk_cume": {
         "ruim": "Não subir ao cume nesta semana pela estrada fechada: ficar na VIS, a "
                 "2.804 m, para as estrelas, ou trocar pela noite que o painel indicar.",
@@ -71,15 +72,15 @@ PLANO_B = {
         "ruim": "Punaluʻu só se estiver seco na hora; senão, almoço no carro e direto para Kona.",
         "atencao": "Parada curta em Punaluʻu."},
     "praias_kona": {
-        "ruim": "Trocar com 01/01: Kaunaʻoa e Hāpuna no dia 1º, e Makalawena em 03/01 (de manhã, "
+        "ruim": "Trocar com 01/01: Kaunaʻoa e Waialea no dia 1º, e Makalawena em 03/01 (de manhã, "
                 "saindo até 14h para a missa das 16h) se o mar lá estiver melhor; senão, resort.",
-        "atencao": "Preferir Hāpuna, mais protegida, e evitar Magic Sands com mar grande."},
+        "atencao": "Ficar em Kaunaʻoa, a mais abrigada; em Waialea, só perto da areia."},
 }
 
 PLANO_B.update({
     "praia_mak": {
-        "ruim": "Sem Makalawena hoje. Se Hāpuna estiver melhor, trocar com 03/01: Kaunaʻoa e "
-                "Hāpuna hoje. Senão, piscina do resort e brunch no Island Lava Java.",
+        "ruim": "Sem Makalawena hoje. Se Kohala estiver melhor, trocar com 03/01: Kaunaʻoa e "
+                "Waialea hoje. Senão, piscina do resort e brunch no Island Lava Java.",
         "atencao": "Ir a Kua Bay em vez de Makalawena: asfalto até a areia, e se o mar não "
                    "deixar entrar a volta é rápida."},
     "praia_magic": {
@@ -97,7 +98,7 @@ DICA = {
                  "hora logo abaixo.",
     "praia_magic": "Tarde livre com sol: Magic Sands às 13h15, a 5 minutos do hotel, antes da "
                    "missa das 16h.",
-    "praias_kona": "Dia de Kaunaʻoa e Hāpuna: sair às 7h45 para pegar vaga em Kaunaʻoa. Roteiro "
+    "praias_kona": "Dia de Kaunaʻoa e Waialea: sair às 7h45 para pegar vaga em Kaunaʻoa. Roteiro "
                    "hora a hora logo abaixo.",
     "praia_kua": "Dá praia antes do voo: Kua Bay das 11h30 às 13h, com o poke para viagem. "
                  "Jeep de volta às 14h.",
@@ -153,12 +154,12 @@ PLANO_VULCAO_DIA = {
     "2027-01-02": "Hoje vira o dia do parque, saindo de Kona (2h15 pela SR-11, tanque cheio): "
                   "Crater Rim, Nāhuku e o mirante enquanto a fonte durar. Missa: a das 18h em "
                   "St. John the Baptist, em Kealakekua, que fica no caminho da volta (sair do "
-                  "parque até 15h45). O snorkel em Kahaluʻu passa "
-                  "para amanhã de manhã, antes de Hāpuna, ou para 01/01 se ainda não passou.",
+                  "parque até 15h45). O Two Step e o tour de "
+                  "café ficam para trás.",
     "2027-01-03": "Hoje vira o dia do parque, saindo de Kona (2h15 pela SR-11, tanque cheio): "
                   "Crater Rim, Nāhuku e o mirante enquanto a fonte durar. Missa de preceito antes "
-                  "de sair: a das 7h na St. Michael, com saída às 8h. As praias de Kohala e "
-                  "Hāpuna passam para 01/01, se ainda não passou; senão, ficam para trás.",
+                  "de sair: a das 7h na St. Michael, com saída às 8h. Kaunaʻoa e "
+                  "Waialea passam para 01/01, se ainda não passou; senão, ficam para trás.",
     "2027-01-04": "Hoje não dá para ir: o carro volta às 14h no aeroporto de Kona e o parque fica "
                   "a 2h15. Ver pela câmera ao vivo.",
 }

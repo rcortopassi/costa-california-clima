@@ -239,12 +239,12 @@ ETAPAS = [
      "Missa às 7h, café no resort e a praia mais bonita da ilha, Makalawena, por trilha de 25 "
      "minutos. Com mar grande, Kua Bay ou o resort.", ["kona"], True),
     ("2027-01-02", "bi", "Mar e vida marinha em Kona",
-     "Snorkel da areia em Kahaluʻu, com tartarugas, a 2 km do hotel; tour na fazenda de café "
-     "Greenwell ao meio-dia, almoço, missa às 16h e jantar cedo, com a noite livre no resort.",
+     "Snorkel no Two Step, em Hōnaunau, 40 min ao sul; tour na fazenda de café Greenwell "
+     "na volta, almoço, missa às 16h e jantar cedo, com a noite livre no resort.",
      ["kahaluu", "kona"], False),
     ("2027-01-03", "bi", "Praias de Kona e Kohala",
-     "Kaunaʻoa (Mauna Kea Beach) cedo e Hāpuna em seguida, as duas grandes praias de areia "
-     "branca de Kohala. Volta para a missa das 16h.", ["hapuna", "kona"], True),
+     "Kaunaʻoa (Mauna Kea Beach) cedo e Waialea (Beach 69) em seguida, duas baías abrigadas "
+     "de areia branca em Kohala, com snorkel. Volta para a missa das 16h.", ["hapuna", "kona"], True),
     ("2027-01-04", "ca", "Kona a Los Angeles",
      "Kua Bay de manhã, a 10 minutos do aeroporto, com poke para viagem. "
      "Carro de volta às 14h em Kona, voo AA 58 às 16h30, pouso em Los Angeles às 23h59. "
@@ -613,40 +613,50 @@ ROTEIRO = [
      "pela trilha sobre a lava, para o norte. Sem sombra", "25 min"),
     ("10:45", "Makalawena", "Três enseadas de areia branca com dunas. A do meio é a mais "
      "protegida para entrar na água. Sem salva-vidas, sem água e sem banheiro. Almoço de "
-     "piquenique", "3h"),
-    ("13:45", "Trilha de volta e estrada", "25 min a pé e 50 min até o hotel. O portão do "
-     "parque fecha no fim da tarde", "1h20"),
-    ("15:15", "Banho e descanso no resort", "Piscina ou lanai", "2h"),
+     "piquenique", "2h15"),
+    ("13:00", "Trilha de volta até Mahaiʻula", "Pela mesma trilha sobre a lava", "20 min"),
+    ("13:20", "Snorkel em Mahaiʻula", "Baía de areia ao lado do estacionamento, mais abrigada "
+     "que Makalawena. Snorkel junto às pedras, só com mar calmo. Sem salva-vidas", "40 min"),
+    ("14:00", "Estrada de volta", "2,4 km de lava e Hwy 19 sul. O portão do parque fecha no fim "
+     "da tarde", "50 min"),
+    ("15:00", "Parada rápida no hotel", "Deixar as coisas e pegar a sapatilha", "25 min"),
+    ("15:30", "Snorkel em Kahaluʻu Bay", "2 km do hotel. Entrada pela areia, água rasa, "
+     "tartarugas e muito peixe; fundo de pedra. Ficar dentro da baía", "1h15"),
+    ("16:50", "Hotel: banho", "Sair às 17h15", "25 min"),
     ("17:30", "Jantar no Umekes", "Kailua-Kona, 15 min do hotel", "1h30"),
   ],
   "notas": [
     "Se o painel indicar sol e mar calmo, é o dia. Com onda acima de 2 m, Makalawena e Kua Bay "
-    "ficam ruins juntas, porque são a mesma costa: trocar com 03/01 (Kaunaʻoa e Hāpuna hoje) "
+    "ficam ruins juntas, porque são a mesma costa: trocar com 03/01 (Kaunaʻoa e Waialea hoje) "
     "ou ficar no resort.",
     "Sem vontade de trilha: Kua Bay (Maniniʻōwali), 5 km adiante na mesma estrada, com asfalto "
     "até a areia e chuveiro. Mesma hora de saída.",
     "Conferir no contrato do Jeep se estrada sem asfalto é permitida. Se não for, deixar o "
     "carro em Kua Bay e ir a Makalawena a pé pela costa, 30 minutos para o sul.",
+    "Levar máscara e snorkel: em Mahaiʻula não há aluguel. Se o cansaço bater, Kahaluʻu às "
+    "15h30 é opcional e fica ao lado do hotel.",
     "Feriado: comprar o piquenique na véspera, na chegada a Kona, ou conferir de manhã se o "
     "KTA do Keauhou Shopping Center, ao lado do hotel, está aberto.",
   ]},
 
- {"dia": "2027-01-02", "regiao": "bi", "titulo": "Kahaluʻu e o café de Kona",
-  "cabecalho": "Snorkel cedo, fazenda de café ao meio-dia, missa às 16h e noite livre no resort",
+ {"dia": "2027-01-02", "regiao": "bi", "titulo": "Two Step e o café de Kona",
+  "cabecalho": "Snorkel em Hōnaunau cedo, fazenda de café, missa às 16h e noite livre no resort",
   "trechos": [
     ("08:00", "Café da manhã no Outrigger", "Sem demorar", "40 min"),
-    ("08:50", "Snorkel em Kahaluʻu Bay", "2 km do hotel. Entrada pela areia, tartarugas e muito "
-     "peixe; fundo de pedra, usar sapatilha. Ficar dentro da baía", "1h40"),
-    ("10:40", "Hotel: banho", "Já sair com a roupa de missa e sapato fechado para a fazenda", "40 min"),
-    ("11:20", "Estrada até a Greenwell Farms", "Cerca de 25 min ao sul, em Kealakekua, pela "
-     "Mamalahoa Highway. Chegar 10 a 15 min antes do tour", "25 min"),
-    ("12:00", "Tour na fazenda de café Greenwell", "Gratuito, guiado e sem reserva: cafezal e "
+    ("08:40", "Estrada até o Two Step", "Hōnaunau Bay, cerca de 40 min ao sul pela Hwy 11. Levar "
+     "roupa seca e sapato fechado para a fazenda", "40 min"),
+    ("09:20", "Snorkel no Two Step", "Entrada pelos dois degraus de lava, água cristalina e "
+     "coral logo na saída. Não há areia e a água já começa funda: entrar com calma e ficar "
+     "perto da borda", "1h30"),
+    ("10:50", "Trocar de roupa e estrada até a Greenwell Farms", "Cerca de 20 min ao norte, em "
+     "Kealakekua, na Mamalahoa Highway", "30 min"),
+    ("11:30", "Tour na fazenda de café Greenwell", "Gratuito, guiado e sem reserva: cafezal e "
      "beneficiamento. Sai um a cada 30 min, das 8h30 às 14h", "1h"),
-    ("13:00", "Degustação e loja da fazenda", "Provar os cafés e comprar para levar", "20 min"),
-    ("13:20", "Estrada até Kailua-Kona", "Cerca de 30 min", "30 min"),
-    ("13:50", "Almoço no Umekes", "Kailua-Kona, a 5 min de St. Michael", "1h15"),
-    ("15:10", "Carro até St. Michael e Aliʻi Drive a pé", "5 min de carro; estacionar na igreja e "
-     "caminhar pela orla até a hora da missa", "30 min"),
+    ("12:30", "Degustação e loja da fazenda", "Provar os cafés e comprar para levar", "20 min"),
+    ("12:50", "Estrada até o hotel", "Cerca de 25 min", "25 min"),
+    ("13:15", "Hotel: banho", "Roupa de missa", "35 min"),
+    ("14:05", "Almoço no Umekes", "Kailua-Kona, 15 min do hotel e 5 min de St. Michael", "1h10"),
+    ("15:20", "Carro até St. Michael", "5 min; estacionar na igreja", "20 min"),
     ("15:40", "Missa das 16h em St. Michael", "Visita ao Santíssimo antes", "1h20"),
     ("17:30", "Jantar no Kona Brewing", "Kailua-Kona, 10 min de St. Michael", "1h15"),
     ("19:00", "Volta ao Outrigger", "15 min. Noite livre: do deck do resort dá para ver as "
@@ -654,32 +664,35 @@ ROTEIRO = [
   ],
   "notas": [
     "Terminar o almoço até 15h15 e nada depois: a comunhão é por volta de 16h30.",
-    "Se perder o tour das 12h, o das 12h30 ainda cabe; o último sai às 14h.",
-    "Com mar grande em Kahaluʻu, o painel sugere trocar o snorkel de dia.",
+    "Se perder o tour das 11h30, o das 12h ainda cabe, encurtando a loja.",
+    "Com mar grande, o Two Step sai: o painel avisa, e a manhã vira Kahaluʻu (parte rasa) ou piscina.",
+    "Levar máscara e snorkel: no Two Step não há aluguel na beira da água.",
   ]},
 
- {"dia": "2027-01-03", "regiao": "bi", "titulo": "Kaunaʻoa e Hāpuna",
-  "cabecalho": "As duas praias de areia branca de Kohala, a 1h10 do hotel, e missa às 16h em Kona",
+ {"dia": "2027-01-03", "regiao": "bi", "titulo": "Kaunaʻoa e Waialea",
+  "cabecalho": "Duas baías abrigadas de areia branca em Kohala, com snorkel, e missa às 16h em Kona",
   "trechos": [
     ("07:00", "Café da manhã no Outrigger", "Cedo: as vagas de Kaunaʻoa acabam antes das 9h", "40 min"),
     ("07:45", "Hotel até o Mauna Kea Beach Hotel", "Hwy 19 norte, passando o aeroporto e Waikoloa",
      "65 km, 1h10"),
     ("08:55", "Passe de acesso público na guarita", "Pedir na guarita do hotel o passe de praia: "
-     "são poucas vagas. Se já acabaram, seguir direto para Hāpuna, a 5 min", "5 min"),
+     "são poucas vagas. Se já acabaram, seguir para Waialea, a 10 min, e ficar lá a manhã toda", "5 min"),
     ("09:00", "Kaunaʻoa (Mauna Kea Beach)", "Meia-lua de areia branca, mar em geral calmo; "
      "snorkel nas pedras das pontas. Chuveiro e banheiro públicos", "2h"),
     ("11:10", "Almoço em Kawaihae", "Porto a 10 min. Lanche simples; conferir no dia o que está "
      "aberto", "50 min"),
-    ("12:15", "Hāpuna Beach", "A maior praia de areia da ilha, com salva-vidas. Estacionamento "
-     "e entrada pagos, no cartão. Com onda, ficar perto do posto do salva-vidas e não dar as "
-     "costas ao mar", "2h"),
-    ("14:15", "Chuveiro e roupa de missa", "Trocar em Hāpuna: não há tempo de passar no hotel", "15 min"),
-    ("14:30", "Hāpuna até St. Michael", "Hwy 19 sul até Kailua-Kona", "55 km, 1h"),
+    ("12:15", "Waialea Bay (Beach 69)", "Baía abrigada com árvores até a areia, 5 min ao sul "
+     "de Hāpuna. Snorkel junto às pedras dos dois lados. Estacionamento do parque estadual", "2h"),
+    ("14:15", "Chuveiro e roupa de missa", "Trocar em Waialea: não há tempo de passar no hotel", "15 min"),
+    ("14:30", "Waialea até St. Michael", "Hwy 19 sul até Kailua-Kona", "50 km, 1h"),
     ("16:00", "Missa em St. Michael", "Epifania, de preceito. Chegar 15h30 para a oração", "1h10"),
     ("17:30", "Jantar no Umekes", "A 5 min da igreja", "1h30"),
   ],
   "notas": [
-    "Hāpuna e Kaunaʻoa são a alternativa quando o mar está grande em Makalawena e Kua Bay, e "
+    "Hāpuna, a praia grande entre as duas, fica como reserva: tem salva-vidas, mas é praia "
+    "de onda, sem snorkel.",
+    "Levar máscara e snorkel: não há aluguel em Kaunaʻoa nem em Waialea.",
+    "Kaunaʻoa e Waialea são a alternativa quando o mar está grande em Makalawena e Kua Bay, e "
     "vice-versa: o painel compara a onda dos dois trechos e sugere a troca com 01/01.",
     "Almoço até 13h: a comunhão é por volta de 16h30.",
   ]},
@@ -745,15 +758,16 @@ DESTINOS = {
     "2027-01-01": {
         "09:30": "Mahaiula Beach, Kekaha Kai State Park, Kailua-Kona, HI",
         "10:45": "Makalawena Beach, Kailua-Kona, HI",
+        "15:30": "Kahaluu Beach Park, Kailua-Kona, HI",
         "17:30": "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI"},
     "2027-01-02": {
-        "08:50": "Kahaluu Beach Park, Kailua-Kona, HI",
-        "12:00": "Greenwell Farms, 81-6581 Mamalahoa Hwy, Kealakekua, HI",
+        "09:20": "Two Step, Honaunau Bay, Captain Cook, HI",
+        "11:30": "Greenwell Farms, 81-6581 Mamalahoa Hwy, Kealakekua, HI",
         "15:40": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI"},
     "2027-01-03": {
         "09:00": "Kaunaoa Beach, Mauna Kea Beach Hotel, Waimea, HI",
         "11:10": "Kawaihae Harbor, Kawaihae, HI",
-        "12:15": "Hapuna Beach State Recreation Area, Waimea, HI",
+        "12:15": "Waialea Beach, Puako, HI",
         "16:00": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI"},
     "2027-01-04": {
         "10:15": "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI",
@@ -1024,10 +1038,10 @@ REFEICOES = [
     # 02/01
     _r("2027-01-02", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
-    _r("2027-01-02", "Almoço", "Umekes Fish Market Bar & Grill", "Kailua-Kona, 30 min da fazenda de café",
+    _r("2027-01-02", "Almoço", "Umekes Fish Market Bar & Grill", "Kailua-Kona, 15 min do hotel",
        "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 60,
        "O bom de Kona: o poke dos locais, com pratos quentes, peixe grelhado e lugar para "
-       "sentar. Aberto todo dia das 11h às 21h. Às 13h50, depois do tour.", bom=True),
+       "sentar. Aberto todo dia das 11h às 21h. Às 14h05, depois do tour e do banho.", bom=True),
     _r("2027-01-02", "Jantar", "Kona Brewing Hawaii", "Kailua-Kona",
        "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI", 70,
        "Jantar cedo, às 17h30, depois da missa das 16h. "
@@ -1035,9 +1049,9 @@ REFEICOES = [
     # 03/01
     _r("2027-01-03", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
-    _r("2027-01-03", "Almoço", "Kawaihae, perto de Hāpuna", "Kohala",
+    _r("2027-01-03", "Almoço", "Kawaihae, perto de Kaunaʻoa", "Kohala",
        "Kawaihae Harbor, HI", 40,
-       "Lanche simples no porto de Kawaihae, a 10 min de Hāpuna. Conferir no dia o que está "
+       "Lanche simples no porto de Kawaihae, a 10 min de Kaunaʻoa. Conferir no dia o que está "
        "aberto; plano B: Foodland de Waimea."),
     _r("2027-01-03", "Jantar", "Umekes Fish Market Bar & Grill", "Kailua-Kona, depois da missa das 16h",
        "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 65,
@@ -2287,16 +2301,16 @@ def decisoes(prev, mar, kil):
         num = ((f"onda {onda:.1f} m" if onda is not None else "sem dado de onda")
                + f", vento {w['vento'] or 0:.0f} nós")
         if onda is not None and onda > 2.0:
-            return "ruim", "Mar grande em Kahaluʻu. Snorkel não; ficar na piscina ou na areia.", num
+            return "ruim", "Mar grande na costa de Kona. Snorkel no Two Step não.", num
         if onda is not None and onda > 1.2:
-            return "atencao", "Mar mexido. Água turva e corrente na saída da baía: só na parte rasa.", num
-        return "bom", "Kahaluʻu calma, com tartarugas e peixes na parte rasa.", num
+            return "atencao", "Mar mexido. Entrada pelos degraus fica difícil e a água turva.", num
+        return "bom", "Mar calmo na costa de Kona: bom para o Two Step.", num
 
-    add("snorkel", "Snorkel da areia em Kahaluʻu", "2027-01-02", "9h às 11h",
+    add("snorkel", "Snorkel no Two Step", "2027-01-02", "9h às 11h",
         "Mar acima de 2 m fecha a janela de visibilidade.",
         J("kahaluu", "2027-01-02", 9, 11), av_snorkel,
-        "Kahaluʻu Beach Park, a 2 km do Outrigger: entra-se pela areia, sem barco. "
-        "Aluguel de máscara no local.")
+        "Two Step, em Hōnaunau Bay: entrada pelos degraus de lava, sem areia. A leitura de "
+        "mar é a de Kahaluʻu, 25 km ao norte, na mesma costa.")
 
     # 8. North Shore: onda grande e o espetaculo, e tambem o perigo.
     def av_ns(w):
@@ -2388,7 +2402,7 @@ def decisoes(prev, mar, kil):
     add("praias_kona", "Praias de Kona e Kohala", "2027-01-03", "10h às 16h",
         "Chuva acima de 6 mm ou mar acima de 2,5 m troca com o dia de resort (01/01).",
         k3, av_kona,
-        "Magic Sands some com mar grande; Hāpuna é a mais protegida.")
+        "Kaunaʻoa e Waialea são baías abrigadas; Hāpuna, entre as duas, pega mais onda.")
 
     # Praias de areia de Kona (15/12/2026): com sol e mar calmo, a praia do dia entra
     # como sugestao; com mar grande, o plano B. Kua Bay e Makalawena sao a mesma costa.
