@@ -1255,7 +1255,8 @@ IGREJAS = {
     "augustine": {
         "nome": "St. Augustine by-the-Sea", "lugar": "Waikiki",
         "horarios": "terça a sábado 7h (segunda é só culto de comunhão) · sábado 17h · "
-                    "domingo 6h, 8h, 10h e 17h",
+                    "domingo 6h, 8h, 10h e 17h · Natal 2026: dia 24 às 17h e 19h, dia 25 às 6h, 8h, "
+                    "10h e 17h · 1º de janeiro às 8h",
         "busca": "St. Augustine by-the-Sea, 130 Ohua Ave, Honolulu",
         "fonte": "https://staugustinebythesea.com/"},
     "catedralhnl": {
@@ -1478,17 +1479,17 @@ MISSAS = [
              "porque": "A Missa do Galo: pouso às 19h22, check-in, jantar e catedral. As missas "
                        "são no Kamiano Center, 1159 Fort Street Mall, ao lado da catedral."},
      "aviso": "Horário de 2025 (cânticos às 23h30 e missa à meia-noite, Fort Street Mall). Em "
-              "07/12/2026 o boletim da catedral e os avisos da diocese ainda não traziam o "
-              "horário de Natal; conferir nos boletins de 13 e 20/12 ou pelo (808) 536-7036.",
-     "alts": [{"hora": "20h", "igreja": "augustine",
-               "nota": "Em Waikiki, a 2 km do hotel, mas com o pouso às 19h22 só daria com o "
-                       "voo adiantado e sem mala para retirar."}]},
+              "15/12/2026 o site, o boletim de 13/12 e o Instagram da catedral ainda não traziam "
+              "o horário de Natal; conferir no boletim de 20/12 ou pelo (808) 536-7036. Se não "
+              "houver missa à meia-noite, o preceito fica com a das 10h do dia 25.",
+     "alts": [{"hora": "17h ou 19h", "igreja": "augustine",
+               "nota": "Horários publicados no site da paróquia para 24/12/2026. Não cabem: o "
+                       "pouso é às 19h22."}]},
     {"dia": "2026-12-25", "regiao": "oahu", "liturgia": "Natal do Senhor", "preceito": True,
-     "confirmar": True,
      "rec": {"hora": "10h", "igreja": "augustine", "dist": "2 km a pé do The Ambassador",
              "porque": "Fica no caminho do Kapiʻolani Park, que já é o plano do dia de Natal."},
      "alts": [{"hora": "6h, 8h ou 17h", "igreja": "augustine",
-               "nota": "Horários de 2025, a confirmar em dezembro."}]},
+               "nota": "Publicados no site da paróquia para 25/12/2026, junto com a das 10h."}]},
     {"dia": "2026-12-26", "regiao": "oahu", "liturgia": "Santo Estêvão",
      "rec": {"hora": "7h", "igreja": "augustine", "dist": "2 km a pé",
              "porque": "Antes do Diamond Head (entrada das 8h às 9h): missa às 7h, malasada no "
