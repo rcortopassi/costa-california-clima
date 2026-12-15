@@ -4,7 +4,7 @@ Quando a regra do cume escolhe outra noite que nao 30/12, a pagina nao so avisa:
 a linha do tempo dos dias afetados e reescrita, hora a hora, com refeicoes e
 plano de vida. Noites possiveis: 29/12 e 30/12 (de Hilo) e 01/01 (de Kona).
 28/12 nao serve (Jeep as 16h, poente 17h53), 31/12 tem o PIKO as 20h30, 02/01 as
-mantas e 03/01 missa as 16h com jantar as 17h30.
+missa as 16h e 03/01 missa as 16h com jantar as 17h30.
 """
 import copy
 

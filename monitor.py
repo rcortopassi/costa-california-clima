@@ -240,7 +240,7 @@ ETAPAS = [
      "minutos. Com mar grande, Kua Bay ou o resort.", ["kona"], True),
     ("2027-01-02", "bi", "Mar e vida marinha em Kona",
      "Snorkel da areia em Kahaluʻu, com tartarugas, a 2 km do hotel; Magic Sands depois do "
-     "almoço, missa às 16h e snorkel noturno com arraias-manta.",
+     "almoço, missa às 16h e jantar cedo, com a noite livre no resort.",
      ["kahaluu", "kona"], False),
     ("2027-01-03", "bi", "Praias de Kona e Kohala",
      "Kaunaʻoa (Mauna Kea Beach) cedo e Hāpuna em seguida, as duas grandes praias de areia "
@@ -631,8 +631,8 @@ ROTEIRO = [
     "KTA do Keauhou Shopping Center, ao lado do hotel, está aberto.",
   ]},
 
- {"dia": "2027-01-02", "regiao": "bi", "titulo": "Kahaluʻu, Magic Sands e as mantas",
-  "cabecalho": "Tudo a menos de 15 minutos do hotel, com missa às 16h e snorkel noturno às 20h15",
+ {"dia": "2027-01-02", "regiao": "bi", "titulo": "Kahaluʻu e Magic Sands",
+  "cabecalho": "Tudo a menos de 15 minutos do hotel, com missa às 16h e noite livre no resort",
   "trechos": [
     ("08:00", "Café da manhã no Outrigger", "Sem pressa", "50 min"),
     ("09:00", "Snorkel em Kahaluʻu Bay", "2 km do hotel. Entrada pela areia, tartarugas e muito "
@@ -642,9 +642,9 @@ ROTEIRO = [
      "a ressaca tiver levado a areia, voltar para a piscina do hotel", "1h15"),
     ("14:40", "Hotel: banho", "Roupa de missa", "50 min"),
     ("15:40", "Missa das 16h em St. Michael", "12 km pela Aliʻi Drive", "1h20"),
-    ("17:30", "Jantar no Kona Brewing", "Cedo e leve, por causa do snorkel", "1h15"),
-    ("19:45", "Snorkel noturno com as arraias-manta", "Saída às 20h15; chegar no horário e no "
-     "ponto de encontro do voucher. Levar toalha e agasalho para a volta", "1h30"),
+    ("17:30", "Jantar no Kona Brewing", "Kailua-Kona, 10 min de St. Michael", "1h15"),
+    ("19:00", "Volta ao Outrigger", "15 min. Noite livre: do deck do resort dá para ver as "
+     "arraias-manta na água iluminada, sem entrar no mar", "livre"),
   ],
   "notas": [
     "Almoço até 13h e nada depois: a comunhão é por volta de 16h30.",
@@ -1023,7 +1023,7 @@ REFEICOES = [
        "sentar. Aberto todo dia das 11h às 21h. Depois da praia.", bom=True),
     _r("2027-01-02", "Jantar", "Kona Brewing Hawaii", "Kailua-Kona",
        "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI", 70,
-       "Jantar cedo, às 17h30, depois da missa das 16h: snorkel com as mantas às 20h15. "
+       "Jantar cedo, às 17h30, depois da missa das 16h. "
        "Aberto todo dia das 11h às 21h. Sem reserva."),
     # 03/01
     _r("2027-01-03", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
@@ -1506,7 +1506,7 @@ MISSAS = [
      "rec": {"hora": "16h", "igreja": "michael", "dist": "12 km pela Aliʻi Drive",
              "porque": "St. Michael não tem missa no sábado de manhã: só às 16h (app Horário de "
                        "Missa, 01/12/2026). É a vigília da Epifania. A manhã fica livre para a "
-                       "praia, e o snorkel com as mantas cabe depois, à noite."},
+                       "praia."},
      "alts": [{"hora": "18h", "igreja": "johnbaptist",
                "nota": "Em Kealakekua, perto da Kealakekua Bay."}],
      "descartadas": "A das 7h na St. Michael, que só existe de segunda a sexta."},
@@ -2083,7 +2083,7 @@ def janela(hourly, dia, h0, h1):
 # O cume alcanca dos dois lados: de Hilo pela Saddle Road sao 1h30, de
 # Kona/Waikoloa cerca de 1h45. Sete noites candidatas.
 # 15/12/2026: so tres noites cabem de verdade. 28/12 nao (Jeep as 16h, poente 17h53),
-# 31/12 tem o PIKO as 20h30, 02/01 as mantas e 03/01 missa as 16h com jantar as 17h30.
+# 31/12 tem o PIKO as 20h30, 02/01 missa as 16h e 03/01 missa as 16h com jantar as 17h30.
 NOITES_CUME = ["2026-12-29", "2026-12-30", "2027-01-01"]
 # A cratera nao: de Hilo sao 45 min por trecho, de Kona 2h15. Uma ida noturna
 # saindo de Kona vira uma viagem de 5 horas. Na pratica so as noites de Hilo
@@ -2289,8 +2289,7 @@ def decisoes(prev, mar, kil):
         "Mar acima de 2 m fecha a janela de visibilidade.",
         J("kahaluu", "2027-01-02", 9, 12), av_snorkel,
         "Kahaluʻu Beach Park, a 2 km do Outrigger: entra-se pela areia, sem barco. "
-        "Aluguel de máscara no local. O snorkel noturno com arraias-manta é na Keauhou "
-        "Bay, protegida.")
+        "Aluguel de máscara no local.")
 
     # 8. North Shore: onda grande e o espetaculo, e tambem o perigo.
     def av_ns(w):

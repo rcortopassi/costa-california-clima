@@ -38,8 +38,7 @@ PLANO_B = {
                    "tarde, Hanauma só se a reserva já estiver feita."},
     "northshore": {},
     "snorkel": {
-        "ruim": "Trocar o snorkel de Kahaluʻu para 03/01 e fazer as praias de Kohala hoje. O "
-                "snorkel noturno com as mantas, na Keauhou Bay protegida, continua.",
+        "ruim": "Trocar o snorkel de Kahaluʻu para 03/01 e fazer as praias de Kohala hoje.",
         "atencao": "Snorkel só na parte rasa de Kahaluʻu, longe da saída da baía. Se 03/01 "
                    "estiver mais calmo, trocar os dias."},
     "mk_cume": {
@@ -154,7 +153,7 @@ PLANO_VULCAO_DIA = {
     "2027-01-02": "Hoje vira o dia do parque, saindo de Kona (2h15 pela SR-11, tanque cheio): "
                   "Crater Rim, Nāhuku e o mirante enquanto a fonte durar. Missa: a das 18h em "
                   "St. John the Baptist, em Kealakekua, que fica no caminho da volta (sair do "
-                  "parque até 15h45). As mantas às 20h15 continuam. O snorkel em Kahaluʻu passa "
+                  "parque até 15h45). O snorkel em Kahaluʻu passa "
                   "para amanhã de manhã, antes de Hāpuna, ou para 01/01 se ainda não passou.",
     "2027-01-03": "Hoje vira o dia do parque, saindo de Kona (2h15 pela SR-11, tanque cheio): "
                   "Crater Rim, Nāhuku e o mirante enquanto a fonte durar. Missa de preceito antes "
