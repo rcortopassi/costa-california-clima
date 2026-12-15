@@ -1,0 +1,216 @@
+{
+ "sal": "3Esxy0uqKFpIwOt66F_OOw",
+ "iter": 310000,
+ "teste": "iDctOusJYIsQCuxXnTo3-oPyjn4JV8DIJYuT68JjW2vImzp9Cg",
+ "docs": {
+  "1x-MTpXnC3CMpLBAlPnVBLbutYnjTK0Ao": {
+   "t": "Agra Refúgios - regras e check-in - 14a17dez",
+   "p": [
+    "comp/43dd41817acb7b34250c.bin",
+    "comp/6519124760fef5611669.bin",
+    "comp/982e7cfdd0cd90f4d4e6.bin",
+    "comp/620956bba3abaef033b4.bin"
+   ]
+  },
+  "1MROvfMthJrH8NPeKDllWP7bx61Yrnc9_": {
+   "t": "Carro Alamo Honolulu 27 a 28dez",
+   "p": [
+    "comp/c973270e9e0f73c3656b.bin"
+   ]
+  },
+  "1s8xjGMdgUh9uXVvrKVzWfTRW7YHGAZaa": {
+   "t": "Carro Alamo LAX 22 a 24dez",
+   "p": [
+    "comp/88a22945be38d5b28aab.bin"
+   ]
+  },
+  "1O7Rk1F-Ij7aA-n6DAAS6uWKMkURcBF8S": {
+   "t": "Carro Jeep Hilo a Kona 28dez a 04jan",
+   "p": [
+    "comp/aa7c45e9d6ea21409963.bin"
+   ]
+  },
+  "1xsPzaw8NRx1rLNetMCbkOVNrgE1ggu5Y": {
+   "t": "Hotel Ambassador Waikiki 24 a 28dez",
+   "p": [
+    "comp/8ad32171db80f0ccde65.bin"
+   ]
+  },
+  "1JeRJj0wEIwJxeUla1XFfOctCariTejaM": {
+   "t": "Hotel Gosby House 22 a 24dez",
+   "p": [
+    "comp/b881d9af1a5175f8d00f.bin"
+   ]
+  },
+  "1aqL6qZOQ-WuByD-0SrUlLaCIk-VaN2Kw": {
+   "t": "Hotel Hilo Hawaiian 28 a 31dez",
+   "p": [
+    "comp/2901157a27753ebee0d6.bin",
+    "comp/9ab2b34669a0288bd6c8.bin"
+   ]
+  },
+  "1edL3lfvjD-QPdagAB8koxFQEq4jJvCxi": {
+   "t": "Hotel Holiday Inn LAX 04 a 06jan",
+   "p": [
+    "comp/2b27345ea825cef3a8f1.bin"
+   ]
+  },
+  "1wdvZ6UMdxJwZgrp1Eu2eVAa5EuuIWe27": {
+   "t": "Hotel Holiday Inn LAX 21dez",
+   "p": [
+    "comp/4a0cb4544067bb2e915c.bin"
+   ]
+  },
+  "1sZLTJ7Bee8DBst6LQgGlq0ChpVujJcgT": {
+   "t": "Hotel Outrigger Kona 31dez a 04jan",
+   "p": [
+    "comp/e478f1bd6f4c65cd63cc.bin"
+   ]
+  },
+  "1Xj3B16kohwZHQ9H1ei2HJm-zTSIsXgd7": {
+   "t": "Ingresso Diamond Head 26dez",
+   "p": [
+    "comp/76f1ef3fb0c02321f665.bin"
+   ]
+  },
+  "1wvdUXPrLIz92OjyJ9SxScrAOZ99WrOvP": {
+   "t": "Ingresso USS Arizona 26dez",
+   "p": [
+    "comp/c8d15dbe174948820ed9.bin",
+    "comp/48d4f1df5d5892f56103.bin"
+   ]
+  },
+  "1FGNwu7yYF1UrC5zlsuzDtzsSVbfdq7QH": {
+   "t": "Ingresso jardim botanico 30dez",
+   "p": [
+    "comp/00f6331dd99adbdb3ba8.bin"
+   ]
+  },
+  "1-AdaZ5_NtvfK62HFqhRpdqZ5r-U-i6Ne": {
+   "t": "Mesa La Bicyclette 23dez",
+   "p": [
+    "comp/f8a0d6ce7000458a5322.bin",
+    "comp/ee20a772e352deabe955.bin",
+    "comp/2ef83485db2ec8dd7433.bin"
+   ]
+  },
+  "1llVnRDfQVVnPRJYg_n7YMVz0FlmBfqch": {
+   "t": "Mesa PIKO reveillon 31dez",
+   "p": [
+    "comp/59932ac6a10aef1f1a85.bin",
+    "comp/9223bd6cfd2ca18499e3.bin",
+    "comp/04d25be27e9ab06eb11e.bin"
+   ]
+  },
+  "1QASTNJTKfLetM50xS5vbup29N9maDUWJ": {
+   "t": "Reserva Gjelina - 05jan",
+   "p": [
+    "comp/2b2266f53cd10da2ec9d.bin",
+    "comp/16a49177af02888376ce.bin"
+   ]
+  },
+  "1IS_7pjucKIlcXM_wKk1nxywzDOoFBIrm": {
+   "t": "Reserva Side Street Inn on Beach Walk - 26dez",
+   "p": [
+    "comp/74aef412bc1c07988cca.bin"
+   ]
+  },
+  "1lv6-qZdnphbnTxIuDcF7VK8A5Hq5UtyS": {
+   "t": "Reserva Stationæry - 23dez",
+   "p": [
+    "comp/cdce935a6d841e645913.bin",
+    "comp/f837bf5e00b4fa29837c.bin",
+    "comp/c9d896f6a4d7d400393e.bin"
+   ]
+  },
+  "1tvhZz6dmus0ibgJaU6OpnNj1fFPdlqaJ": {
+   "t": "Royal Tulip Brasília Alvorada - 12 a 13-12-2026 - Booking",
+   "p": [
+    "comp/31e743aa30d1ee811691.bin",
+    "comp/8314441d9afdea944dd8.bin"
+   ]
+  },
+  "1UwcwhWeKLyj69PgwucnTsgKIm4fcPfB5": {
+   "t": "Volcanoes - passe do parque 28dez a 03jan",
+   "p": [
+    "comp/bc8f14397403eed9f77b.bin"
+   ]
+  },
+  "1zPSM1t8X3XNgetGbq8dTwh0JM6F9v_aZ": {
+   "t": "Voo AA 143 - Los Angeles a Honolulu 24dez",
+   "p": [
+    "comp/3622d12ddb6586281550.bin"
+   ]
+  },
+  "1YZr0VuVOJNvCDoGVUriaPvNn4rwmIbg1": {
+   "t": "Voo AA 58 - Kona a Los Angeles 04jan",
+   "p": [
+    "comp/3147da60312c2cd3067b.bin"
+   ]
+  },
+  "1GSnVMtHSW7fRcCCEzohprrr95XJgtg5E": {
+   "t": "Voo AS 1072 - Honolulu a Hilo 28dez",
+   "p": [
+    "comp/1999dbe277401151f8b7.bin"
+   ]
+  },
+  "13Zl7hgZreQbqPStjmSvl9CcJ4oakCkn_": {
+   "t": "Voos internacionais - ida e volta (atualizado)",
+   "p": [
+    "comp/f9a12db02f8460b2765a.bin",
+    "comp/c7a9172f4ea7c19b2836.bin",
+    "comp/f47daf16fb55c3286ad3.bin"
+   ]
+  },
+  "1EbYs29yafkt3KJqyjwlclZYHLonnlEPz": {
+   "t": "Voos internacionais - ida e volta",
+   "p": [
+    "comp/2fe3068e6237b1b0b455.bin",
+    "comp/1e41511eb709f43f71f3.bin"
+   ]
+  }
+ },
+ "arquivos": [
+  "comp/00f6331dd99adbdb3ba8.bin",
+  "comp/04d25be27e9ab06eb11e.bin",
+  "comp/16a49177af02888376ce.bin",
+  "comp/1999dbe277401151f8b7.bin",
+  "comp/1e41511eb709f43f71f3.bin",
+  "comp/2901157a27753ebee0d6.bin",
+  "comp/2b2266f53cd10da2ec9d.bin",
+  "comp/2b27345ea825cef3a8f1.bin",
+  "comp/2ef83485db2ec8dd7433.bin",
+  "comp/2fe3068e6237b1b0b455.bin",
+  "comp/3147da60312c2cd3067b.bin",
+  "comp/31e743aa30d1ee811691.bin",
+  "comp/3622d12ddb6586281550.bin",
+  "comp/43dd41817acb7b34250c.bin",
+  "comp/48d4f1df5d5892f56103.bin",
+  "comp/4a0cb4544067bb2e915c.bin",
+  "comp/59932ac6a10aef1f1a85.bin",
+  "comp/620956bba3abaef033b4.bin",
+  "comp/6519124760fef5611669.bin",
+  "comp/74aef412bc1c07988cca.bin",
+  "comp/76f1ef3fb0c02321f665.bin",
+  "comp/8314441d9afdea944dd8.bin",
+  "comp/88a22945be38d5b28aab.bin",
+  "comp/8ad32171db80f0ccde65.bin",
+  "comp/9223bd6cfd2ca18499e3.bin",
+  "comp/982e7cfdd0cd90f4d4e6.bin",
+  "comp/9ab2b34669a0288bd6c8.bin",
+  "comp/aa7c45e9d6ea21409963.bin",
+  "comp/b881d9af1a5175f8d00f.bin",
+  "comp/bc8f14397403eed9f77b.bin",
+  "comp/c7a9172f4ea7c19b2836.bin",
+  "comp/c8d15dbe174948820ed9.bin",
+  "comp/c973270e9e0f73c3656b.bin",
+  "comp/c9d896f6a4d7d400393e.bin",
+  "comp/cdce935a6d841e645913.bin",
+  "comp/e478f1bd6f4c65cd63cc.bin",
+  "comp/ee20a772e352deabe955.bin",
+  "comp/f47daf16fb55c3286ad3.bin",
+  "comp/f837bf5e00b4fa29837c.bin",
+  "comp/f8a0d6ce7000458a5322.bin",
+  "comp/f9a12db02f8460b2765a.bin"
+ ]
+}

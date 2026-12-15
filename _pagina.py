@@ -2243,6 +2243,7 @@ def monta(d):
     return (HTML
             .replace("{{CSS}}", CSS)
             .replace("{{FAVICON}}", FAVICON)
+            .replace("{{COMPIDX}}", _comp_idx())
             .replace("{{FAIXA}}", _faixa(dias))
             .replace("{{CARTOES}}", cartoes)
             .replace("{{RESERVAS}}", _bloco_reservas(d) + _bloco_mala())
@@ -2253,6 +2254,20 @@ def monta(d):
             .replace("{{GERADO}}", g_data + " às " + g_hora)
             .replace("{{GERADO_BRT}}", (b_data + " " if b_data != g_data else "") + b_hora)
             .replace("{{JS}}", js)), js
+
+
+def _comp_idx():
+    """Indice dos comprovantes cifrados (app/comp.json, gerado por
+    _comprovantes_app.py). Nao tem segredo: so nomes de arquivo, sal e teste."""
+    import json, os
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app", "comp.json")
+    try:
+        d = json.load(open(f, encoding="utf-8"))
+    except (OSError, ValueError):
+        return "{}"
+    d = {"sal": d["sal"], "iter": d["iter"], "teste": d["teste"], "arquivos": d["arquivos"],
+         "docs": {k: v["p"] for k, v in d["docs"].items()}}
+    return json.dumps(d, separators=(",", ":")).replace("</", "<\\/")
 
 
 HTML = """<!DOCTYPE html>
@@ -2350,6 +2365,94 @@ HTML = """<!DOCTYPE html>
   </div>
 </dialog>
 <script>{{JS}}</script>
+<script id="comp-idx" type="application/json">{{COMPIDX}}</script>
+<div id="comp-ver" hidden style="position:fixed;inset:0;z-index:10000;background:#111;overflow:auto;-webkit-overflow-scrolling:touch">
+  <div style="position:sticky;top:0;display:flex;gap:8px;align-items:center;padding:10px 12px;background:#111;color:#fff;font:600 14px/1.3 system-ui,sans-serif">
+    <span id="comp-tit" style="flex:1"></span>
+    <a id="comp-drive" target="_blank" rel="noopener" style="color:#ffe3a1;font-weight:500">Drive</a>
+    <button id="comp-x" aria-label="Fechar" style="font:700 22px/1 system-ui;background:none;border:0;color:#fff;padding:4px 8px">×</button>
+  </div>
+  <div id="comp-pgs" style="padding:0 6px 24px"></div>
+  <form id="comp-form" hidden style="padding:24px 18px;color:#fff;font:15px/1.45 system-ui,sans-serif">
+    <p style="margin:0 0 12px">Digite o código dos comprovantes. É pedido uma vez só em cada celular.</p>
+    <input id="comp-cod" autocomplete="off" autocapitalize="none" spellcheck="false" style="width:100%;box-sizing:border-box;font:600 18px system-ui;padding:10px;border-radius:8px;border:0">
+    <button style="margin-top:12px;font:600 16px system-ui;padding:10px 18px;border-radius:8px;border:0;background:#E8730F;color:#fff">Abrir</button>
+    <p id="comp-err" style="color:#ffb4a1;margin:10px 0 0"></p>
+  </form>
+</div>
+<script>
+(function () {
+  var idx = {};
+  try { idx = JSON.parse(document.getElementById("comp-idx").textContent || "{}"); } catch (x) {}
+  window.hmCompArquivos = idx.arquivos || [];
+  if (!idx.docs || !window.crypto || !crypto.subtle) return;
+  var ver = document.getElementById("comp-ver"), pgs = document.getElementById("comp-pgs"),
+      form = document.getElementById("comp-form"), cod = document.getElementById("comp-cod"),
+      err = document.getElementById("comp-err"), urls = [], chave = null, pendente = null, dlg = null;
+  function b64(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
+    var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function deriva(c) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(c), "PBKDF2", false, ["deriveKey"])
+      .then(function (k) { return crypto.subtle.deriveKey({name: "PBKDF2", salt: b64(idx.sal), iterations: idx.iter, hash: "SHA-256"},
+        k, {name: "AES-GCM", length: 256}, false, ["decrypt"]); });
+  }
+  function abreBytes(k, buf) { var u = new Uint8Array(buf);
+    return crypto.subtle.decrypt({name: "AES-GCM", iv: u.slice(0, 12)}, k, u.slice(12)); }
+  function testa(c) {
+    return deriva(c).then(function (k) { return abreBytes(k, b64(idx.teste).buffer).then(function () { return k; }); });
+  }
+  function fecha() { ver.hidden = true; urls.forEach(URL.revokeObjectURL); urls = []; pgs.innerHTML = "";
+    document.documentElement.style.overflow = "";
+    if (dlg) { try { dlg.showModal(); } catch (x) {} dlg = null; } }
+  document.getElementById("comp-x").onclick = fecha;
+  function mostra(id, titulo, href) {
+    document.getElementById("comp-tit").textContent = titulo || "Comprovante";
+    document.getElementById("comp-drive").href = href;
+    dlg = document.querySelector("dialog[open]"); if (dlg) dlg.close();
+    ver.hidden = false; document.documentElement.style.overflow = "hidden";
+    pgs.innerHTML = ""; form.hidden = true;
+    var c = null; try { c = localStorage.getItem("hm-comp"); } catch (x) {}
+    if (!chave && !c) { pendente = [id, titulo, href]; form.hidden = false; err.textContent = ""; cod.value = ""; cod.focus(); return; }
+    var pk = chave ? Promise.resolve(chave) : testa(c).then(function (k) { chave = k; return k; });
+    pk.then(function (k) {
+      return Promise.all(idx.docs[id].map(function (f) {
+        return fetch(f).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.arrayBuffer(); })
+          .then(function (b) { return abreBytes(k, b); });
+      }));
+    }).then(function (imgs) {
+      imgs.forEach(function (b) {
+        var u = URL.createObjectURL(new Blob([b], {type: "image/jpeg"})); urls.push(u);
+        var im = document.createElement("img"); im.src = u; im.alt = "";
+        im.style.cssText = "display:block;width:100%;height:auto;margin:6px 0;background:#fff;border-radius:4px";
+        pgs.appendChild(im);
+      });
+    }).catch(function () {
+      pgs.innerHTML = '<p style="color:#ffb4a1;font:15px system-ui;padding:20px">Não deu para abrir esta cópia. ' +
+        (navigator.onLine ? "Tente de novo." : "Ela ainda não foi guardada neste celular: abra o app uma vez com internet.") + "</p>";
+    });
+  }
+  form.onsubmit = function (e) {
+    e.preventDefault(); var c = cod.value.trim().toLowerCase();
+    testa(c).then(function (k) { chave = k; try { localStorage.setItem("hm-comp", c); } catch (x) {}
+      var p = pendente; pendente = null; if (p) mostra(p[0], p[1], p[2]); },
+      function () { err.textContent = "Código não confere."; });
+  };
+  var h = location.hash.match(/[#&]comp=([a-z0-9-]+)/);
+  if (h) { testa(h[1]).then(function (k) { chave = k; try { localStorage.setItem("hm-comp", h[1]); } catch (x) {}
+    alert("Comprovantes liberados neste celular."); }, function () {});
+    history.replaceState(null, "", location.pathname + location.search); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="drive.google.com/file/d/"]');
+    if (!a) return;
+    var m = a.href.match(/\\/file\\/d\\/([^/?#]+)/);
+    if (!m || !idx.docs[m[1]]) return;
+    e.preventDefault(); e.stopPropagation();
+    var card = a.closest("dialog, article, li");
+    var t = card && card.querySelector("h2, h3, .fi-t, strong");
+    mostra(m[1], t ? t.textContent.trim() : "", a.href);
+  }, true);
+})();
+</script>
 <div id="app-off" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:8px 14px;font:600 13px/1.35 system-ui,sans-serif;text-align:center;background:#3a2a14;color:#ffe3a1"></div>
 <script>
 (function () {
@@ -2373,7 +2476,7 @@ HTML = """<!DOCTYPE html>
   navigator.serviceWorker.register("sw.js").then(function () {
     return navigator.serviceWorker.ready;
   }).then(function (reg) {
-    if (navigator.onLine && reg.active) reg.active.postMessage({tipo: "guardar", urls: mapas()});
+    if (navigator.onLine && reg.active) reg.active.postMessage({tipo: "guardar", urls: mapas().concat(window.hmCompArquivos || [])});
   }).catch(function () {});
   navigator.serviceWorker.addEventListener("message", function (e) {
     if (e.data && e.data.tipo === "guardado") {

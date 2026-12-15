@@ -85,7 +85,7 @@ self.addEventListener("message", e => {
       try { const r = await fetch(u.href); if (r.ok) { await c.put(k, r); novos++; } } catch (x) { /* fica para a proxima */ }
     }
     for (const k of tem) {            // mapas de avisos que ja acabaram
-      if (/\/mapas\//.test(k) && !atuais.has(k)) await c.delete(k);
+      if (/\/(mapas|comp)\//.test(k) && !atuais.has(k)) await c.delete(k);
     }
     const cs = await self.clients.matchAll();
     cs.forEach(x => x.postMessage({tipo: "guardado", total: atuais.size, novos}));
