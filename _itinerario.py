@@ -52,7 +52,7 @@ FIXOS = {
         _AMB])],
     "2026-12-28": [
         ("Honolulu", [_AMB, _CATEDRAL,
-                      ("Liliha Bakery", "Liliha Bakery, International Market Place, 2330 Kalakaua Ave, Honolulu, HI"),
+                      ("Nico's Pier 38", "Nico's Pier 38, 1129 N Nimitz Hwy, Honolulu, HI"),
                       ("Devolver o carro", "Daniel K. Inouye International Airport, Honolulu, HI")]),
         ("Hilo", [("Retirar o Jeep", "Hilo International Airport, Hilo, HI"), _HILO,
                   ("Cafe Pesto Hilo Bay", "Cafe Pesto Hilo Bay, 308 Kamehameha Ave, Hilo, HI"), _HILO])],
@@ -113,7 +113,7 @@ def _chave(q):
 
 def paradas(dia, perna, agenda, missa, refeicoes, hoteis):
     """[(nome do trecho, [(rotulo, busca)])]. missa = (hora, nome, busca) ou None."""
-    if dia in FIXOS:
+    if dia in FIXOS and not (perna or {}).get("troca"):
         return FIXOS[dia]
     ontem = (date.fromisoformat(dia) - timedelta(days=1)).isoformat()
     L = []                                   # (minuto, ordem, rotulo, busca)

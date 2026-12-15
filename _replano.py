@@ -206,6 +206,15 @@ def mudancas(decisoes, kilauea=None, hoje="", noites=None):
         cid = dec.get("id")
         orig = NOITE_ORIGINAL.get(cid)
         if orig and dec.get("veredito") != "espera" and dec["dia"] != orig:
+            if cid == "kilauea":
+                # ida noturna depois do jantar: nao desloca o programa de dia nenhum
+                if dec.get("veredito") == "bom":
+                    out.append({"id": "kilauea_noite", "dia": dec["dia"], "gravidade": "ajuste",
+                                "titulo": "Kīlauea Caldera: a melhor noite é " + _br(dec["dia"]),
+                                "motivo": "Em erupção e com céu mais aberto nesta noite.",
+                                "plano": "Ir ao mirante de Uēkahuna depois do jantar: 45 min de "
+                                         "Hilo pela SR-11. O resto do dia não muda."})
+                continue
             out.append({"id": cid + "_noite", "dia": dec["dia"], "gravidade": "troca",
                         "titulo": dec["titulo"] + ": noite trocada",
                         "motivo": f"A melhor noite agora é {_br(dec['dia'])}, não "

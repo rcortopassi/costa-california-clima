@@ -1795,10 +1795,10 @@ def _bloco_itinerario(x, d, ag):
     return "".join(h) + "</div>"
 
 
-def _bloco_normas(dia):
+def _bloco_normas(dia, d=None):
     """Plano de vida: horario sugerido das normas do dia (a missa ja esta na linha do tempo)."""
     import _normas
-    ns = _normas.NORMAS.get(dia)
+    ns = ((d or {}).get("normas_troca") or {}).get(dia) or _normas.NORMAS.get(dia)
     if not ns:
         return ""
     li = "".join("<li><b>" + _e(h.replace(":", "h").replace("h00", "h")) + "</b><span><strong>" + _e(n) + "</strong>"
@@ -1850,7 +1850,7 @@ def _cartao_dia(x, d):
             + ('<div class="tl">' + "".join(itens) + "</div>" if itens else "")
             + _bloco_mesa(x, d)
             + _bloco_itinerario(x, d, ag)
-            + _bloco_normas(dia)
+            + _bloco_normas(dia, d)
             + '<details class="dia-mais"><summary>Detalhes do dia</summary>' + detalhes
             + "</details></article>")
 

@@ -428,6 +428,46 @@ ROTEIRO = [
     "diferentes na reserva: retirada em Ala Moana, devolução no HNL.",
   ]},
 
+ {"dia": "2026-12-28", "regiao": "bi", "titulo": "De Waikiki a Hilo",
+  "cabecalho": "Missa e café em Honolulu, carro devolvido às 10h, voo às 14h25 e fim de tarde na baía de Hilo",
+  "trechos": [
+    ("05:50", "Check-out do Ambassador, malas no carro", "Pedir o carro ao valet com "
+     "antecedência e sair com tudo: não se volta ao hotel. 5 km até a catedral, missa às 6h30",
+     "25 min"),
+    ("07:40", "Café da manhã no Nico's Pier 38", "Depois da missa e da oração na catedral. "
+     "5 min pela Nimitz Hwy, no caminho do aeroporto", "1h"),
+    ("08:45", "Abastecer e seguir para o aeroporto", "Posto na Nimitz Hwy, antes da devolução. "
+     "10 min até o HNL", "30 min"),
+    ("09:15", "Devolver o carro no HNL", "A devolução é às 10h; entregar antes dá folga. É no "
+     "aeroporto, não na Ala Moana, onde o carro foi retirado", "30 min"),
+    ("09:45", "Despachar as malas e passar pela segurança", "Duas malas despachadas. Conferir o "
+     "terminal no cartão de embarque", "45 min"),
+    ("10:30", "Tempo livre no portão", "Leitura e descanso; é a folga do dia", "1h30"),
+    ("12:00", "Almoço no aeroporto", "Antes do embarque", "1h15"),
+    ("13:45", "Embarque do AS 1072", "Decola às 14h25 e pousa em Hilo às 15h21", "56 min de voo"),
+    ("15:21", "Pouso em Hilo e malas", "Aeroporto pequeno, tudo a poucos passos", "35 min"),
+    ("16:00", "Retirar o Jeep Wrangler 4x4", "Confirmar no balcão que o carro entregue tem "
+     "tração 4x4 (4WD): sem ela não se sobe ao Mauna Kea", "20 min"),
+    ("16:25", "Alugar máscara e snorkel", "Hilo Ocean Adventures, na esquina da Banyan Drive "
+     "com a Kamehameha Ave, 5 min do aeroporto. Fecha às 17h; servem para o snorkel de amanhã",
+     "20 min"),
+    ("16:50", "Check-in no Hilo Hawaiian Hotel", "71 Banyan Dr, ao lado da loja", "40 min"),
+    ("17:30", "Poente nos Liliʻuokalani Gardens", "A pé do hotel, de frente para a baía. Poente "
+     "por volta de 17h50", "45 min"),
+    ("18:30", "Jantar no Cafe Pesto Hilo Bay", "Centro de Hilo, 5 min de carro. Aberto até "
+     "20h30", "1h15"),
+    ("19:50", "Se houver episódio ativo: ir ao parque", "SR-11, 45 min até o mirante de "
+     "Uēkahuna. Sem erupção, dormir cedo: a missa de amanhã é às 6h", "1h30 ida e volta"),
+  ],
+  "notas": [
+    "O Mauna Kea Summit não cabe hoje: o Jeep sai às 16h, o poente é às 17h53 e a subida pede "
+    "1h15 de estrada até a VIS, meia hora de aclimatação e mais meia hora até o cume. As noites "
+    "possíveis são 29/12 e 30/12, de Hilo, e 01/01, de Kona.",
+    "Em Hilo não há missa à tarde: por isso a de hoje é em Honolulu, às 6h30.",
+    "Se o voo atrasar e a loja de snorkel já estiver fechada, alugar amanhã cedo: abre antes "
+    "do horário de Carlsmith (conferir na porta).",
+  ]},
+
  {"dia": "2026-12-29", "regiao": "bi", "titulo": "Snorkel em Hilo: Carlsmith e Richardson",
   "cabecalho": "Dois snorkels a 10 minutos do hotel, com a cachoeira de manhã e o poke no almoço",
   "trechos": [
@@ -509,8 +549,9 @@ ROTEIRO = [
     "com chuva prevista, a estrada fecha e 4x4 não resolve. A média histórica do "
     "cume nesta janela é 5°C de máxima e 3,8°C abaixo de zero de mínima.",
     "Esta é a decisão flexível do roteiro, e por isso ela é que deve ceder. O cume "
-    "alcança de Hilo em 1h30 e de Kona em cerca de 1h45, então existem sete noites "
-    "candidatas entre 28/12 e 03/01. O painel escolhe a melhor.",
+    "alcança de Hilo em 1h30 e de Kona em cerca de 1h45, mas só três noites cabem "
+    "de verdade: 29/12 e 30/12, de Hilo, e 01/01, de Kona. O painel escolhe a melhor e, se "
+    "não for 30/12, reescreve a linha do tempo dos dias trocados.",
     "Por Waimea em vez de voltar a Hilo depois do Waipiʻo: medido no roteador, 285 km "
     "contra 321 km no dia e 40 minutos a menos ao volante. E Waimea tem onde almoçar "
     "e o último posto antes da Saddle Road, o que resolve as duas coisas que a volta "
@@ -590,6 +631,13 @@ DESTINOS = {
         "16:15": "Waimea Bay Beach Park, Haleiwa, HI",
         "17:30": "Haleiwa, HI",
         "19:30": "The Ambassador Hotel of Waikiki, Honolulu, HI"},
+    "2026-12-28": {
+        "07:40": "Nico's Pier 38, 1129 N Nimitz Hwy, Honolulu, HI",
+        "09:15": "Daniel K. Inouye International Airport, Honolulu, HI",
+        "16:00": "Hilo International Airport, Hilo, HI",
+        "16:50": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
+        "17:30": "Liliuokalani Gardens, Hilo, HI",
+        "18:30": "Cafe Pesto Hilo Bay, 308 Kamehameha Ave, Hilo, HI"},
     "2026-12-29": {
         "07:45": "Rainbow Falls, Hilo, HI",
         "09:30": "Carlsmith Beach Park, Hilo, HI",
@@ -1911,8 +1959,9 @@ def janela(hourly, dia, h0, h1):
 # decisoes podem escolher a melhor noite em vez de obedecer ao roteiro.
 # O cume alcanca dos dois lados: de Hilo pela Saddle Road sao 1h30, de
 # Kona/Waikoloa cerca de 1h45. Sete noites candidatas.
-NOITES_CUME = ["2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31",
-               "2027-01-01", "2027-01-02", "2027-01-03"]
+# 15/12/2026: so tres noites cabem de verdade. 28/12 nao (Jeep as 16h, poente 17h53),
+# 31/12 tem o PIKO as 20h30, 02/01 as mantas e 03/01 missa as 16h com jantar as 17h30.
+NOITES_CUME = ["2026-12-29", "2026-12-30", "2027-01-01"]
 # A cratera nao: de Hilo sao 45 min por trecho, de Kona 2h15. Uma ida noturna
 # saindo de Kona vira uma viagem de 5 horas. Na pratica so as noites de Hilo
 # contam, e sao tres.
@@ -1920,21 +1969,24 @@ NOITES_CRATERA = ["2026-12-28", "2026-12-29", "2026-12-30"]
 ORDEM_VER = {"bom": 0, "atencao": 1, "ruim": 2}
 
 
-def melhor_noite(prev, pid, dias, h0, h1, avaliar):
-    """Entre as noites possiveis, a de melhor veredito. Empate fica com a do
-    roteiro original, que e a primeira da lista com dado."""
+def melhor_noite(prev, pid, dias, h0, h1, avaliar, original):
+    """Entre as noites possiveis, a de melhor veredito. So troca se outra noite for
+    estritamente melhor que a do roteiro; empate, ou roteiro ainda fora da previsao,
+    fica com a do roteiro (antes o empate ia para a primeira data com dado: 28/12)."""
     p = prev.get(pid)
     if not p:
-        return dias[1]
-    melhor, nota = None, 9
+        return original
+    notas = {}
     for dia in dias:
         w = janela(p["hourly"], dia, h0, h1)
-        if w is None:
-            continue
-        n = ORDEM_VER.get(avaliar(w)[0], 3)
-        if n < nota:
-            melhor, nota = dia, n
-    return melhor or dias[1]
+        if w is not None:
+            notas[dia] = ORDEM_VER.get(avaliar(w)[0], 3)
+    if original not in notas:
+        return original
+    melhor = min(notas.values())
+    if notas[original] == melhor:
+        return original
+    return next(dia for dia in dias if notas.get(dia) == melhor)
 
 
 def decisoes(prev, mar, kil):
@@ -1989,7 +2041,7 @@ def decisoes(prev, mar, kil):
                                "contar com estrelas não."), num
         return "bom", "Cume limpo e vento tolerável. É a noite de subir.", num
 
-    dia_mk = melhor_noite(prev, "mk_cume", NOITES_CUME, 15, 21, av_mk)
+    dia_mk = melhor_noite(prev, "mk_cume", NOITES_CUME, 15, 21, av_mk, "2026-12-30")
     add("mk_cume", "Mauna Kea Summit: poente e estrelas", dia_mk, "15h às 21h",
         "Não sobe com neve, ou nível de congelamento abaixo de 4.250 m com chuva, "
         "ou rajada acima de 45 nós.",
@@ -2011,7 +2063,7 @@ def decisoes(prev, mar, kil):
                                "a nuvem abre e fecha em minutos."), num
         return "bom", "Em erupção e céu aberto. É a noite.", num
 
-    dia_kil = melhor_noite(prev, "kilauea", NOITES_CRATERA, 17, 22, av_kil)
+    dia_kil = melhor_noite(prev, "kilauea", NOITES_CRATERA, 17, 22, av_kil, "2026-12-29")
     add("kilauea", "Kilauea Caldera ao anoitecer", dia_kil, "17h às 22h",
         "Aviso urgente se o USGS puser o Kilauea em ORANGE ou RED durante a viagem.",
         J("kilauea", dia_kil, 17, 22), av_kil,
@@ -2464,6 +2516,9 @@ def main():
         d["chance_bi"], d["chance_noites"], d["chance_curva"] = None, {}, []
     d["mudancas"] = _replano.mudancas(d["decisoes"], d["kilauea_resumo"], hoje_hst,
                                       d["chance_noites"])
+    # Noite do Mauna Kea trocada: a linha do tempo muda de verdade (15/12/2026).
+    import _troca
+    _troca.aplica(d, os.environ.get("SIM_MK", ""))
 
     # ---- mapas: um por dia de estrada e um por aviso que tenha lugar. Falha
     # aqui nao pode calar o aviso: sem mapa, o texto sai do mesmo jeito.
