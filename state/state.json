@@ -1,5 +1,5 @@
 {
- "rodada_utc": "2026-12-15T16:29:19+00:00",
+ "rodada_utc": "2026-12-15T17:28:40+00:00",
  "kilauea_cor": "YELLOW",
  "vistos": [
   "urn:oid:2.49.0.1.840.0.af220166c9165a0402cfbf194cba29aa3df52b9e.001.1",
@@ -403,7 +403,7 @@
   "via:e4b784692a8a",
   "via:ea5b61cc9ed3"
  ],
- "dias_para": 7,
+ "dias_para": 6,
  "mapas": {
   "trajeto_ida_2212": "90a95efbb8",
   "trajeto_peninsula_2312": "1d97a50731",
@@ -416,13 +416,14 @@
   "via_851122d96731": "2820a1e539",
   "via_10d76155a245": "18e1512f89",
   "via_db3d1ba4fab4": "e7dc23d64e",
+  "nws_b8ebdb069bb7": "c349fdb265",
+  "nws_eca00b73331b": "5df7d3b100",
+  "nws_8eda847c6424": "51382cccbf",
   "nws_0864da3daf05": "c1d4faaaff",
-  "nws_b635e52f617c": "f349e1ffd1",
-  "nws_5f591becb776": "c349fdb265",
   "nws_362d677c8890": "2d88122843",
   "nws_7d123775ba10": "d52e21f7b0",
-  "resumo_ca": "49c0032a2a",
+  "resumo_ca": "52c885b927",
   "resumo_bi": "c69a618e89"
  },
- "resumo_utc": "2026-12-15T16:29:19+00:00"
+ "resumo_utc": "2026-12-15T17:28:40+00:00"
 }
