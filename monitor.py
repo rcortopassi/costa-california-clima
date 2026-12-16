@@ -206,7 +206,7 @@ ETAPAS = [
      "Ocean Avenue e o poente no Mission Ranch. Jantar no La Bicyclette às 20h15.",
      ["pg", "carmel", "bixby"], True),
     ("2026-12-24", "ca", "Pacific Grove a Los Angeles",
-     "Saída às 4h, missa às 8h na Missão Santa Inés, em Solvang. Carro de volta na Alamo às 13h, voo AA 143 "
+     "Saída às 3h30, missa às 8h na Old Mission de Santa Barbara. Carro de volta na Alamo até 13h, voo AA 143 "
      "para Honolulu às 15h18, pouso às 19h22. Missa do Galo em Honolulu.",
      ["pg", "salinas", "paso", "pismo", "sb", "lax"], True),
     ("2026-12-25", "oahu", "Natal em Waikiki",
@@ -416,50 +416,52 @@ ROTEIRO = [
   ]},
 
  {"dia": "2026-12-24", "regiao": "ca", "titulo": "Volta: Pacific Grove ao LAX",
-  "cabecalho": "564 km pela US 101, carro devolvido às 13h e voo às 15h18",
+  "cabecalho": "Saída às 3h30, missa às 8h na Old Mission de Santa Barbara, carro devolvido antes das 13h e voo às 15h18",
   "trechos": [
-    ("04:00", "Sair de Pacific Grove", "CA 68 até Salinas, no escuro: amanhece às 7h17. "
-     "Farol baixo se houver neblina", "37 km, 35 min"),
-    ("04:35", "Salinas Valley", "US-101 sul. É aqui que mora o único risco de neblina da viagem, "
-     "e é neblina de vale, não de costa", "153 km, 1h30"),
-    ("06:05", "Paso Robles, parada rápida", "Posto na saída da 101 para banheiro e café. O Taco "
-     "Bell ainda está fechado (abre às 7h): o café da manhã fica para Buellton", "10 min"),
-    ("06:15", "Paso Robles até Solvang", "US-101 por San Luis Obispo, Cuesta Grade e Santa "
-     "Maria; em Buellton, CA 246 leste por 5 km até a missão", "150 km, 1h35"),
-    ("07:50", "Missa na Missão Santa Inés", "1760 Mission Dr, Solvang. Missa das 8h, dia de "
-     "semana, uns 35 minutos. Estacionamento da própria missão", "45 min"),
-    ("08:40", "Buellton, Taco Bell", "De volta pela CA 246 até a 101 (191 E Highway 246). "
-     "Banheiro primeiro; o drive-thru abre às 9h: pedir café da manhã e o almoço para viagem", "25 min"),
-    ("09:05", "Buellton até Santa Barbara pela orla", "US-101 por Gaviota e Refugio. A CA "
-     "154 corta caminho e economiza uns 20 minutos: só se o dia apertar e não houver aviso "
-     "de vento ou chuva na serra", "73 km, 45 min"),
-    ("09:50", "Santa Barbara até Ventura", "US-101 na praia", "44 km, 30 min"),
-    ("10:20", "Ventura até Woodland Hills", "US-101 pelo San Fernando Valley, já com "
+    ("03:30", "Sair de Pacific Grove", "CA 68 até Salinas, no escuro: amanhece às 7h17. "
+     "Farol baixo se houver neblina", "37 km, 30 min"),
+    ("04:00", "Salinas Valley", "US-101 sul. É aqui que mora o único risco de neblina da viagem, "
+     "e é neblina de vale, não de costa", "153 km, 1h25"),
+    ("05:25", "Paso Robles, parada rápida", "Posto na saída da 101 para banheiro e café. "
+     "Nada de comida depois das 7h30, por causa do jejum", "10 min"),
+    ("05:35", "Paso Robles até Santa Barbara", "US-101 por San Luis Obispo, Santa Maria, Buellton "
+     "e a orla de Gaviota. Em Santa Barbara, saída da Mission St e 1,5 km até a missão",
+     "200 km, 2h05"),
+    ("07:40", "Chegada à Old Mission Santa Barbara", "2201 Laguna St. Estacionamento da própria "
+     "missão. Visita ao Santíssimo antes da missa", "20 min"),
+    ("08:00", "Missa na Old Mission Santa Barbara", "Missa da manhã da véspera de Natal, na igreja "
+     "da missão, sem inscrição", "45 min"),
+    ("08:45", "Da missão ao Taco Bell da Milpas St", "821 N Milpas St, ao lado da 101", "10 min"),
+    ("08:55", "Taco Bell, café da manhã e almoço para viagem", "Conferir o horário da loja na "
+     "véspera. Se estiver fechada, parar no primeiro Taco Bell de Ventura, à beira da 101", "25 min"),
+    ("09:20", "Santa Barbara até Ventura", "US-101 na praia", "44 km, 30 min"),
+    ("09:50", "Ventura até Woodland Hills", "US-101 pelo San Fernando Valley, já com "
      "trânsito de véspera de Natal", "70 km, 50 min"),
-    ("11:10", "Woodland Hills até o LAX", "I-405 sul pela Sepulveda Pass, o trecho que "
+    ("10:40", "Woodland Hills até o LAX", "I-405 sul pela Sepulveda Pass, o trecho que "
      "mais trava. Não passar pelo centro", "41 km, 45 min"),
-    ("11:55", "Abastecer perto do aeroporto", "A Alamo cobra caro pelo tanque. Posto na "
+    ("11:25", "Abastecer perto do aeroporto", "A Alamo cobra caro pelo tanque. Posto na "
      "Century Blvd ou na Sepulveda", "15 min"),
-    ("12:10", "Devolver o carro", "Alamo, 5251 W 98th St. Devolução marcada para 13h, "
-     "depois o ônibus da locadora até o terminal", "folga de 50 min"),
+    ("11:40", "Devolver o carro", "Alamo, 5251 W 98th St. Devolução marcada para 13h, "
+     "depois o ônibus da locadora até o terminal", "folga de 1h20"),
     ("15:18", "Voo AA 143 para Honolulu", "Chegada às 19h22, e cerca de 30 minutos de "
      "aplicativo até Waikiki", "—"),
   ],
   "notas": [
     "O voo mudou por falta de lugar no das 17h43 (Meu Agente, 30/11/2026): agora é às 15h18 "
-    "e o carro volta às 13h, duas horas antes. A missa das 8h30 em Paso Robles não "
-    "cabe: com ela, a devolução cairia por volta de 14h15.",
-    "A missa da manhã é a das 8h na Missão Santa Inés, em Solvang, a 5 km da 101 em Buellton. "
-    "Para caber, a saída passa das 5h para as 4h; de Buellton em diante o horário é o mesmo de "
-    "antes, com a devolução do carro às 12h10. É missa do Advento; a de Natal é a Missa do Galo "
-    "em Honolulu (aba Oʻahu).",
+    "e o carro volta até 13h. A missa das 8h30 em Paso Robles não cabe: com ela, a devolução "
+    "cairia por volta de 14h15.",
+    "A missa da manhã é a das 8h na Old Mission de Santa Barbara, publicada no calendário da "
+    "paróquia para 24/12/2026. A San Roque avisou por e-mail que não tem missa de manhã nesse dia, "
+    "e a Missão Santa Inés, em Solvang, não respondeu. É missa do Advento; a de Natal é a Missa "
+    "do Galo em Honolulu (aba Oʻahu).",
+    "Se a Santa Inés confirmar a missa das 8h, ela vira alternativa: saída às 4h e meia hora a "
+    "mais de sono, com chegada ao LAX uns 30 minutos depois.",
     "Não existe trecho cênico possível na volta. Voltar pela SR-1 por Malibu dá "
     "quase a mesma distância, mas é mais lento e joga vocês no trânsito de véspera "
     "de Natal em Santa Monica com hora marcada para devolver o carro.",
     "A neblina do Salinas Valley é radiativa, de madrugada, e some por volta das 10h. "
-    "Saindo às 4h, vocês atravessam o vale no pior horário dela. Se o painel mostrar "
-    "visibilidade abaixo de 1,5 km, ir devagar e, se o atraso passar de 15 minutos, "
-    "abrir mão da missa em Solvang e seguir direto.",
+    "Saindo às 3h30, vocês atravessam o vale no pior horário dela. Se o painel mostrar "
+    "visibilidade abaixo de 1,5 km, ir devagar: há 20 minutos de folga antes da missa.",
   ]},
 
  {"dia": "2026-12-25", "regiao": "oahu", "titulo": "Natal em Waikiki",
@@ -878,10 +880,10 @@ DESTINOS = {
         "17:45": "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA",
         "19:45": "La Bicyclette, Dolores St and 7th Ave, Carmel-by-the-Sea, CA"},
     "2026-12-24": {
-        "07:05": "Taco Bell, 191 Niblick Rd, Paso Robles, CA",
-        "08:50": "Taco Bell, 191 E Highway 246, Buellton, CA",
-        "11:55": "gas station near Los Angeles International Airport",
-        "12:10": "Alamo Rent A Car, 5251 W 98th St, Los Angeles, CA",
+        "07:40": "Old Mission Santa Barbara, 2201 Laguna St, Santa Barbara, CA",
+        "08:55": "Taco Bell, 821 N Milpas St, Santa Barbara, CA",
+        "11:25": "gas station near Los Angeles International Airport",
+        "11:40": "Alamo Rent A Car, 5251 W 98th St, Los Angeles, CA",
         "15:18": "Los Angeles International Airport"},
     "2026-12-27": {
         "10:00": "1778 Ala Moana Blvd, Honolulu, HI",
@@ -1044,19 +1046,18 @@ REFEICOES = [
        reserva="Mesa para 2, OpenTable 43012. Tolerância de 15 min; faltar ou cancelar com "
                "menos de 24h custa US$ 30 por pessoa."),
     # 24/12
-    _r("2026-12-24", "Café da manhã", "Taco Bell (drive-thru)", "Buellton, depois da missa em Solvang",
-       "Taco Bell, 191 E Highway 246, Buellton, CA", 18,
-       "Com a saída às 4h, nada abre antes: café de posto em Paso Robles às 6h05 e o café da "
-       "manhã de verdade em Buellton, quando o drive-thru abre às 9h. Pedir junto com o almoço. "
-       "Burritos de café da manhã e Breakfast Crunchwrap viajam bem. Vale levar fruta ou "
-       "biscoito comprados na véspera em Carmel."),
-    _r("2026-12-24", "Almoço", "Taco Bell para viagem", "Comprado em Buellton, na parada das 8h40",
-       "Taco Bell, 191 E Highway 246, Buellton, CA", 22,
-       "O drive-thru abre às 9h: pedir assim que abrir e comer no carro ou no portão de "
-       "embarque, em vez de almoçar no aeroporto. Burritos e quesadillas aguentam melhor a "
-       "estrada do que tacos crocantes. Comida sólida passa na inspeção do aeroporto; bebida "
-       "não. Tel. (805) 688-6683. Se a loja atrasar na véspera de Natal, seguir viagem e "
-       "almoçar no terminal."),
+    _r("2026-12-24", "Café da manhã", "Taco Bell", "Milpas St, Santa Barbara, depois da missa",
+       "Taco Bell, 821 N Milpas St, Santa Barbara, CA", 18,
+       "Com a saída às 3h30, nada abre antes: café de posto em Paso Robles às 5h25 e o café da "
+       "manhã de verdade em Santa Barbara, depois da missa das 8h. Pedir junto com o almoço. "
+       "Conferir o horário da loja na véspera; se estiver fechada, parar no primeiro Taco Bell "
+       "de Ventura. Vale levar fruta ou biscoito comprados na véspera em Carmel."),
+    _r("2026-12-24", "Almoço", "Taco Bell para viagem", "Comprado em Santa Barbara, na parada das 8h55",
+       "Taco Bell, 821 N Milpas St, Santa Barbara, CA", 22,
+       "Comer no carro ou no portão de embarque, em vez de almoçar no aeroporto. Burritos e "
+       "quesadillas aguentam melhor a estrada do que tacos crocantes. Comida sólida passa na "
+       "inspeção do aeroporto; bebida não. Se a loja atrasar na véspera de Natal, seguir viagem "
+       "e almoçar no terminal."),
     _r("2026-12-24", "Jantar", "Musubi Cafe Iyasume", "Kūhiō Ave, 12 min a pé do hotel",
        "Musubi Cafe Iyasume, 2427 Kuhio Ave, Honolulu, HI", 25,
        "Chegada ao hotel perto de 20h30. Musubi e onigiri dos locais, só dinheiro. As fontes "
@@ -1373,6 +1374,11 @@ IGREJAS = {
         "horarios": "segunda a sexta 7h e 12h10 · domingo 8h, 10h e 12h30 em espanhol",
         "busca": "Cathedral of Our Lady of the Angels, 555 W Temple St, Los Angeles",
         "fonte": "https://olacathedral.org/mass-schedule"},
+    "oldmissionsb": {
+        "nome": "Old Mission Santa Barbara", "lugar": "Santa Barbara",
+        "horarios": "dias de semana 8h · 24/12/2026: 8h, 16h (ao ar livre) e 22h",
+        "busca": "Old Mission Santa Barbara, 2201 Laguna St, Santa Barbara, CA",
+        "fonte": "https://www.saintbarbaraparish.org/events"},
     "santaines": {
         "nome": "Old Mission Santa Inés", "lugar": "Solvang",
         "horarios": "segunda a sábado 8h (boletim de 13/12/2026) · sábado 17h e 19h (espanhol) · dias santos 8h e 12h",
@@ -1571,18 +1577,17 @@ MISSAS = [
                "nota": "Onde está sepultado São Junípero Serra. Obriga a refazer a tarde; "
                        "melhor visitar a basílica 20 minutos a caminho de Point Lobos, que "
                        "fica colada na SR 1."}]},
-    {"dia": "2026-12-24", "regiao": "ca", "liturgia": "Véspera de Natal", "confirmar": True,
-     "rec": {"hora": "8h", "igreja": "santaines", "dist": "5 km da 101, em Buellton",
-             "porque": "No meio do caminho: saída às 4h de Pacific Grove, missa às 8h, Taco Bell "
-                       "de Buellton às 8h40 e o resto da estrada como antes, com o carro de volta "
-                       "às 12h10. É missa do Advento; a de Natal é a Missa do Galo em Honolulu."},
-     "aviso": "Não confirmada para 24/12. O horário de Natal de 2026 ainda não saiu. Em 2024 o "
-              "quadro de Natal do boletim só trazia as missas da noite de 24/12 (16h, 18h, 20h e "
-              "meia-noite); a lista de intenções do mesmo boletim punha missa às 8h no dia 24, mas "
-              "também no dia 25, que não teve missa às 8h. Confirmar pelo (805) 688-4815 ou "
-              "office@missionsantaines.org (secretaria de segunda a sexta, 9h às 16h). Se não "
-              "houver, a saída volta para as 5h e a missa do dia fica para Honolulu.",
-     "descartadas": "St. Rose of Lima, em Paso Robles, às 8h30, e San Carlos, em Monterey, às "
+    {"dia": "2026-12-24", "regiao": "ca", "liturgia": "Véspera de Natal",
+     "rec": {"hora": "8h", "igreja": "oldmissionsb", "dist": "1,5 km da 101, em Santa Barbara",
+             "porque": "Publicada no calendário da paróquia para 24/12/2026, na igreja da missão. "
+                       "Saída às 3h30 de Pacific Grove, chegada às 7h40, Taco Bell depois da missa "
+                       "e o carro de volta por volta de 11h40. É missa do Advento; a de Natal é a "
+                       "Missa do Galo em Honolulu."},
+     "alts": [{"hora": "8h", "igreja": "santaines",
+               "nota": "Em Solvang, com saída às 4h. Não confirmada para 24/12: e-mail enviado "
+                       "em 16/12/2026, sem resposta."}],
+     "descartadas": "San Roque, em Santa Barbara, avisou por e-mail que não tem missa de manhã em "
+                    "24/12. St. Rose of Lima, em Paso Robles, às 8h30, e San Carlos, em Monterey, às "
                     "7h30: com qualquer uma das duas a devolução do carro passaria das 14h. A Old "
                     "Mission de San Luis Obispo e a St. Patrick de Arroyo Grande têm missa às 7h "
                     "só segundo listas de terceiros, sem confirmação no site das paróquias. O LAX "
@@ -1725,9 +1730,9 @@ ROTAS = {
         "titulo": "Pacific Grove até LAX",
         "resumo": "US 101 do começo ao fim, San Fernando Valley e I-405 até o LAX",
         # ponto na propria US 101: o centro de Salinas desviava a rota e dava 564 km
-        "paradas": [_GOSBY, (36.6400, -121.6230, "Salinas"), (34.5946, -120.1370, "Missão Santa Inés"), _ORLA_101, _LAX],
+        "paradas": [_GOSBY, (36.6400, -121.6230, "Salinas"), _ORLA_101, (34.4381, -119.7137, "Old Mission Santa Barbara"), _LAX],
         "passagens": [(35.6266, -120.6910, "Paso Robles"), (34.6136, -120.1929, "Buellton"),
-                      (34.4100, -119.6858, "Santa Barbara"), (34.2805, -119.2945, "Ventura")]},
+                      (34.2805, -119.2945, "Ventura")]},
     "oahu_2712": {
         "dia": "2026-12-27", "regiao": "oahu", "trajeto": True,
         "titulo": "A volta de Oʻahu",
@@ -2427,22 +2432,22 @@ def decisoes(prev, mar, kil):
     # 5. Volta, 24/12. O risco da madrugada aqui e neblina no vale, nao chuva.
     def av_volta(w):
         vis = w["vis"] if w["vis"] is not None else 20
-        num = (f"visibilidade mínima 5h-8h {vis:.1f} km, chuva {w['chuva'] or 0:.1f} mm")
+        num = (f"visibilidade mínima 4h-7h {vis:.1f} km, chuva {w['chuva'] or 0:.1f} mm")
         if vis < 1.5:
-            return "ruim", ("Neblina fechada no Salinas Valley. Sair às 4h30 e contar "
+            return "ruim", ("Neblina fechada no Salinas Valley. Sair às 3h e contar "
                             "com 30 minutos a mais até clarear."), num
         if vis < 5:
             return "atencao", ("Neblina no vale. Farol baixo e sem pressa nos "
                                "primeiros 80 km."), num
         return "bom", "Vale limpo. 101 direto até o LAX.", num
 
-    add("ca_volta", "Volta: Pacific Grove ao LAX", "2026-12-24", "5h às 8h",
-        "Se a visibilidade no Salinas Valley cair abaixo de 1,5 km e o atraso passar de "
-        "15 minutos, pular a missa em Solvang e seguir direto.",
-        J("salinas", "2026-12-24", 5, 8), av_volta,
+    add("ca_volta", "Volta: Pacific Grove ao LAX", "2026-12-24", "4h às 7h",
+        "Se a visibilidade no Salinas Valley cair abaixo de 1,5 km, sair às 3h: a missa das 8h "
+        "em Santa Barbara tem só 20 minutos de folga.",
+        J("salinas", "2026-12-24", 4, 7), av_volta,
         "São 564 km e cerca de 6 horas de 101 até a devolução às 13h na Alamo e o voo "
-        "AA 143 às 15h18. Saindo às 4h, com a missa das 8h em Solvang, sobram uns 35 "
-        "minutos. Não cabe desvio cênico.")
+        "AA 143 às 15h18. Saindo às 3h30, com a missa das 8h em Santa Barbara, o carro "
+        "volta por volta de 11h40. Não cabe desvio cênico.")
 
     # 6. Ida e volta a Bixby Bridge, no dia da peninsula.
     def av_bixby(w):
