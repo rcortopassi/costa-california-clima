@@ -1,5 +1,5 @@
 {
- "rodada_utc": "2026-12-16T23:36:11+00:00",
+ "rodada_utc": "2026-12-16T23:42:29+00:00",
  "kilauea_cor": "YELLOW",
  "vistos": [
   "urn:oid:2.49.0.1.840.0.afb3fce9f19a166ae1007655bd06ad192191a449.001.1",
@@ -429,5 +429,5 @@
   "resumo_ca": "e7ae62730f",
   "resumo_oahu": "b94e41e47c"
  },
- "resumo_utc": "2026-12-16T23:36:11+00:00"
+ "resumo_utc": "2026-12-16T23:42:29+00:00"
 }
