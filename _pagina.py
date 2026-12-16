@@ -124,6 +124,31 @@ button.tema{border:1px solid var(--linha);background:transparent;color:var(--tin
 .cambio .var{font-size:12px;font-weight:700;white-space:nowrap}
 .cambio .var.up{color:var(--ru)} .cambio .var.dn{color:var(--ok)} .cambio .var.eq{color:var(--tinta2)}
 .cambio .fx{display:block;vertical-align:middle;overflow:visible}
+.cambio .fx-abre{cursor:pointer;border-radius:6px;padding:2px 4px;margin:-2px -4px}
+.cambio .fx-abre:hover,.cambio .fx-abre:focus-visible{background:var(--linha2);outline:none}
+#fxd{border:0;padding:0;width:min(640px,100vw);max-width:100vw;max-height:100dvh;background:var(--cartao);color:var(--tinta);
+  border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#fxd::backdrop{background:rgba(0,0,0,.45)}
+#fxd .fx-in{padding:16px 16px 18px;position:relative}
+#fxd .fx-x{position:absolute;top:8px;right:8px;font:700 22px/1 system-ui;background:none;border:0;color:var(--tinta2);padding:6px 10px;cursor:pointer}
+#fxd .fx-k{margin:0;color:var(--tinta2);font-size:14px}
+#fxd .fx-v{margin:2px 0 0;font-size:34px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#fxd .fx-d{margin:2px 0 0;font-size:14px;font-weight:650}
+#fxd .fx-d.up{color:var(--ru)} #fxd .fx-d.dn{color:var(--ok)} #fxd .fx-d.eq{color:var(--tinta2)}
+#fxd .fx-f{margin:2px 0 12px;color:var(--tinta2);font-size:12.5px}
+#fxd .fx-ab{display:flex;gap:6px;margin:0 0 6px}
+#fxd .fx-ab button{flex:1;font:600 14px system-ui;padding:7px 0;border-radius:999px;border:1px solid var(--linha);background:none;color:var(--tinta2);cursor:pointer}
+#fxd .fx-ab button[aria-pressed="true"]{background:var(--tinta);color:var(--cartao);border-color:var(--tinta)}
+#fxd .fx-g{position:relative;touch-action:pan-y}
+#fxd .fx-g svg{display:block;width:100%;height:auto;overflow:visible}
+#fxd .fx-tip{position:absolute;top:0;pointer-events:none;background:var(--tinta);color:var(--cartao);font:600 12.5px/1.25 system-ui;
+  padding:5px 8px;border-radius:6px;white-space:nowrap;transform:translateX(-50%)}
+#fxd .fx-tip span{font-weight:400;opacity:.8;margin-left:6px}
+#fxd .fx-conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+#fxd .fx-conv label{min-width:0;display:flex;align-items:center;gap:6px;border:1px solid var(--linha);border-radius:10px;padding:8px 10px;color:var(--tinta2);font-size:13px}
+#fxd .fx-conv input{flex:1;min-width:0;border:0;background:none;color:var(--tinta);font:600 17px system-ui;text-align:right;outline:none}
+#fxd .fx-off{margin:8px 0 0;color:var(--tinta2);font-size:12.5px}
+@media (max-width:560px){#fxd{width:100vw;border-radius:16px 16px 0 0;margin:auto 0 0}}
 .cambio .sep{width:1px;height:14px;background:var(--linha)}
 .cambio .fonte{color:var(--tinta2);font-size:12px}
 .cambio .fonte a{color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -710,7 +735,7 @@ function pintaCambio(w){
         "%</span>";
     }
     const aviso = d.velho ? " Leitura mais recente falhou; valor anterior mantido." : "";
-    return '<span class="par" title="Cotação intermediária da Wise, atualiza de hora em hora.' + aviso + '">' +
+    return '<span class="par fx-abre" role="button" tabindex="0" title="Toque para ver o gráfico do dólar.' + aviso + '">' +
       '<span class="rot">' + rot + '</span>' +
       '<span class="vl">R$ ' + fmtTaxa(d.valor) + '</span>' + variacao + faixa + '</span>';
   }
@@ -961,12 +986,156 @@ function pintaRelogios(){
       + (dia !== hoje ? '<span class="dia">' + dia + '</span>' : '') + '</span>';
   }).join("");
 }
+/* Painel do dolar (15/12/2026): toque no bloco do dolar abre o grafico com
+   1 dia, 7 dias, 1 mes e 1 ano, como o do Google. Dados de cambio_hist.json,
+   gerado pelo monitor a cada rodada a partir do historico da Wise; o app
+   guarda a ultima copia para abrir sem internet. */
+(function painelDolar(){
+  const dlg = document.getElementById("fxd");
+  if (!dlg) return;
+  const svg = dlg.querySelector("svg"), tip = dlg.querySelector(".fx-tip"), g = dlg.querySelector(".fx-g");
+  const usdIn = document.getElementById("fx-usd"), brlIn = document.getElementById("fx-brl");
+  const NS = "http://www.w3.org/2000/svg";
+  const NOME = {d: "nas últimas 24 horas", s: "nos últimos 7 dias", m: "no último mês", a: "no último ano"};
+  let per = "m", pts = [], atual = null;
+  function f4(v){ return v.toLocaleString("pt-BR", {minimumFractionDigits: 4, maximumFractionDigits: 4}); }
+  function f2(v){ return v.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function dtLonga(t){
+    const d = new Date(t * 1000);
+    return per === "d" || per === "s"
+      ? d.toLocaleString("pt-BR", {weekday: "short", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"})
+      : d.toLocaleDateString("pt-BR", {weekday: "short", day: "2-digit", month: "short", year: per === "a" ? "numeric" : undefined});
+  }
+  function rotX(t){
+    const d = new Date(t * 1000);
+    if (per === "d") return String(d.getHours()).padStart(2, "0") + "h";
+    if (per === "a") return d.toLocaleDateString("pt-BR", {month: "short"}).replace(".", "");
+    return d.toLocaleDateString("pt-BR", {day: "2-digit", month: "short"}).replace(".", "");
+  }
+  function el(n, a, txt){ const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; }
+  function passo(amp){
+    const bruto = amp / 4, p10 = Math.pow(10, Math.floor(Math.log10(bruto))), r = bruto / p10;
+    return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 2.5 ? 2.5 : r <= 5 ? 5 : 10) * p10;
+  }
+  let W = 600; const H = 230, L = 44, R = 6, T = 12, B = 24;
+  let X, Y;
+  function desenha(){
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    tip.hidden = true;
+    W = Math.max(280, Math.round(g.clientWidth || 600));
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    const H_ = window.FXH, ser = H_ && H_.series && H_.series[per];
+    const off = dlg.querySelector(".fx-off");
+    if (!ser || ser.length < 2){
+      svg.appendChild(el("text", {x: W / 2, y: H / 2, "text-anchor": "middle", fill: "var(--tinta2)", "font-size": 14},
+        navigator.onLine ? "Carregando…" : "Sem histórico guardado neste aparelho ainda."));
+      return;
+    }
+    pts = ser;
+    const vs = ser.map(p => p[1]), t0 = ser[0][0], t1 = ser[ser.length - 1][0];
+    let lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
+    const st = passo((hi - lo) || 0.01);
+    lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st; if (hi === lo) hi = lo + st;
+    X = t => L + (t - t0) / ((t1 - t0) || 1) * (W - L - R);
+    Y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+    for (let v = lo; v <= hi + st / 2; v += st){
+      svg.appendChild(el("line", {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "var(--linha)", "stroke-width": 1}));
+      svg.appendChild(el("text", {x: L - 6, y: Y(v) + 4, "text-anchor": "end", fill: "var(--tinta2)", "font-size": 12},
+        v.toLocaleString("pt-BR", {minimumFractionDigits: st < 0.01 ? 3 : 2, maximumFractionDigits: st < 0.01 ? 3 : 2})));
+    }
+    const nx = 4;
+    for (let i = 0; i <= nx; i++){
+      const t = t0 + (t1 - t0) * i / nx;
+      svg.appendChild(el("text", {x: X(t), y: H - 6, "text-anchor": i === 0 ? "start" : i === nx ? "end" : "middle",
+        fill: "var(--tinta2)", "font-size": 12}, rotX(t)));
+    }
+    const sobe = vs[vs.length - 1] >= vs[0];
+    const cor = sobe ? "var(--ru)" : "var(--ok)";
+    const d = ser.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("");
+    const gid = "fxg" + per;
+    const defs = el("defs", {}), lg = el("linearGradient", {id: gid, x1: 0, y1: 0, x2: 0, y2: 1});
+    lg.appendChild(el("stop", {offset: 0, "stop-color": cor, "stop-opacity": .28}));
+    lg.appendChild(el("stop", {offset: 1, "stop-color": cor, "stop-opacity": 0}));
+    defs.appendChild(lg); svg.appendChild(defs);
+    svg.appendChild(el("path", {d: d + "L" + X(t1).toFixed(1) + "," + (H - B) + "L" + L + "," + (H - B) + "Z", fill: "url(#" + gid + ")"}));
+    svg.appendChild(el("path", {d: d, fill: "none", stroke: cor, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}));
+    svg.appendChild(el("line", {class: "fx-cx", x1: 0, x2: 0, y1: T, y2: H - B, stroke: "var(--tinta2)", "stroke-dasharray": "3 3", visibility: "hidden"}));
+    svg.appendChild(el("circle", {class: "fx-pt", r: 5, fill: cor, stroke: "var(--cartao)", "stroke-width": 2, visibility: "hidden"}));
+    const ult = vs[vs.length - 1], dif = ult - vs[0], pct = dif / vs[0] * 100;
+    const cls = Math.abs(pct) < 0.005 ? "eq" : (dif > 0 ? "up" : "dn");
+    const fd = dlg.querySelector(".fx-d");
+    fd.className = "fx-d " + cls;
+    fd.textContent = (cls === "eq" ? "" : (dif > 0 ? "▲ +" : "▼ −")) + f4(Math.abs(dif)) + " (" + f2(Math.abs(pct)) + "%) " + NOME[per];
+    const idade = (Date.now() / 1000 - H_.atualizado) / 3600;
+    off.hidden = idade < 3;
+    off.textContent = "Histórico guardado de " + new Date(H_.atualizado * 1000).toLocaleString("pt-BR",
+      {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}) + (navigator.onLine ? "." : ", sem internet agora.");
+  }
+  function cabeca(){
+    const v = window.USDBRL || (pts.length ? pts[pts.length - 1][1] : null);
+    atual = v;
+    dlg.querySelector(".fx-v").textContent = v ? "R$ " + f4(v) : "R$ –";
+    const w = (typeof D !== "undefined" && D.wise) || {};
+    dlg.querySelector(".fx-f").textContent = "Cotação intermediária da Wise" +
+      (w.atualizado ? " · " + new Date(w.atualizado).toLocaleString("pt-BR", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}) : "");
+    conv("usd");
+  }
+  function conv(de){
+    if (!atual) return;
+    if (de === "usd"){ const u = parseFloat(usdIn.value); brlIn.value = isFinite(u) ? (u * atual).toFixed(2) : ""; }
+    else { const b = parseFloat(brlIn.value); usdIn.value = isFinite(b) ? (b / atual).toFixed(2) : ""; }
+  }
+  usdIn.addEventListener("input", () => conv("usd"));
+  brlIn.addEventListener("input", () => conv("brl"));
+  function mira(ev){
+    if (!pts.length || !X) return;
+    const r = svg.getBoundingClientRect();
+    const x = (ev.clientX - r.left) / r.width * W;
+    let i = 0, best = 1e9;
+    pts.forEach((p, k) => { const dx = Math.abs(X(p[0]) - x); if (dx < best){ best = dx; i = k; } });
+    const p = pts[i], cx = X(p[0]), cy = Y(p[1]);
+    const ln = svg.querySelector(".fx-cx"), pt = svg.querySelector(".fx-pt");
+    ln.setAttribute("x1", cx); ln.setAttribute("x2", cx); ln.setAttribute("visibility", "visible");
+    pt.setAttribute("cx", cx); pt.setAttribute("cy", cy); pt.setAttribute("visibility", "visible");
+    tip.innerHTML = "R$ " + f4(p[1]) + "<span>" + dtLonga(p[0]) + "</span>";
+    tip.hidden = false;
+    const px = cx / W * r.width, half = tip.offsetWidth / 2;
+    tip.style.left = Math.max(half, Math.min(r.width - half, px)) + "px";
+  }
+  function some(){ tip.hidden = true; const a = svg.querySelector(".fx-cx"), b = svg.querySelector(".fx-pt");
+    if (a) a.setAttribute("visibility", "hidden"); if (b) b.setAttribute("visibility", "hidden"); }
+  g.addEventListener("pointermove", mira);
+  g.addEventListener("pointerdown", mira);
+  g.addEventListener("pointerleave", some);
+  dlg.querySelectorAll(".fx-ab button").forEach(b => b.addEventListener("click", function(){
+    per = b.dataset.p;
+    dlg.querySelectorAll(".fx-ab button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    desenha(); cabeca();
+  }));
+  dlg.querySelector(".fx-x").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  function abre(){
+    if (!dlg.open) dlg.showModal();
+    desenha(); cabeca();
+    fetch("cambio_hist.json?t=" + Date.now()).then(r => r.ok ? r.json() : null)
+      .then(h => { if (h && h.series){ window.FXH = h; desenha(); cabeca(); } }).catch(function(){});
+  }
+  document.addEventListener("click", function(e){
+    if (e.target.closest && e.target.closest(".fx-abre")) abre();
+  });
+  document.addEventListener("keydown", function(e){
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("fx-abre")){ e.preventDefault(); abre(); }
+  });
+})();
+
 async function buscaCambio(){
   try{
     const r = await fetch("wise.json?t=" + Date.now(), {cache: "no-store"});
     if (!r.ok) return;
     const w = await r.json();
     if (w && w.pares) pintaCambio(w);
+    fetch("cambio_hist.json?t=" + Date.now()).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(h){ if (h && h.series) window.FXH = h; }).catch(function(){});
   }catch(e){ /* HTML aberto de disco, ou rede fora: fica o valor embutido */ }
 }
 
@@ -2305,6 +2474,22 @@ HTML = """<!DOCTYPE html>
   </nav>
 </div></header>
 <div class="cambio-faixa"><div class="env"><div class="cambio" id="cambio" hidden></div></div></div>
+<dialog id="fxd" aria-label="Gráfico do dólar"><div class="fx-in">
+  <button class="fx-x" aria-label="Fechar">×</button>
+  <p class="fx-k">1 dólar americano igual a</p>
+  <p class="fx-v">R$ –</p>
+  <p class="fx-d"></p>
+  <p class="fx-f"></p>
+  <div class="fx-ab" role="group" aria-label="Período">
+    <button data-p="d">1 dia</button><button data-p="s">7 dias</button><button data-p="m" aria-pressed="true">1 mês</button><button data-p="a">1 ano</button>
+  </div>
+  <div class="fx-g"><svg viewBox="0 0 600 240" role="img" aria-label="Gráfico do dólar"></svg><div class="fx-tip" hidden></div></div>
+  <div class="fx-conv">
+    <label>US$ <input id="fx-usd" type="number" inputmode="decimal" value="1"></label>
+    <label>R$ <input id="fx-brl" type="number" inputmode="decimal"></label>
+  </div>
+  <p class="fx-off" hidden></p>
+</div></dialog>
 <div class="relogios-faixa"><div class="env"><div class="relogios" id="relogios"></div></div></div>
 <div class="kil-faixa"><div class="env"><div class="kilf" id="kilf" hidden></div></div></div>
 

@@ -2010,6 +2010,25 @@ def push_telegram_foto(jpeg, legenda_html, urgente=False):
         print(f"ERRO na foto do telegram: {e}")
 
 
+def historico_cambio():
+    """Historico do dolar na Wise para o painel do grafico (dia, semana, mes e
+    ano). O endpoint nao tem CORS, entao vem por aqui e vira cambio_hist.json,
+    de mesma origem, que o app tambem guarda para abrir sem internet."""
+    base = "https://wise.com/rates/history+live?source=USD&target=BRL&"
+    pers = {"d": "length=1&resolution=hourly&unit=day", "s": "length=7&resolution=hourly&unit=day",
+            "m": "length=30&resolution=daily&unit=day", "a": "length=1&resolution=daily&unit=year"}
+    out = {}
+    for k, q in pers.items():
+        try:
+            pts = fetch_json(base + q, timeout=30, tentativas=2)
+            out[k] = [[int(p["time"] // 1000), round(float(p["value"]), 5)] for p in pts if p.get("value")]
+        except Exception as e:  # noqa: BLE001
+            print(f"aviso: historico do dolar ({k}) indisponivel ({type(e).__name__})")
+    if not out:
+        return None
+    return {"atualizado": int(time.time()), "fonte": "Wise", "series": out}
+
+
 def upload_pa(conteudo, nome="index.html"):
     if not PA_TOKEN:
         print("aviso: PA_TOKEN nao definido; upload pulado")
@@ -2967,6 +2986,9 @@ def main():
                     upload_pa(f.read(), arq)
             except OSError as e:
                 print(f"aviso: app/{arq} nao publicado ({e})")
+        hist = historico_cambio()
+        if hist:
+            upload_pa(json.dumps(hist, separators=(",", ":")), "cambio_hist.json")
         estado["mapas"] = publicados
 
     estado.update({
