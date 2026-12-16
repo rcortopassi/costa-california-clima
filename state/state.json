@@ -1,5 +1,5 @@
 {
- "rodada_utc": "2026-12-16T11:54:07+00:00",
+ "rodada_utc": "2026-12-16T17:54:03+00:00",
  "kilauea_cor": "YELLOW",
  "vistos": [
   "urn:oid:2.49.0.1.840.0.afb3fce9f19a166ae1007655bd06ad192191a449.001.1",
@@ -403,7 +403,7 @@
   "via:e4b784692a8a",
   "via:ea5b61cc9ed3"
  ],
- "dias_para": 6,
+ "dias_para": 5,
  "mapas": {
   "trajeto_ida_2212": "90a95efbb8",
   "trajeto_peninsula_2312": "1d97a50731",
@@ -416,17 +416,15 @@
   "via_851122d96731": "2820a1e539",
   "via_10d76155a245": "18e1512f89",
   "via_db3d1ba4fab4": "e7dc23d64e",
-  "nws_8c83906fce14": "5df7d3b100",
-  "nws_0a9f407bfdba": "c349fdb265",
-  "nws_4f49c1905575": "51382cccbf",
+  "nws_7417ea94ea1a": "9010336595",
+  "nws_d46817bcabf7": "51382cccbf",
+  "nws_21b9d92db427": "9582b8bd5f",
+  "nws_dc994c80e582": "d78515d54c",
   "nws_09ef61e7f527": "c1d4faaaff",
   "nws_cfc4c5c0ba71": "1d9cb6f495",
-  "nws_0444db6624ff": "fb97175b78",
-  "nws_4a0346a55865": "d52e21f7b0",
-  "nws_b2afbfd0c02f": "2d88122843",
-  "resumo_ca": "be91a005bb",
-  "resumo_oahu": "b94e41e47c",
-  "resumo_bi": "cab5dcd54f"
+  "nws_cbf81bd4da2e": "fb97175b78",
+  "resumo_ca": "5e2729f195",
+  "resumo_oahu": "b94e41e47c"
  },
  "resumo_utc": "2026-12-16T11:54:07+00:00"
 }
