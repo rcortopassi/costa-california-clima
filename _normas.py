@@ -79,10 +79,10 @@ NORMAS = {
         ("22:30", _EX, ""),
     ],
     "2026-12-24": [
-        ("03:30", _OF, "Ao sair de Pacific Grove."),
-        ("04:00", "Terço", "No carro, no Salinas Valley, ainda no escuro."),
+        ("03:15", _OF, "Ao sair de Pacific Grove."),
+        ("03:45", "Terço", "No carro, no Salinas Valley, ainda no escuro."),
         ("06:00", _OM, "No carro, de Paso Robles a Santa Barbara, antes de amanhecer. 30 minutos em silêncio."),
-        ("07:40", _VI, "Chegando à Old Mission Santa Barbara, antes da missa das 8h."),
+        ("07:35", _VI, "Chegando à Old Mission Santa Barbara, antes da missa das 8h."),
         ("12:00", "Angelus", "No LAX, depois de devolver o carro."),
         ("16:00", _LE, "No voo para Honolulu, logo depois da decolagem (hora de Los Angeles)."),
         ("17:00", _OT, "No voo, na janela (hora de Los Angeles)."),

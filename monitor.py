@@ -206,7 +206,7 @@ ETAPAS = [
      "Ocean Avenue e o poente no Mission Ranch. Jantar no La Bicyclette às 20h15.",
      ["pg", "carmel", "bixby"], True),
     ("2026-12-24", "ca", "Pacific Grove a Los Angeles",
-     "Saída às 3h30, missa às 8h na Old Mission de Santa Barbara. Carro de volta na Alamo até 13h, voo AA 143 "
+     "Saída às 3h15, missa às 8h na Old Mission de Santa Barbara. Carro de volta na Alamo até 13h, voo AA 143 "
      "para Honolulu às 15h18, pouso às 19h22. Missa do Galo em Honolulu.",
      ["pg", "salinas", "paso", "pismo", "sb", "lax"], True),
     ("2026-12-25", "oahu", "Natal em Waikiki",
@@ -416,19 +416,19 @@ ROTEIRO = [
   ]},
 
  {"dia": "2026-12-24", "regiao": "ca", "titulo": "Volta: Pacific Grove ao LAX",
-  "cabecalho": "Saída às 3h30, missa às 8h na Old Mission de Santa Barbara, carro devolvido antes das 13h e voo às 15h18",
+  "cabecalho": "Saída às 3h15, missa às 8h na Old Mission de Santa Barbara, carro devolvido antes das 13h e voo às 15h18",
   "trechos": [
-    ("03:30", "Sair de Pacific Grove", "CA 68 até Salinas, no escuro: amanhece às 7h17. "
+    ("03:15", "Sair de Pacific Grove", "CA 68 até Salinas, no escuro: amanhece às 7h17. "
      "Farol baixo se houver neblina", "37 km, 30 min"),
-    ("04:00", "Salinas Valley", "US-101 sul. É aqui que mora o único risco de neblina da viagem, "
+    ("03:45", "Salinas Valley", "US-101 sul. É aqui que mora o único risco de neblina da viagem, "
      "e é neblina de vale, não de costa", "153 km, 1h25"),
-    ("05:25", "Paso Robles, parada rápida", "Posto na saída da 101 para banheiro e café. "
+    ("05:10", "Paso Robles, parada rápida", "Posto na saída da 101 para banheiro e café. "
      "Nada de comida depois das 7h30, por causa do jejum", "10 min"),
-    ("05:35", "Paso Robles até Santa Barbara", "US-101 por San Luis Obispo, Santa Maria, Buellton "
+    ("05:20", "Paso Robles até Santa Barbara", "US-101 por San Luis Obispo, Santa Maria, Buellton "
      "e a orla de Gaviota. Em Santa Barbara, saída da Mission St e 1,5 km até a missão",
-     "200 km, 2h05"),
-    ("07:40", "Chegada à Old Mission Santa Barbara", "2201 Laguna St. Estacionamento da própria "
-     "missão. Visita ao Santíssimo antes da missa", "20 min"),
+     "215 km, 2h15"),
+    ("07:35", "Chegada à Old Mission Santa Barbara", "2201 Laguna St. Estacionamento da própria "
+     "missão. Visita ao Santíssimo antes da missa", "25 min"),
     ("08:00", "Missa na Old Mission Santa Barbara", "Missa da manhã da véspera de Natal, na igreja "
      "da missão, sem inscrição", "45 min"),
     ("08:45", "Da missão ao Taco Bell da Milpas St", "821 N Milpas St, ao lado da 101", "10 min"),
@@ -460,8 +460,10 @@ ROTEIRO = [
     "quase a mesma distância, mas é mais lento e joga vocês no trânsito de véspera "
     "de Natal em Santa Monica com hora marcada para devolver o carro.",
     "A neblina do Salinas Valley é radiativa, de madrugada, e some por volta das 10h. "
-    "Saindo às 3h30, vocês atravessam o vale no pior horário dela. Se o painel mostrar "
-    "visibilidade abaixo de 1,5 km, ir devagar: há 20 minutos de folga antes da missa.",
+    "Saindo às 3h15, vocês atravessam o vale no pior horário dela. Se o painel mostrar "
+    "visibilidade abaixo de 1,5 km, ir devagar: há 25 minutos de folga antes da missa.",
+    "Tempos de estrada conferidos no Google Maps em 17/12/2026: 241 milhas (388 km) de Pacific "
+    "Grove à Old Mission, cerca de 4h10 de volante de madrugada, mais 10 minutos de parada.",
   ]},
 
  {"dia": "2026-12-25", "regiao": "oahu", "titulo": "Natal em Waikiki",
@@ -880,7 +882,7 @@ DESTINOS = {
         "17:45": "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA",
         "19:45": "La Bicyclette, Dolores St and 7th Ave, Carmel-by-the-Sea, CA"},
     "2026-12-24": {
-        "07:40": "Old Mission Santa Barbara, 2201 Laguna St, Santa Barbara, CA",
+        "07:35": "Old Mission Santa Barbara, 2201 Laguna St, Santa Barbara, CA",
         "08:55": "Taco Bell, 821 N Milpas St, Santa Barbara, CA",
         "11:25": "gas station near Los Angeles International Airport",
         "11:40": "Alamo Rent A Car, 5251 W 98th St, Los Angeles, CA",
@@ -1048,7 +1050,7 @@ REFEICOES = [
     # 24/12
     _r("2026-12-24", "Café da manhã", "Taco Bell", "Milpas St, Santa Barbara, depois da missa",
        "Taco Bell, 821 N Milpas St, Santa Barbara, CA", 18,
-       "Com a saída às 3h30, nada abre antes: café de posto em Paso Robles às 5h25 e o café da "
+       "Com a saída às 3h15, nada abre antes: café de posto em Paso Robles às 5h10 e o café da "
        "manhã de verdade em Santa Barbara, depois da missa das 8h. Pedir junto com o almoço. "
        "Conferir o horário da loja na véspera; se estiver fechada, parar no primeiro Taco Bell "
        "de Ventura. Vale levar fruta ou biscoito comprados na véspera em Carmel."),
@@ -1580,7 +1582,7 @@ MISSAS = [
     {"dia": "2026-12-24", "regiao": "ca", "liturgia": "Véspera de Natal",
      "rec": {"hora": "8h", "igreja": "oldmissionsb", "dist": "1,5 km da 101, em Santa Barbara",
              "porque": "Publicada no calendário da paróquia para 24/12/2026, na igreja da missão. "
-                       "Saída às 3h30 de Pacific Grove, chegada às 7h40, Taco Bell depois da missa "
+                       "Saída às 3h15 de Pacific Grove, chegada às 7h35, Taco Bell depois da missa "
                        "e o carro de volta por volta de 11h40. É missa do Advento; a de Natal é a "
                        "Missa do Galo em Honolulu."},
      "alts": [{"hora": "8h", "igreja": "santaines",
@@ -2434,7 +2436,7 @@ def decisoes(prev, mar, kil):
         vis = w["vis"] if w["vis"] is not None else 20
         num = (f"visibilidade mínima 4h-7h {vis:.1f} km, chuva {w['chuva'] or 0:.1f} mm")
         if vis < 1.5:
-            return "ruim", ("Neblina fechada no Salinas Valley. Sair às 3h e contar "
+            return "ruim", ("Neblina fechada no Salinas Valley. Sair às 2h45 e contar "
                             "com 30 minutos a mais até clarear."), num
         if vis < 5:
             return "atencao", ("Neblina no vale. Farol baixo e sem pressa nos "
@@ -2442,11 +2444,11 @@ def decisoes(prev, mar, kil):
         return "bom", "Vale limpo. 101 direto até o LAX.", num
 
     add("ca_volta", "Volta: Pacific Grove ao LAX", "2026-12-24", "4h às 7h",
-        "Se a visibilidade no Salinas Valley cair abaixo de 1,5 km, sair às 3h: a missa das 8h "
-        "em Santa Barbara tem só 20 minutos de folga.",
+        "Se a visibilidade no Salinas Valley cair abaixo de 1,5 km, sair às 2h45: a missa das 8h "
+        "em Santa Barbara tem só 25 minutos de folga.",
         J("salinas", "2026-12-24", 4, 7), av_volta,
         "São 564 km e cerca de 6 horas de 101 até a devolução às 13h na Alamo e o voo "
-        "AA 143 às 15h18. Saindo às 3h30, com a missa das 8h em Santa Barbara, o carro "
+        "AA 143 às 15h18. Saindo às 3h15, com a missa das 8h em Santa Barbara, o carro "
         "volta por volta de 11h40. Não cabe desvio cênico.")
 
     # 6. Ida e volta a Bixby Bridge, no dia da peninsula.
