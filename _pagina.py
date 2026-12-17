@@ -2561,6 +2561,69 @@ HTML = """<!DOCTYPE html>
 <main class="env">
 <div class="aviso-top" id="aviso-top" hidden></div>
 <div class="vulcao-agora" id="vulcao-agora" hidden></div>
+<div class="busca"><input id="busca-q" type="search" placeholder="Buscar lugar, evento ou restaurante" autocomplete="off" aria-label="Buscar no roteiro"><ul id="busca-r" hidden></ul></div>
+<script>
+/* Busca no roteiro (17/12/2026): em que dia vamos a cada lugar ou evento. */
+(function(){
+  const q = document.getElementById("busca-q"), ul = document.getElementById("busca-r");
+  if (!q || !ul) return;
+  function nz(s){
+    return (s || "").normalize("NFD").split("").filter(function(c){
+      const n = c.charCodeAt(0); return n < 768 || n > 879; }).join("").replace(/[ʻ’']/g, "").toLowerCase();
+  }
+  function tx(el, sel){ const x = el.querySelector(sel); return x ? x.textContent.trim() : ""; }
+  let idx = null;
+  function monta(){
+    idx = [];
+    document.querySelectorAll("article.dia").forEach(function(a){
+      const dia = a.dataset.dia, rot = dia.slice(8) + "/" + dia.slice(5, 7), visto = {};
+      function add(h, t, sub){
+        if (!t) return;
+        const ch = nz(t).slice(0, 28);
+        if (visto[ch]) return;
+        visto[ch] = 1;
+        idx.push({dia: dia, rot: rot, h: h, t: t, sub: sub, k: nz(t + " " + sub)});
+      }
+      a.querySelectorAll("details.horas-d ol.trechos li").forEach(function(li){
+        add(tx(li, ".h"), tx(li, "b"), tx(li, ".como")); });
+      a.querySelectorAll("li.ref").forEach(function(li){
+        add(tx(li, ".ref-q"), tx(li, "b"), tx(li, ".ref-l")); });
+      a.querySelectorAll(".tl .it").forEach(function(it){
+        const h = tx(it, ".it-h"); let t = tx(it, ".it-t");
+        if (h && t.indexOf(h) === 0) t = t.slice(h.length).trim();
+        add(h, t.slice(0, 70), ""); });
+      add("", tx(a, ".dia-tit"), tx(a, ".dia-res"));
+    });
+  }
+  function esc(s){ return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function busca(){
+    const termos = nz(q.value).split(" ").filter(function(x){ return x.length > 1; });
+    if (!termos.length){ ul.hidden = true; ul.innerHTML = ""; return; }
+    if (!idx) monta();
+    const r = idx.filter(function(e){ return termos.every(function(t){ return e.k.indexOf(t) >= 0; }); }).slice(0, 30);
+    ul.innerHTML = r.length ? r.map(function(e){
+      return '<li data-dia="' + e.dia + '"><span class="bd">' + e.rot + '</span><span>'
+        + (e.h ? '<b>' + esc(e.h) + '</b> ' : "") + esc(e.t)
+        + (e.sub ? '<small>' + esc(e.sub.slice(0, 90)) + '</small>' : "") + '</span></li>';
+    }).join("") : '<li class="vz">Nada encontrado no roteiro.</li>';
+    ul.hidden = false;
+  }
+  q.addEventListener("input", busca);
+  q.addEventListener("focus", busca);
+  ul.addEventListener("click", function(ev){
+    const li = ev.target.closest("li[data-dia]");
+    if (!li) return;
+    const dia = li.dataset.dia, a = document.getElementById("d-" + dia);
+    ul.hidden = true; q.blur();
+    if (!a) return;
+    if (a.classList.contains("passado") && window.mostraPassados) mostraPassados(true);
+    if (window.selecionaDia) selecionaDia(dia, "toque");
+    const hd = a.querySelector("details.horas-d");
+    if (hd) hd.open = true;
+    a.scrollIntoView();
+  });
+})();
+</script>
 <div class="clima-w" id="clima-w"></div>
 {{MUDRES}}
 <button class="bt-passados" id="bt-passados" hidden onclick="mostraPassados(!document.body.classList.contains('ver-passados'))">Mostrar dias anteriores</button>
@@ -3407,6 +3470,18 @@ details.horas-d ol.trechos .como,details.horas-d ol.trechos .dur{font-size:13.5p
 details.horas-d h4{margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--tinta2)}
 details.horas-d ul.obs{margin:0;padding-left:18px;font-size:14px;line-height:1.45}
 details.horas-d ul.obs li{margin:4px 0}
+.busca{margin:12px 0 0}
+#busca-q{width:100%;box-sizing:border-box;min-height:44px;padding:0 14px;border:1px solid var(--linha);
+border-radius:12px;background:var(--cartao);color:var(--tinta);font:inherit;font-size:16px}
+#busca-r{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--linha);border-radius:12px;
+background:var(--cartao);max-height:60vh;overflow:auto}
+#busca-r[hidden]{display:none}
+#busca-r li{display:flex;gap:10px;padding:10px 12px;border-top:1px solid var(--linha);cursor:pointer;font-size:14.5px;line-height:1.35}
+#busca-r li:first-child{border-top:0}
+#busca-r .bd{flex:0 0 44px;font-weight:700;color:var(--acento);font-variant-numeric:tabular-nums}
+#busca-r b{color:var(--azul);font-variant-numeric:tabular-nums}
+#busca-r small{display:block;color:var(--tinta2);font-size:12.5px}
+#busca-r .vz{cursor:default;color:var(--tinta2)}
 .sel.s-troca{background:transparent;border:1px dashed var(--tinta2);color:var(--tinta2)}
 a.d.vendo:not([aria-current]){outline:2px solid var(--acento);outline-offset:-2px;border-radius:12px}
 details.cw-mais>summary{display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;
