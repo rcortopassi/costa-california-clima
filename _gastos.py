@@ -82,8 +82,7 @@ FIXOS = [
       "Do LAX ao hotel o transfer é gratuito. Três corridas; a da USC tem 20 km para cada lado."),
     g("2026-12-24", "Transporte local", "Aplicativo do aeroporto de Honolulu a Waikiki", 45, "estimado",
       "Cerca de 15 km; o hotel não tem transfer."),
-    g("2026-12-31", "Ingressos e passeios", "Hawaiʻi Volcanoes National Park", 30,
-      nota="Por carro, vale 7 dias. Só no cartão."),
+    # Hawaii Volcanoes National Park: entrada ja comprada (Rafael, 17/12/2026).
     g("2026-12-26", "Compras", "iPhone 17 Pro 256 GB, Best Buy de Iwilei", 1152,
       nota="US$ 1.099,99 mais 4,712% de imposto de Honolulu. Desbloqueado; levar o passaporte."),
     g("2026-12-27", "Transporte local", "Aplicativo até a Alamo do centro", 12, "estimado"),
