@@ -590,6 +590,32 @@ function mostraRegiao(reg){
   });
 }
 
+(function(){
+  let t = 0, vendo = "";
+  function espia(){
+    t = 0;
+    const nav = document.querySelector("nav.datas");
+    if (!nav) return;
+    const y = nav.getBoundingClientRect().bottom + 140;
+    let achou = "";
+    document.querySelectorAll("article.dia").forEach(function(a){
+      if (!a.offsetParent) return;
+      const r = a.getBoundingClientRect();
+      if (r.top <= y && r.bottom > y) achou = a.dataset.dia;
+    });
+    if (!achou || achou === vendo) return;
+    vendo = achou;
+    const rola = document.getElementById("faixa");
+    document.querySelectorAll("a.d").forEach(function(b){
+      const on = b.dataset.dia === achou;
+      b.classList.toggle("vendo", on);
+      if (on && rola) rola.scrollLeft = Math.max(0, b.offsetLeft - rola.offsetLeft
+        - rola.clientWidth / 2 + b.offsetWidth / 2);
+    });
+  }
+  window.addEventListener("scroll", function(){ if (!t) t = setTimeout(espia, 120); }, {passive: true});
+})();
+
 let diaAtual = "";
 function selecionaDia(dia, origem){
   const i = LISTA.indexOf(dia);
@@ -611,6 +637,11 @@ function selecionaDia(dia, origem){
     else rel.textContent = "";
   });
 
+  if (hoje && !window._horasAbertas){
+    window._horasAbertas = 1;
+    const hd = document.querySelector("#d-" + hoje + " details.horas-d");
+    if (hd) hd.open = true;
+  }
   const rola = document.getElementById("faixa");
   document.querySelectorAll("a.d").forEach(function(b){
     const d = b.dataset.dia;
@@ -1454,7 +1485,7 @@ def _opcoes(o):
     """Duas versoes do dia para o casal escolher, com foto e descricao de cada parada."""
     if not o:
         return ""
-    h = ['<details class="opc" open><summary class="opc-t">' + _e(o["titulo"])
+    h = ['<details class="opc"><summary class="opc-t">' + _e(o["titulo"])
          + '</summary><p class="opc-i">' + _e(o["intro"]) + '</p><div class="opc-g">']
     for c in o["lista"]:
         h.append('<article class="opc-c"><h4>' + _e(c["nome"]) + '</h4><p class="opc-r">'
@@ -1477,6 +1508,8 @@ def _opcoes(o):
 
 def _bloco_o_dia(x):
     p, e = x["perna"], x["etapa"]
+    if p:
+        return ""          # o hora a hora subiu para _bloco_horas
     if p:
         h = ['<section class="bl bl-dia"><div class="rot-linha"><h3 class="rot">O dia</h3></div>',
              '<p class="dia-cab2">' + _e(p["cabecalho"][:1].upper() + p["cabecalho"][1:]) + "</p>",
@@ -1506,6 +1539,31 @@ def _bloco_o_dia(x):
         return ('<section class="bl bl-dia"><div class="rot-linha"><h3 class="rot">O dia</h3></div>'
                 '<p class="resumo">' + _e(e["resumo"]) + "</p></section>")
     return ""
+
+
+def _bloco_horas(x):
+    """Hora a hora logo abaixo do resumo (17/12/2026): antes ficava dois toques abaixo."""
+    p = x["perna"]
+    if not p:
+        return ""
+    dest = p.get("destinos", {})
+    h = ['<details class="dia-mais horas-d"><summary>Hora a hora</summary>',
+         '<p class="dia-cab2">' + _e(p["cabecalho"][:1].upper() + p["cabecalho"][1:]) + "</p>",
+         '<ol class="trechos">']
+    for hora, oque, como, dur in p["trechos"]:
+        info = _info(t=oque, k="Roteiro", c="#2F6FD6", h=hora, s=dur.strip(" —-"),
+                     n=[como], q=dest.get(hora, ""), w=_wiki_de(oque, dest.get(hora, "")))
+        if "Crater Rim" in oque or "episódio ativo" in oque:
+            info = _info_mirante()
+        dur_ok = dur.strip() not in ("", "—", "-")
+        h.append("<li" + info + '><span class="h">' + _e(hora) + "</span><div><b>" + _e(oque) + "</b>"
+                 '<span class="como">' + _e(como) + "</span>"
+                 + ('<span class="dur">' + _e(dur) + "</span>" if dur_ok else "") + "</div></li>")
+    h.append("</ol>")
+    if p.get("notas"):
+        h.append('<h4>Observações</h4><ul class="obs">'
+                 + "".join("<li>" + _e(n) + "</li>" for n in p["notas"]) + "</ul>")
+    return "".join(h) + "</details>"
 
 
 ORDEM_REF = {"Café da manhã": 0, "Café": 0, "Almoço": 1, "Lanche": 2, "Jantar": 3}
@@ -2016,6 +2074,7 @@ def _cartao_dia(x, d):
             + ('<h2 class="dia-tit">' + _e(titulo) + "</h2>" if titulo else "")
             + resumo + _bloco_mudancas(x, d)
             + _opcoes((x.get("perna") or {}).get("opcoes") or _escolhas.OPCOES.get(dia))
+            + _bloco_horas(x)
             + ('<div class="tl">' + "".join(itens) + "</div>" if itens else "")
             + _bloco_mesa(x, d)
             + _bloco_itinerario(x, d, ag)
@@ -2970,6 +3029,9 @@ function pintaClima(id){
        + "máx " + r(hoje.max) + "° · mín " + r(hoje.min) + "°<br>chuva " + r(v("precipitation_probability", i0))
        + "% · vento " + r(v("wind_speed_10m", i0)) + " nós</span></div>";
   html += oQueLevar(p, v, i0, n, hr);
+  const cwAnt = el.querySelector(".cw-mais");
+  const cwAberto = cwAnt ? cwAnt.open : window.innerWidth > 700;
+  html += '<details class="cw-mais"' + (cwAberto ? " open" : "") + '><summary>Próximas horas e dias</summary>';
   html += '<div class="cw-horas">';
   for (let k = 0; k <= 8 && i0 + k < n; k++){
     const i = i0 + k, pr = v("precipitation_probability", i);
@@ -2986,7 +3048,7 @@ function pintaClima(id){
          + r(o.min) + "°<i></i>" + r(o.max) + "°</span></div>";
   });
   html += '</div><p class="cw-nota">Open-Meteo, de 3 em 3 horas. Escolha o lugar acima; os dias do roteiro '
-       + "trocam o lugar sozinhos.</p>";
+       + "trocam o lugar sozinhos.</p></details>";
   el.innerHTML = html;
   const sel = document.getElementById("clima-lugar");
   if (sel) sel.addEventListener("change", function(){ pintaClima(sel.value); });
@@ -3308,6 +3370,40 @@ background:#B42318;color:#fff;font-weight:650;font-size:14px;cursor:pointer}
 .cambio .iph:empty{display:none}
 .cambio .iph{display:inline-flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 .cambio .iph a{color:inherit}
+"""
+
+# Revisao para celular (17/12/2026): hora a hora no alto, refeicoes e clima compactos.
+CSS += r"""
+details.dia-mais{margin:8px 0 0}
+details.dia-mais>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;
+font-size:15px;padding:0 14px;list-style:none;border:1px solid var(--linha);border-radius:12px;background:var(--cartao)}
+details.dia-mais>summary::-webkit-details-marker{display:none}
+details.dia-mais>summary::after{content:"›";font-size:20px;color:var(--tinta2);transform:rotate(90deg);transition:transform .15s}
+details.dia-mais[open]>summary::after{transform:rotate(-90deg)}
+details.dia-mais[open]{padding:0 14px 12px}
+details.dia-mais[open]>summary{border:0;padding:0;background:transparent}
+details.horas-d>summary{color:var(--tinta);font-weight:700}
+details.horas-d .dia-cab2{margin:0 0 6px;font-size:14px;color:var(--tinta2)}
+details.horas-d ol.trechos li{padding:8px 4px;border-radius:8px;font-size:15px;line-height:1.4}
+details.horas-d ol.trechos .como,details.horas-d ol.trechos .dur{font-size:13.5px}
+details.horas-d h4{margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--tinta2)}
+details.horas-d ul.obs{margin:0;padding-left:18px;font-size:14px;line-height:1.45}
+details.horas-d ul.obs li{margin:4px 0}
+a.d.vendo:not([aria-current]){outline:2px solid var(--acento);outline-offset:-2px;border-radius:12px}
+details.cw-mais>summary{display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;
+color:var(--acento);cursor:pointer;border-top:1px solid var(--linha)}
+details.cw-mais[open] .cw-horas{border-top:0}
+.t-linha>div{min-width:0}
+@media (max-width:560px){
+  .comer .ref-n,.comer .ref-res,.comer .it-menu{display:none}
+  .ref-q{flex-basis:62px}
+  .topo2 h1{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t-sup{display:none}
+  .t-datas{font-size:12.5px;margin-bottom:6px}
+  .cw-main svg{width:60px;height:60px}
+  .cw-temp{font-size:42px}
+  .clima-w{padding:12px 14px}
+}
 """
 
 CSS += r"""

@@ -8,7 +8,7 @@ As refeicoes vem de monitor.REFEICOES (preco para os dois, com taxa e gorjeta).
 Quando o Rafael disser que pagou algo, tirar daqui.
 """
 
-ORDEM_CAT = ["Hotéis: taxas no local", "Bagagem", "Estacionamento", "Gasolina", "Ingressos e passeios",
+ORDEM_CAT = ["Compras", "Hotéis: taxas no local", "Bagagem", "Estacionamento", "Gasolina", "Ingressos e passeios",
              "Refeições", "Transporte local", "Gorjetas e extras"]
 
 NOTA = ("Valores em dólar para os dois, com imposto e gorjeta. Hotel, carros (com seguro, "
@@ -76,6 +76,16 @@ FIXOS = [
     # ---- transporte sem carro
     g("2026-12-26", "Transporte local", "Aplicativo: Diamond Head e Pearl Harbor", 90, "estimado",
       "Ida e volta ao Diamond Head (US$ 15 cada) e ida e volta a Pearl Harbor com o almoço em Kalihi."),
+    g("2026-12-26", "Transporte local", "Aplicativo: desvio até a Best Buy de Iwilei", 20, "estimado",
+      "Parada na volta de Pearl Harbor para comprar o iPhone."),
+    g("2026-12-21", "Transporte local", "Aplicativo: Chipotle, missa na USC e volta ao hotel", 75, "estimado",
+      "Do LAX ao hotel o transfer é gratuito. Três corridas; a da USC tem 20 km para cada lado."),
+    g("2026-12-24", "Transporte local", "Aplicativo do aeroporto de Honolulu a Waikiki", 45, "estimado",
+      "Cerca de 15 km; o hotel não tem transfer."),
+    g("2026-12-31", "Ingressos e passeios", "Hawaiʻi Volcanoes National Park", 30,
+      nota="Por carro, vale 7 dias. Só no cartão."),
+    g("2026-12-26", "Compras", "iPhone 17 Pro 256 GB, Best Buy de Iwilei", 1152,
+      nota="US$ 1.099,99 mais 4,712% de imposto de Honolulu. Desbloqueado; levar o passaporte."),
     g("2026-12-27", "Transporte local", "Aplicativo até a Alamo do centro", 12, "estimado"),
     g("2027-01-05", "Transporte local", "Aplicativo em Los Angeles e até o LAX", 140, "estimado",
       "Venice, Santa Monica, Versailles, hotel e aeroporto: cerca de sete corridas."),
