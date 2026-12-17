@@ -213,7 +213,8 @@ ETAPAS = [
      "Dia todo a pé pela orla. Quase tudo fechado na ilha.", ["waikiki"], False),
     ("2026-12-26", "oahu", "Diamond Head e Pearl Harbor",
      "Diamond Head com entrada das 8h às 9h e USS Arizona Memorial às 15h15 (chegar às "
-     "14h15). Ingressos comprados, estão no Meu Agente. Sem carro.",
+     "14h15). Ingressos comprados, estão no Meu Agente. Na volta, Best Buy de Iwilei para "
+     "o iPhone. Sem carro.",
      ["diamond", "waikiki"], False),
     ("2026-12-27", "oahu", "Volta a Oʻahu de carro",
      "Carro às 10h no centro. Único dia com carro na ilha: Hanauma, costa leste, "
@@ -500,12 +501,19 @@ ROTEIRO = [
     ("13:45", "Aplicativo até Pearl Harbor", "15 min. Bolsas não entram: levar só o essencial", "30 min"),
     ("14:15", "Chegada ao Pearl Harbor Visitor Center", "Uma hora antes do horário do ingresso", "1h"),
     ("15:15", "USS Arizona Memorial", "Filme e barco até o memorial, ingresso no Meu Agente", "1h15"),
-    ("16:45", "Aplicativo de volta a Waikiki", "", "45 min"),
-    ("17:30", "Hotel: descanso", "", "1h45"),
+    ("16:30", "Aplicativo até a Best Buy de Iwilei", "478 Alakawa St, no caminho de Pearl Harbor "
+     "para Waikiki, 15 min", "20 min"),
+    ("16:50", "Best Buy: comprar o iPhone 17 Pro", "256 GB desbloqueado. Levar passaporte e o "
+     "cartão. Conferir na caixa que é o modelo desbloqueado (unlocked)", "40 min"),
+    ("17:30", "Aplicativo de volta a Waikiki", "", "30 min"),
+    ("18:00", "Hotel: descanso", "", "1h15"),
     ("19:15", "A pé até o Side Street Inn", "Beach Walk", "15 min"),
     ("19:30", "Jantar no Side Street Inn", "Reservado pela agência, limite de 2 horas", "1h45"),
   ],
-  "notas": ["Alicia's Market: confirmar o horário na véspera pelo (808) 841-1921."]},
+  "notas": ["Alicia's Market: confirmar o horário na véspera pelo (808) 841-1921.",
+            "Best Buy de Iwilei: conferir na véspera o estoque do iPhone no site da loja e o horário "
+            "de fechamento (20h ou 20h30, conforme a fonte). Se faltar, dá para reservar pelo site "
+            "para retirada na loja."]},
 
  {"dia": "2026-12-27", "regiao": "oahu", "titulo": "A volta de Oʻahu",
   "cabecalho": "cerca de 180 km, o único dia com carro na ilha, poente às 17:58",
