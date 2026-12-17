@@ -1025,11 +1025,12 @@ REFEICOES = [
     _r("2026-12-22", "Almoço", "Brophy Bros", "Santa Barbara Harbor",
        "Brophy Bros, 119 Harbor Way, Santa Barbara, CA", 80, "Frutos do mar no porto.",
        plano=True),
-    _r("2026-12-22", "Jantar", "Mando's", "Pacific Grove, a duas quadras da Gosby House",
-       "Mando's Restaurant, 162 Fountain Ave, Pacific Grove, CA", 45,
-       "Mexicano simples e barato: burritos e tacos na faixa de US$ 13 a 15. Chega, larga o carro "
-       "e vai a pé. O site do restaurante dá terça das 9h às 21h, mas uma listagem diverge: "
-       "confirmar ao chegar. O outro mexicano dos locais (Peppers) fecha às terças. "
+    _r("2026-12-22", "Jantar", "Rudolfo's", "Pacific Grove, a uma quadra da Gosby House",
+       "Rudolfo's, 543 Lighthouse Ave, Pacific Grove, CA", 60,
+       "Italiano de bairro. Para gastar pouco: uma pizza de fermentação natural (US$ 17 a 23) e "
+       "uma salada ou focaccia para dividir; as massas custam de US$ 24 a 29. Terça das 11h às "
+       "20h30 (site do restaurante), então sentar até as 19h30. Chega, larga o carro e vai a pé. "
+       "O Mando's fechou de vez e o Peppers fecha às terças. "
        "Sobremesa, se houver fôlego: Revival Ice Cream, 463 Alvarado St, Monterey, a 10 min de "
        "carro, o sorvete com cobertura de marshmallow do vídeo. Uma listagem dá aberto até 21h; "
        "horário de inverno a confirmar, (831) 747-2113."),
@@ -1254,7 +1255,7 @@ CARDAPIOS = {
     "Gjelina": ("https://www.gjelina.com/", False),
     "Salt & Straw": ("https://saltandstraw.com/pages/abbot-kinney", False),
     "Brophy Bros": ("https://www.brophybros.com/menu", False),
-    "Mando's": ("https://mandosrestaurant.netwaiter.com/", True),
+    "Rudolfo's": ("https://www.rudolfoseatery.com/s/Rudolfos-Menu-2026-fall.pdf", True),
     "Stationæry": ("https://www.stationaerycarmel.com/", False),
     "Side Street Inn on Beach Walk": ("https://sidestreetinn.com/in-house-dining-menu/", False),
     "La Bicyclette": ("https://www.labicycletterestaurant.com/", False),
