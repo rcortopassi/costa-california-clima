@@ -42,8 +42,7 @@ _WF_VEN = ("Whole Foods", "225 Lincoln Blvd, Venice", "todo dia das 7h às 22h",
 
 SUG = {
     ("2026-12-22", "Almoço"): _WF_SB, ("2026-12-22", "Jantar"): _TJ_PG,
-    ("2026-12-24", "Jantar"): _WM, ("2026-12-25", "Almoço"): _WM,
-    ("2026-12-27", "Jantar"): _FL_PUP,
+    ("2026-12-25", "Almoço"): _WM,
     ("2026-12-28", "Jantar"): _KTA_HILO, ("2026-12-29", "Jantar"): _KTA_HILO,
     ("2026-12-30", "Almoço"): _KTA_WAI,
     ("2027-01-01", "Jantar"): _KTA_KEA, ("2027-01-02", "Almoço"): _KTA_KEA,
@@ -53,15 +52,12 @@ SUG = {
 # In-N-Out: o Rafael disse em 17/12/2026 que confiam nele (excecao a regra de nao sugerir
 # hamburgueria). Lojas vistas no Google Maps em 17/12/2026; so existe na California.
 INN = {
-    ("2026-12-21", "Jantar"): ("9149 S Sepulveda Blvd, ao lado do LAX", "de aplicativo, a 3 km do hotel",
+    ("2026-12-21", "Jantar"): ("9149 S Sepulveda Blvd, ao lado do LAX", "de aplicativo, a 3 km do hotel; economia pequena, uns US$ 13",
                                "In-N-Out Burger, 9149 S Sepulveda Blvd, Los Angeles, CA"),
     ("2026-12-22", "Almoço"): ("4865 Calle Real, na saída norte de Santa Barbara", "à beira da 101, no caminho",
                                "In-N-Out Burger, 4865 Calle Real, Santa Barbara, CA"),
     ("2026-12-22", "Jantar"): ("1350 Del Monte Blvd, Seaside", "a 15 min de carro da pousada, aberto até 1h",
                                "In-N-Out Burger, 1350 Del Monte Blvd, Seaside, CA"),
-    ("2026-12-24", "Almoço"): ("9149 S Sepulveda Blvd, ao lado do LAX",
-                               "abre às 10h30; só se chegarem com folga antes de devolver o carro às 11h40",
-                               "In-N-Out Burger, 9149 S Sepulveda Blvd, Los Angeles, CA"),
     ("2027-01-05", "Jantar"): ("13425 Washington Blvd, Marina del Rey", "de aplicativo, a caminho do hotel",
                                "In-N-Out Burger, 13425 Washington Blvd, Marina del Rey, CA"),
 }
@@ -78,6 +74,12 @@ RAPIDO = {
                                 "de segunda a sábado das 10h às 18h",
                                 "KillerTacos, 74-5483 Kaiwi St, Kailua-Kona, HI")],
 }
+# Custo estimado da compra no mercado, para os dois (estimativa, 17/12/2026). Regra do
+# Rafael: se nao ficar mais barato que o plano, nao sugerir; se a economia for pequena
+# (ate US$ 20), avisar. Por isso 24/12 jantar e 27/12 jantar sairam.
+CUSTO_LOJA = {id(_WF_SB): 35, id(_TJ_PG): 25, id(_WM): 35, id(_FL_PUP): 30, id(_KTA_HILO): 30,
+              id(_KTA_WAI): 25, id(_KTA_KEA): 30, id(_WF_VEN): 30}
+PEQUENA = 20
 FERIADO = {"2026-12-25": "No Natal o horário pode ser reduzido: conferir no dia.",
            "2027-01-01": "No dia 1º o horário pode ser reduzido: conferir no dia."}
 
@@ -97,11 +99,19 @@ def troca(r):
         links.append((nome, busca_r))
     if not s:
         return True, ["Sem reserva: dá para trocar por outro lugar."] + inn, None, links
+    eco = (r.get("preco") or 0) - CUSTO_LOJA[id(s)]
+    if eco <= 0:
+        return True, ["Sem reserva: dá para trocar por outro lugar."] + inn, None, links
     loja, end, hor, pegar, busca, extra = s
-    n = [pegar] + ([extra] if extra else []) + [EVITAR]
+    custo = "Cerca de US$ " + str(CUSTO_LOJA[id(s)]) + " para os dois, sem gorjeta. "
+    aviso = ("Economia pequena: uns US$ " + str(eco) + " a menos que o plano." if eco <= PEQUENA
+             else "Economia de uns US$ " + str(eco) + " em relação ao plano.")
+    n = [custo + aviso, pegar] + ([extra] if extra else []) + [EVITAR]
     if r["dia"] in FERIADO:
         n.append(FERIADO[r["dia"]])
-    ficha = {"t": loja, "k": "Mercado · no lugar de " + r["nome"], "c": "#1E6B3A",
+    ficha = {"p": eco <= PEQUENA, "t": loja, "k": "Mercado · no lugar de " + r["nome"], "c": "#1E6B3A",
              "s": end + " · " + hor, "n": n, "q": busca}
-    return (True, ["Sem reserva: dá para trocar. A opção de mercado está no botão abaixo."] + inn,
+    return (True, ["Sem reserva: dá para trocar. A opção de mercado está no botão abaixo"
+                   + (", mas a economia é pequena (uns US$ " + str(eco) + ")." if eco <= PEQUENA else
+                      ", com economia de uns US$ " + str(eco) + ".")] + inn,
             ficha, links)

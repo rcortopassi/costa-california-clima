@@ -1577,7 +1577,7 @@ def _item_mesa(r):
     selos += '<span class="sel s-bom">O bom da cidade</span>' if r.get("bom") else ""
     pode, n_troca, merc, l_troca = __import__("_mercado").troca(r)
     if pode:
-        selos += '<span class="sel s-troca">Pode trocar' + (" · mercado" if merc else "") + "</span>"
+        selos += '<span class="sel s-troca">Pode trocar' + ((" · economia pequena" if merc.get("p") else " · mercado") if merc else "") + "</span>"
     rota = (_link(_gmaps_rota(r["busca"]), "Rota", cls="it-rota", rotulo="Rota até " + r["nome"])
             if r["preco"] else "")
     cardapio = (_link(r["menu"], "Ver cardápio" + (" com preços" if r.get("menu_preco") else ""),
@@ -3280,7 +3280,7 @@ JS += r"""
     });
     if (d.m){
       const b = document.createElement("a"); b.className = "sec"; b.href = "#";
-      b.textContent = "Trocar por mercado: " + d.m.t;
+      b.textContent = "Trocar por mercado: " + d.m.t + (d.m.p ? " (economia pequena)" : "");
       b.addEventListener("click", function(ev){ ev.preventDefault(); abre(d.m); });
       bts.appendChild(b);
     }
