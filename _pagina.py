@@ -1575,7 +1575,7 @@ def _item_mesa(r):
               + "</span>") if r.get("reserva") else
              ('<span class="sel s-plano">Decidido</span>' if r["plano"] else ""))
     selos += '<span class="sel s-bom">O bom da cidade</span>' if r.get("bom") else ""
-    pode, n_troca, merc = __import__("_mercado").troca(r)
+    pode, n_troca, merc, l_troca = __import__("_mercado").troca(r)
     if pode:
         selos += '<span class="sel s-troca">Pode trocar' + (" · mercado" if merc else "") + "</span>"
     rota = (_link(_gmaps_rota(r["busca"]), "Rota", cls="it-rota", rotulo="Rota até " + r["nome"])
@@ -1591,7 +1591,7 @@ def _item_mesa(r):
                    "PIKO, réveillon"}.get(r["nome"], r["nome"]), ""), ""),
                  l=([["Cardápio" + (" com preços" if r.get("menu_preco") else ""), r["menu"]]]
                     if r.get("menu") else [])
-                 + ([["Rota até " + merc[0], _gmaps_rota(merc[1])]] if merc else []))
+                 + [["Rota até " + a, _gmaps_rota(b)] for a, b in l_troca])
     return ('<li class="ref"' + info + '><span class="ref-q">' + _e(r["ref"]) + "</span>"
             '<div class="ref-t"><b>' + _e(r["nome"]) + "</b>" + selos
             + '<span class="ref-l">' + _e(r["onde"]) + " · " + preco + "</span>"
