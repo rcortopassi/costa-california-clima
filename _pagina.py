@@ -1575,6 +1575,9 @@ def _item_mesa(r):
               + "</span>") if r.get("reserva") else
              ('<span class="sel s-plano">Decidido</span>' if r["plano"] else ""))
     selos += '<span class="sel s-bom">O bom da cidade</span>' if r.get("bom") else ""
+    pode, n_troca, merc = __import__("_mercado").troca(r)
+    if pode:
+        selos += '<span class="sel s-troca">Pode trocar' + (" · mercado" if merc else "") + "</span>"
     rota = (_link(_gmaps_rota(r["busca"]), "Rota", cls="it-rota", rotulo="Rota até " + r["nome"])
             if r["preco"] else "")
     cardapio = (_link(r["menu"], "Ver cardápio" + (" com preços" if r.get("menu_preco") else ""),
@@ -1582,12 +1585,13 @@ def _item_mesa(r):
     info = _info(t=r["nome"], k=r["ref"] + (" · reservado" if r.get("reserva") else ""),
                  c="#C2417A", h=r["hora"], s=r["onde"] + " · " + preco,
                  n=[x for x in (r.get("reserva"), r["nota"], r.get("preco_nota")) if x]
-                 + (["O melhor da cidade sem ser caro."] if r.get("bom") else []),
+                 + (["O melhor da cidade sem ser caro."] if r.get("bom") else []) + n_troca,
                  q=r["busca"] if r["preco"] else "", f=_fotos.RESTAURANTES.get(r["nome"], ""),
                  v=__import__("_agenda").COMPROVANTE.get(("mesa", {"Aha ʻAina, réveillon no PIKO":
                    "PIKO, réveillon"}.get(r["nome"], r["nome"]), ""), ""),
-                 l=[["Cardápio" + (" com preços" if r.get("menu_preco") else ""), r["menu"]]]
-                 if r.get("menu") else [])
+                 l=([["Cardápio" + (" com preços" if r.get("menu_preco") else ""), r["menu"]]]
+                    if r.get("menu") else [])
+                 + ([["Rota até " + merc[0], _gmaps_rota(merc[1])]] if merc else []))
     return ('<li class="ref"' + info + '><span class="ref-q">' + _e(r["ref"]) + "</span>"
             '<div class="ref-t"><b>' + _e(r["nome"]) + "</b>" + selos
             + '<span class="ref-l">' + _e(r["onde"]) + " · " + preco + "</span>"
@@ -3389,6 +3393,7 @@ details.horas-d ol.trechos .como,details.horas-d ol.trechos .dur{font-size:13.5p
 details.horas-d h4{margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--tinta2)}
 details.horas-d ul.obs{margin:0;padding-left:18px;font-size:14px;line-height:1.45}
 details.horas-d ul.obs li{margin:4px 0}
+.sel.s-troca{background:transparent;border:1px dashed var(--tinta2);color:var(--tinta2)}
 a.d.vendo:not([aria-current]){outline:2px solid var(--acento);outline-offset:-2px;border-radius:12px}
 details.cw-mais>summary{display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;
 color:var(--acento);cursor:pointer;border-top:1px solid var(--linha)}
