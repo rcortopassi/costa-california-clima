@@ -506,14 +506,17 @@ ROTEIRO = [
     ("16:50", "Best Buy: comprar o iPhone 17 Pro", "256 GB desbloqueado. Levar passaporte e o "
      "cartão. Conferir na caixa que é o modelo desbloqueado (unlocked)", "40 min"),
     ("17:30", "Aplicativo de volta a Waikiki", "", "30 min"),
-    ("18:00", "Hotel: descanso", "", "1h15"),
-    ("19:15", "A pé até o Side Street Inn", "Beach Walk", "15 min"),
+    ("18:00", "Hotel: deixar o iPhone", "", "15 min"),
+    ("18:15", "A pé até a Sephora de Waikiki", "Waikiki Shopping Plaza, 2250 Kalākaua Ave, 8 min", "10 min"),
+    ("18:25", "Sephora", "Fecha às 21h ou 22h, conforme a fonte", "50 min"),
+    ("19:15", "A pé até o Side Street Inn", "Beach Walk, cerca de 10 min da Sephora", "15 min"),
     ("19:30", "Jantar no Side Street Inn", "Reservado pela agência, limite de 2 horas", "1h45"),
   ],
   "notas": ["Alicia's Market: confirmar o horário na véspera pelo (808) 841-1921.",
             "Best Buy de Iwilei: conferir na véspera o estoque do iPhone no site da loja e o horário "
             "de fechamento (20h ou 20h30, conforme a fonte). Se faltar, dá para reservar pelo site "
-            "para retirada na loja."]},
+            "para retirada na loja.",
+            "Sephora de Waikiki: conferir o horário de fim de ano no site da loja."]},
 
  {"dia": "2026-12-27", "regiao": "oahu", "titulo": "A volta de Oʻahu",
   "cabecalho": "cerca de 180 km, o único dia com carro na ilha, poente às 17:58",
