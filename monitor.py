@@ -583,8 +583,8 @@ ROTEIRO = [
     ("16:50", "Check-in no Hilo Hawaiian Hotel", "71 Banyan Dr, ao lado da loja", "40 min"),
     ("17:30", "Poente nos Liliʻuokalani Gardens", "A pé do hotel, de frente para a baía. Poente "
      "por volta de 17h50", "45 min"),
-    ("18:30", "Jantar no Cafe Pesto Hilo Bay", "Centro de Hilo, 5 min de carro. Aberto até "
-     "20h30", "1h15"),
+    ("18:30", "Jantar no Kuhio Grille", "80 Pauahi St, 5 min de carro. Fecha às 19h30: "
+     "não atrasar", "1h"),
     ("19:50", "Se houver episódio ativo: ir ao parque", "SR-11, 45 min até o mirante de "
      "Uēkahuna. Sem erupção, dormir cedo: a missa de amanhã é às 6h", "1h30 ida e volta"),
   ],
@@ -614,7 +614,7 @@ ROTEIRO = [
      "perguntar ao salva-vidas antes de entrar", "2h"),
     ("14:30", "Liliʻuokalani Gardens e Banyan Drive", "Jardim japonês na baía, ao lado do "
      "hotel. Banho e descanso", "2h30"),
-    ("17:00", "Jantar no Hilo Bay Cafe", "Peixe local e sushi, de frente para a baía", "1h30"),
+    ("17:00", "Jantar no Ken's House of Pancakes", "1730 Kamehameha Ave, 5 min de carro. Aberto até as 21h", "1h15"),
     ("19:00", "Se houver episódio ativo: ir ao parque", "SR-11, 45 min até o mirante de "
      "Uēkahuna. O brilho da cratera só existe em erupção", "1h30 ida e volta"),
   ],
@@ -788,7 +788,7 @@ ROTEIRO = [
     ("14:05", "Almoço no Umekes", "Kailua-Kona, 15 min do hotel e 5 min de St. Michael", "1h10"),
     ("15:20", "Carro até St. Michael", "5 min; estacionar na igreja", "20 min"),
     ("15:40", "Missa das 16h em St. Michael", "Visita ao Santíssimo antes", "1h20"),
-    ("17:30", "Jantar no Kona Brewing", "Kailua-Kona, 10 min de St. Michael", "1h15"),
+    ("17:30", "Jantar no Broke Da Mouth Grindz", "74-5565 Luhia St, 10 min de St. Michael. Fecha às 19h30", "1h"),
     ("19:00", "Volta ao Outrigger", "15 min. Noite livre: do deck do resort dá para ver as "
      "arraias-manta na água iluminada, sem entrar no mar", "livre"),
   ],
@@ -816,7 +816,7 @@ ROTEIRO = [
     ("14:15", "Chuveiro e roupa de missa", "Trocar em Waialea: não há tempo de passar no hotel", "15 min"),
     ("14:30", "Waialea até St. Michael", "Hwy 19 sul até Kailua-Kona", "50 km, 1h"),
     ("16:00", "Missa em St. Michael", "Epifania, de preceito. Chegar 15h30 para a oração", "1h10"),
-    ("17:30", "Jantar no Umekes", "A 5 min da igreja", "1h30"),
+    ("17:30", "Jantar no Pine Tree Cafe", "73-4040 Hulikoa Dr, 15 min ao norte da igreja. Fecha às 19h", "1h"),
   ],
   "notas": [
     "Hāpuna, a praia grande entre as duas, fica como reserva: tem salva-vidas, mas é praia "
@@ -915,12 +915,14 @@ DESTINOS = {
     "2027-01-02": {
         "09:20": "Two Step, Honaunau Bay, Captain Cook, HI",
         "11:30": "Greenwell Farms, 81-6581 Mamalahoa Hwy, Kealakekua, HI",
-        "15:40": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI"},
+        "15:40": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI",
+        "17:30": "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI"},
     "2027-01-03": {
         "09:00": "Kaunaoa Beach, Mauna Kea Beach Hotel, Waimea, HI",
         "11:10": "Kawaihae Harbor, Kawaihae, HI",
         "12:15": "Waialea Beach, Puako, HI",
-        "16:00": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI"},
+        "16:00": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI",
+        "17:30": "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI"},
     "2027-01-04": {
         "10:15": "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI",
         "11:30": "Maniniowali Beach (Kua Bay), Kailua-Kona, HI",
@@ -931,14 +933,14 @@ DESTINOS = {
         "16:00": "Hilo International Airport, Hilo, HI",
         "16:50": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
         "17:30": "Liliuokalani Gardens, Hilo, HI",
-        "18:30": "Cafe Pesto Hilo Bay, 308 Kamehameha Ave, Hilo, HI"},
+        "18:30": "Kuhio Grille, 80 Pauahi St, Hilo, HI"},
     "2026-12-29": {
         "07:45": "Rainbow Falls, Hilo, HI",
         "09:30": "Carlsmith Beach Park, Hilo, HI",
         "11:20": "Suisan Fish Market, 93 Lihiwai St, Hilo, HI",
         "12:15": "Richardson Ocean Park, Hilo, HI",
         "14:30": "Liliuokalani Gardens, Hilo, HI",
-        "17:00": "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI",
+        "17:00": "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI",
         "19:00": "Kilauea Overlook, Hawaii Volcanoes National Park"},
     "2026-12-30": {
         "08:30": "Hawaii Tropical Bioreserve and Garden, Papaikou, HI",
@@ -1131,10 +1133,10 @@ REFEICOES = [
        "Nimitz Hwy (580 N Nimitz), no mesmo caminho."),
     _r("2026-12-28", "Almoço", "Aeroporto HNL", "Antes do voo das 14h25",
        "Daniel K. Inouye International Airport, Honolulu, HI", 40),
-    _r("2026-12-28", "Jantar", "Cafe Pesto Hilo Bay", "Centro de Hilo, 5 min de carro do hotel",
-       "Cafe Pesto Hilo Bay, 308 Kamehameha Ave, Hilo, HI", 80,
-       "Aberto todos os dias das 11h às 20h30 (site oficial). O Hilo Bay Cafe fecha às "
-       "segundas e ficou para 29/12."),
+    _r("2026-12-28", "Jantar", "Kuhio Grille", "Centro de Hilo, 5 min de carro do hotel",
+       "Kuhio Grille, 80 Pauahi St, Hilo, HI", 45,
+       "Comida havaiana caseira, a casa do laulau de 1 libra. Segunda das 9h às 19h30 (Google "
+       "Maps, 17/12/2026): chegar às 18h30 em ponto. Fecha às terças, por isso é hoje.", plano=True),
     # 29/12, snorkel em Hilo
     _r("2026-12-29", "Café da manhã", "Ken's House of Pancakes", "Hilo, 5 min de carro",
        "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 35,
@@ -1143,12 +1145,13 @@ REFEICOES = [
        "Suisan Fish Market, 93 Lihiwai St, Hilo, HI", 35,
        "Poke do peixe do dia, no tradicional mercado de peixe da baía de Hilo. Terça das 9h às 15h "
        "(site oficial); fecha domingo e quarta. Comer no Liliʻuokalani Gardens, em frente."),
-    _r("2026-12-29", "Jantar", "Hilo Bay Cafe", "Hilo Bay, 5 min de carro do hotel",
-       "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI", 80,
-       "O bom de Hilo: peixe local e sushi, de frente para a baía. Abre de terça a sábado; "
-       "jantar das 17h às 20h30, reserva recomendada. Se a erupção trouxer o parque para "
-       "hoje, o jantar passa a ser no The Rim, na Volcano House (17h às 20h30, reserva "
-       "obrigatória pelo (808) 930-6910, cerca de US$ 130).", bom=True),
+    _r("2026-12-29", "Jantar", "Ken's House of Pancakes", "Hilo, 5 min de carro do hotel",
+       "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 45,
+       "O diner clássico de Hilo, todo dia das 6h às 21h (Google Maps, 17/12/2026). É o mesmo "
+       "lugar do café da manhã de hoje: à noite, pedir os pratos havaianos (loco moco, saimin "
+       "frito, mahi-mahi). Se a erupção trouxer o parque para hoje, o jantar passa a ser no The "
+       "Rim, na Volcano House (17h às 20h30, reserva obrigatória pelo (808) 930-6910, cerca de "
+       "US$ 130).", plano=True),
     # 30/12, Hamakua e Mauna Kea
     _r("2026-12-30", "Café da manhã", "Hawaiian Style Cafe", "Hilo, Manono St, 5 min de carro",
        "Hawaiian Style Cafe, 681 Manono St, Hilo, HI", 35,
@@ -1196,10 +1199,11 @@ REFEICOES = [
        "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 60,
        "O bom de Kona: o poke dos locais, com pratos quentes, peixe grelhado e lugar para "
        "sentar. Aberto todo dia das 11h às 21h. Às 14h05, depois do tour e do banho.", bom=True),
-    _r("2027-01-02", "Jantar", "Kona Brewing Hawaii", "Kailua-Kona",
-       "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI", 70,
-       "Jantar cedo, às 17h30, depois da missa das 16h. "
-       "Aberto todo dia das 11h às 21h. Sem reserva."),
+    _r("2027-01-02", "Jantar", "Broke Da Mouth Grindz", "Kailua-Kona, 10 min de St. Michael",
+       "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI", 40,
+       "Prato feito local muito bem avaliado: frango com alho e furikake, costela kalbi. Sábado "
+       "das 11h às 14h30 e das 16h às 19h30 (Google Maps, 17/12/2026). Às 17h30, depois da missa "
+       "das 16h. Sem reserva.", plano=True, hora="17h30"),
     # 03/01
     _r("2027-01-03", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
@@ -1207,10 +1211,11 @@ REFEICOES = [
        "Kawaihae Harbor, HI", 40,
        "Lanche simples no porto de Kawaihae, a 10 min de Kaunaʻoa. Conferir no dia o que está "
        "aberto; plano B: Foodland de Waimea."),
-    _r("2027-01-03", "Jantar", "Umekes Fish Market Bar & Grill", "Kailua-Kona, depois da missa das 16h",
-       "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 65,
-       "A 5 min da St. Michael. Aberto todo dia das 11h às 21h, sem reserva. Para variar do "
-       "dia 1º: um poke bowl diferente ou o peixe do dia grelhado.", plano=True, hora="17h30"),
+    _r("2027-01-03", "Jantar", "Pine Tree Cafe", "Kailua-Kona, 15 min ao norte de St. Michael",
+       "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI", 35,
+       "Prato feito dos locais, perto do aeroporto. Todo dia das 6h às 19h (Google Maps, "
+       "17/12/2026): chegar até as 17h45. Fica na direção contrária do hotel, 35 min de volta.",
+       plano=True, hora="17h30"),
     _r("2027-01-04", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0,
        "Depois da missa das 7h (jejum eucarístico)."),

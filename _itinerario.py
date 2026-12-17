@@ -55,7 +55,7 @@ FIXOS = {
                       ("Nico's Pier 38", "Nico's Pier 38, 1129 N Nimitz Hwy, Honolulu, HI"),
                       ("Devolver o carro", "Daniel K. Inouye International Airport, Honolulu, HI")]),
         ("Hilo", [("Retirar o Jeep", "Hilo International Airport, Hilo, HI"), _HILO,
-                  ("Cafe Pesto Hilo Bay", "Cafe Pesto Hilo Bay, 308 Kamehameha Ave, Hilo, HI"), _HILO])],
+                  ("Kuhio Grille", "Kuhio Grille, 80 Pauahi St, Hilo, HI"), _HILO])],
     "2026-12-30": [("", [
         _HILO, _STJOSEPH, ("Hawaiian Style Cafe", "Hawaiian Style Cafe, 681 Manono St, Hilo, HI"),
         ("Akaka Falls", "Akaka Falls State Park, Honomu, HI"),
@@ -81,11 +81,11 @@ FIXOS = {
     "2027-01-02": [("", [
         _KONA, ("Kahaluʻu Bay", "Kahaluu Beach Park, 78-6710 Alii Dr, Kailua-Kona, HI"),
         ("Umekes", "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI"),
-        _STMICHAEL, ("Kona Brewing", "Kona Brewing Hawaii, 74-5612 Pawai Pl, Kailua-Kona, HI"), _KONA])],
+        _STMICHAEL, ("Broke Da Mouth Grindz", "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI"), _KONA])],
     "2027-01-03": [("", [
         _KONA, ("Hāpuna Beach", "Hapuna Beach State Recreation Area, Waimea, HI"),
         ("Almoço em Kawaihae", "Kawaihae Harbor, HI"), _STMICHAEL,
-        ("Umekes", "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI"), _KONA])],
+        ("Pine Tree Cafe", "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI"), _KONA])],
     "2027-01-04": [("Kona", [
         _KONA, _STMICHAEL, ("Da Poke Shack", "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI"),
         ("Devolver o Jeep", "Ellison Onizuka Kona International Airport, Kailua-Kona, HI")])],
