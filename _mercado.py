@@ -65,26 +65,43 @@ INN = {
     ("2027-01-05", "Jantar"): ("13425 Washington Blvd, Marina del Rey", "de aplicativo, a caminho do hotel",
                                "In-N-Out Burger, 13425 Washington Blvd, Marina del Rey, CA"),
 }
+# Outras opcoes rapidas e baratas (pedido de 17/12/2026: pizza em fatia, mexicano etc.).
+# Vistas no Google Maps em 17/12/2026. {(dia, ref): [(nome, texto, busca)]}
+RAPIDO = {
+    ("2026-12-22", "Almoço"): [("Lilly's Taqueria", "310 Chapala St, Santa Barbara: tacos de balcão, "
+                                "a 5 min do porto. Conferir o horário no dia",
+                                "Lilly's Taqueria, 310 Chapala St, Santa Barbara, CA")],
+    ("2026-12-22", "Jantar"): [("Pizza My Way", "1157 Forest Ave, Pacific Grove: pizza para viagem, "
+                                "terça das 16h às 21h, a 5 min de carro da pousada",
+                                "Pizza My Way, 1157 Forest Ave, Pacific Grove, CA")],
+    ("2027-01-02", "Almoço"): [("KillerTacos", "74-5483 Kaiwi St, Kailua-Kona: tacos e burritos, "
+                                "de segunda a sábado das 10h às 18h",
+                                "KillerTacos, 74-5483 Kaiwi St, Kailua-Kona, HI")],
+}
 FERIADO = {"2026-12-25": "No Natal o horário pode ser reduzido: conferir no dia.",
            "2027-01-01": "No dia 1º o horário pode ser reduzido: conferir no dia."}
 
 
 def troca(r):
-    """(pode_trocar, notas, mercado, links) de uma refeicao."""
+    """(pode_trocar, notas, ficha_do_mercado, links) de uma refeicao.
+
+    A ficha do mercado abre pelo quarto botao da ficha da refeicao."""
     if r["ref"] not in ("Almoço", "Jantar") or r.get("reserva"):
         return False, [], None, []
-    notas = ["Sem reserva: dá para trocar por outro lugar ou por comida de mercado."]
     s = SUG.get((r["dia"], r["ref"]))
     i = INN.get((r["dia"], r["ref"]))
     inn = ["In-N-Out: " + i[0] + " (" + i[1] + ")."] if i else []
     links = [("In-N-Out", i[2])] if i else []
+    for nome, texto, busca_r in RAPIDO.get((r["dia"], r["ref"]), []):
+        inn.append("Rápido e barato: " + nome + ", " + texto + ".")
+        links.append((nome, busca_r))
     if not s:
-        return True, notas + inn, None, links
+        return True, ["Sem reserva: dá para trocar por outro lugar."] + inn, None, links
     loja, end, hor, pegar, busca, extra = s
-    notas = ["Sem reserva: dá para trocar. Do mercado: " + loja + ", " + end + " (" + hor + "). " + pegar]
-    if extra:
-        notas.append(extra)
-    notas.append(EVITAR)
+    n = [pegar] + ([extra] if extra else []) + [EVITAR]
     if r["dia"] in FERIADO:
-        notas.append(FERIADO[r["dia"]])
-    return True, notas + inn, (loja, busca), [(loja, busca)] + links
+        n.append(FERIADO[r["dia"]])
+    ficha = {"t": loja, "k": "Mercado · no lugar de " + r["nome"], "c": "#1E6B3A",
+             "s": end + " · " + hor, "n": n, "q": busca}
+    return (True, ["Sem reserva: dá para trocar. A opção de mercado está no botão abaixo."] + inn,
+            ficha, links)

@@ -1591,7 +1591,7 @@ def _item_mesa(r):
                    "PIKO, réveillon"}.get(r["nome"], r["nome"]), ""), ""),
                  l=([["Cardápio" + (" com preços" if r.get("menu_preco") else ""), r["menu"]]]
                     if r.get("menu") else [])
-                 + [["Rota até " + a, _gmaps_rota(b)] for a, b in l_troca])
+                 + [["Rota até " + a, _gmaps_rota(b)] for a, b in l_troca], m=merc)
     return ('<li class="ref"' + info + '><span class="ref-q">' + _e(r["ref"]) + "</span>"
             '<div class="ref-t"><b>' + _e(r["nome"]) + "</b>" + selos
             + '<span class="ref-l">' + _e(r["onde"]) + " · " + preco + "</span>"
@@ -3270,8 +3270,14 @@ JS += r"""
       const a = document.createElement("a"); a.className = "sec"; a.target = "_blank"; a.rel = "noopener";
       a.href = l[1]; a.textContent = l[0]; bts.appendChild(a);
     });
+    if (d.m){
+      const b = document.createElement("a"); b.className = "sec"; b.href = "#";
+      b.textContent = "Trocar por mercado: " + d.m.t;
+      b.addEventListener("click", function(ev){ ev.preventDefault(); abre(d.m); });
+      bts.appendChild(b);
+    }
     if (d.f) fotoDireta(d.f); else foto(d.w);
-    dlg.showModal();
+    if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
   }
   document.addEventListener("click", function(ev){
