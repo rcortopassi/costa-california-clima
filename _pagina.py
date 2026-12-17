@@ -2900,11 +2900,13 @@ details.dia-mais[open]{background:var(--cartao);border:1px solid var(--linha);bo
 .cw-h b{font-size:14px;color:var(--tinta);font-weight:600}
 .cw-h .pr{color:#2F86D6;font-size:11.5px;min-height:14px}
 .cw-dias{display:grid;gap:2px;margin-top:6px}
-.cw-d{display:grid;grid-template-columns:64px 30px 40px 1fr;align-items:center;gap:8px;font-size:13.5px}
+.cw-d{display:grid;grid-template-columns:74px 30px 36px 1fr;align-items:center;gap:8px;font-size:13.5px}
 .cw-d svg{width:28px;height:28px}
 .cw-d .pr{color:#2F86D6;font-size:12px}
 .cw-barra{display:flex;align-items:center;gap:6px;color:var(--tinta2);font-size:13px}
-.cw-barra i{flex:1;height:5px;border-radius:3px;background:linear-gradient(90deg,#7DB6E8,#F5B400);opacity:.85}
+.cw-barra i{flex:1;height:5px;border-radius:3px;background:var(--linha);position:relative}
+.cw-barra i b{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#7DB6E8,#F5B400)}
+.cw-d>span:first-child{white-space:nowrap}
 .cw-nota{margin:6px 0 0;font-size:12px;color:var(--tinta2)}
 .caixa{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:12px 14px;margin:14px 0}
 .caixa h2{margin:0 0 8px;font-size:15px}
@@ -3043,13 +3045,19 @@ function pintaClima(id){
          + "<b>" + r(v("temperature_2m", i)) + '°</b><span class="pr">' + (pr >= 20 ? pr + "%" : "") + "</span></div>";
   }
   html += '</div><div class="cw-dias">';
-  Object.keys(porDia).filter(function(d){ return d >= dia0; }).slice(0, 6).forEach(function(d, j){
+  const dsem = Object.keys(porDia).filter(function(d){ return d >= dia0; }).slice(0, 6);
+  /* a barra mostra onde a faixa do dia cai dentro da faixa da semana (17/12/2026) */
+  let gMin = 99, gMax = -99;
+  dsem.forEach(function(d){ gMin = Math.min(gMin, porDia[d].min); gMax = Math.max(gMax, porDia[d].max); });
+  const gAmp = Math.max(1, gMax - gMin);
+  dsem.forEach(function(d, j){
     const o = porDia[d];
+    const bl = Math.round((o.min - gMin) / gAmp * 100), bw = Math.max(6, Math.round((o.max - o.min) / gAmp * 100));
     const nuv = o.nuv.length ? o.nuv.reduce(function(a, b){ return a + b; }, 0) / o.nuv.length : 0;
     const k = iconeDe(nuv, o.pr, o.mm >= 3 ? 1 : 0, false);
     html += '<div class="cw-d"><span>' + (j === 0 ? "Hoje" : rotuloDia(d)) + "</span>" + D.icones[k]
          + '<span class="pr">' + (o.pr >= 20 ? Math.round(o.pr) + "%" : "") + '</span><span class="cw-barra">'
-         + r(o.min) + "°<i></i>" + r(o.max) + "°</span></div>";
+         + r(o.min) + '°<i><b style="left:' + Math.min(bl, 100 - bw) + "%;width:" + bw + '%"></b></i>' + r(o.max) + "°</span></div>";
   });
   html += '</div><p class="cw-nota">Open-Meteo, de 3 em 3 horas. Escolha o lugar acima; os dias do roteiro '
        + "trocam o lugar sozinhos.</p></details>";
