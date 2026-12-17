@@ -104,7 +104,7 @@ NORMAS = {
         ("12:00", "Angelus", ""),
         ("13:30", _LE, "No trajeto para Pearl Harbor."),
         ("16:30", "Terço", "Na volta de Pearl Harbor."),
-        ("17:40", _OT, "Na praia em frente ao hotel, no poente, antes do jantar das 19h30."),
+        ("18:00", _OT, "No hotel, ao deixar o iPhone, e a caminho da Sephora."),
         ("22:00", _EX, ""),
     ],
     "2026-12-27": [
