@@ -1,8 +1,7 @@
 {
- "rodada_utc": "2026-12-17T23:55:27+00:00",
+ "rodada_utc": "2026-12-18T01:43:35+00:00",
  "kilauea_cor": "YELLOW",
  "vistos": [
-  "urn:oid:2.49.0.1.840.0.afb3fce9f19a166ae1007655bd06ad192191a449.004.1",
   "urn:oid:2.49.0.1.840.0.b0048f71bb4b034429323d20a27d0f1d65bf288f.001.2",
   "urn:oid:2.49.0.1.840.0.b0048f71bb4b034429323d20a27d0f1d65bf288f.001.3",
   "urn:oid:2.49.0.1.840.0.b0048f71bb4b034429323d20a27d0f1d65bf288f.002.1",
@@ -349,6 +348,7 @@
   "urn:oid:2.49.0.1.840.0.f7a9f3535476a8ccb8510480153efb8ca6db19d1.002.1",
   "urn:oid:2.49.0.1.840.0.f7a9f3535476a8ccb8510480153efb8ca6db19d1.003.1",
   "urn:oid:2.49.0.1.840.0.f7a9f3535476a8ccb8510480153efb8ca6db19d1.004.1",
+  "urn:oid:2.49.0.1.840.0.f7fd7d2c1c38d11ea571d0661a6640bfdfa11314.001.1",
   "urn:oid:2.49.0.1.840.0.f8e0a9b58ba3fe381510c23803c33a17098ec07e.001.1",
   "urn:oid:2.49.0.1.840.0.fa0846e1f9ea2abc8bb83adfa7fef97fdc934f1d.001.1",
   "urn:oid:2.49.0.1.840.0.fa0846e1f9ea2abc8bb83adfa7fef97fdc934f1d.002.1",
@@ -426,7 +426,7 @@
   "nws_950bda14148f": "d7438ac43c",
   "nws_0de4e9ded95f": "fed7055846",
   "nws_e1a293ad6e1a": "05017ac1e0",
-  "nws_8734d016b0e8": "5e7193caa7",
+  "nws_2acb39a1215e": "fd841acf98",
   "resumo_ca": "db107a8dc4",
   "resumo_oahu": "b94e41e47c"
  },
