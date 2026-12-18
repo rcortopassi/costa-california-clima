@@ -797,8 +797,8 @@ function pintaIphone(){
     + (hoje && !lj ? "sem loja aqui · " : "") + alvo.nome + "</a> <b>US$ "
     + Math.round(usd).toLocaleString("pt-BR") + "</b>" + brl;
   el.title = I.fonte + " (" + I.data + "): US$ " + I.preco.toLocaleString("pt-BR") + " + imposto de "
-    + alvo.imposto.toLocaleString("pt-BR") + "% em " + alvo.cidade + ". Só loja física; a Apple não vende "
-    + "mais o 17 Pro. Conferir estoque no site e reservar para retirar na loja.";
+    + alvo.imposto.toLocaleString("pt-BR") + "% em " + alvo.cidade + ". 256 GB branco (Cloud White), desbloqueado. "
+    + "Na Apple custa US$ 1.099. Conferir estoque no site e reservar para retirar na loja.";
 }
 /* ---------- Kilauea (o site proprio foi absorvido aqui em 26/09/2026) ----------
    O monitor do vulcao segue rodando de 5 em 5 min so para o alerta no celular,
@@ -1955,14 +1955,14 @@ CIDADE_DIA = {
 }
 
 
-# iPhone (30/11/2026): o Rafael quer o 17 Pro. A Apple nao vende mais (so o 18 Pro,
-# US$ 1.199); a Best Buy ainda vende o 17 Pro 256 GB desbloqueado, US$ 1.099,99 cheio
-# (US$ 999,99 na Black Friday ate 30/11). So loja fisica; imposto da cidade da loja.
-# Big Island nao tem Best Buy.
+# iPhone (18/12/2026): trocado do 17 Pro para o iPhone Air 256 GB Cloud White, a pedido
+# do Rafael. Best Buy US$ 999,99 desbloqueado (cheio US$ 1.099,99); Apple US$ 1.099.
+# Target, Walmart e Costco so vendem preso a operadora. So loja fisica; o imposto do
+# Havai (4,712%) e o menor da viagem (California 8,75% a 10,25%). Big Island nao tem Best Buy.
 IPHONE = {
-    "modelo": "iPhone 17 Pro", "preco": 1099.99, "data": "14/12/2026", "melhor": "bb_hnl",
-    "fonte": "Best Buy, 256 GB desbloqueado",
-    "url": "https://www.bestbuy.com/product/apple-iphone-17-pro-256gb-unlocked-deep-blue/JJGCQLQJ5S",
+    "modelo": "iPhone Air", "preco": 999.99, "data": "18/12/2026", "melhor": "bb_hnl",
+    "fonte": "Best Buy, iPhone Air 256 GB Cloud White desbloqueado",
+    "url": "https://www.bestbuy.com/product/apple-iphone-air-256gb-unlocked-cloud-white/JJGCQLRK2H",
     "lojas": {
         "bb_hnl": {"nome": "Best Buy Iwilei", "cidade": "Honolulu", "imposto": 4.712,
                    "mapa": "https://www.google.com/maps/search/?api=1&query=Best+Buy+478+Alakawa+St+Honolulu"},

@@ -503,7 +503,7 @@ ROTEIRO = [
     ("15:15", "USS Arizona Memorial", "Filme e barco até o memorial, ingresso no Meu Agente", "1h15"),
     ("16:30", "Aplicativo até a Best Buy de Iwilei", "478 Alakawa St, no caminho de Pearl Harbor "
      "para Waikiki, 15 min", "20 min"),
-    ("16:50", "Best Buy: comprar o iPhone 17 Pro", "256 GB desbloqueado. Levar passaporte e o "
+    ("16:50", "Best Buy: comprar o iPhone Air", "256 GB branco (Cloud White), desbloqueado. Levar passaporte e o "
      "cartão. Conferir na caixa que é o modelo desbloqueado (unlocked)", "40 min"),
     ("17:30", "Aplicativo de volta a Waikiki", "", "30 min"),
     ("18:00", "Hotel: deixar o iPhone", "", "15 min"),
@@ -513,7 +513,7 @@ ROTEIRO = [
     ("19:30", "Jantar no Side Street Inn", "Reservado pela agência, limite de 2 horas", "1h45"),
   ],
   "notas": ["Alicia's Market: confirmar o horário na véspera pelo (808) 841-1921.",
-            "Best Buy de Iwilei: conferir na véspera o estoque do iPhone no site da loja e o horário "
+            "Best Buy de Iwilei: conferir na véspera o estoque do iPhone Air branco no site da loja e o horário "
             "de fechamento (20h ou 20h30, conforme a fonte). Se faltar, dá para reservar pelo site "
             "para retirada na loja.",
             "Sephora de Waikiki: conferir o horário de fim de ano no site da loja."]},

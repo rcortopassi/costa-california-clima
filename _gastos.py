@@ -83,8 +83,9 @@ FIXOS = [
     g("2026-12-24", "Transporte local", "Aplicativo do aeroporto de Honolulu a Waikiki", 45, "estimado",
       "Cerca de 15 km; o hotel não tem transfer."),
     # Hawaii Volcanoes National Park: entrada ja comprada (Rafael, 17/12/2026).
-    g("2026-12-26", "Compras", "iPhone 17 Pro 256 GB, Best Buy de Iwilei", 1152,
-      nota="US$ 1.099,99 mais 4,712% de imposto de Honolulu. Desbloqueado; levar o passaporte."),
+    g("2026-12-26", "Compras", "iPhone Air 256 GB branco, Best Buy de Iwilei", 1047,
+      nota="US$ 999,99 mais 4,712% de imposto de Honolulu (Best Buy, 18/12/2026; na Apple é US$ 1.099). "
+           "Desbloqueado; levar o passaporte."),
     g("2026-12-27", "Transporte local", "Aplicativo até a Alamo do centro", 12, "estimado"),
     g("2027-01-05", "Transporte local", "Aplicativo em Los Angeles e até o LAX", 140, "estimado",
       "Venice, Santa Monica, Versailles, hotel e aeroporto: cerca de sete corridas."),
