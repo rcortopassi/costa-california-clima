@@ -573,7 +573,9 @@ function diaPadrao(t){
   const iso = hojeLocal(t);
   if (iso < LISTA[0]) return LISTA[0];
   if (iso > LISTA[LISTA.length - 1]) return LISTA[LISTA.length - 1];
-  return LISTA.indexOf(iso) >= 0 ? iso : LISTA[0];
+  if (LISTA.indexOf(iso) >= 0) return iso;
+  /* dia sem roteiro no meio da viagem (18 e 19/12): vale o proximo dia do roteiro */
+  return LISTA.filter(function(d){ return d > iso; })[0] || LISTA[0];
 }
 function hojeNaViagem(t){
   if (t < INICIO || t >= FIM) return "";
@@ -3175,7 +3177,10 @@ function mostraPassados(sim){
   if (b) b.textContent = sim ? "Ocultar dias anteriores" : b.dataset.rot;
 }
 function marcaPassados(){
-  const h = hojeViagem();
+  /* em dia sem roteiro (18 e 19/12) hojeViagem() vem vazio: usar a data local para
+     continuar ocultando o que ja passou */
+  const agoraT = Date.now();
+  const h = hojeViagem() || (agoraT >= INICIO && agoraT < FIM ? hojeLocal(agoraT) : "");
   let n = 0;
   document.querySelectorAll("article.dia").forEach(function(a){
     const p = !!h && a.dataset.dia < h;
@@ -3231,7 +3236,8 @@ function vaiAoDia(dia, suave){
     if (h) pintaClima(pontoDoDia(h) || climaId);
   });
   pintaVulcaoAgora(D.kilauea);
-  const d0 = diaDoEndereco() || hojeNaViagem(Date.now());
+  const d0 = diaDoEndereco() || hojeNaViagem(Date.now())
+    || (Date.now() >= INICIO && Date.now() < FIM ? diaPadrao(Date.now()) : "");
   if (d0) setTimeout(function(){ vaiAoDia(d0, false); }, 50);
 })();
 """
