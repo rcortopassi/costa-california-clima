@@ -84,7 +84,8 @@ FIXOS = {
         _STMICHAEL, ("Broke Da Mouth Grindz", "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI"), _KONA])],
     "2027-01-03": [("", [
         _KONA, ("Hāpuna Beach", "Hapuna Beach State Recreation Area, Waimea, HI"),
-        ("Almoço em Kawaihae", "Kawaihae Harbor, HI"), _STMICHAEL,
+        ("Almoço em Kawaihae", "Kawaihae Harbor, HI"),
+        ("Puʻukoholā Heiau", "Puukohola Heiau National Historic Site, Kawaihae, HI"), _STMICHAEL,
         ("Pine Tree Cafe", "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI"), _KONA])],
     "2027-01-04": [("Kona", [
         _KONA, _STMICHAEL, ("Da Poke Shack", "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI"),

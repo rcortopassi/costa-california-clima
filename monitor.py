@@ -800,7 +800,8 @@ ROTEIRO = [
   ]},
 
  {"dia": "2027-01-03", "regiao": "bi", "titulo": "Kaunaʻoa e Waialea",
-  "cabecalho": "Duas baías abrigadas de areia branca em Kohala, com snorkel, e missa às 16h em Kona",
+  "cabecalho": "Duas baías abrigadas de areia branca em Kohala, com snorkel, baleias-jubarte no mirante "
+                "de Puʻukoholā e missa às 16h em Kona",
   "trechos": [
     ("07:00", "Café da manhã no Outrigger", "Cedo: as vagas de Kaunaʻoa acabam antes das 9h", "40 min"),
     ("07:45", "Hotel até o Mauna Kea Beach Hotel", "Hwy 19 norte, passando o aeroporto e Waikoloa",
@@ -808,11 +809,16 @@ ROTEIRO = [
     ("08:55", "Passe de acesso público na guarita", "Pedir na guarita do hotel o passe de praia: "
      "são poucas vagas. Se já acabaram, seguir para Waialea, a 10 min, e ficar lá a manhã toda", "5 min"),
     ("09:00", "Kaunaʻoa (Mauna Kea Beach)", "Meia-lua de areia branca, mar em geral calmo; "
-     "snorkel nas pedras das pontas. Chuveiro e banheiro públicos", "2h"),
+     "snorkel nas pedras das pontas. Chuveiro e banheiro públicos. De frente para a baía de "
+     "Kawaihae: entre um snorkel e outro, olhar o horizonte atrás de borrifos de baleia", "2h"),
     ("11:10", "Almoço em Kawaihae", "Porto a 10 min. Lanche simples; conferir no dia o que está "
-     "aberto", "50 min"),
-    ("12:15", "Waialea Bay (Beach 69)", "Baía abrigada com árvores até a areia, 5 min ao sul "
-     "de Hāpuna. Snorkel junto às pedras dos dois lados. Estacionamento do parque estadual", "2h"),
+     "aberto", "40 min"),
+    ("11:55", "Mirante de Puʻukoholā Heiau", "Baleias-jubarte: a 2 min do porto, de graça. "
+     "Do centro de visitantes, trilha curta até o heiau e o mirante sobre a baía de Kawaihae. "
+     "Na temporada há voluntários do santuário das baleias ajudando a avistar. Levar o binóculo", "25 min"),
+    ("12:35", "Waialea Bay (Beach 69)", "Baía abrigada com árvores até a areia, 5 min ao sul "
+     "de Hāpuna. Snorkel junto às pedras dos dois lados. Estacionamento do parque estadual. "
+     "Puakō também é ponto de baleia: ficar de olho no mar", "1h40"),
     ("14:15", "Chuveiro e roupa de missa", "Trocar em Waialea: não há tempo de passar no hotel", "15 min"),
     ("14:30", "Waialea até St. Michael", "Hwy 19 sul até Kailua-Kona", "50 km, 1h"),
     ("16:00", "Missa em St. Michael", "Epifania, de preceito. Chegar 15h30 para a oração", "1h10"),
@@ -825,6 +831,9 @@ ROTEIRO = [
     "Kaunaʻoa e Waialea são a alternativa quando o mar está grande em Makalawena e Kua Bay, e "
     "vice-versa: o painel compara a onda dos dois trechos e sugere a troca com 01/01.",
     "Almoço até 13h: a comunhão é por volta de 16h30.",
+    "Baleias-jubarte: Kohala é a melhor costa da ilha para vê-las (temporada de dezembro a abril, "
+    "pico em janeiro e fevereiro). Mais avistamentos pela manhã, com o mar calmo. Puʻukoholā abre "
+    "das 8h30 às 16h30; o estacionamento fecha às 16h.",
   ]},
 
  {"dia": "2027-01-04", "regiao": "bi", "titulo": "Kua Bay antes do voo",
@@ -920,7 +929,8 @@ DESTINOS = {
     "2027-01-03": {
         "09:00": "Kaunaoa Beach, Mauna Kea Beach Hotel, Waimea, HI",
         "11:10": "Kawaihae Harbor, Kawaihae, HI",
-        "12:15": "Waialea Beach, Puako, HI",
+        "11:55": "Puukohola Heiau National Historic Site, Kawaihae, HI",
+        "12:35": "Waialea Beach, Puako, HI",
         "16:00": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI",
         "17:30": "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI"},
     "2027-01-04": {

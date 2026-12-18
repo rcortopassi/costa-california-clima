@@ -79,6 +79,7 @@ DOIS = [
      "mais. Um tubo na ABC Store de Waikiki em 24/12 e o resto no Walmart da Keʻeaumoku em 26/12. "
      "A Big Island só aceita mineral"),
     ("Garrafa de água reutilizável", "2", ""),
+    ("Binóculo", "1", "baleias-jubarte em Kohala (03/01) e no mar de Kona"),
     ("Mochila pequena de dia", "1", "em Pearl Harbor não entra bolsa: só carteira e celular"),
     ("Guarda-chuva pequeno", "1", "Hilo"),
     ("Saco estanque ou zip para o celular", "1", "praia e snorkel"),
