@@ -16,7 +16,10 @@ self.addEventListener("activate", e => {
 function comPrazo(req, ms) {
   return new Promise((ok, erro) => {
     const t = setTimeout(() => erro(new Error("prazo")), ms);
-    fetch(req).then(r => { clearTimeout(t); ok(r); }, x => { clearTimeout(t); erro(x); });
+    /* no-cache: sempre confere com o servidor. Sem isso o navegador reaproveitava a pagina
+       por ate 1h30 (o servidor nao manda Cache-Control) e as mudancas demoravam a chegar. */
+    fetch(req.url, { cache: "no-cache", credentials: "same-origin" })
+      .then(r => { clearTimeout(t); ok(r); }, x => { clearTimeout(t); erro(x); });
   });
 }
 
