@@ -68,13 +68,11 @@ def item(tipo, hora, titulo, sub="", busca=""):
 
 # Detalhes que aparecem ao tocar no item (vouchers lidos em 30/11/2026).
 _CARRO = "Pré-pago na Mobility: seguros, taxas e segundo motorista incluídos."
-# 18/12/2026: o Rafael so tem cartao virtual; a Ana Cecilia passa a motorista principal
-# (tem CNH fisica e cartao de credito fisico no nome dela). Pedido de troca a fazer na agencia.
-_DOCS = ("Motorista principal: Ana Cecília, com a CNH física dela (a locadora não aceita CNH digital "
-         "nem cópia), o passaporte e o cartão de crédito físico no nome dela, para a caução. O Rafael "
-         "só tem cartão virtual, que a locadora não aceita; ele vai como segundo motorista, com a CNH "
-         "física e o passaporte. Pedir à agência a troca do motorista principal nas três reservas "
-         "antes de embarcar. O voucher recomenda também a habilitação internacional.")
+# 19/12/2026: o Rafael tem o C6 Black fisico (credito no nome dele); troca de titular cancelada.
+_DOCS = ("Motorista principal: Rafael, com a CNH física (a locadora não aceita CNH digital nem cópia), "
+         "o passaporte, a habilitação internacional e o cartão de crédito físico C6 Black no nome dele, "
+         "para a caução (deixar uns US$ 1.000 de limite livre). A Ana Cecília vai como segundo "
+         "motorista, já incluído, com a CNH física e o passaporte.")
 NOTAS = {
     ("hotel", "Agra Refúgios · casa Jacarandá", "15:00"): [
         "Reserva pelo Airbnb; informações do Paulo, pai do Tomás, em 11/12/2026. Casa Jacarandá "
@@ -115,7 +113,7 @@ NOTAS = {
         "Check-in às 15h, checkout ao meio-dia.",
         "Café da manhã incluído para os dois, na ida e na volta.",
         "Transfer gratuito do aeroporto: ônibus azul do Holiday Inn, na faixa de shuttles de hotel.",
-        "O hotel pede um depósito no cartão na chegada, devolvido na saída: usar o cartão físico da Ana Cecília."],
+        "O hotel pede um depósito no cartão na chegada, devolvido na saída: usar o C6 Black físico do Rafael."],
     ("carro", "Retirada do carro", "09:00"): [
         _CARRO, _DOCS, "Nissan Rogue ou similar. Gasolina por conta de vocês: devolver cheio.",
         "A loja fica fora do terminal: shuttle da Alamo na faixa roxa de Rental Cars."],

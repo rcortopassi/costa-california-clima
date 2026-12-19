@@ -91,8 +91,8 @@ DOIS = [
 
 DOCUMENTOS = [
     ("Passaportes com o visto americano", "", ""),
-    ("CNH física e cartão de crédito físico da Ana Cecília", "", "motorista principal nas três locadoras: caução no cartão dela; CNH digital ou cópia não é aceita"),
-    ("CNH física do Rafael", "", "segundo motorista"),
+    ("CNH física e cartão C6 Black físico do Rafael", "", "motorista principal nas três locadoras: caução no C6; CNH digital ou cópia não é aceita"),
+    ("CNH física da Ana Cecília", "", "segunda motorista"),
     ("Cartão virtual da Wise no Google Wallet do celular", "", "pagar por aproximação (Best Buy, lojas, restaurantes); conferir antes o limite no app"),
     ("Documento com foto da Ana Cecília", "", "titular do passe do parque dos vulcões"),
     ("Cartão da Wise e US$ 300 em notas de 1, 5 e 10", "", "gorjetas, ofertório e o Musubi"),

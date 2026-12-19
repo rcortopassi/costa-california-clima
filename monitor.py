@@ -504,8 +504,7 @@ ROTEIRO = [
     ("16:30", "Aplicativo até a Best Buy de Iwilei", "478 Alakawa St, no caminho de Pearl Harbor "
      "para Waikiki, 15 min", "20 min"),
     ("16:50", "Best Buy: comprar o iPhone Air", "256 GB branco (Cloud White), desbloqueado. Levar o passaporte; pagar "
-     "por aproximação com o cartão virtual no celular (conferir antes o limite no app da Wise; se "
-     "não passar, no cartão da Ana Cecília). Conferir na caixa que é o modelo desbloqueado (unlocked)", "40 min"),
+     "com o C6 Black físico (conferir antes o limite no app do C6, já descontadas as cauções dos carros). Conferir na caixa que é o modelo desbloqueado (unlocked)", "40 min"),
     ("17:30", "Aplicativo de volta a Waikiki", "", "30 min"),
     ("18:00", "Hotel: deixar o iPhone", "", "15 min"),
     ("18:15", "A pé até a Sephora de Waikiki", "Waikiki Shopping Plaza, 2250 Kalākaua Ave, 8 min", "10 min"),
