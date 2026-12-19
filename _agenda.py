@@ -68,8 +68,13 @@ def item(tipo, hora, titulo, sub="", busca=""):
 
 # Detalhes que aparecem ao tocar no item (vouchers lidos em 30/11/2026).
 _CARRO = "Pré-pago na Mobility: seguros, taxas e segundo motorista incluídos."
-_DOCS = ("Levar a CNH física (a locadora não aceita CNH digital nem cópia), o passaporte e o cartão "
-         "de crédito no nome do Rafael. O voucher recomenda também a habilitação internacional.")
+# 18/12/2026: o Rafael so tem cartao virtual; a Ana Cecilia passa a motorista principal
+# (tem CNH fisica e cartao de credito fisico no nome dela). Pedido de troca a fazer na agencia.
+_DOCS = ("Motorista principal: Ana Cecília, com a CNH física dela (a locadora não aceita CNH digital "
+         "nem cópia), o passaporte e o cartão de crédito físico no nome dela, para a caução. O Rafael "
+         "só tem cartão virtual, que a locadora não aceita; ele vai como segundo motorista, com a CNH "
+         "física e o passaporte. Pedir à agência a troca do motorista principal nas três reservas "
+         "antes de embarcar. O voucher recomenda também a habilitação internacional.")
 NOTAS = {
     ("hotel", "Agra Refúgios · casa Jacarandá", "15:00"): [
         "Reserva pelo Airbnb; informações do Paulo, pai do Tomás, em 11/12/2026. Casa Jacarandá "
@@ -110,7 +115,7 @@ NOTAS = {
         "Check-in às 15h, checkout ao meio-dia.",
         "Café da manhã incluído para os dois, na ida e na volta.",
         "Transfer gratuito do aeroporto: ônibus azul do Holiday Inn, na faixa de shuttles de hotel.",
-        "O hotel pede um depósito no cartão na chegada, devolvido na saída."],
+        "O hotel pede um depósito no cartão na chegada, devolvido na saída: usar o cartão físico da Ana Cecília."],
     ("carro", "Retirada do carro", "09:00"): [
         _CARRO, _DOCS, "Nissan Rogue ou similar. Gasolina por conta de vocês: devolver cheio.",
         "A loja fica fora do terminal: shuttle da Alamo na faixa roxa de Rental Cars."],
@@ -172,7 +177,7 @@ NOTAS = {
         "Passe de carro, US$ 30, já pago. Vale de 28/12 a 03/01: serve também para a passagem "
         "em 31/12 e para uma ida de Kona se o vulcão acordar.",
         "Titular: Ana Cecília. O passe vale para o carro em que ela estiver (até 15 pessoas), "
-        "não importa que o Jeep esteja alugado no nome do Rafael. Ela precisa estar no carro, "
+        "não importa em nome de quem o Jeep esteja alugado. Ela precisa estar no carro, "
         "com documento com foto; o Rafael sozinho não entra com ele.",
         "Mostrar na entrada pelo celular: baixar o PDF antes, porque o sinal no parque é fraco."],
     ("ingresso", "Hawaii Tropical Botanical Garden", "10:00"): [
