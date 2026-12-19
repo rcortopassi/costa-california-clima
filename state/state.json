@@ -1,5 +1,5 @@
 {
- "rodada_utc": "2026-12-18T23:37:20+00:00",
+ "rodada_utc": "2026-12-19T02:12:07+00:00",
  "kilauea_cor": "YELLOW",
  "vistos": [
   "urn:oid:2.49.0.1.840.0.b0048f71bb4b034429323d20a27d0f1d65bf288f.002.3",
@@ -416,23 +416,23 @@
   "via_851122d96731": "cf1231706e",
   "via_10d76155a245": "9ffd023d50",
   "via_db3d1ba4fab4": "d921284696",
-  "nws_4d8d18a0fe51": "0c202c75e0",
-  "nws_73b2584db67c": "63d1e5c2d3",
-  "nws_d01f66f428c5": "d14b3524b4",
-  "nws_fa706b4bc9de": "839caf0a58",
   "nws_d987c87f1c70": "151f047b3b",
+  "nws_fa706b4bc9de": "839caf0a58",
+  "nws_d01f66f428c5": "d14b3524b4",
+  "nws_73b2584db67c": "63d1e5c2d3",
+  "nws_4d8d18a0fe51": "0c202c75e0",
   "nws_d0c48bd65157": "e6139429b6",
   "nws_dd6c263498a4": "d4f5888a44",
-  "nws_98f1df551f08": "abfd38a3b7",
-  "nws_fd700874fdcd": "60c4b7bf34",
   "nws_94338ac404c7": "3c64e7d5ff",
+  "nws_fd700874fdcd": "60c4b7bf34",
+  "nws_98f1df551f08": "abfd38a3b7",
   "nws_569402075183": "250b059ecc",
   "nws_d9109c55cf40": "89a8977bbc",
   "nws_7ae914fa26ff": "11a3ef6ae8",
   "nws_61cb38cd18f9": "718463a7ed",
-  "nws_1f3fbd8f7952": "fd841acf98",
-  "resumo_ca": "b4c354d058",
+  "nws_5b3c768dcf3c": "37a57ca7c5",
+  "resumo_ca": "16231cb653",
   "resumo_oahu": "b94e41e47c"
  },
- "resumo_utc": "2026-12-18T22:06:21+00:00"
+ "resumo_utc": "2026-12-19T02:12:07+00:00"
 }
