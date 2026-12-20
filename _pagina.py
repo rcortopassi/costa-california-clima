@@ -756,7 +756,10 @@ function pintaCambio(w){
   function bloco(rot, d){
     if (!d) return "";
     const serie = d.serie || [];
-    const faixa = faixaCambio(serie);
+    // miniatura = ultimos 7 dias, de hora em hora (serie "s" do cambio_hist.json,
+    // a mesma do botao 7 dias do grafico); sem ela, cai na serie curta do wise.json
+    const sem = rot === "Dólar" && window.FXH && window.FXH.series && window.FXH.series.s;
+    const faixa = faixaCambio(sem && sem.length > 1 ? sem.map(function(p){ return p[1]; }) : serie);
     let variacao = "";
     const base = serie.length > 1 ? serie[serie.length - 2] : d.anterior;
     if (base){
@@ -768,7 +771,7 @@ function pintaCambio(w){
         "%</span>";
     }
     const aviso = d.velho ? " Leitura mais recente falhou; valor anterior mantido." : "";
-    return '<span class="par fx-abre" role="button" tabindex="0" title="Toque para ver o gráfico do dólar.' + aviso + '">' +
+    return '<span class="par fx-abre" role="button" tabindex="0" title="Miniatura: últimos 7 dias. Toque para ver o gráfico do dólar.' + aviso + '">' +
       '<span class="rot">' + rot + '</span>' +
       '<span class="vl">R$ ' + fmtTaxa(d.valor) + '</span>' + variacao + faixa + '</span>';
   }
@@ -1168,7 +1171,7 @@ async function buscaCambio(){
     const w = await r.json();
     if (w && w.pares) pintaCambio(w);
     fetch("cambio_hist.json?t=" + Date.now()).then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(h){ if (h && h.series) window.FXH = h; }).catch(function(){});
+      .then(function(h){ if (h && h.series){ window.FXH = h; pintaCambio(w); } }).catch(function(){});
   }catch(e){ /* HTML aberto de disco, ou rede fora: fica o valor embutido */ }
 }
 
