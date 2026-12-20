@@ -1820,7 +1820,8 @@ NOTAS_VOO = {
                "Era às 17h43; mudou por falta de voo. Chega no Terminal 2 de Honolulu."],
     "AS 1072": ["Tarifa Main, operado pela Hawaiian: mala despachada NÃO incluída, cerca de US$ 30 "
                 "por mala no balcão. Assentos 11A e 11B.",
-                "O check-in é no balcão da Hawaiian Airlines, Terminal 1 de Honolulu, não no da Alaska.",
+                "Check-in obrigatório online no app Alaska ou Hawaiian (regra desde 03/10/2026); as malas "
+                "vão no balcão da Hawaiian, Terminal 1 de Honolulu, até 50 min antes do voo.",
                 "O PDF do bilhete, de maio, diz 14h17; o horário atual é 14h25 (app da agência em "
                 "30/11 e programação pública em 06/12)."],
     "AA 58": ["Tarifa Main Plus: 1 mala despachada por pessoa incluída. Assentos 17B e 17C.",
@@ -1834,6 +1835,51 @@ NOTAS_VOO = {
     "CM 205": ["Escala de 1h42 no Panamá, em bilhetes separados: confirmar em Los Angeles que a "
                "mala vai até Brasília."],
 }
+
+
+# Resumo visivel no cartao do voo, antes de abrir o bilhete (19/12/2026). Bilhetes lidos:
+# internacional Copa/United 1x23 kg por pessoa; AA 143 e AA 58 Main Plus com 1 mala; AS 1072
+# Main sem mala (US$ 30 a 1a mala entre ilhas). Desde 03/10/2026 o check-in entre ilhas e
+# obrigatorio no app Alaska/Hawaiian e a mala tem de ser entregue ate 50 min antes.
+# Cada item: (mala, situacao da mala: "ok", "comprar" ou "segue", chegada, check-in)
+VOO_RESUMO = {
+    "CM 204": ("2 malas de 23 kg incluídas (1 por pessoa) e mão de 10 kg", "ok",
+               "Chegar às 22h de 20/12, 4h antes. Despachar as malas até Los Angeles",
+               "Pela agência: a Dani faz e manda os cartões de embarque"),
+    "UA 1031": ("As malas seguem despachadas desde Brasília", "segue",
+                "Conexão no Panamá: só trocar de portão (Terminal 2)",
+                "Feito em Brasília, com o CM 204"),
+    "UA 1743": ("As malas seguem despachadas, mas são retiradas em Houston", "segue",
+                "Conexão de 1h25: imigração, retirar as malas e entregá-las na esteira de conexão",
+                "Feito em Brasília, com o CM 204"),
+    "AA 143": ("2 malas incluídas (1 por pessoa, tarifa Main Plus)", "ok",
+               "Chegar por volta de 13h, 2h antes. Despachar no balcão da American",
+               "Online no app da American a partir de 24h antes, se a agência não mandar"),
+    "AS 1072": ("Mala NÃO incluída: pagar 2 malas, US$ 30 cada", "comprar",
+                "Chegar às 9h15 (devolução do carro). Entregar as malas até 50 min antes",
+                "Obrigatório online no app Alaska ou Hawaiian, 24h antes; pagar as malas no app"),
+    "AA 58": ("2 malas incluídas (1 por pessoa, tarifa Main Plus)", "ok",
+              "Chegar às 14h, 2h30 antes (devolução do Jeep às 13h30)",
+              "Online no app da American a partir de 24h antes, se a agência não mandar"),
+    "UA 491": ("2 malas de 23 kg incluídas (1 por pessoa)", "ok",
+               "Chegar às 22h30 de 05/01, 2h30 antes. Despachar as malas até Brasília",
+               "Pela agência: a Dani faz e manda os cartões de embarque"),
+    "UA 1916": ("As malas seguem despachadas desde Los Angeles", "segue",
+                "Conexão em Houston: só trocar de portão", "Feito em Los Angeles, com o UA 491"),
+    "CM 205": ("As malas seguem despachadas até Brasília", "segue",
+               "Conexão no Panamá: só trocar de portão", "Feito em Los Angeles, com o UA 491"),
+}
+
+
+def _voo_resumo(num):
+    r = VOO_RESUMO.get(num)
+    if not r:
+        return ""
+    mala, sit, cheg, chk = r
+    cls = {"ok": "vb-ok", "comprar": "vb-comprar", "segue": "vb-segue"}[sit]
+    return ('<ul class="voo-bag"><li class="' + cls + '"><b>Mala</b> ' + _e(mala) + "</li>"
+            '<li><b>Aeroporto</b> ' + _e(cheg) + "</li>"
+            '<li><b>Check-in</b> ' + _e(chk) + "</li></ul>")
 
 
 def _ic(tipo):
@@ -1860,7 +1906,7 @@ def _it_voo(v):
             '<b class="iata">' + _e(v["para_iata"]) + '</b><span class="hr">' + _e(v["chega"])
             + ('<sup>+1</sup>' if v["mais1"] else "") + "</span></div></div>"
             '<div class="voo-rod"><span>' + _e(v["num"]) + " · " + _e(v["cia"]) + "</span>"
-            '<span class="ok">Confirmado</span></div></div>')
+            '<span class="ok">Confirmado</span></div>' + _voo_resumo(v["num"]) + "</div>")
 
 
 ROT_TIPO = {"voo": "Voo", "carro": "Carro", "hotel": "Hotel", "ingresso": "Ingresso",
@@ -2915,6 +2961,12 @@ a.it-rota{margin-left:auto;flex:none;font-size:12.5px;font-weight:600;color:var(
 .voo-m .dur{font-size:12px;color:var(--tinta2)}
 .voo-rod{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;
   border-top:1px dashed var(--linha);font-size:13px;color:var(--tinta2)}
+.voo-bag{list-style:none;margin:8px 0 0;padding:0;font-size:13px;line-height:1.4;color:var(--tinta2)}
+.voo-bag li{padding:3px 0}
+.voo-bag b{display:inline-block;min-width:74px;color:var(--tinta);font-weight:700}
+.voo-bag .vb-ok b{color:#12A150}
+.voo-bag .vb-comprar{color:#C2410C;font-weight:600}
+.voo-bag .vb-comprar b{color:#C2410C}
 .voo-rod .ok{background:#12A150;color:#fff;font-size:10.5px;font-weight:700;text-transform:uppercase;
   letter-spacing:.04em;border-radius:999px;padding:3px 10px}
 details.dia-mais{margin:8px 2px 0}
