@@ -296,22 +296,21 @@ ROTEIRO = [
   "notas": ["Almoço até 17h30 no máximo por causa do jejum: com almoço às 12h15 não há aperto."]},
 
  {"dia": "2026-12-20", "regiao": "go", "titulo": "Malas e embarque em Brasília",
-  "cabecalho": "Domingo de malas, missa às 19h30 em Nazaré e aeroporto às 23h para o voo das 2h",
+  "cabecalho": "Domingo de malas, missa às 12h15 na São Judas Tadeu e aeroporto às 22h para o voo das 2h",
   "trechos": [
-    ("09:00", "Café da manhã em casa", "", "45 min"),
-    ("10:00", "Malas", "Passaportes, ESTA, cartões, carregadores, adaptador americano, máscara e "
-     "snorkel, roupa de missa e casaco para a Califórnia", "2h30"),
-    ("12:30", "Almoço", "", "1h15"),
-    ("14:00", "Descanso", "A noite será no avião", "3h"),
-    ("17:30", "Fechar as malas e conferir documentos", "", "1h"),
-    ("18:50", "Saída para a Paróquia de Nazaré", "11 km do aeroporto", "30 min"),
-    ("19:30", "Missa do 4º Domingo do Advento", "Paróquia Nossa Senhora de Nazaré, Lago Sul", "1h"),
-    ("20:40", "Jantar leve", "Perto da igreja ou no caminho do aeroporto; terminar até 21h30", "50 min"),
-    ("21:40", "Até o aeroporto", "11 km da igreja", "20 min"),
+    ("09:00", "Café da manhã em casa", "Terminar até 11h30, uma hora antes da comunhão", "45 min"),
+    ("09:45", "Malas", "Passaportes, ESTA, cartões, carregadores, adaptador americano, máscara e "
+     "snorkel, roupa de missa e casaco para a Califórnia", "1h50"),
+    ("11:45", "Saída para a São Judas Tadeu", "908 Sul", "20 min"),
+    ("12:15", "Missa do 4º Domingo do Advento", "Paróquia São Judas Tadeu, 908 Sul", "1h"),
+    ("13:30", "Almoço", "", "1h15"),
+    ("15:00", "Descanso", "A noite será no avião", "3h"),
+    ("18:15", "Fechar as malas e conferir documentos", "", "1h15"),
+    ("19:45", "Jantar leve em casa", "", "1h"),
+    ("21:40", "Até o aeroporto", "", "20 min"),
     ("22:00", "Chegada ao aeroporto e check-in internacional", "4 horas antes do voo, como a agência recomenda", "4h"),
   ],
-  "notas": ["Voo para o Panamá às 2h de 21/12, cerca de 6h de viagem.",
-            "Se preferirem a missa das 7h que já está na agenda, a tarde fica livre e o jantar vem antes do aeroporto."]},
+  "notas": ["Voo para o Panamá às 2h de 21/12, cerca de 6h de viagem."]},
 
  {"dia": "2026-12-21", "regiao": "ca", "titulo": "Panamá, Houston e Los Angeles",
   "cabecalho": "Três voos até o pouso no LAX às 18h10, Chipotle e missa às 21h na USC (horários locais)",
@@ -1574,11 +1573,9 @@ MISSAS = [
               {"hora": "18h30", "igreja": "domboscobsb", "nota": "A mais tarde da lista fora "
                                                                "das paróquias preferidas."}]},
     {"dia": "2026-12-20", "regiao": "go", "liturgia": "4º Domingo do Advento", "preceito": True,
-     "rec": {"hora": "19h30", "igreja": "nazarebsb", "dist": "11 km do aeroporto de Brasília",
-             "porque": "O voo para o Panamá sai às 2h de 21/12. Missa, jantar e aeroporto às 23h, "
-                       "com folga."},
-     "sem": "Se preferirem manter a missa das 7h que já está na agenda de vocês, o resto do "
-            "domingo fica livre para as malas.",
+     "rec": {"hora": "12h15", "igreja": "saojudas", "dist": "908 Sul",
+             "porque": "Escolha do Rafael (20/12/2026): missa ao meio-dia, tarde livre para as malas "
+                       "e aeroporto às 22h."},
      "alts": [{"hora": "18h ou 19h30", "igreja": "domboscobsb", "nota": "No caminho do aeroporto."},
               {"hora": "18h", "igreja": "catedralbsb", "nota": ""}]},
     {"dia": "2026-12-21", "regiao": "ca", "liturgia": "Advento",
