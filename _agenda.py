@@ -11,7 +11,8 @@ def _drive(i):
 
 
 _VOOS_INT = _drive("13Zl7hgZreQbqPStjmSvl9CcJ4oakCkn_")  # bilhete "Atualizado" (06/12/2026)
-COMPROVANTE_VOO = {"CM 204": _VOOS_INT, "UA 1031": _VOOS_INT, "UA 1743": _VOOS_INT,
+# CM 204: cartao de embarque da Copa que a Dani mandou em 20/12/2026 (o bilhete segue nos outros trechos)
+COMPROVANTE_VOO = {"CM 204": _drive("1AYgOaopb6S4ylzNlxwiZNj5FLrimlD6D"), "UA 1031": _VOOS_INT, "UA 1743": _VOOS_INT,
                    "UA 491": _VOOS_INT, "UA 1916": _VOOS_INT, "CM 205": _VOOS_INT,
                    "AA 143": _drive("1zPSM1t8X3XNgetGbq8dTwh0JM6F9v_aZ"),
                    "AS 1072": _drive("1GSnVMtHSW7fRcCCEzohprrr95XJgtg5E"),
