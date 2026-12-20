@@ -1549,7 +1549,8 @@ def _bloco_horas(x):
     if not p:
         return ""
     dest = p.get("destinos", {})
-    h = ['<details class="dia-mais horas-d"><summary>Hora a hora</summary>',
+    h = ['<details class="dia-mais horas-d"' + (" open" if p.get("troca") else "")
+         + "><summary>Hora a hora" + (" (novo)" if p.get("troca") else "") + "</summary>",
          '<p class="dia-cab2">' + _e(p["cabecalho"][:1].upper() + p["cabecalho"][1:]) + "</p>",
          '<ol class="trechos">']
     for hora, oque, como, dur in p["trechos"]:
@@ -1977,7 +1978,8 @@ def _resumo_mudancas(d):
                 "pedir mudança. As regras de cada passeio entram em ação 16 dias antes.</div>")
     return ('<div class="mudres"><b>Mudanças sugeridas (' + str(len(ms)) + ")</b><ul>"
             + "".join('<li><a href="#dia-' + m["dia"] + '">' + _br(m["dia"]) + "</a> "
-                      + _e(m["titulo"]) + "</li>" for m in ms) + "</ul></div>")
+                      + _e(m["titulo"]) + '<span class="mr-mot">' + _e(m["motivo"]) + "</span></li>"
+                      for m in ms) + "</ul></div>")
 
 
 # Onde voces estao em cada dia, para o clima de "agora" (30/11/2026). Nos dias de
@@ -2961,6 +2963,7 @@ a.it-rota{margin-left:auto;flex:none;font-size:12.5px;font-weight:600;color:var(
 .voo-m .dur{font-size:12px;color:var(--tinta2)}
 .voo-rod{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;
   border-top:1px dashed var(--linha);font-size:13px;color:var(--tinta2)}
+.mudres .mr-mot{display:block;font-size:12.5px;color:var(--tinta2);margin:2px 0 6px}
 .voo-bag{list-style:none;margin:8px 0 0;padding:0;font-size:13px;line-height:1.4;color:var(--tinta2)}
 .voo-bag li{padding:3px 0}
 .voo-bag b{display:inline-block;min-width:74px;color:var(--tinta);font-weight:700}

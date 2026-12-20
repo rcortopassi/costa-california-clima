@@ -257,6 +257,7 @@ def aplica(d, forcar=""):
     t = TROCAS.get(noite)
     if not t:
         return ""
+    antes = {p["dia"]: p["titulo"] for p in d["roteiro"] if p["dia"] in t["pernas"]}
     d["roteiro"] = [p for p in d["roteiro"] if p["dia"] not in t["pernas"]] \
         + [copy.deepcopy(p) for p in t["pernas"].values()]
     d["roteiro"].sort(key=lambda p: p["dia"])
@@ -281,15 +282,23 @@ def aplica(d, forcar=""):
                        if x["dia"] == "2027-01-01" and x.get("rec") else x for x in d["missas"]]
     d["troca_mk"] = noite
     dias = sorted(t["pernas"])
-    txt = ("A linha do tempo de " + " e de ".join(_br(x) for x in dias) + " já está trocada, hora a "
-           "hora, com as refeições e o plano de vida. Se a previsão mudar, a troca se desfaz.")
-    motivo = f"A melhor noite para o cume agora é {_br(noite)}, não {_br(ORIGINAL)} como no roteiro."
     fora = {"mk_cume_noite"} | ({"praia_mak_sol", "praia_mak"} if noite == "2027-01-01" else set())
     ms = [m for m in d.get("mudancas", []) if m["id"] not in fora]
+    outro = next(x for x in dias if x != noite)
     for x in dias:
+        novo = t["pernas"][x]["titulo"]
+        if x == noite:
+            tit = f"Mauna Kea muda de {_br(outro)} para {_br(x)}: neste dia entra o cume"
+            mot = (f"A previsão para o cume está melhor na noite de {_br(x)} do que na de "
+                   f"{_br(outro)}. Antes, {_br(x)} era: {antes.get(x, '')}. Agora: {novo}.")
+        else:
+            tit = f"Mauna Kea muda de {_br(x)} para {_br(noite)}: neste dia sai o cume"
+            mot = (f"Como o cume passou para {_br(noite)}, este dia fica sem a subida. Antes, "
+                   f"{_br(x)} era: {antes.get(x, '')}. Agora: {novo}.")
         ms.append({"id": "mk_cume_noite" if x == noite else "mk_cume_noite_" + x, "dia": x,
-                   "gravidade": "troca", "titulo": "Mauna Kea Summit em " + _br(noite) + ": roteiro trocado",
-                   "motivo": motivo, "plano": txt})
+                   "gravidade": "troca", "titulo": tit, "motivo": mot,
+                   "plano": "O hora a hora abaixo já é o novo, completo, com refeições e plano de "
+                            "vida. Se a previsão mudar, o roteiro volta ao original."})
     ordem = {"troca": 0, "ajuste": 1}
     ms.sort(key=lambda m: (m["dia"], ordem.get(m["gravidade"], 2)))
     d["mudancas"] = ms
