@@ -836,7 +836,7 @@ function desenhaCurva(){
   if (i0 >= 0 && i1 >= i0){
     s += '<rect class="cv-bi" x="' + (x(i0) - 4) + '" y="' + T + '" width="' + (x(i1) - x(i0) + 8)
        + '" height="' + (H - T - B) + '" rx="4"/>'
-       + '<text class="cv-lbl" x="' + ((x(i0) + x(i1)) / 2) + '" y="' + (T - 8) + '" text-anchor="middle">Big Island</text>';
+       + '<text class="cv-lbl" x="' + ((x(i0) + x(i1)) / 2) + '" y="' + (H - B - 12) + '" text-anchor="middle">Big Island</text>';
   }
   for (let v = 0; v <= max; v += max / 2){
     s += '<line class="cv-grid" x1="' + L + '" x2="' + (W - Rr) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>'
