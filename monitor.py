@@ -331,25 +331,26 @@ ROTEIRO = [
   "notas": ["Com atraso no voo, jantar depois da missa ou pedir o Chipotle no hotel."]},
 
  {"dia": "2026-12-22", "regiao": "ca", "titulo": "Ida: Los Angeles a Pacific Grove",
-  "cabecalho": "Malibu, Santa Barbara e Solvang, missa às 17h30 em Arroyo Grande e jantar no quarto",
+  "cabecalho": "Santa Barbara e a Missão, Solvang, missa às 17h30 em Arroyo Grande e jantar no quarto",
   "trechos": [
     ("08:00", "Café da manhã no Holiday Inn", "Incluído para os dois", "45 min"),
     ("09:00", "Retirar o carro na Alamo", "5251 W 98th St, de shuttle. Conferir o tanque e a "
      "franquia antes de sair", "20 min"),
-    ("09:20", "LAX até El Matador, em Malibu", "Lincoln Blvd norte, I-10 oeste, SR-1 (Pacific "
-     "Coast Highway). Oceano à esquerda de Santa Monica em diante", "52 km, 1h"),
-    ("10:20", "El Matador State Beach", "USD 10 por veículo. Escada na falésia até os arcos de "
-     "pedra. Maré baixa deixa passar entre eles", "40 min"),
-    ("11:00", "Malibu até Santa Barbara", "SR-1 até Oxnard, US-101 norte. De Ventura a Santa "
-     "Barbara a 101 corre na praia", "98 km, 1h15"),
-    ("12:15", "Santa Barbara a pé", "State Street e o cais (Stearns Wharf). Sem almoço aqui. "
-     "Estacionamento municipal: primeiros 75 minutos de graça", "1h"),
-    ("13:15", "Santa Barbara até Solvang", "US-101 pela orla até Gaviota, passando por El "
+    ("09:20", "LAX até Santa Barbara", "I-405 norte e US-101 pelo San Fernando Valley; de "
+     "Ventura em diante a 101 corre na praia", "160 km, 1h50"),
+    ("11:10", "Old Mission Santa Barbara", "2201 Laguna St. A rainha das missões, fundada pelos "
+     "franciscanos em 1786: igreja, jardim e cemitério. Entrada paga na loja", "45 min"),
+    ("11:55", "Até o Courthouse", "1100 Anacapa St, 5 min de carro. Estacionamento municipal: "
+     "primeiros 75 minutos de graça", "10 min"),
+    ("12:05", "Courthouse, State Street e Stearns Wharf", "Subir a torre do relógio do "
+     "Courthouse (grátis, vista de 360 graus), descer a State Street a pé até o cais. Sem "
+     "almoço aqui", "1h"),
+    ("13:05", "Santa Barbara até Solvang", "US-101 pela orla até Gaviota, passando por El "
      "Capitán e Refugio; em Buellton, SR-246 até Solvang. Recusar a CA 154 que o GPS sugerir", "55 km, 45 min"),
-    ("14:00", "Almoço em Solvang", "O vilarejo dinamarquês, na Copenhagen Drive. Terminar até "
+    ("13:50", "Almoço em Solvang", "O vilarejo dinamarquês, na Copenhagen Drive. Terminar até "
      "16h50, uma hora antes da comunhão", "1h15"),
-    ("15:15", "Solvang até Pismo Beach", "SR-246 de volta à 101 em Buellton, 101 norte", "75 km, 55 min"),
-    ("16:10", "Píer de Pismo Beach e poente", "Pôr do sol às 16h49. Sem a parada das borboletas", "1h"),
+    ("15:05", "Solvang até Pismo Beach", "SR-246 de volta à 101 em Buellton, 101 norte", "75 km, 55 min"),
+    ("16:00", "Píer de Pismo Beach e poente", "Pôr do sol às 16h49. Sem a parada das borboletas", "1h15"),
     ("17:15", "Pismo até a St. Patrick", "Arroyo Grande, 5 min", "10 min"),
     ("17:30", "Missa na St. Patrick", "St. Patrick Catholic Church, 501 Fair Oaks Ave, Arroyo "
      "Grande. Horário de terça só em diretório: ligar antes, (805) 489-2680", "45 min"),
@@ -362,7 +363,7 @@ ROTEIRO = [
   ],
   "notas": [
     "Escolha do Rafael (22/12/2026): não sair de Los Angeles depois do meio-dia, sem almoço em "
-    "Santa Barbara, sem as borboletas de Pismo, missa às 17h30 e jantar para viagem no quarto.",
+    "Santa Barbara, sem El Matador (trocado por mais tempo em Santa Barbara), sem as borboletas de Pismo, missa às 17h30 e jantar para viagem no quarto.",
     "Se a St. Patrick não tiver missa, a mais próxima no caminho é a St. Rose of Lima, em Paso "
     "Robles, às 19h em espanhol (confirmada no site oficial), mas a chegada passaria das 21h.",
     "Big Sur não entra na ida. Fica para 23/12, de dia.",
@@ -883,10 +884,10 @@ ROTEIRO = [
 DESTINOS = {
     "2026-12-22": {
         "09:00": "Alamo Rent A Car, Los Angeles International Airport",
-        "10:20": "El Matador State Beach, Malibu, CA",
-        "12:15": "Stearns Wharf, Santa Barbara, CA",
-        "14:00": "Copenhagen Drive, Solvang, CA",
-        "16:10": "Pismo Beach Pier, Pismo Beach, CA",
+        "11:10": "Old Mission Santa Barbara, 2201 Laguna St, Santa Barbara, CA",
+        "12:05": "Santa Barbara County Courthouse, 1100 Anacapa St, Santa Barbara, CA",
+        "13:50": "Copenhagen Drive, Solvang, CA",
+        "16:00": "Pismo Beach Pier, Pismo Beach, CA",
         "17:30": "St. Patrick Catholic Church, 501 Fair Oaks Ave, Arroyo Grande, CA",
         "21:00": "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA",
         "21:15": "Taco Bell, 1830 Fremont Blvd, Seaside, CA"},
@@ -1744,8 +1745,8 @@ ROTAS = {
     "ida_2212": {
         "dia": "2026-12-22", "regiao": "ca", "trajeto": True,
         "titulo": "LAX até Pacific Grove",
-        "resumo": "PCH até Malibu, US 101 pela orla até Santa Barbara, Solvang, Pismo e pelo interior até Salinas",
-        "paradas": [_LAX, (34.0380, -118.8745, "El Matador State Beach"),
+        "resumo": "US 101 até Santa Barbara, pela orla até Gaviota, Solvang, Pismo e pelo interior até Salinas",
+        "paradas": [_LAX, (34.4383, -119.7139, "Old Mission Santa Barbara"),
                     (34.4100, -119.6858, "Santa Barbara"), _ORLA_101,
                     (34.5958, -120.1376, "Solvang"), (35.1406, -120.6413, "Pismo Beach"),
                     (35.1236, -120.5880, "St. Patrick, Arroyo Grande"), _GOSBY],
