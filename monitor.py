@@ -350,14 +350,16 @@ ROTEIRO = [
     ("13:50", "Almoço em Solvang", "O vilarejo dinamarquês, na Copenhagen Drive. Terminar até "
      "16h50, uma hora antes da comunhão", "1h15"),
     ("15:05", "Solvang até Pismo Beach", "SR-246 de volta à 101 em Buellton, 101 norte", "75 km, 55 min"),
-    ("16:00", "Píer de Pismo Beach e poente", "Pôr do sol às 16h49. Sem a parada das borboletas", "1h15"),
+    ("16:00", "Píer de Pismo Beach e poente", "Pôr do sol às 16h49. Sem a parada das borboletas. "
+     "Antes de ir para a igreja, encher o tanque em Pismo: depois da missa não se para", "1h15"),
     ("17:15", "Pismo até a St. Patrick", "Arroyo Grande, 5 min", "10 min"),
     ("17:30", "Missa na St. Patrick", "St. Patrick Catholic Church, 501 Fair Oaks Ave, Arroyo "
      "Grande. Horário de terça só em diretório: ligar antes, (805) 489-2680", "45 min"),
-    ("18:15", "Arroyo Grande até Pacific Grove", "US-101 por San Luis Obispo, Paso Robles e "
-     "Salinas, já no escuro, quatro pistas e reta. Parada rápida para banheiro e combustível", "265 km, 2h45"),
-    ("21:00", "Gosby House Inn", "643 Lighthouse Ave. Check-in presencial até as 21h: avisar a "
-     "pousada que a chegada é no limite", "15 min"),
+    ("18:10", "Arroyo Grande até Pacific Grove, sem paradas", "Sair logo depois da missa, "
+     "com banheiro na igreja e tanque já cheio. US-101 por San Luis Obispo, Paso Robles e Salinas, "
+     "no escuro, quatro pistas e reta. Check-in até 21h", "265 km, 2h40"),
+    ("20:50", "Gosby House Inn", "643 Lighthouse Ave. Check-in presencial até as 21h. Se a "
+     "estrada atrasar, ligar da 101: +1 (831) 375-1287", "15 min"),
     ("21:15", "Buscar o jantar", "Taco Bell, 1830 Fremont Blvd, Seaside, 10 min da pousada. Aberto até 2h "
      "(Google Maps, 22/12). O drive-thru costuma ter fila longa: pedir no app ou no balcão. Comer no quarto", "30 min"),
   ],
