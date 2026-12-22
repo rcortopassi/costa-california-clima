@@ -357,8 +357,8 @@ ROTEIRO = [
      "Salinas, já no escuro, quatro pistas e reta. Parada rápida para banheiro e combustível", "265 km, 2h45"),
     ("21:00", "Gosby House Inn", "643 Lighthouse Ave. Check-in presencial até as 21h: avisar a "
      "pousada que a chegada é no limite", "15 min"),
-    ("21:15", "Buscar o jantar", "Taco Bell em Seaside ou Monterey, 10 min da pousada, que abre "
-     "até tarde (conferir no Google Maps). Comer no quarto", "30 min"),
+    ("21:15", "Buscar o jantar", "Taco Bell, 1830 Fremont Blvd, Seaside, 10 min da pousada. Aberto até 2h "
+     "(Google Maps, 22/12). O drive-thru costuma ter fila longa: pedir no app ou no balcão. Comer no quarto", "30 min"),
   ],
   "notas": [
     "Escolha do Rafael (22/12/2026): não sair de Los Angeles depois do meio-dia, sem almoço em "
@@ -889,7 +889,7 @@ DESTINOS = {
         "16:10": "Pismo Beach Pier, Pismo Beach, CA",
         "17:30": "St. Patrick Catholic Church, 501 Fair Oaks Ave, Arroyo Grande, CA",
         "21:00": "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA",
-        "21:15": "Taco Bell, Seaside, CA"},
+        "21:15": "Taco Bell, 1830 Fremont Blvd, Seaside, CA"},
     "2026-12-23": {
         "08:40": "Monarch Grove Sanctuary, 250 Ridge Rd, Pacific Grove, CA",
         "09:00": "17-Mile Drive Pacific Grove Gate, Pacific Grove, CA",
@@ -1036,10 +1036,10 @@ REFEICOES = [
     _r("2026-12-22", "Almoço", "Em Solvang", "Copenhagen Drive, o vilarejo dinamarquês",
        "Copenhagen Drive, Solvang, CA", 60, "Por volta de 14h. Terminar até 16h50 por causa do jejum.",
        plano=True),
-    _r("2026-12-22", "Jantar", "Taco Bell", "Seaside ou Monterey, para comer no quarto",
-       "Taco Bell, Seaside, CA", 25,
-       "Depois do check-in das 21h, a 10 min da Gosby House. Conferir no Google Maps se está "
-       "aberto até tarde.", plano=True),
+    _r("2026-12-22", "Jantar", "Taco Bell", "Seaside, para comer no quarto",
+       "Taco Bell, 1830 Fremont Blvd, Seaside, CA", 25,
+       "Depois do check-in das 21h, a 10 min da Gosby House. Aberto até 2h (Google Maps, 22/12). "
+       "O drive-thru costuma demorar: pedir pelo app ou no balcão.", plano=True),
     _r("2026-12-23", "Café da manhã", "Na Gosby House", "Pacific Grove",
        "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA", 0,
        "Depois da missa das 7h30 em San Carlos (jejum eucarístico)."),
