@@ -331,45 +331,37 @@ ROTEIRO = [
   "notas": ["Com atraso no voo, jantar depois da missa ou pedir o Chipotle no hotel."]},
 
  {"dia": "2026-12-22", "regiao": "ca", "titulo": "Ida: Los Angeles a Pacific Grove",
-  "cabecalho": "563 km e 6h40 de volante, poente às 16h49 no sul e 16h57 no norte",
+  "cabecalho": "Missa às 12h10 na St. Monica, almoço em Santa Barbara e 4h15 de 101 até Pacific Grove",
   "trechos": [
+    ("08:00", "Café da manhã no Holiday Inn", "Incluído. Terminar até 11h10, uma hora antes da comunhão", "45 min"),
     ("09:00", "Retirar o carro na Alamo", "5251 W 98th St, de shuttle. Conferir o tanque e a "
      "franquia antes de sair", "20 min"),
-    ("09:20", "LAX até El Matador, em Malibu", "Lincoln Blvd norte, I-10 oeste, "
-     "SR-1 (Pacific Coast Highway). Oceano à esquerda de Santa Monica em diante",
-     "52 km, 1h"),
-    ("10:20", "El Matador State Beach", "USD 10 por veículo. Escada na falésia até "
-     "os arcos de pedra. Maré baixa deixa passar entre eles", "40 min"),
-    ("11:00", "Malibu até Santa Barbara", "SR-1 até Oxnard, US-101 norte. De Ventura "
-     "a Santa Barbara a 101 corre na praia: sair da PCH aqui não custa mar nenhum",
-     "98 km, 1h15"),
-    ("12:15", "Almoço em Santa Barbara", "State Street e o cais. Estacionamento "
-     "municipal das primeiras 75 minutos de graça", "1h15"),
-    ("13:30", "Santa Barbara até Pismo Beach", "US-101 pela orla até Gaviota, passando por "
-     "El Capitán e Refugio; em Gaviota Pass a estrada entra no continente. Recusar a CA 154 "
-     "(San Marcos Pass) que o GPS vai sugerir: 22 km mais curta, mas é serra por dentro da "
-     "montanha, sem mar. Em Las Cruces ignorar a SR-1 para Lompoc", "155 km, 1h40"),
-    ("15:10", "Monarch Butterfly Grove, em Pismo", "Na Dolliver St, a própria SR-1, "
-     "dois minutos fora da 101. Gratuito. Dezembro é o pico das monarcas "
-     "hibernando nos eucaliptos", "30 min"),
-    ("15:40", "Pismo até Pacific Grove", "US-101 por San Luis Obispo, Atascadero, "
-     "Paso Robles e Salinas. Interior, quatro pistas, rápido e sem graça, e é de "
-     "propósito: é o trecho que sobra para depois do escuro", "257 km, 2h45"),
-    ("18:25", "Gosby House Inn", "643 Lighthouse Ave. A pousada espera para o check-in presencial até as 21h",
+    ("09:20", "LAX até Santa Monica", "Lincoln Blvd norte. Estacionar num dos garagens "
+     "municipais do centro (Structure 1 a 8), perto da Ocean Ave", "20 km, 40 min"),
+    ("10:00", "Píer de Santa Monica e Palisades Park", "A pé, sem pressa. O píer e o "
+     "calçadão sobre a falésia, com o mar à frente. Nada de comer depois de 11h10", "1h50"),
+    ("11:55", "Até a igreja", "St. Monica, 725 California Ave, a umas 10 quadras do píer. "
+     "De carro, 5 min", "15 min"),
+    ("12:10", "Missa na St. Monica", "St. Monica Catholic Church, 725 California Ave, Santa Monica", "45 min"),
+    ("12:55", "Santa Monica até Santa Barbara", "SR-1 (Pacific Coast Highway) por Malibu, "
+     "passando por El Matador sem parar; US-101 norte em Oxnard. De Ventura a Santa Barbara a "
+     "101 corre na praia. Levar um lanche", "150 km, 1h50"),
+    ("14:45", "Almoço em Santa Barbara", "Brophy Bros, no porto. Estacionamento do porto", "1h"),
+    ("15:50", "Santa Barbara até Paso Robles", "US-101 pela orla até Gaviota, passando por "
+     "El Capitán e Refugio, com o poente das 16h49 pelo caminho. Recusar a CA 154 (San Marcos "
+     "Pass) que o GPS vai sugerir. Depois de Gaviota, interior até Paso Robles", "190 km, 2h"),
+    ("17:50", "Jantar rápido em Paso Robles", "Taco Bell à beira da 101. O Rudolfo's de Pacific "
+     "Grove fecha às 20h30, antes de vocês chegarem", "30 min"),
+    ("18:20", "Paso Robles até Pacific Grove", "US-101 por King City e Salinas, já no escuro, "
+     "quatro pistas e reta", "160 km, 1h45"),
+    ("20:10", "Gosby House Inn", "643 Lighthouse Ave. A pousada espera para o check-in presencial até as 21h",
      "chegada"),
   ],
   "notas": [
-    "O dia todo tem 9 horas e o plano cheio pede 9h25. Não é preciso cortar parada: "
-    "a Gosby House avisou que espera para o check-in presencial até as 21h, então não "
-    "há pré-registro a fazer.",
-    "A ordem foi montada para o escuro cair no trecho feio. Tudo o que tem "
-    "paisagem acontece antes das 16h; os últimos 257 km de 101 são retão de "
-    "quatro pistas e não perdem nada por serem à noite.",
-    "Solvang é a alternativa ao bosque das monarcas, cinco minutos fora da 101 em "
-    "Buellton. Não cabem os dois. O bosque é gratuito, dura 30 minutos e é "
-    "sazonal; o vilarejo dinamarquês fica lá o ano todo.",
-    "Big Sur não entra na ida. Pegar a SR-1 em San Luis Obispo somaria 2h30 e "
-    "jogaria a falésia toda para depois do poente.",
+    "Escolha do Rafael (22/12/2026): missa ao meio-dia na St. Monica, sem a parada em El "
+    "Matador e sem o bosque das monarcas em Pismo, que ficaria no escuro.",
+    "A chegada às 20h10 deixa 50 minutos de folga para o check-in, que vai até as 21h.",
+    "Big Sur não entra na ida. Fica para 23/12, de dia.",
   ]},
 
  {"dia": "2026-12-23", "regiao": "ca", "titulo": "Carmel, o pedaço de Big Sur e o Mission Ranch",
@@ -887,10 +879,11 @@ ROTEIRO = [
 DESTINOS = {
     "2026-12-22": {
         "09:00": "Alamo Rent A Car, Los Angeles International Airport",
-        "10:20": "El Matador State Beach, Malibu, CA",
-        "12:15": "Brophy Bros, 119 Harbor Way, Santa Barbara, CA",
-        "15:10": "Pismo State Beach Monarch Butterfly Grove, Pismo Beach, CA",
-        "18:25": "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA"},
+        "10:00": "Santa Monica Pier, Santa Monica, CA",
+        "12:10": "St. Monica Catholic Community, 725 California Ave, Santa Monica, CA",
+        "14:45": "Brophy Bros, 119 Harbor Way, Santa Barbara, CA",
+        "17:50": "Taco Bell, Paso Robles, CA",
+        "20:10": "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA"},
     "2026-12-23": {
         "08:40": "Monarch Grove Sanctuary, 250 Ridge Rd, Pacific Grove, CA",
         "09:00": "17-Mile Drive Pacific Grove Gate, Pacific Grove, CA",
@@ -1037,16 +1030,10 @@ REFEICOES = [
     _r("2026-12-22", "Almoço", "Brophy Bros", "Santa Barbara Harbor",
        "Brophy Bros, 119 Harbor Way, Santa Barbara, CA", 80, "Frutos do mar no porto.",
        plano=True),
-    _r("2026-12-22", "Jantar", "Rudolfo's", "Pacific Grove, a uma quadra da Gosby House",
-       "Rudolfo's, 543 Lighthouse Ave, Pacific Grove, CA", 60,
-       "Italiano de bairro. Para gastar pouco: uma pizza de fermentação natural (US$ 17 a 23) e "
-       "uma salada ou focaccia para dividir; as massas custam de US$ 24 a 29. Terça das 11h às "
-       "20h30 (site do restaurante), então sentar até as 19h30. Chega, larga o carro e vai a pé. "
-       "O Mando's fechou de vez e o Peppers fecha às terças. "
-       "Sobremesa, se houver fôlego: Revival Ice Cream, 463 Alvarado St, Monterey, a 10 min de "
-       "carro, o sorvete com cobertura de marshmallow do vídeo. Uma listagem dá aberto até 21h; "
-       "horário de inverno a confirmar, (831) 747-2113."),
-    # 23/12
+    _r("2026-12-22", "Jantar", "Taco Bell", "Paso Robles, à beira da 101",
+       "Taco Bell, Paso Robles, CA", 25,
+       "Rápido, na estrada, por volta de 17h50. O Rudolfo's de Pacific Grove fecha às 20h30, "
+       "antes da chegada.", plano=True),
     _r("2026-12-23", "Café da manhã", "Na Gosby House", "Pacific Grove",
        "Gosby House Inn, 643 Lighthouse Ave, Pacific Grove, CA", 0,
        "Depois da missa das 7h30 em San Carlos (jejum eucarístico)."),
@@ -1415,6 +1402,16 @@ IGREJAS = {
         "horarios": "segunda a sábado 8h (boletim de 13/12/2026) · sábado 17h e 19h (espanhol) · dias santos 8h e 12h",
         "busca": "Old Mission Santa Ines, 1760 Mission Dr, Solvang, CA",
         "fonte": "https://missionsantaines.org/bulletins"},
+    "stpatrickag": {
+        "nome": "St. Patrick", "lugar": "Arroyo Grande",
+        "horarios": "terça 17h30 (diretório, não confirmado)",
+        "busca": "St. Patrick Catholic Church, 501 Fair Oaks Ave, Arroyo Grande, CA",
+        "fonte": "https://masstime.us/st-patrick-catholic-church-arroyo-grande-california/"},
+    "strosepaso": {
+        "nome": "St. Rose of Lima", "lugar": "Paso Robles",
+        "horarios": "segunda a sexta 8h30 · terça 19h em espanhol",
+        "busca": "St. Rose of Lima Catholic Church, 820 Creston Rd, Paso Robles, CA",
+        "fonte": "https://www.saintrosechurch.org/im-new-here"},
     "monica": {
         "nome": "St. Monica", "lugar": "Santa Monica",
         "horarios": "segunda a sexta 7h e 12h10 · em feriado, uma missa só, às 9h30",
@@ -1586,16 +1583,16 @@ MISSAS = [
                        "confirmar por e-mail (info@catholictrojan.org) ou pelo (213) 516-3959."},
      "confirmar": True},
     {"dia": "2026-12-22", "regiao": "ca", "liturgia": "Advento",
-     "rec": {"hora": "6h30", "igreja": "anastasia", "dist": "4 km do Holiday Inn LAX",
-             "porque": "A que vocês salvaram no mapa. Terça tem missa às 6h30: termina por volta "
-                       "de 7h05, dá tempo de voltar para o café do hotel e pegar o carro às 9h "
-                       "sem correr."},
-     "alts": [{"hora": "8h", "igreja": "visitation",
-               "nota": "Plano B. Termina por volta de 8h35 e as locadoras ficam a 10 minutos "
-                       "de aplicativo: o carro ainda sai às 9h, mas sem folga."}],
-     "descartadas": "Old Mission Santa Barbara só celebra às 8h, quando vocês ainda estão em "
-                    "Los Angeles. Não há missa ao meio-dia em Santa Barbara nem à noite em "
-                    "Pacific Grove."},
+     "rec": {"hora": "12h10", "igreja": "monica", "dist": "Santa Monica, no começo da PCH",
+             "porque": "Escolha do Rafael (22/12/2026): depois de pegar o carro às 9h, no caminho "
+                       "de saída de Los Angeles. Horário de segunda a sexta no site da paróquia."},
+     "alts": [{"hora": "17h30", "igreja": "stpatrickag", "nota": "Perto de Pismo; só um "
+               "diretório dá 17h30 na terça, não confirmado."},
+              {"hora": "19h", "igreja": "strosepaso", "nota": "Em espanhol, confirmada no site "
+               "oficial, mas a chegada passaria das 21h."}],
+     "descartadas": "Old Mission Santa Barbara só celebra às 8h; Our Lady of Sorrows, em Santa "
+                    "Barbara, tem terça só às 18h; Old Mission San Luis Obispo às 12h10 não dá "
+                    "tempo de chegar."},
     {"dia": "2026-12-23", "regiao": "ca", "liturgia": "Advento",
      "rec": {"hora": "7h30", "igreja": "sancarlos", "dist": "5 km da Gosby House Inn",
              "porque": "Igreja fundada por São Junípero Serra em 1770. Dá tempo de voltar para o "
@@ -1741,11 +1738,11 @@ ROTAS = {
     "ida_2212": {
         "dia": "2026-12-22", "regiao": "ca", "trajeto": True,
         "titulo": "LAX até Pacific Grove",
-        "resumo": "PCH até Malibu, US 101 pela orla até Santa Barbara e pelo interior até Salinas",
-        "paradas": [_LAX, (34.0380, -118.8745, "El Matador State Beach"),
+        "resumo": "Santa Monica, PCH por Malibu, US 101 pela orla até Santa Barbara e pelo interior até Salinas",
+        "paradas": [_LAX, (34.0329, -118.4915, "St. Monica, Santa Monica"),
                     (34.4100, -119.6858, "Santa Barbara"), _ORLA_101,
-                    (35.1297, -120.6326, "Pismo Beach"), _GOSBY],
-        "passagens": [(35.6266, -120.6910, "Paso Robles"), (36.6777, -121.6555, "Salinas")]},
+                    (35.6266, -120.6910, "Paso Robles"), _GOSBY],
+        "passagens": [(34.0380, -118.8745, "Malibu"), (36.6777, -121.6555, "Salinas")]},
     "peninsula_2312": {
         "dia": "2026-12-23", "regiao": "ca", "trajeto": True,
         "titulo": "17-Mile Drive, Bixby Bridge e Carmel",
