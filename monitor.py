@@ -474,14 +474,15 @@ ROTEIRO = [
      "10 min"),
     ("09:40", "Visita ao Santíssimo", "", "20 min"),
     ("10:00", "Missa de Natal em St. Augustine by-the-Sea", "", "1h10"),
-    ("11:15", "Aplicativo de volta ao hotel", "Sem praia nem snorkel hoje, por causa da garganta",
+    ("11:15", "Almoço para levar no Poké Bar Waikiki", "2526 Kalākaua Ave, em frente à igreja. "
+     "Abre às 10h no Natal", "15 min"),
+    ("11:30", "Aplicativo de volta ao hotel", "Sem praia nem snorkel hoje, por causa da garganta",
      "10 min"),
-    ("11:30", "Farmácia na Kalākaua", "CVS/Longs Drugs de Waikiki, a poucos minutos a pé: pastilhas "
-     "para a garganta, analgésico e água. Conferir o horário de Natal", "20 min"),
-    ("11:50", "Hotel: descanso", "Chá quente e muita água", "1h40"),
-    ("13:30", "Almoço na Liliha Bakery", "International Market Place, a pé. Horário de Natal a "
-     "confirmar; se fechada, pedir no quarto", "1h"),
-    ("14:30", "Hotel: descanso", "", "2h45"),
+    ("11:45", "Almoço no quarto", "O poke da saída da missa", "45 min"),
+    ("12:30", "Farmácia na Kalākaua", "CVS/Longs Drugs de Waikiki, a poucos minutos a pé (só o "
+     "Rafael, ela fica descansando): pastilhas para a garganta, analgésico e água. Conferir o "
+     "horário de Natal", "30 min"),
+    ("13:00", "Hotel: descanso", "Chá quente e muita água", "4h15"),
     ("17:15", "A pé até o Duke's", "12 min. Levar um casaco leve: venta na beira da praia", "15 min"),
     ("17:30", "Poente no Barefoot Bar do Duke's", "Sem reserva. Sol se põe por volta das 18h", "1h"),
     ("18:30", "Hotel: descanso", "Sem o passeio pela orla, para ela se poupar", "2h30"),
@@ -491,7 +492,7 @@ ROTEIRO = [
   "notas": ["Dia leve porque a Ana Cecília está com dor de garganta (o Oura prevê que ela vai "
             "ficar doente). Se piorar, trocar o jantar do Duke's por comida no quarto e avisar a "
             "agência da reserva.",
-            "Quase tudo fecha no Natal: conferir a Liliha Bakery e a farmácia.",
+            "Quase tudo fecha no Natal: conferir o horário da farmácia.",
             "Se a Missa do Galo for de madrugada, vale dormir mais e ir à missa das 10h sem pressa."]},
 
  {"dia": "2026-12-26", "regiao": "oahu", "titulo": "Diamond Head e Pearl Harbor",
@@ -1101,10 +1102,10 @@ REFEICOES = [
     _r("2026-12-25", "Café da manhã", "Eggs 'n Things", "Saratoga Rd, 8 min a pé",
        "Eggs 'n Things, 343 Saratoga Rd, Honolulu, HI", 50,
        "Panquecas, clássico de Waikiki, abre às 6h. Fila no Natal: chegar antes das 8h e terminar até 9h30, uma hora antes da comunhão da missa das 10h (jejum eucarístico)."),
-    _r("2026-12-25", "Almoço", "Liliha Bakery", "International Market Place, 11 min a pé",
-       "Liliha Bakery, International Market Place, 2330 Kalakaua Ave, Honolulu, HI", 45,
-       "Padaria e lanchonete de 1950 que os locais adoram: loco moco e coco puffs. "
-       "Horário de Natal a confirmar."),
+    _r("2026-12-25", "Almoço", "Poké Bar Waikiki", "Em frente à St. Augustine, para levar e comer no quarto",
+       "Poké Bar Waikiki, 2526 Kalakaua Ave, Honolulu, HI", 40,
+       "Nota 4,7 no Google Maps; abre às 10h no Natal. Comprar na saída da missa e comer no "
+       "quarto, para a Ana Cecília descansar. Plano B: Liliha Bakery, aberta até 15h hoje."),
     _r("2026-12-25", "Jantar", "Duke's Waikiki", "Na areia, 12 min a pé",
        "Duke's Waikiki, 2335 Kalakaua Ave, Honolulu, HI", 110,
        "Era o único horário livre. Antes, o poente no Barefoot Bar do próprio Duke's, sem "
