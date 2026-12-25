@@ -217,9 +217,9 @@ ETAPAS = [
      "o dia 27, com o carro.",
      ["diamond", "waikiki"], False),
     ("2026-12-27", "oahu", "Volta a Oʻahu de carro",
-     "Carro às 10h no centro. Único dia com carro na ilha: Hanauma, costa leste, "
-     "Kualoa e North Shore.",
-     ["hanauma", "makapuu", "lanikai", "kualoa", "northshore", "haleiwa"], True),
+     "Carro às 10h no centro. Único dia com carro na ilha: mirantes da costa leste, "
+     "Lanikai, Kualoa, snorkel em Kuilima e North Shore. Hanauma esgotou.",
+     ["makapuu", "lanikai", "kualoa", "northshore", "haleiwa"], True),
     ("2026-12-28", "bi", "Oʻahu a Hilo",
      "Carro devolvido às 10h no HNL, voo AS 1072 para Hilo às 14h25, pouso às 15h21. Jeep 4x4 "
      "às 16h no aeroporto de Hilo.",
@@ -473,7 +473,9 @@ ROTEIRO = [
     ("09:15", "A pé pela orla até St. Augustine", "2 km pela Kalākaua Ave", "25 min"),
     ("09:40", "Visita ao Santíssimo", "", "20 min"),
     ("10:00", "Missa de Natal em St. Augustine by-the-Sea", "", "1h10"),
-    ("11:15", "Kapiʻolani Park e Kaimana Beach", "Praia ao lado do parque, de água mais calma", "2h"),
+    ("11:15", "Kapiʻolani Park e snorkel em Kaimana Beach", "Praia ao lado do parque, água calma "
+     "protegida pelo recife: snorkel com peixes perto da areia, sem reserva. Máscara: comprar uma "
+     "barata numa ABC Store da Kalākaua (costumam abrir no Natal); serve também para o dia 27", "2h"),
     ("13:30", "Almoço na Liliha Bakery", "International Market Place. Horário de Natal a confirmar", "1h"),
     ("14:45", "Hotel: descanso", "", "2h30"),
     ("17:15", "A pé até o Duke's", "12 min", "15 min"),
@@ -510,28 +512,33 @@ ROTEIRO = [
             "Sephora de Waikiki: conferir o horário de fim de ano no site da loja."]},
 
  {"dia": "2026-12-27", "regiao": "oahu", "titulo": "A volta de Oʻahu",
-  "cabecalho": "cerca de 180 km, o único dia com carro na ilha, poente às 17:58",
+  "cabecalho": "cerca de 180 km, o único dia com carro na ilha: mirantes do leste, Lanikai, snorkel em Kuilima, poente às 17:58 e o iPhone na volta",
   "trechos": [
     ("10:00", "Retirar o carro", "1778 Ala Moana Blvd, a poucos minutos do hotel a "
      "pé", "20 min"),
-    ("10:40", "Hanauma Bay", "Kalanianaʻole Hwy (SR-72). Entrada permitida só até "
-     "13h30. Reserva abre às 7h de 25/12 e esgota em segundos", "1h30"),
-    ("12:30", "Makapuʻu Point Lookout", "SR-72 contornando o extremo leste. O farol e "
+    ("10:45", "Lānaʻi Lookout", "SR-72, 25 min da Alamo, passando a Hanauma Bay (esgotada). "
+     "Mirante sobre o mar de lava, com Molokaʻi ao fundo", "15 min"),
+    ("11:05", "Hālona Blowhole", "1 km adiante. O jato de água entre as pedras e a enseada "
+     "logo abaixo. Só olhar: não descer à água", "15 min"),
+    ("11:30", "Makapuʻu Point Lookout", "SR-72 contornando o extremo leste. O farol e "
      "a vista das ilhas Mānana", "30 min"),
-    ("13:15", "Waimānalo e Kailua", "SR-72 e depois SR-61. Praia de areia branca e "
-     "água rasa", "30 min"),
-    ("13:45", "Almoço em Kailua", "Kalapawai Market, ao lado da praia. Almoço curto: a "
-     "tarde é apertada", "45 min"),
-    ("14:30", "Kailua até Kualoa", "Kamehameha Hwy (SR-83), a estrada da Windward Coast",
+    ("12:10", "Lanikai e Kailua", "SR-72 e depois SR-61. Praia de areia branca e água rasa, "
+     "boa para nadar. Snorkel fraco aqui: o snorkel do dia é Kuilima, à tarde", "1h"),
+    ("13:10", "Almoço em Kailua", "Kalapawai Market, ao lado da praia", "45 min"),
+    ("13:55", "Kailua até Kualoa", "Kamehameha Hwy (SR-83), a estrada da Windward Coast",
      "35 min"),
-    ("15:05", "Kualoa", "Mokoliʻi (Chinaman's Hat) e os vales do Kualoa Ranch, do parque "
-     "da praia", "25 min"),
-    ("15:30", "Kualoa até Kahuku", "SR-83 para o norte. Parada no Giovanni's Shrimp Truck "
-     "por volta das 16h", "30 min de estrada e 30 de parada"),
-    ("16:40", "Sunset Beach e Waimea Bay", "SR-83 pelo North Shore. Ondas gigantes "
-     "de inverno. Ver de cima, não entrar", "40 min"),
-    ("17:30", "Poente e jantar leve em Haleʻiwa", "Food trucks. Poente às 17:58. Sair às 18h30 "
-     "em ponto", "1h"),
+    ("14:30", "Kualoa", "Mokoliʻi (Chinaman's Hat) e os vales do Kualoa Ranch, do parque "
+     "da praia", "20 min"),
+    ("14:50", "Kualoa até Kahuku", "SR-83 para o norte. Parada curta no Giovanni's Shrimp Truck",
+     "30 min de estrada e 20 de parada"),
+    ("15:40", "Snorkel em Kuilima Cove", "Turtle Bay Resort, 5 min depois do Giovanni's. Enseada "
+     "protegida pelo recife, calma mesmo no inverno: peixes e às vezes tartarugas. Estacionamento "
+     "público de acesso à praia no resort, poucas vagas. Levar a máscara do dia 25; chuveiro "
+     "na praia", "45 min"),
+    ("16:30", "Sunset Beach e Waimea Bay", "SR-83 pelo North Shore. Ondas gigantes "
+     "de inverno. Ver de cima, não entrar", "45 min"),
+    ("17:20", "Poente e jantar leve em Haleʻiwa", "Food trucks. Poente às 17:58. Sair às 18h30 "
+     "em ponto", "1h10"),
     ("18:30", "Haleʻiwa até a Best Buy de Iwilei", "H-2 sul e H-1 leste, pelo centro da ilha; "
      "saída para Iwilei antes do centro", "50 km, 50 min"),
     ("19:20", "Best Buy: comprar o iPhone Air", "478 Alakawa St. Domingo fecha às 20h. 256 GB "
@@ -547,9 +554,8 @@ ROTEIRO = [
     "Se a Windward Coast estiver com chuva de manhã, inverter o laço: subir pelo centro "
     "até o North Shore primeiro e voltar por Kailua à tarde. O painel compara a "
     "chuva dos dois lados entre 8h e 13h e diz qual sentido pegar.",
-    "Hanauma Bay é a única coisa do dia com hora marcada e só existe neste "
-    "domingo: Hanauma Bay fecha segundas e terças, e no Natal e no Ano Novo. Se "
-    "conseguirem a reserva, o laço começa por lá obrigatoriamente.",
+    "Hanauma Bay esgotou para 27/12 (25/12, 7h28) e fecha segundas e terças. Se aparecer "
+    "desistência no site de reservas, ela entra no lugar do Lānaʻi Lookout e do Hālona.",
     "O hotel cobra USD 51 de valet por noite, e vocês ficam com o carro uma noite "
     "só. Vale contar esse valor na conta do dia, porque estacionar em Waikiki na "
     "rua durante a noite não é opção.",
@@ -730,7 +736,8 @@ ROTEIRO = [
   "trechos": [
     ("07:30", "Café da manhã no Outrigger", "Montar a mochila: 3 litros de água, lanche, "
      "protetor, chapéu e calçado fechado", "45 min"),
-    ("08:20", "Snorkel em Kahaluʻu Bay", "2 km do hotel. Entrada pela areia, água rasa, "
+    ("08:20", "Snorkel em Kahaluʻu Bay", "Um dos dois melhores snorkels da viagem, com o Two "
+     "Step. 2 km do hotel. Entrada pela areia, água rasa, "
      "tartarugas e muito peixe; fundo de pedra, usar sapatilha. De manhã cedo o mar é mais "
      "calmo e a baía está vazia", "1h10"),
     ("09:35", "Kahaluʻu até Kekaha Kai State Park", "Hwy 11 e Hwy 19 norte; entrada de Mahaiʻula "
@@ -770,12 +777,12 @@ ROTEIRO = [
   ]},
 
  {"dia": "2027-01-02", "regiao": "bi", "titulo": "Two Step e o café de Kona",
-  "cabecalho": "Snorkel em Hōnaunau cedo, fazenda de café, missa às 16h e noite livre no resort",
+  "cabecalho": "O melhor snorkel da viagem, no Two Step em Hōnaunau, cedo; fazenda de café, missa às 16h e noite livre no resort",
   "trechos": [
     ("08:00", "Café da manhã no Outrigger", "Sem demorar", "40 min"),
     ("08:40", "Estrada até o Two Step", "Hōnaunau Bay, cerca de 40 min ao sul pela Hwy 11. Levar "
      "roupa seca e sapato fechado para a fazenda", "40 min"),
-    ("09:20", "Snorkel no Two Step", "Entrada pelos dois degraus de lava, água cristalina e "
+    ("09:20", "Snorkel no Two Step", "O melhor snorkel da viagem. Entrada pelos dois degraus de lava, água cristalina e "
      "coral logo na saída. Não há areia e a água já começa funda: entrar com calma e ficar "
      "perto da borda", "1h30"),
     ("10:50", "Trocar de roupa e estrada até a Greenwell Farms", "Cerca de 20 min ao norte, em "
@@ -912,13 +919,16 @@ DESTINOS = {
         "15:18": "Los Angeles International Airport"},
     "2026-12-27": {
         "10:00": "1778 Ala Moana Blvd, Honolulu, HI",
-        "10:40": "Hanauma Bay Nature Preserve, Honolulu, HI",
-        "12:30": "Makapuu Point Lookout, Waimanalo, HI",
-        "13:45": "Kailua Beach Park, Kailua, HI",
-        "15:00": "Kualoa Regional Park, Kaneohe, HI",
-        "16:15": "Waimea Bay Beach Park, Haleiwa, HI",
-        "17:30": "Haleiwa, HI",
-        "19:30": "The Ambassador Hotel of Waikiki, Honolulu, HI"},
+        "10:45": "Lanai Lookout, Honolulu, HI",
+        "11:05": "Halona Blowhole Lookout, Honolulu, HI",
+        "11:30": "Makapuu Point Lookout, Waimanalo, HI",
+        "12:10": "Lanikai Beach, Kailua, HI",
+        "13:10": "Kalapawai Market, Kailua, HI",
+        "14:30": "Kualoa Regional Park, Kaneohe, HI",
+        "15:40": "Kuilima Cove, Turtle Bay, Kahuku, HI",
+        "16:30": "Waimea Bay Beach Park, Haleiwa, HI",
+        "17:20": "Haleiwa, HI",
+        "19:20": "Best Buy, 478 Alakawa St, Honolulu, HI"},
     "2027-01-01": {
         "09:35": "Mahaiula Beach, Kekaha Kai State Park, Kailua-Kona, HI",
         "10:45": "Makalawena Beach, Kailua-Kona, HI",
@@ -1002,11 +1012,7 @@ def _rs(dia, nome, abre, quando, nota, url):
 
 
 RESERVAS = [
-    _rs("2026-12-27", "Hanauma Bay", "2026-12-25",
-        "Abre em 25/12 às 7h do Hawaii, dois dias antes",
-        "Esgota em minutos: estar com a página aberta às 6h55. US$ 25 por pessoa e US$ 3 de "
-        "estacionamento. Entrada só até 13h30.",
-        "https://web5.hnl.info/pros-ticketing/event/hbay-online-reservation"),
+    # Hanauma Bay 27/12: esgotou em 25/12 (Rafael), saiu do roteiro.
 ]
 
 # ---------------------------------------------------------------- refeicoes
@@ -1774,9 +1780,11 @@ ROTAS = {
         "dia": "2026-12-27", "regiao": "oahu", "trajeto": True,
         "titulo": "A volta de Oʻahu",
         "resumo": "SR 72 pela costa leste, SR 83 pela Windward Coast e North Shore, H-2 e H-1 na volta",
-        "paradas": [(21.2855, -157.8375, "Alamo, Ala Moana Blvd"), (21.2696, -157.6938, "Hanauma Bay"),
-                    (21.3110, -157.6490, "Makapuʻu Point"), (21.3966, -157.7259, "Kailua Beach Park"),
-                    (21.5130, -157.8367, "Kualoa Regional Park"), (21.6708, -158.0457, "Sunset Beach"),
+        "paradas": [(21.2855, -157.8375, "Alamo, Ala Moana Blvd"), (21.2810, -157.6650, "Lānaʻi Lookout"),
+                    (21.2830, -157.6730, "Hālona Blowhole"),
+                    (21.3110, -157.6490, "Makapuʻu Point"), (21.3925, -157.7150, "Lanikai"),
+                    (21.5130, -157.8367, "Kualoa Regional Park"), (21.7050, -157.9960, "Kuilima Cove"),
+                    (21.6708, -158.0457, "Sunset Beach"),
                     (21.6414, -158.0668, "Waimea Bay"), (21.5936, -158.1045, "Haleʻiwa"),
                     (21.2842, -157.8323, "The Ambassador Hotel Waikiki")]},
     "snorkel_2912": {
@@ -2443,9 +2451,7 @@ def decisoes(prev, mar, kil):
         "Inverte o laço se a Windward Coast tiver 1,5 mm mais de chuva que o North "
         "Shore entre 8h e 13h.",
         lan, av_oahu,
-        "Se quiserem Hanauma Bay, a reserva abre às 7h de 25/12 e esgota em "
-        "segundos; a entrada só vale até 13h30, e aí o laço começa por lá de "
-        "qualquer maneira. Carro às 10h na Ala Moana Blvd e devolução às 10h "
+        "Hanauma Bay esgotou; o dia começa pelos mirantes do leste. Carro às 10h na Ala Moana Blvd e devolução às 10h "
         "do dia 28 no aeroporto: a volta inteira cabe num dia, 180 km.")
 
     # 4. Ida pela costa, 22/12.

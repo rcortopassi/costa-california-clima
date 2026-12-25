@@ -277,6 +277,8 @@ ol.trechos li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--
 ol.trechos li:last-child{border-bottom:0}
 ol.trechos .h{flex:0 0 3.1em;font-weight:700;color:var(--azul);font-variant-numeric:tabular-nums}
 ol.trechos b{display:block;font-weight:650}
+.tag-snk{display:inline-block;margin-left:6px;padding:0 7px;border-radius:9px;font-size:12px;font-weight:650;line-height:18px;vertical-align:1px;background:#DDF1F6;color:#0B5A6B}
+@media (prefers-color-scheme:dark){.tag-snk{background:#123E48;color:#BFE9F2}}
 ol.trechos .como{display:block;color:var(--tinta2)}
 ol.trechos .dur{display:block;font-size:14px;color:var(--tinta2);font-variant-numeric:tabular-nums}
 p.resumo{margin:0;font-size:16px}
@@ -1526,12 +1528,12 @@ def _bloco_o_dia(x):
             if "Crater Rim" in oque or "episódio ativo" in oque:
                 info = _info_mirante()
             h.append('<li class="hp"' + info + '><span class="h">' + _e(hora) + "</span><span>"
-                     + _e(oque) + '</span><span class="sig">›</span></li>')
+                     + _e(oque) + _snk(oque) + '</span><span class="sig">›</span></li>')
         h.append('</ol><details class="mais-info"><summary>Como ir e observações</summary>'
                  '<div class="info"><ol class="trechos">')
         for hora, oque, como, dur in p["trechos"]:
             dur_ok = dur.strip() not in ("", "—", "-")
-            h.append('<li><span class="h">' + _e(hora) + "</span><div><b>" + _e(oque) + "</b>"
+            h.append('<li><span class="h">' + _e(hora) + "</span><div><b>" + _e(oque) + _snk(oque) + "</b>"
                      '<span class="como">' + _e(como) + "</span>"
                      + ('<span class="dur">' + _e(dur) + "</span>" if dur_ok else "") + "</div></li>")
         h.append("</ol>")
@@ -1544,6 +1546,12 @@ def _bloco_o_dia(x):
         return ('<section class="bl bl-dia"><div class="rot-linha"><h3 class="rot">O dia</h3></div>'
                 '<p class="resumo">' + _e(e["resumo"]) + "</p></section>")
     return ""
+
+
+def _snk(oque):
+    """Etiqueta de snorkel nos trechos (25/12/2026): todo trecho de snorkel leva o selo."""
+    o = oque.lower()
+    return ' <span class="tag-snk">snorkel</span>' if ("snorkel" in o and not o.startswith("alugar")) else ""
 
 
 def _bloco_horas(x):
@@ -1562,7 +1570,7 @@ def _bloco_horas(x):
         if "Crater Rim" in oque or "episódio ativo" in oque:
             info = _info_mirante()
         dur_ok = dur.strip() not in ("", "—", "-")
-        h.append("<li" + info + '><span class="h">' + _e(hora) + "</span><div><b>" + _e(oque) + "</b>"
+        h.append("<li" + info + '><span class="h">' + _e(hora) + "</span><div><b>" + _e(oque) + _snk(oque) + "</b>"
                  '<span class="como">' + _e(como) + "</span>"
                  + ('<span class="dur">' + _e(dur) + "</span>" if dur_ok else "") + "</div></li>")
     h.append("</ol>")

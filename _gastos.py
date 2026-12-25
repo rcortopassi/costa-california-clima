@@ -44,9 +44,10 @@ FIXOS = [
       "O bilhete confirma: tarifa Main, sem mala. Cerca de US$ 30 por mala no balcão. Internacionais, "
       "AA 143 e AA 58 já incluem 1 mala por pessoa."),
     # ---- estacionamento
+    g("2026-12-25", "Compras", "Máscaras de snorkel, ABC Store", 40, "estimado",
+      nota="Para Kaimana (25/12) e Kuilima Cove (27/12)."),
     g("2026-12-27", "Estacionamento", "Valet do Ambassador, 1 noite", 51,
       nota="Só a noite de 27/12, a única com carro em Oʻahu."),
-    g("2026-12-27", "Estacionamento", "Hanauma Bay", 3),
     g("2026-12-31", "Estacionamento", "Outrigger Kona, 4 noites", 126,
       nota="US$ 30 por noite mais imposto (site do Outrigger)."),
     g("2026-12-30", "Estacionamento", "Hilo Hawaiian, 3 noites", 45, "estimado",
@@ -69,8 +70,6 @@ FIXOS = [
     g("2026-12-22", "Ingressos e passeios", "El Matador State Beach", 10, nota="Por carro."),
     g("2026-12-23", "Ingressos e passeios", "17-Mile Drive", 12.25, nota="Por carro."),
     g("2026-12-23", "Ingressos e passeios", "Point Lobos", 10, nota="Por carro."),
-    g("2026-12-27", "Ingressos e passeios", "Hanauma Bay, 2 ingressos", 50,
-      nota="Ainda não comprado: a venda para 27/12 abre em 25/12 às 7h do Havaí e é com vocês, no site."),
     g("2026-12-26", "Gorjetas e extras", "Protetor solar mineral, 8 tubos", 60, "estimado",
       "Equate Baby Zinc FPS 50, US$ 6,88 o tubo de 89 ml, mais imposto; um na ABC Store."),
     # ---- transporte sem carro
