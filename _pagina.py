@@ -2034,13 +2034,7 @@ IPHONE = {
 
 # Avisos em destaque no topo do roteiro, com janela de exibicao (30/11/2026).
 AVISOS = [
-    {"de": "2026-12-24T00:00:00-08:00", "ate": "2026-12-25T07:30:00-10:00",
-     "hora": "2026-12-25T07:00:00-10:00",
-     "titulo": "Comprar o ingresso da Hanauma Bay",
-     "texto": "A venda para 27/12 abre em 25/12 às 7h do Havaí (14h em Brasília) e esgota em "
-              "minutos. Estar com a página aberta e logado às 6h55. US$ 25 por pessoa e US$ 3 de "
-              "estacionamento; entrada até 13h30.",
-     "link": "https://web5.hnl.info/pros-ticketing/event/hbay-online-reservation", "rotulo": "Abrir a página de compra"},
+    # Hanauma Bay 27/12: esgotou em 25/12; aviso retirado a pedido do Rafael.
 ]
 
 
