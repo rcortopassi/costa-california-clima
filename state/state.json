@@ -1,5 +1,5 @@
 {
- "rodada_utc": "2026-12-25T16:29:14+00:00",
+ "rodada_utc": "2026-12-25T17:29:20+00:00",
  "kilauea_cor": "YELLOW",
  "vistos": [
   "urn:oid:2.49.0.1.840.0.bc3cbe996880180987637475e4f976bfd7643a63.004.1",
@@ -408,7 +408,7 @@
   "trajeto_ida_2212": "faefa50705",
   "trajeto_peninsula_2312": "1d97a50731",
   "trajeto_volta_2412": "1badc9ad7f",
-  "trajeto_oahu_2712": "861140772e",
+  "trajeto_oahu_2712": "a2952fef41",
   "trajeto_snorkel_2912": "c2edb3d3e3",
   "trajeto_hamakua_3012": "069e263c50",
   "trajeto_sul_3112": "b057069c8d",
@@ -434,13 +434,13 @@
   "nws_3e709dcd1fa8": "323dc37bfc",
   "nws_7d8f36f1475c": "e186cab767",
   "nws_02553ba642b7": "37ebfe90a9",
-  "nws_4ff8d31a6f6f": "1a6e097170",
-  "nws_70919975748b": "4a8690e3be",
-  "nws_ad73ae2e3dcf": "a2c7df6f2a",
-  "nws_6b14f91f0209": "28c8aac47f",
-  "nws_4c6f84ace001": "c64ad1ff8c",
+  "nws_70919975748b": "243969aaa6",
+  "nws_4ff8d31a6f6f": "f3be1bded7",
+  "nws_ad73ae2e3dcf": "8a293bf43a",
+  "nws_6b14f91f0209": "fbae675ba2",
+  "nws_4c6f84ace001": "c0c02df7ae",
   "resumo_ca": "057b6a410d",
-  "resumo_oahu": "bcbbd1c4b8"
+  "resumo_oahu": "fdfe495c76"
  },
- "resumo_utc": "2026-12-25T08:11:23+00:00"
+ "resumo_utc": "2026-12-25T17:29:20+00:00"
 }
