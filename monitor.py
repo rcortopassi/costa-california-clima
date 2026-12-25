@@ -815,7 +815,7 @@ ROTEIRO = [
      "65 km, 1h10"),
     ("08:55", "Passe de acesso público na guarita", "Pedir na guarita do hotel o passe de praia: "
      "são poucas vagas. Se já acabaram, seguir para Waialea, a 10 min, e ficar lá a manhã toda", "5 min"),
-    ("09:00", "Kaunaʻoa (Mauna Kea Beach)", "Meia-lua de areia branca, mar em geral calmo; "
+    ("09:00", "Kaunaʻoa (Mauna Kea Beach): praia e snorkel", "Meia-lua de areia branca, mar em geral calmo; "
      "snorkel nas pedras das pontas. Chuveiro e banheiro públicos. De frente para a baía de "
      "Kawaihae: entre um snorkel e outro, olhar o horizonte atrás de borrifos de baleia", "2h"),
     ("11:10", "Almoço em Kawaihae", "Porto a 10 min. Lanche simples; conferir no dia o que está "
@@ -823,7 +823,7 @@ ROTEIRO = [
     ("11:55", "Mirante de Puʻukoholā Heiau", "Baleias-jubarte: a 2 min do porto, de graça. "
      "Do centro de visitantes, trilha curta até o heiau e o mirante sobre a baía de Kawaihae. "
      "Na temporada há voluntários do santuário das baleias ajudando a avistar. Levar o binóculo", "25 min"),
-    ("12:35", "Waialea Bay (Beach 69)", "Baía abrigada com árvores até a areia, 5 min ao sul "
+    ("12:35", "Waialea Bay (Beach 69): praia e snorkel", "Baía abrigada com árvores até a areia, 5 min ao sul "
      "de Hāpuna. Snorkel junto às pedras dos dois lados. Estacionamento do parque estadual. "
      "Puakō também é ponto de baleia: ficar de olho no mar", "1h40"),
     ("14:15", "Chuveiro e roupa de missa", "Trocar em Waialea: não há tempo de passar no hotel", "15 min"),
