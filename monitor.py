@@ -213,8 +213,8 @@ ETAPAS = [
      "Dia todo a pé pela orla. Quase tudo fechado na ilha.", ["waikiki"], False),
     ("2026-12-26", "oahu", "Diamond Head e Pearl Harbor",
      "Diamond Head com entrada das 8h às 9h e USS Arizona Memorial às 15h15 (chegar às "
-     "14h15). Ingressos comprados, estão no Meu Agente. iPhone na Apple de Waikiki, a pé, "
-     "depois de passar no hotel. Sem carro.",
+     "14h15). Ingressos comprados, estão no Meu Agente. Sem carro: o iPhone fica para "
+     "o dia 27, com o carro.",
      ["diamond", "waikiki"], False),
     ("2026-12-27", "oahu", "Volta a Oʻahu de carro",
      "Carro às 10h no centro. Único dia com carro na ilha: Hanauma, costa leste, "
@@ -500,19 +500,13 @@ ROTEIRO = [
     ("14:15", "Chegada ao Pearl Harbor Visitor Center", "Uma hora antes do horário do ingresso", "1h"),
     ("15:15", "USS Arizona Memorial", "Filme e barco até o memorial, ingresso no Meu Agente", "1h15"),
     ("16:30", "Aplicativo de volta a Waikiki", "Direto de Pearl Harbor para o hotel", "30 min"),
-    ("17:00", "Hotel: pegar passaporte e bolsa", "Em Pearl Harbor não entram bolsas", "15 min"),
-    ("17:15", "A pé até a Apple Royal Hawaiian", "Royal Hawaiian Center, 2233 Kalākaua Ave", "10 min"),
-    ("17:25", "Apple: comprar o iPhone Air", "256 GB branco (Cloud White). Na Apple todos vêm desbloqueados. "
-     "Levar o passaporte; pagar por aproximação com o cartão virtual da Wise no celular (conferir antes "
-     "o saldo no app; se não passar, no C6 Black)", "40 min"),
-    ("18:05", "Atravessar até a Sephora", "Waikiki Shopping Plaza, 2250 Kalākaua Ave, em frente", "5 min"),
-    ("18:10", "Sephora", "Fecha às 21h ou 22h, conforme a fonte", "1h"),
+    ("17:00", "Hotel: descanso", "O iPhone fica para amanhã, com o carro", "45 min"),
+    ("17:45", "A pé até a Sephora de Waikiki", "Waikiki Shopping Plaza, 2250 Kalākaua Ave, 8 min", "10 min"),
+    ("17:55", "Sephora", "Fecha às 21h ou 22h, conforme a fonte", "1h20"),
     ("19:15", "A pé até o Side Street Inn", "Beach Walk, cerca de 10 min da Sephora", "15 min"),
     ("19:30", "Jantar no Side Street Inn", "Reservado pela agência, limite de 2 horas", "1h45"),
   ],
   "notas": ["Alicia's Market: confirmar o horário na véspera pelo (808) 841-1921.",
-            "Apple Royal Hawaiian: conferir na véspera o estoque do iPhone Air branco e o horário de "
-            "26/12 no app da Apple Store. Se faltar, dá para reservar pelo app para retirada na loja.",
             "Sephora de Waikiki: conferir o horário de fim de ano no site da loja."]},
 
  {"dia": "2026-12-27", "regiao": "oahu", "titulo": "A volta de Oʻahu",
@@ -536,11 +530,20 @@ ROTEIRO = [
      "por volta das 16h", "30 min de estrada e 30 de parada"),
     ("16:40", "Sunset Beach e Waimea Bay", "SR-83 pelo North Shore. Ondas gigantes "
      "de inverno. Ver de cima, não entrar", "40 min"),
-    ("17:30", "Poente e jantar leve em Haleʻiwa", "Food trucks. Poente às 17:58", "1h15"),
-    ("18:45", "Volta a Waikiki", "H-2 sul e H-1 leste, pelo centro da ilha",
-     "60 km, 1h"),
+    ("17:30", "Poente e jantar leve em Haleʻiwa", "Food trucks. Poente às 17:58. Sair às 18h30 "
+     "em ponto", "1h"),
+    ("18:30", "Haleʻiwa até a Best Buy de Iwilei", "H-2 sul e H-1 leste, pelo centro da ilha; "
+     "saída para Iwilei antes do centro", "50 km, 50 min"),
+    ("19:20", "Best Buy: comprar o iPhone Air", "478 Alakawa St. Domingo fecha às 20h. 256 GB "
+     "branco (Cloud White), desbloqueado (unlocked), US$ 999,99. Levar o passaporte; pagar por "
+     "aproximação com o cartão virtual da Wise (se não passar, no C6 Black). Conferir na caixa "
+     "que é o modelo desbloqueado", "30 min"),
+    ("19:50", "Best Buy até o hotel", "Nimitz Hwy e Ala Moana Blvd", "8 km, 15 min"),
   ],
   "notas": [
+    "Best Buy de Iwilei: domingo 9h às 20h (Google Maps, 25/12). Na véspera, conferir o estoque do "
+    "iPhone Air branco e de preferência reservar pelo site para retirada na loja: com a reserva, "
+    "a compra leva poucos minutos. Se a volta atrasar, ligar (808) 525-7182.",
     "Se a Windward Coast estiver com chuva de manhã, inverter o laço: subir pelo centro "
     "até o North Shore primeiro e voltar por Kailua à tarde. O painel compara a "
     "chuva dos dois lados entre 8h e 13h e diz qual sentido pegar.",
