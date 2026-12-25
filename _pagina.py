@@ -801,7 +801,7 @@ function pintaIphone(){
     + Math.round(usd).toLocaleString("pt-BR") + "</b>" + brl;
   el.title = I.fonte + " (" + I.data + "): US$ " + I.preco.toLocaleString("pt-BR") + " + imposto de "
     + alvo.imposto.toLocaleString("pt-BR") + "% em " + alvo.cidade + ". 256 GB branco (Cloud White), desbloqueado. "
-    + "Na Apple custa US$ 1.099. Conferir estoque no site e reservar para retirar na loja.";
+    + "A pé do hotel. Conferir estoque no app da Apple Store e reservar para retirar na loja.";
 }
 /* ---------- Kilauea (o site proprio foi absorvido aqui em 26/09/2026) ----------
    O monitor do vulcao segue rodando de 5 em 5 min so para o alerta no celular,
@@ -2011,16 +2011,18 @@ CIDADE_DIA = {
 # Target, Walmart e Costco so vendem preso a operadora. So loja fisica; o imposto do
 # Havai (4,712%) e o menor da viagem (California 8,75% a 10,25%). Big Island nao tem Best Buy.
 IPHONE = {
-    "modelo": "iPhone Air", "preco": 999.99, "data": "18/12/2026", "melhor": "bb_hnl",
-    "fonte": "Best Buy, iPhone Air 256 GB Cloud White desbloqueado",
-    "url": "https://www.bestbuy.com/product/apple-iphone-air-256gb-unlocked-cloud-white/JJGCQLRK2H",
+    "modelo": "iPhone Air", "preco": 1099, "data": "18/12/2026", "melhor": "ap_wkk",
+    "fonte": "Apple, iPhone Air 256 GB Cloud White",
+    "url": "https://www.apple.com/shop/buy-iphone/iphone-air",
     "lojas": {
+        "ap_wkk": {"nome": "Apple Royal Hawaiian", "cidade": "Waikiki", "imposto": 4.712,
+                   "mapa": "https://www.google.com/maps/search/?api=1&query=Apple+Royal+Hawaiian+2233+Kalakaua+Ave+Honolulu"},
         "bb_hnl": {"nome": "Best Buy Iwilei", "cidade": "Honolulu", "imposto": 4.712,
                    "mapa": "https://www.google.com/maps/search/?api=1&query=Best+Buy+478+Alakawa+St+Honolulu"},
         "bb_la": {"nome": "Best Buy Culver City", "cidade": "Culver City", "imposto": 10.25,
                   "mapa": "https://www.google.com/maps/search/?api=1&query=Best+Buy+Westfield+Culver+City"},
     },
-    "loja_do_ponto": {"lax": "bb_la", "waikiki": "bb_hnl", "haleiwa": "bb_hnl"},
+    "loja_do_ponto": {"lax": "bb_la", "waikiki": "ap_wkk", "haleiwa": "ap_wkk"},
 }
 
 

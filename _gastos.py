@@ -76,16 +76,14 @@ FIXOS = [
     # ---- transporte sem carro
     g("2026-12-26", "Transporte local", "Aplicativo: Diamond Head e Pearl Harbor", 90, "estimado",
       "Ida e volta ao Diamond Head (US$ 15 cada) e ida e volta a Pearl Harbor com o almoço em Kalihi."),
-    g("2026-12-26", "Transporte local", "Aplicativo: desvio até a Best Buy de Iwilei", 20, "estimado",
-      "Parada na volta de Pearl Harbor para comprar o iPhone."),
     g("2026-12-21", "Transporte local", "Aplicativo: Chipotle, missa na USC e volta ao hotel", 75, "estimado",
       "Do LAX ao hotel o transfer é gratuito. Três corridas; a da USC tem 20 km para cada lado."),
     g("2026-12-24", "Transporte local", "Aplicativo do aeroporto de Honolulu a Waikiki", 45, "estimado",
       "Cerca de 15 km; o hotel não tem transfer."),
     # Hawaii Volcanoes National Park: entrada ja comprada (Rafael, 17/12/2026).
-    g("2026-12-26", "Compras", "iPhone Air 256 GB branco, Best Buy de Iwilei", 1047,
-      nota="US$ 999,99 mais 4,712% de imposto de Honolulu (Best Buy, 18/12/2026; na Apple é US$ 1.099). "
-           "Desbloqueado; levar o passaporte."),
+    g("2026-12-26", "Compras", "iPhone Air 256 GB branco, Apple Royal Hawaiian", 1151,
+      nota="US$ 1.099 mais 4,712% de imposto de Honolulu (Apple, 18/12/2026). A pé do hotel, sem "
+           "aplicativo e sem bolsa em Pearl Harbor. Levar o passaporte."),
     g("2026-12-27", "Transporte local", "Aplicativo até a Alamo do centro", 12, "estimado"),
     g("2027-01-05", "Transporte local", "Aplicativo em Los Angeles e até o LAX", 140, "estimado",
       "Venice, Santa Monica, Versailles, hotel e aeroporto: cerca de sete corridas."),

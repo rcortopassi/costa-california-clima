@@ -213,8 +213,8 @@ ETAPAS = [
      "Dia todo a pé pela orla. Quase tudo fechado na ilha.", ["waikiki"], False),
     ("2026-12-26", "oahu", "Diamond Head e Pearl Harbor",
      "Diamond Head com entrada das 8h às 9h e USS Arizona Memorial às 15h15 (chegar às "
-     "14h15). Ingressos comprados, estão no Meu Agente. Na volta, Best Buy de Iwilei para "
-     "o iPhone. Sem carro.",
+     "14h15). Ingressos comprados, estão no Meu Agente. iPhone na Apple de Waikiki, a pé, "
+     "depois de passar no hotel. Sem carro.",
      ["diamond", "waikiki"], False),
     ("2026-12-27", "oahu", "Volta a Oʻahu de carro",
      "Carro às 10h no centro. Único dia com carro na ilha: Hanauma, costa leste, "
@@ -499,22 +499,20 @@ ROTEIRO = [
     ("13:45", "Aplicativo até Pearl Harbor", "15 min. Bolsas não entram: levar só o essencial", "30 min"),
     ("14:15", "Chegada ao Pearl Harbor Visitor Center", "Uma hora antes do horário do ingresso", "1h"),
     ("15:15", "USS Arizona Memorial", "Filme e barco até o memorial, ingresso no Meu Agente", "1h15"),
-    ("16:30", "Aplicativo até a Best Buy de Iwilei", "478 Alakawa St, no caminho de Pearl Harbor "
-     "para Waikiki, 15 min", "20 min"),
-    ("16:50", "Best Buy: comprar o iPhone Air", "256 GB branco (Cloud White), desbloqueado. Levar o passaporte; pagar "
-     "por aproximação com o cartão virtual da Wise no celular (conferir antes o saldo no app da Wise; se "
-     "não passar, no C6 Black). Conferir na caixa que é o modelo desbloqueado (unlocked)", "40 min"),
-    ("17:30", "Aplicativo de volta a Waikiki", "", "30 min"),
-    ("18:00", "Hotel: deixar o iPhone", "", "15 min"),
-    ("18:15", "A pé até a Sephora de Waikiki", "Waikiki Shopping Plaza, 2250 Kalākaua Ave, 8 min", "10 min"),
-    ("18:25", "Sephora", "Fecha às 21h ou 22h, conforme a fonte", "50 min"),
+    ("16:30", "Aplicativo de volta a Waikiki", "Direto de Pearl Harbor para o hotel", "30 min"),
+    ("17:00", "Hotel: pegar passaporte e bolsa", "Em Pearl Harbor não entram bolsas", "15 min"),
+    ("17:15", "A pé até a Apple Royal Hawaiian", "Royal Hawaiian Center, 2233 Kalākaua Ave", "10 min"),
+    ("17:25", "Apple: comprar o iPhone Air", "256 GB branco (Cloud White). Na Apple todos vêm desbloqueados. "
+     "Levar o passaporte; pagar por aproximação com o cartão virtual da Wise no celular (conferir antes "
+     "o saldo no app; se não passar, no C6 Black)", "40 min"),
+    ("18:05", "Atravessar até a Sephora", "Waikiki Shopping Plaza, 2250 Kalākaua Ave, em frente", "5 min"),
+    ("18:10", "Sephora", "Fecha às 21h ou 22h, conforme a fonte", "1h"),
     ("19:15", "A pé até o Side Street Inn", "Beach Walk, cerca de 10 min da Sephora", "15 min"),
     ("19:30", "Jantar no Side Street Inn", "Reservado pela agência, limite de 2 horas", "1h45"),
   ],
   "notas": ["Alicia's Market: confirmar o horário na véspera pelo (808) 841-1921.",
-            "Best Buy de Iwilei: conferir na véspera o estoque do iPhone Air branco no site da loja e o horário "
-            "de fechamento (20h ou 20h30, conforme a fonte). Se faltar, dá para reservar pelo site "
-            "para retirada na loja.",
+            "Apple Royal Hawaiian: conferir na véspera o estoque do iPhone Air branco e o horário de "
+            "26/12 no app da Apple Store. Se faltar, dá para reservar pelo app para retirada na loja.",
             "Sephora de Waikiki: conferir o horário de fim de ano no site da loja."]},
 
  {"dia": "2026-12-27", "regiao": "oahu", "titulo": "A volta de Oʻahu",
