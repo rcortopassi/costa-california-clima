@@ -44,8 +44,6 @@ FIXOS = [
       "O bilhete confirma: tarifa Main, sem mala. Cerca de US$ 30 por mala no balcão. Internacionais, "
       "AA 143 e AA 58 já incluem 1 mala por pessoa."),
     # ---- estacionamento
-    g("2026-12-25", "Compras", "Máscaras de snorkel, ABC Store", 40, "estimado",
-      nota="Para Kaimana (25/12) e Kuilima Cove (27/12)."),
     g("2026-12-27", "Estacionamento", "Valet do Ambassador, 1 noite", 51,
       nota="Só a noite de 27/12, a única com carro em Oʻahu."),
     g("2026-12-31", "Estacionamento", "Outrigger Kona, 4 noites", 126,
@@ -57,8 +55,7 @@ FIXOS = [
     g("2027-01-02", "Estacionamento", "Kahaluʻu Beach Park", 12, nota="US$ 12 por 4 horas para não residente."),
     g("2027-01-03", "Ingressos e passeios", "Hāpuna ou Kua Bay", 20,
       nota="US$ 5 por pessoa mais US$ 10 de estacionamento, só no cartão."),
-    g("2026-12-29", "Ingressos e passeios", "Aluguel de máscara e snorkel em Hilo, 2 pessoas", 30, "opcional",
-      "Só no Plano B de Hilo (Carlsmith e Richardson). Cerca de US$ 15 por pessoa por 24 horas."),
+    # Mascaras de snorkel: trazidas do Brasil (Rafael, 25/12/2026).
     # ---- gasolina (Alamo entrega cheio e cobra se nao voltar cheio)
     g("2026-12-24", "Gasolina", "Nissan Rogue, Los Angeles e costa", 150, "estimado",
       "Cerca de 1.300 km, 28 milhas por galão."),

@@ -466,24 +466,32 @@ ROTEIRO = [
   ]},
 
  {"dia": "2026-12-25", "regiao": "oahu", "titulo": "Natal em Waikiki",
-  "cabecalho": "Dia a pé pela orla: missa de Natal às 10h em St. Augustine, praia e jantar no Duke's",
+  "cabecalho": "Dia tranquilo perto do hotel, com a Ana Cecília poupando a garganta: missa de Natal às 10h em St. Augustine, descanso e jantar no Duke's",
   "trechos": [
     ("07:45", "Café no Eggs 'n Things", "Saratoga Rd, 8 min a pé. Chegar antes das 8h por causa da fila "
      "e terminar até 9h30 (jejum)", "1h30"),
-    ("09:15", "A pé pela orla até St. Augustine", "2 km pela Kalākaua Ave", "25 min"),
+    ("09:20", "Aplicativo até St. Augustine", "2 km pela Kalākaua; poupar a Ana Cecília da caminhada",
+     "10 min"),
     ("09:40", "Visita ao Santíssimo", "", "20 min"),
     ("10:00", "Missa de Natal em St. Augustine by-the-Sea", "", "1h10"),
-    ("11:15", "Kapiʻolani Park e snorkel em Kaimana Beach", "Praia ao lado do parque, água calma "
-     "protegida pelo recife: snorkel com peixes perto da areia, sem reserva. Máscara: comprar uma "
-     "barata numa ABC Store da Kalākaua (costumam abrir no Natal); serve também para o dia 27", "2h"),
-    ("13:30", "Almoço na Liliha Bakery", "International Market Place. Horário de Natal a confirmar", "1h"),
-    ("14:45", "Hotel: descanso", "", "2h30"),
-    ("17:15", "A pé até o Duke's", "12 min", "15 min"),
+    ("11:15", "Aplicativo de volta ao hotel", "Sem praia nem snorkel hoje, por causa da garganta",
+     "10 min"),
+    ("11:30", "Farmácia na Kalākaua", "CVS/Longs Drugs de Waikiki, a poucos minutos a pé: pastilhas "
+     "para a garganta, analgésico e água. Conferir o horário de Natal", "20 min"),
+    ("11:50", "Hotel: descanso", "Chá quente e muita água", "1h40"),
+    ("13:30", "Almoço na Liliha Bakery", "International Market Place, a pé. Horário de Natal a "
+     "confirmar; se fechada, pedir no quarto", "1h"),
+    ("14:30", "Hotel: descanso", "", "2h45"),
+    ("17:15", "A pé até o Duke's", "12 min. Levar um casaco leve: venta na beira da praia", "15 min"),
     ("17:30", "Poente no Barefoot Bar do Duke's", "Sem reserva. Sol se põe por volta das 18h", "1h"),
-    ("18:30", "Orla iluminada de Waikiki", "Passeio pela Kalākaua e volta ao hotel", "2h30"),
+    ("18:30", "Hotel: descanso", "Sem o passeio pela orla, para ela se poupar", "2h30"),
+    ("20:55", "A pé até o Duke's", "", "15 min"),
     ("21:15", "Jantar de Natal no Duke's", "Reservado pela agência", "1h45"),
   ],
-  "notas": ["Quase tudo fecha no Natal: conferir na véspera a Liliha Bakery.",
+  "notas": ["Dia leve porque a Ana Cecília está com dor de garganta (o Oura prevê que ela vai "
+            "ficar doente). Se piorar, trocar o jantar do Duke's por comida no quarto e avisar a "
+            "agência da reserva.",
+            "Quase tudo fecha no Natal: conferir a Liliha Bakery e a farmácia.",
             "Se a Missa do Galo for de madrugada, vale dormir mais e ir à missa das 10h sem pressa."]},
 
  {"dia": "2026-12-26", "regiao": "oahu", "titulo": "Diamond Head e Pearl Harbor",
@@ -533,8 +541,8 @@ ROTEIRO = [
      "30 min de estrada e 20 de parada"),
     ("15:40", "Snorkel em Kuilima Cove", "Turtle Bay Resort, 5 min depois do Giovanni's. Enseada "
      "protegida pelo recife, calma mesmo no inverno: peixes e às vezes tartarugas. Estacionamento "
-     "público de acesso à praia no resort, poucas vagas. Levar a máscara do dia 25; chuveiro "
-     "na praia", "45 min"),
+     "público de acesso à praia no resort, poucas vagas. Levar as máscaras trazidas do Brasil; "
+     "chuveiro na praia", "45 min"),
     ("16:30", "Sunset Beach e Waimea Bay", "SR-83 pelo North Shore. Ondas gigantes "
      "de inverno. Ver de cima, não entrar", "45 min"),
     ("17:20", "Poente e jantar leve em Haleʻiwa", "Food trucks. Poente às 17:58. Sair às 18h30 "
@@ -583,10 +591,7 @@ ROTEIRO = [
     ("15:21", "Pouso em Hilo e malas", "Aeroporto pequeno, tudo a poucos passos", "35 min"),
     ("16:00", "Retirar o Jeep Wrangler 4x4", "Confirmar no balcão que o carro entregue tem "
      "tração 4x4 (4WD): sem ela não se sobe ao Mauna Kea", "20 min"),
-    ("16:25", "Alugar máscara e snorkel", "Hilo Ocean Adventures, na esquina da Banyan Drive "
-     "com a Kamehameha Ave, 5 min do aeroporto. Fecha às 17h; servem para o snorkel de amanhã",
-     "20 min"),
-    ("16:50", "Check-in no Hilo Hawaiian Hotel", "71 Banyan Dr, ao lado da loja", "40 min"),
+    ("16:30", "Check-in no Hilo Hawaiian Hotel", "71 Banyan Dr, 5 min do aeroporto", "1h"),
     ("17:30", "Poente nos Liliʻuokalani Gardens", "A pé do hotel, de frente para a baía. Poente "
      "por volta de 17h50", "45 min"),
     ("18:30", "Jantar no Kuhio Grille", "80 Pauahi St, 5 min de carro. Fecha às 19h30: "
@@ -599,8 +604,6 @@ ROTEIRO = [
     "1h15 de estrada até a VIS, meia hora de aclimatação e mais meia hora até o cume. As noites "
     "possíveis são 29/12 e 30/12, de Hilo, e 01/01, de Kona.",
     "Em Hilo não há missa à tarde: por isso a de hoje é em Honolulu, às 6h30.",
-    "Se o voo atrasar e a loja de snorkel já estiver fechada, alugar amanhã cedo: abre antes "
-    "do horário de Carlsmith (conferir na porta).",
   ]},
 
  {"dia": "2026-12-29", "regiao": "bi", "titulo": "Snorkel em Hilo: Carlsmith e Richardson",
@@ -634,8 +637,7 @@ ROTEIRO = [
     "para Kona. Com a fonte acontecendo, ir na hora, de qualquer dia de Hilo: são 45 minutos. "
     "O painel avisa no Telegram.",
     "Sem erupção, o parque fica para 31/12, no caminho de Hilo a Kona.",
-    "Máscara e snorkel: Hilo Ocean Adventures, na esquina da Banyan Drive com a Kamehameha "
-    "Ave, cerca de US$ 15 por 24 horas. Alugar em 28/12, até as 17h, na chegada.",
+    "Máscaras: as trazidas do Brasil, na mala.",
     "Os dois dependem do mar. Com onda acima de 1,5 m ou aviso de mar alto, pular Richardson "
     "e ficar em Carlsmith, que é protegida; chuva forte turva a água nos dois. O painel "
     "avisa na véspera. Coconut Island está fechada desde nov/2025 (ponte).",
