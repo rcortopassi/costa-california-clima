@@ -500,14 +500,13 @@ ROTEIRO = [
   "trechos": [
     ("06:30", "A pé até St. Augustine", "2 km pela orla", "25 min"),
     ("07:00", "Missa em St. Augustine by-the-Sea", "", "40 min"),
-    ("07:40", "Café da manhã no Lulu's Waikiki", "2586 Kalākaua Ave, a uma quadra da igreja, "
-     "de frente para o mar. Abre às 7h no sábado. Pedir logo e pedir a conta junto: às 8h25 "
-     "é preciso sair", "45 min"),
-    ("08:30", "Aplicativo até o Diamond Head", "Entrada das 8h às 9h, ingresso no Meu Agente. "
+    ("07:40", "Café da manhã no The Sunrise Shack", "2570 Kalākaua Ave (Twin Fin), a 2 min a pé "
+     "da igreja. Açaí e bowls de frutas, no balcão; abre às 6h", "25 min"),
+    ("08:05", "Aplicativo até o Diamond Head", "Entrada das 8h às 9h, ingresso no Meu Agente. "
      "10 a 15 min de carro", "15 min"),
-    ("08:45", "Trilha do Diamond Head", "1,3 km de subida até o mirante. Levar água, boné e protetor", "1h30"),
-    ("10:15", "Aplicativo até o hotel", "", "15 min"),
-    ("10:30", "Hotel: banho e descanso", "", "1h10"),
+    ("08:20", "Trilha do Diamond Head", "1,3 km de subida até o mirante. Levar água, boné e protetor", "1h30"),
+    ("09:50", "Aplicativo até o hotel", "", "15 min"),
+    ("10:05", "Hotel: banho e descanso", "", "1h40"),
     ("11:45", "Aplicativo até o Alicia's Market", "Kalihi", "25 min"),
     ("12:15", "Almoço no Alicia's Market", "Poke e assados. Aberto só até 14h", "1h"),
     ("13:45", "Aplicativo até Pearl Harbor", "15 min. Bolsas não entram: levar só o essencial", "30 min"),
@@ -1115,11 +1114,11 @@ REFEICOES = [
        "reserva, por volta das 17h30.", plano=True, hora="21h15", bom=True,
        reserva="Mesa para 2, reservada pela agência, sem cartão de garantia."),
     # 26/12
-    _r("2026-12-26", "Café da manhã", "Lulu's Waikiki", "A uma quadra da St. Augustine, de frente para o mar",
-       "Lulu's Waikiki, 2586 Kalakaua Ave, Honolulu, HI", 40,
-       "Depois da missa das 7h (jejum eucarístico). Nota 4,4 (7.443) no Google Maps; abre às 7h no "
-       "sábado. Outras opções a pé da igreja: Brunch Spot Waikiki, 2480 Kūhiō Ave, nota 4,8, abre às "
-       "7h (5 min a pé, mais disputado); The Sunrise Shack, 2570 Kalākaua, açaí, nota 4,8, abre às 6h."),
+    _r("2026-12-26", "Café da manhã", "The Sunrise Shack", "A 2 min a pé da St. Augustine, no balcão",
+       "The Sunrise Shack, 2570 Kalakaua Ave, Honolulu, HI", 30,
+       "Depois da missa das 7h (jejum eucarístico). Açaí e bowls; nota 4,8 (2.557) no Google Maps, "
+       "abre às 6h. Outras opções rápidas a pé: Musubi Cafe Iyasume e Coffee Window, ambos em "
+       "2427 Kūhiō Ave, abrem às 6h30. Com mesa: Lulu's Waikiki, em frente à igreja, abre às 7h."),
     _r("2026-12-26", "Almoço", "Alicia's Market", "Kalihi, 15 min de Pearl Harbor",
        "Alicia's Market, 267 Mokauea St, Honolulu, HI", 40,
        "Poke e assados. De aplicativo. Almoçar entre 11h e 13h: a fonte mais recente indica "
@@ -1677,8 +1676,8 @@ MISSAS = [
                "nota": "Publicados no site da paróquia para 25/12/2026, junto com a das 10h."}]},
     {"dia": "2026-12-26", "regiao": "oahu", "liturgia": "Santo Estêvão",
      "rec": {"hora": "7h", "igreja": "augustine", "dist": "2 km a pé",
-             "porque": "Antes do Diamond Head (entrada das 8h às 9h): missa às 7h, café no "
-                       "Lulu's, em frente à igreja, e trilha às 8h45."},
+             "porque": "Antes do Diamond Head (entrada das 8h às 9h): missa às 7h, açaí no "
+                       "Sunrise Shack, ao lado da igreja, e trilha às 8h20."},
      "alts": [{"hora": "17h", "igreja": "augustine",
                "nota": "Vigília da Sagrada Família, na volta de Pearl Harbor, sem folga: o USS "
                        "Arizona termina por volta das 16h15."}]},
