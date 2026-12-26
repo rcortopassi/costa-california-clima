@@ -580,22 +580,14 @@ ROTEIRO = [
      "25 min"),
     ("07:40", "Café da manhã no Nico's Pier 38", "Depois da missa e da oração na catedral. "
      "5 min pela Nimitz Hwy, no caminho do aeroporto", "1h"),
-    ("08:45", "Abastecer na Nimitz Hwy", "Posto no caminho, antes da devolução. Tanque cheio "
-     "agora, para não haver parada depois do poke", "20 min"),
-    ("09:05", "Tempo livre no carro ou no Pier 38", "Folga até a abertura do Alicia's", "40 min"),
-    ("09:45", "Seguir para o Alicia's Market", "267 Mokauea St, Kalihi, 5 min do Pier 38. "
-     "Chegar antes das 10h: costuma haver fila na abertura", "10 min"),
-    ("10:00", "Poke para levar no Alicia's Market", "Abre às 10h (Google Maps, nota 4,6 com 775 "
-     "avaliações). Pedir em embalagem fechada e com gelo à parte; o poke de peixe cru não "
-     "deve ficar mais de 2h fora da geladeira, por isso o almoço é ao meio-dia", "15 min"),
-    ("10:15", "Seguir para o HNL", "10 min pela Nimitz Hwy", "10 min"),
-    ("10:25", "Devolver o carro no HNL", "A devolução marcada é às 10h: conferir no app da "
-     "Alamo a tolerância de atraso (costuma ser de 29 min) ou ajustar a hora antes. É no "
+    ("08:45", "Abastecer e seguir para o aeroporto", "Posto na Nimitz Hwy, antes da devolução. "
+     "10 min até o HNL", "30 min"),
+    ("09:15", "Devolver o carro no HNL", "A devolução é às 10h; entregar antes dá folga. É no "
      "aeroporto, não na Ala Moana, onde o carro foi retirado", "30 min"),
-    ("10:55", "Despachar as malas e passar pela segurança", "Duas malas despachadas. O poke "
-     "passa na segurança como comida; gelo só se estiver sólido", "45 min"),
-    ("11:40", "Tempo livre no portão", "Leitura e descanso", "20 min"),
-    ("12:00", "Almoço no portão: o poke do Alicia's", "Antes do embarque", "1h15"),
+    ("09:45", "Despachar as malas e passar pela segurança", "Duas malas despachadas. Conferir o "
+     "terminal no cartão de embarque", "45 min"),
+    ("10:30", "Tempo livre no portão", "Leitura e descanso; é a folga do dia", "1h30"),
+    ("12:00", "Almoço no aeroporto", "Antes do embarque", "1h15"),
     ("13:45", "Embarque do AS 1072", "Decola às 14h25 e pousa em Hilo às 15h21", "56 min de voo"),
     ("15:21", "Pouso em Hilo e malas", "Aeroporto pequeno, tudo a poucos passos", "35 min"),
     ("16:00", "Retirar o Jeep Wrangler 4x4", "Confirmar no balcão que o carro entregue tem "
@@ -963,8 +955,7 @@ DESTINOS = {
         "13:30": "Ellison Onizuka Kona International Airport, Kailua-Kona, HI"},
     "2026-12-28": {
         "07:40": "Nico's Pier 38, 1129 N Nimitz Hwy, Honolulu, HI",
-        "10:00": "Alicia's Market, 267 Mokauea St, Honolulu, HI",
-        "10:25": "Daniel K. Inouye International Airport, Honolulu, HI",
+        "09:15": "Daniel K. Inouye International Airport, Honolulu, HI",
         "16:00": "Hilo International Airport, Hilo, HI",
         "16:50": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
         "17:30": "Liliuokalani Gardens, Hilo, HI",
@@ -1156,10 +1147,8 @@ REFEICOES = [
        "caminho do aeroporto; abre às 6h30. O restaurante do porto de pesca, ao lado do leilão "
        "de peixe: loco moco e omelete de peixe fresco. Se não quiserem: Liliha Bakery da "
        "Nimitz Hwy (580 N Nimitz), no mesmo caminho."),
-    _r("2026-12-28", "Almoço", "Poke do Alicia's Market", "Comprado às 10h em Kalihi, comido no portão do HNL",
-       "Alicia's Market, 267 Mokauea St, Honolulu, HI", 40,
-       "Nota 4,6 no Google Maps (775 avaliações), aberto de segunda a sábado das 10h às 14h. "
-       "Mais pedidos: limu ahi poke, spicy ahi e char siu. Plano B: almoço no aeroporto."),
+    _r("2026-12-28", "Almoço", "Aeroporto HNL", "Antes do voo das 14h25",
+       "Daniel K. Inouye International Airport, Honolulu, HI", 40),
     _r("2026-12-28", "Jantar", "Kuhio Grille", "Centro de Hilo, 5 min de carro do hotel",
        "Kuhio Grille, 80 Pauahi St, Hilo, HI", 45,
        "Comida havaiana caseira, a casa do laulau de 1 libra. Segunda das 9h às 19h30 (Google "
