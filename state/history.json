@@ -3141,5 +3141,12 @@
   "kilauea": "YELLOW",
   "avisos": 25,
   "urgentes": 29
+ },
+ {
+  "utc": "2026-12-26T19:40:08+00:00",
+  "dias_para": 0,
+  "kilauea": "YELLOW",
+  "avisos": 26,
+  "urgentes": 30
  }
 ]
