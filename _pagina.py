@@ -1598,7 +1598,8 @@ def _item_mesa(r):
                       cls="it-menu", rotulo="Cardápio de " + r["nome"]) if r.get("menu") else "")
     info = _info(t=r["nome"], k=r["ref"] + (" · reservado" if r.get("reserva") else ""),
                  c="#C2417A", h=r["hora"], s=r["onde"] + " · " + preco,
-                 n=[x for x in (r.get("reserva"), r["nota"], r.get("preco_nota")) if x]
+                 n=([("O que pedir: " + r["pedir"])] if r.get("pedir") else [])
+                 + [x for x in (r.get("reserva"), r["nota"], r.get("preco_nota")) if x]
                  + (["O melhor da cidade sem ser caro."] if r.get("bom") else []) + n_troca,
                  q=r["busca"] if r["preco"] else "", f=_fotos.RESTAURANTES.get(r["nome"], ""),
                  v=__import__("_agenda").COMPROVANTE.get(("mesa", {"Aha ʻAina, réveillon no PIKO":
@@ -1609,6 +1610,8 @@ def _item_mesa(r):
     return ('<li class="ref"' + info + '><span class="ref-q">' + _e(r["ref"]) + "</span>"
             '<div class="ref-t"><b>' + _e(r["nome"]) + "</b>" + selos
             + '<span class="ref-l">' + _e(r["onde"]) + " · " + preco + "</span>"
+            + ('<span class="ref-pedir"><b>O que pedir:</b> ' + _e(r["pedir"]) + "</span>"
+               if r.get("pedir") else "")
             + ('<span class="ref-res">' + _e(r["reserva"]) + "</span>" if r.get("reserva") else "")
             + ('<span class="ref-n">' + _e(r["nota"]) + "</span>" if r["nota"] else "")
             + ('<span class="ref-n">' + _e(r["preco_nota"]) + "</span>" if r.get("preco_nota") else "")
@@ -2939,6 +2942,8 @@ background:var(--cartao);overflow:hidden}
 .ref-t{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;line-height:1.35}
 .ref-t b{font-size:15px}
 .ref-l,.ref-n,.ref-res{flex-basis:100%;font-size:13px;color:var(--sub,#667)}
+.ref-pedir{flex-basis:100%;font-size:13px;line-height:1.4;margin-top:2px}
+.ref-pedir b{font-weight:650;color:#C2417A}
 .ref-res{color:#9B1C1C;font-weight:600}
 .sel{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}
 .s-res{background:#FDE2E4;color:#9B1C1C}.s-plano{background:#E6F4EA;color:#1E6B3A}

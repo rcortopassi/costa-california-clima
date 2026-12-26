@@ -1271,6 +1271,47 @@ REFEICOES = [
        "hotel e saída para o aeroporto às 22h.", hora="18h"),
 ]
 
+# O que pedir em cada refeicao: comentarios do Rafael (25/12/2026), chave (dia, refeicao).
+PEDIR = {
+    ("2026-12-25", "Café da manhã"): "As Strawberry Whip Cream Pancakes (com montanha de chantilly e macadâmia) são o clássico absoluto, ou o Loco Moco se preferir salgado.",
+    ("2026-12-25", "Almoço"): "Monte uma tigela com Spicy Ahi (atum apimentado) ou Shoyu Ahi, base de arroz de sushi e finalize com furikake, abacate e cebolinha crocante.",
+    ("2026-12-25", "Jantar"): "A Hula Pie (torta de sorvete de macadâmia com base de biscoito de chocolate e calda) é obrigatória. Para jantar, vá de Macadamia Nut & Herb Crusted Fresh Fish.",
+    ("2026-12-26", "Café da manhã"): "O Bullet Coffee (café com óleo de coco/MCT e baunilha) e uma tigela de açaí (Blue Dream Bowl ou Tropical Bowl).",
+    ("2026-12-26", "Almoço"): "Um dos melhores lugares para Poke e Roast Pork (porco assado). Peça o Spicy Ahi Poke ou o Smoked Meat (carne defumada havaiana) e um Char Siu Pork.",
+    ("2026-12-26", "Jantar"): "As porções são gigantes, ótimas para dividir. Peça as Famous Pan Fried Island Pork Chops, o Kimchee Fried Rice e as Garlic Chicken Wings.",
+    ("2026-12-27", "Café da manhã"): "O Island Latte (com mel de macadâmia e coco) e o Original Acai Bowl ou o Kona Mocha.",
+    ("2026-12-27", "Almoço"): "Ótimo para pegar sanduíches artesanais, café e snacks para a praia. O Pastrami Reuben ou o Turkey Avocado são ótimos.",
+    ("2026-12-27", "Lanche"): "O clássico Shrimp Scampi (camarão no alho e manteiga, suja as mãos mesmo, vale a pena!). Se gostar de pimenta, vá de Hot & Spicy.",
+    ("2026-12-27", "Jantar"): "Se sobrar espaço, procure pelo Matsumoto Shave Ice (não é truck, mas é ali perto: peça com sorvete de baunilha no fundo e leite condensado por cima) ou tacos de peixe no Surf N Salsa.",
+    ("2026-12-28", "Café da manhã"): "O Furikake Pan Seared Ahi (atum selado com crosta de furikake) ou os Fish Tacos. A peixaria ao lado tem ótimos pokes para olhar/provar.",
+    ("2026-12-28", "Almoço"): "O Stinger Ray's (no saguão central) tem bons pratos locais, ou o Maui Brewing Co. para um hambúrguer e cerveja artesanal antes do voo.",
+    ("2026-12-28", "Jantar"): "Famoso pelo Loco Moco (enorme e tradicional) e pelo Laulau (porco e peixe cozidos no vapor em folha de taro).",
+    ("2026-12-29", "Café da manhã"): "Macadamia Nut Pancakes com calda de coco (haupia) ou o Sumo Breakfast (se estiver com muita fome).",
+    ("2026-12-29", "Almoço"): "Vá cedo para o Poke Bowl fresco: peça Limu Ahi (com algas) ou Shoyu Ahi.",
+    ("2026-12-29", "Jantar"): "Um clássico diner 24h. Vá de Saimin (sopa de macarrão local), Loco Moco ou os hambúrgueres estilo ilha.",
+    ("2026-12-30", "Café da manhã"): "Porções descomunais. As Haupia Pancakes ou o Kalua Pig & Cabbage com arroz frito.",
+    ("2026-12-30", "Almoço"): "Prove a cerveja Golden Sabbath ou a Overboard IPA. Para comer, os Nachos ou o Kalua Pork Quesadilla.",
+    ("2026-12-30", "Jantar"): "A seção de Poke do Foodland é lendária (peça Spicy Ahi e Shoyu Ahi). Pegue também uma bandeja de Musubi (Spam ou frango) e algum prato pronto da rotisseria.",
+    ("2026-12-31", "Almoço"): "Ótima parada para café, doces frescos (como os malasadas ou bolos locais) e sanduíches artesanais quentes para levar para o parque.",
+    ("2026-12-31", "Jantar"): "Aproveite o menu especial da virada, mas foque nos clássicos havaianos que costumam brilhar lá: Poi, Kalua Pig, Lomi Salmon e peixes locais frescos.",
+    ("2027-01-01", "Almoço"): "Leve bastante água e frutas/sanduíches comprados cedo (o acesso é por trilha/4x4, não tem estrutura lá).",
+    ("2027-01-01", "Jantar"): "O Brand-New-Style Poke (servido sobre arroz e chips de taro), os Umekes Nachos (com atum e molho de wasabi) ou o Ahi Katsu.",
+    ("2027-01-02", "Almoço"): "Aproveite para provar um poke diferente do dia anterior, como o Hawaiian Style (com limu e inamona) ou o Fisherman’s Platter.",
+    ("2027-01-02", "Jantar"): "O Garlic Furikake Chicken é o carro-chefe e inesquecível. O Kalbi (costela coreana) e o Pork Adobo também são excelentes.",
+    ("2027-01-03", "Almoço"): "Recomendo muito o Blue Dragon Restaurant (ambiente legal, pizzas no forno a lenha e pratos locais) ou o Harbor Grill & Seafood Bar (mais rústico, focado em peixe fresco e fish & chips).",
+    ("2027-01-03", "Jantar"): "Perfeito para um plate lunch autêntico. Peça o Mochiko Chicken, o Teriyaki Beef ou o Ahi Katsu.",
+    ("2027-01-04", "Almoço"): "Chegue cedo (antes do meio-dia) porque acaba rápido. Os melhores são o Shack Special (molho cremoso apimentado) e o Wet Hawaiian (shoyu e óleo de gergelim).",
+    ("2027-01-04", "Jantar"): "O Stinger Ray's (a unidade ao ar livre é bem agradável) serve bons tacos de peixe e bebidas locais antes de embarcar.",
+    ("2027-01-05", "Café da manhã"): "A padaria/deli definitiva. Peça o Smoked Fish Plate (ou o bagel de salmão defumado), o sanduíche de Porchetta ou o Baklava Croissant.",
+    ("2027-01-05", "Almoço"): "Famosa pelas pizzas de fermentação natural e vegetais na brasa. Peça a pizza de Lamb Sausage (linguiça de cordeiro) ou Mushroom, e não pule os Roasted Maitake Mushrooms ou o Charred Broccolini.",
+    ("2027-01-05", "Lanche"): "Os sabores sazonais sempre valem a pena, mas dos fixos os melhores são Sea Salt with Caramel Ribbons, Honey Lavender e Olive Oil (surpreendentemente bom!).",
+    ("2027-01-05", "Jantar"): "Clássico cubano em LA. O Famous Garlic Chicken (frango no alho e limão com muita cebola) acompanhado de arroz, feijão preto e banana da terra frita (plantains) é obrigatório, ou um Cubano Sandwich.",
+}
+for _x in REFEICOES:
+    _x["pedir"] = PEDIR.get((_x["dia"], _x["ref"]), "")
+_faltou = set(PEDIR) - {(x["dia"], x["ref"]) for x in REFEICOES}
+assert not _faltou, _faltou
+
 # Cardapios (30/11/2026): (link, tem preco na pagina). Paginas da Toast pedem
 # uma verificacao anti-robo que o celular passa sozinho.
 CARDAPIOS = {
