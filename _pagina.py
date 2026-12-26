@@ -1554,13 +1554,25 @@ def _snk(oque):
     return ' <span class="tag-snk">snorkel</span>' if ("snorkel" in o and not o.startswith("alugar")) else ""
 
 
+def _bloco_mar(dia):
+    """Aviso do mar para os snorkels do dia, avaliado na noite anterior (_mar.py)."""
+    import _mar
+    m = _mar.MAR.get(dia)
+    if not m:
+        return ""
+    rot = {"bom": "Mar bom", "atencao": "Mar com atenção", "ruim": "Mar ruim"}[m["nivel"]]
+    return ('<div class="mar-av mar-' + m["nivel"] + '"><b>' + rot + " para o snorkel.</b> "
+            + _e(m["texto"]) + '<span class="mar-q">Previsão avaliada em ' + _e(m["avaliado"])
+            + ".</span></div>")
+
+
 def _bloco_horas(x):
     """Hora a hora logo abaixo do resumo (17/12/2026): antes ficava dois toques abaixo."""
     p = x["perna"]
     if not p:
         return ""
     dest = p.get("destinos", {})
-    h = ['<details class="dia-mais horas-d"' + (" open" if p.get("troca") else "")
+    h = [_bloco_mar(x["dia"]), '<details class="dia-mais horas-d"' + (" open" if p.get("troca") else "")
          + "><summary>Hora a hora" + (" (novo)" if p.get("troca") else "") + "</summary>",
          '<p class="dia-cab2">' + _e(p["cabecalho"][:1].upper() + p["cabecalho"][1:]) + "</p>",
          '<ol class="trechos">']
@@ -3452,6 +3464,11 @@ CSS += r"""
 """
 
 CSS += r"""
+.mar-av{color:#1d1d1f;margin:8px 0;padding:8px 12px;border-radius:10px;font-size:14px;line-height:1.45;border-left:4px solid}
+.mar-av .mar-q{display:block;font-size:12px;opacity:.75;margin-top:2px}
+.mar-bom{background:#E8F6EE;border-color:#2E9E5B}
+.mar-atencao{background:#FFF6E0;border-color:#D99A00}
+.mar-ruim{background:#FDECEC;border-color:#D23B3B}
 .chip-erup{margin:8px 0 0;font-size:13px;padding:6px 10px;border-radius:10px}
 .chip-erup b{font-size:15px}
 .ce-alta{background:#FDE2E4;color:#9B1C1C}.ce-media{background:#FFF1D6;color:#8A5A00}.ce-baixa{background:#EEF1F4;color:#4A5563}
