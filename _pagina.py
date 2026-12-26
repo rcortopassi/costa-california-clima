@@ -2058,6 +2058,20 @@ def _info_mirante():
     return _info(**_replano.MIRANTE)
 
 
+def _chip_snorkel(x):
+    """Lembrete no topo do dia (25/12/2026): sair do hotel com máscara e snorkel."""
+    p = x.get("perna") or {}
+    locais = [t[1] for t in p.get("trechos", []) if _snk(t[1])]
+    if not locais:
+        return ""
+    nomes = []
+    for l in locais:
+        partes = [q for q in l.split(":") if "snorkel" not in q.lower()] or [l]
+        nomes.append(partes[0].replace("Snorkel em ", "").replace("Snorkel no ", "").strip())
+    return ('<p class="chip-snk"><b>Levar máscara e snorkel.</b> Snorkel hoje: '
+            + _e(", ".join(nomes)) + ".</p>")
+
+
 def _chip_erupcao(dia, d):
     p = (d.get("chance_noites") or {}).get(dia)
     if p is None:
@@ -2144,7 +2158,7 @@ def _cartao_dia(x, d):
             + str(dt.day) + " de " + MESES[dt.month - 1] + '<span class="rel"></span></p>'
             '<p class="dia-sem">' + SEMANA[dt.weekday()] + " · " + _e(regs) + "</p></div>"
             + _chip_tempo(x, d) + "</header>"
-            + _chip_erupcao(dia, d)
+            + _chip_snorkel(x) + _chip_erupcao(dia, d)
             + ('<h2 class="dia-tit">' + _e(titulo) + "</h2>" if titulo else "")
             + resumo + _bloco_mudancas(x, d)
             + _opcoes((x.get("perna") or {}).get("opcoes") or _escolhas.OPCOES.get(dia))
@@ -3464,6 +3478,7 @@ CSS += r"""
 """
 
 CSS += r"""
+.chip-snk{margin:8px 0 0;font-size:14px;padding:7px 11px;border-radius:10px;background:#E3F2FB;color:#0B3D5C;border-left:4px solid #1E88C8}
 .mar-av{color:#1d1d1f;margin:8px 0;padding:8px 12px;border-radius:10px;font-size:14px;line-height:1.45;border-left:4px solid}
 .mar-av .mar-q{display:block;font-size:12px;opacity:.75;margin-top:2px}
 .mar-bom{background:#E8F6EE;border-color:#2E9E5B}
