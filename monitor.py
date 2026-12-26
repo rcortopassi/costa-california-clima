@@ -526,7 +526,8 @@ ROTEIRO = [
   "cabecalho": "cerca de 180 km, o único dia com carro na ilha: mirantes do leste, Lanikai, snorkel em Kuilima, poente às 17:58 e o iPhone na volta",
   "trechos": [
     ("10:00", "Retirar o carro", "1778 Ala Moana Blvd, a poucos minutos do hotel a "
-     "pé", "20 min"),
+     "pé. Loja abre só das 8h às 12h no domingo. Pedir sedã: \"a sedan, Versa or Corolla if "
+     "available, not a Mirage\" (ver a escolha do carro nas observações)", "20 min"),
     ("10:45", "Lānaʻi Lookout", "SR-72, 25 min da Alamo, passando a Hanauma Bay (esgotada). "
      "Mirante sobre o mar de lava, com Molokaʻi ao fundo", "15 min"),
     ("11:05", "Hālona Blowhole", "1 km adiante. O jato de água entre as pedras e a enseada "
@@ -559,6 +560,13 @@ ROTEIRO = [
     ("19:50", "Best Buy até o hotel", "Nimitz Hwy e Ala Moana Blvd", "8 km, 15 min"),
   ],
   "notas": [
+    "Escolha do carro (categoria compacta, \"Nissan Versa ou similar\"): Nissan Versa, porta-malas "
+    "de 14,7 pés³ (cerca de 415 L), o maior dos compactos, 122 cv: bom. Kia Rio sedã, 13,7 pés³, "
+    "120 cv: bom, um pouco menor. Hyundai Accent, 13,7 pés³, 120 cv: bom, mas saiu de linha e é "
+    "raro. Mitsubishi Mirage G4, 12,3 pés³, 78 cv: evitar, fraco nas subidas da H-3 e dos mirantes. "
+    "Toyota Corolla, Hyundai Elantra ou Kia Forte, cerca de 14 pés³, 140 a 147 cv: às vezes aparecem "
+    "na fila do compacto sem custo a mais; se aparecer, é o melhor. Preferir sedã a hatch: malas e "
+    "snorkel ficam fora de vista no porta-malas.",
     "Best Buy de Iwilei: domingo 9h às 20h (Google Maps, 25/12). Na véspera, conferir o estoque do "
     "iPhone Air branco e de preferência reservar pelo site para retirada na loja: com a reserva, "
     "a compra leva poucos minutos. Se a volta atrasar, ligar (808) 525-7182.",
