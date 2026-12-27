@@ -909,11 +909,11 @@ ROTEIRO = [
      "elétrico (Lime ou Bird) pela ciclovia da praia, cerca de 20 min e US$ 8 por pessoa, ou Big Blue "
      "Bus linha 1 pela Main St, cerca de 30 min (chega atrasado para a reserva das 13h15)", "15 min"),
     ("13:15", "Almoço no Gjelina", "Reservado pela agência", "1h15"),
-    ("14:45", "Abbot Kinney e Salt & Straw", "Lojas e sorvete", "1h"),
-    ("15:45", "Até o píer de Santa Monica", "Barato e bonito: a pé pela orla, 4 km, cerca de 50 min "
-     "(sair da Abbot Kinney às 15h35, chega às 16h25, antes do poente). Rápido: Uber, 15 min, cerca de "
-     "US$ 12 a 18", "15 min"),
-    ("16:00", "Píer de Santa Monica e Palisades Park", "Poente às 16h58", "1h30"),
+    ("14:45", "Abbot Kinney e Salt & Straw", "A pé, 2 quadras do Gjelina. Lojas e sorvete", "40 min"),
+    ("15:25", "Canais de Venice a pé", "10 min a pé da Abbot Kinney: pontes e casas na beira da água", "25 min"),
+    ("15:50", "A pé pela orla até o píer de Santa Monica", "Calçadão de Venice e a ciclovia da praia, "
+     "cerca de 4 km e 50 min. Se cansar: Uber, 15 min, cerca de US$ 12 a 18", "55 min"),
+    ("16:45", "Píer de Santa Monica e Palisades Park", "Poente às 16h58", "50 min"),
     ("17:35", "Uber até o Versailles", "Rápido: Uber, 25 min, cerca de US$ 15 a 20. Depois do jantar, "
      "Uber até o hotel, 20 min, cerca de US$ 20 a 25", "25 min"),
     ("18:00", "Jantar no Versailles", "Cubano, frango ao alho", "1h"),
@@ -924,7 +924,7 @@ ROTEIRO = [
   "notas": ["Gjusta até 9h: a comunhão é por volta de 12h40, então o jejum fica cumprido.",
             "Deslocamentos: tudo de Uber (ou Lyft) é o jeito rápido; o dia inteiro fica em cerca de US$ 150 a 200 "
             "(estimativa, varia com a demanda). O barato que cabe no horário: ir a pé do Gjusta ao calçadão e da "
-            "Abbot Kinney ao píer, e patinete de St. Monica ao Gjelina. O Getty não tem opção barata que caiba.",
+            "Abbot Kinney ao píer (tarde toda a pé, com os canais), e patinete de St. Monica ao Gjelina. O Getty não tem opção barata que caiba.",
             "Getty Center: reservado para 2 às 10h30 (grátis), ingressos no e-mail do Rafael. "
             "De aplicativo não há estacionamento a pagar. Fecha às segundas; na terça abre das 10h às 18h30. "
             "O Getty Villa, em Malibu, fecha às terças."]},
