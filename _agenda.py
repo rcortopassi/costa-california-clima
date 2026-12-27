@@ -46,6 +46,7 @@ COMPROVANTE = {
     ("mesa", "Side Street Inn on Beach Walk", ""): _drive("1IS_7pjucKIlcXM_wKk1nxywzDOoFBIrm"),
     ("mesa", "Stationæry", ""): _drive("1lv6-qZdnphbnTxIuDcF7VK8A5Hq5UtyS"),
     ("mesa", "Gjelina", ""): _drive("1QASTNJTKfLetM50xS5vbup29N9maDUWJ"),
+    ("ingresso", "Getty Center", ""): _drive("1g_D-QKC_HhgQVBZWQuud2uPP3jkvNlxd"),
 }
 
 
@@ -288,6 +289,8 @@ AGENDA = {
              "Holiday Inn Los Angeles LAX Airport, 9901 S La Cienega Blvd, Los Angeles, CA"),
     ],
     "2027-01-05": [
+        item("ingresso", "10:30", "Getty Center", "Entrada das 10h30 · 2 ingressos grátis",
+             "Getty Center, 1200 Getty Center Dr, Los Angeles, CA"),
         item("mesa", "13:15", "Gjelina", "Venice · mesa para 2 · reservada pela agência",
              "Gjelina, 1429 Abbot Kinney Blvd, Venice, CA"),
     ],

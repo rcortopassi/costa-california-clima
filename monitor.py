@@ -890,28 +890,41 @@ ROTEIRO = [
  {"dia": "2027-01-05", "regiao": "ca", "titulo": "Venice, Getty Center e Santa Monica",
   "cabecalho": "De aplicativo: calçadão de Venice cedo, Getty Center, missa ao meio-dia em St. Monica, poente no píer e voo à 0h59",
   "trechos": [
-    ("07:45", "Aplicativo do hotel até o Gjusta", "25 min", "30 min"),
+    ("07:45", "Uber do hotel até o Gjusta", "Rápido: Uber, 25 min, cerca de US$ 25 a 35. Barato: "
+     "transfer do hotel até o LAX, ônibus grátis até o LAX/Metro Transit Center e Big Blue Bus Rapid 3 "
+     "pela Lincoln Blvd (cerca de US$ 1,25), cerca de 1h10: sair às 7h", "30 min"),
     ("08:15", "Café no Gjusta", "Abre às 7h. Senha na chegada, pedido no balcão", "45 min"),
-    ("09:00", "Calçadão de Venice", "Ocean Front Walk, Muscle Beach e a pista de skate", "50 min"),
-    ("09:50", "Aplicativo até o Getty Center", "Cerca de 30 min pela I-405. Descer na estação "
-     "do bondinho, na Getty Center Dr", "35 min"),
+    ("09:00", "Calçadão de Venice", "A pé: o Gjusta fica a 3 quadras da praia. Ocean Front Walk, "
+     "Muscle Beach e a pista de skate", "50 min"),
+    ("09:50", "Uber até o Getty Center", "Rápido: Uber, 30 min pela I-405, cerca de US$ 30 a 40; "
+     "desce na área de embarque e desembarque da entrada, de onde sai o bondinho. Barato não cabe: de "
+     "ônibus é cerca de 1h15 com baldeação (Metro E Line e ônibus 761 até a Sepulveda Blvd)", "35 min"),
     ("10:25", "Getty Center", "Reservado: 2 entradas grátis às 10h30, ingressos no e-mail e no Wallet. "
      "Bondinho até o topo, Central Garden, vista de LA e as galerias de pintura (Van Gogh, "
      "Irises; Monet). Aberto das 10h às 18h30 na terça", "1h20"),
-    ("11:45", "Aplicativo até St. Monica", "20 min pela Sunset Blvd", "25 min"),
+    ("11:45", "Uber até St. Monica", "Rápido: Uber, 20 min, cerca de US$ 20 a 30. De ônibus "
+     "passa de 50 min e perde o início da missa", "25 min"),
     ("12:10", "Missa em St. Monica", "", "50 min"),
-    ("13:00", "Aplicativo de volta a Venice", "15 min", "15 min"),
+    ("13:00", "Uber até o Gjelina", "Rápido: Uber, 15 min, cerca de US$ 15 a 20. Barato: patinete "
+     "elétrico (Lime ou Bird) pela ciclovia da praia, cerca de 20 min e US$ 8 por pessoa, ou Big Blue "
+     "Bus linha 1 pela Main St, cerca de 30 min (chega atrasado para a reserva das 13h15)", "15 min"),
     ("13:15", "Almoço no Gjelina", "Reservado pela agência", "1h15"),
     ("14:45", "Abbot Kinney e Salt & Straw", "Lojas e sorvete", "1h"),
-    ("15:45", "Aplicativo até o píer de Santa Monica", "15 min", "15 min"),
+    ("15:45", "Até o píer de Santa Monica", "Barato e bonito: a pé pela orla, 4 km, cerca de 50 min "
+     "(sair da Abbot Kinney às 15h35, chega às 16h25, antes do poente). Rápido: Uber, 15 min, cerca de "
+     "US$ 12 a 18", "15 min"),
     ("16:00", "Píer de Santa Monica e Palisades Park", "Poente às 16h58", "1h30"),
-    ("17:35", "Aplicativo até o Versailles", "25 min", "25 min"),
+    ("17:35", "Uber até o Versailles", "Rápido: Uber, 25 min, cerca de US$ 15 a 20. Depois do jantar, "
+     "Uber até o hotel, 20 min, cerca de US$ 20 a 25", "25 min"),
     ("18:00", "Jantar no Versailles", "Cubano, frango ao alho", "1h"),
     ("19:15", "Hotel: banho e malas", "", "2h45"),
-    ("22:00", "Saída para o aeroporto", "", "30 min"),
+    ("22:00", "Saída para o aeroporto", "Transfer grátis do hotel até o terminal internacional (TBIT)", "30 min"),
     ("22:30", "Check-in internacional", "Voo UA 491 para Houston à 0h59 de 06/01", "2h30"),
   ],
   "notas": ["Gjusta até 9h: a comunhão é por volta de 12h40, então o jejum fica cumprido.",
+            "Deslocamentos: tudo de Uber (ou Lyft) é o jeito rápido; o dia inteiro fica em cerca de US$ 150 a 200 "
+            "(estimativa, varia com a demanda). O barato que cabe no horário: ir a pé do Gjusta ao calçadão e da "
+            "Abbot Kinney ao píer, e patinete de St. Monica ao Gjelina. O Getty não tem opção barata que caiba.",
             "Getty Center: reservado para 2 às 10h30 (grátis), ingressos no e-mail do Rafael. "
             "De aplicativo não há estacionamento a pagar. Fecha às segundas; na terça abre das 10h às 18h30. "
             "O Getty Villa, em Malibu, fecha às terças."]},
