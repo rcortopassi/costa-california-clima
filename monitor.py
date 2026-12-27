@@ -218,7 +218,7 @@ ETAPAS = [
      ["diamond", "waikiki"], False),
     ("2026-12-27", "oahu", "Volta a Oʻahu de carro",
      "Carro às 10h no centro. Único dia com carro na ilha: mirantes da costa leste, "
-     "Lanikai, Kualoa, snorkel em Kuilima e North Shore. Hanauma esgotou.",
+     "Lanikai, Kualoa, Turtle Bay pela areia e North Shore. Hanauma esgotou.",
      ["makapuu", "lanikai", "kualoa", "northshore", "haleiwa"], True),
     ("2026-12-28", "bi", "Oʻahu a Hilo",
      "Carro devolvido às 10h no HNL, voo AS 1072 para Hilo às 14h25, pouso às 15h21. Jeep 4x4 "
@@ -523,7 +523,7 @@ ROTEIRO = [
             "Sephora de Waikiki: conferir o horário de fim de ano no site da loja."]},
 
  {"dia": "2026-12-27", "regiao": "oahu", "titulo": "A volta de Oʻahu",
-  "cabecalho": "cerca de 180 km, o único dia com carro na ilha: mirantes do leste, Lanikai, snorkel em Kuilima, poente às 17:58 e o iPhone na volta",
+  "cabecalho": "cerca de 180 km, o único dia com carro na ilha: mirantes do leste, Lanikai, Turtle Bay pela areia, poente às 17:58 e o iPhone na volta",
   "trechos": [
     ("10:00", "Retirar o carro", "1778 Ala Moana Blvd, a poucos minutos do hotel a "
      "pé. Loja abre só das 8h às 12h no domingo. Pedir sedã: \"a sedan, Versa or Corolla if "
@@ -535,7 +535,7 @@ ROTEIRO = [
     ("11:30", "Makapuʻu Point Lookout", "SR-72 contornando o extremo leste. O farol e "
      "a vista das ilhas Mānana", "30 min"),
     ("12:10", "Lanikai e Kailua", "SR-72 e depois SR-61. Praia de areia branca e água rasa, "
-     "boa para nadar. Snorkel fraco aqui: o snorkel do dia é Kuilima, à tarde", "1h"),
+     "boa para nadar. Snorkel fraco aqui, e o de Kuilima caiu por causa do mar alto no norte", "1h"),
     ("13:10", "Almoço em Kailua", "Kalapawai Market, ao lado da praia", "45 min"),
     ("13:55", "Kailua até Kualoa", "Kamehameha Hwy (SR-83), a estrada da Windward Coast",
      "35 min"),
@@ -543,10 +543,10 @@ ROTEIRO = [
      "da praia", "20 min"),
     ("14:50", "Kualoa até Kahuku", "SR-83 para o norte. Parada curta no Giovanni's Shrimp Truck",
      "30 min de estrada e 20 de parada"),
-    ("15:40", "Snorkel em Kuilima Cove", "Turtle Bay Resort, 5 min depois do Giovanni's. Enseada "
-     "protegida pelo recife, calma mesmo no inverno: peixes e às vezes tartarugas. Estacionamento "
-     "público de acesso à praia no resort, poucas vagas. Levar as máscaras trazidas do Brasil; "
-     "chuveiro na praia", "45 min"),
+    ("15:40", "Turtle Bay e Kuilima Cove, só pela areia", "Turtle Bay Resort, 5 min depois do "
+     "Giovanni's. Sem snorkel hoje: alerta de mar alto na costa norte. Caminhar pela parte alta "
+     "da areia e pelos jardins do resort, vendo as ondas de longe, sem entrar na água nem subir "
+     "nas pedras. Estacionamento público de acesso à praia no resort, poucas vagas", "45 min"),
     ("16:30", "Sunset Beach e Waimea Bay", "SR-83 pelo North Shore. Ondas gigantes "
      "de inverno. Ver de cima, não entrar", "45 min"),
     ("17:20", "Poente e jantar leve em Haleʻiwa", "Food trucks. Poente às 17:58. Sair às 18h30 "
