@@ -250,8 +250,8 @@ ETAPAS = [
      "Kua Bay de manhã, a 10 minutos do aeroporto, com poke para viagem. "
      "Carro de volta às 14h em Kona, voo AA 58 às 16h30, pouso em Los Angeles às 23h59. "
      "Transfer do Holiday Inn.", ["kona", "lax"], True),
-    ("2027-01-05", "ca", "Último dia: Venice Beach e Santa Monica",
-     "De aplicativo, sem carro. Café no Gjusta às 9h, calçadão e canais de Venice, missa das "
+    ("2027-01-05", "ca", "Último dia: Venice, Getty Center e Santa Monica",
+     "De aplicativo, sem carro. Café no Gjusta às 8h15, calçadão de Venice, Getty Center, missa das "
      "12h10 em St. Monica, almoço no Gjelina às 13h15, Abbot Kinney, píer de Santa Monica no "
      "poente (16h58) e jantar no Versailles às 18h. Saída para o aeroporto às 22h: voo UA 491 "
      "para Houston à 0h59 de 06/01, Panamá e Brasília (pouso à 0h50 de 07/01).",
@@ -887,14 +887,18 @@ ROTEIRO = [
     "Com mar grande ou chuva, o painel avisa na véspera: manhã no resort e poke às 11h.",
   ]},
 
- {"dia": "2027-01-05", "regiao": "ca", "titulo": "Venice Beach e Santa Monica",
-  "cabecalho": "De aplicativo: Venice de manhã, missa ao meio-dia em St. Monica, poente no píer e voo à 0h59",
+ {"dia": "2027-01-05", "regiao": "ca", "titulo": "Venice, Getty Center e Santa Monica",
+  "cabecalho": "De aplicativo: calçadão de Venice cedo, Getty Center, missa ao meio-dia em St. Monica, poente no píer e voo à 0h59",
   "trechos": [
-    ("08:30", "Aplicativo do hotel até o Gjusta", "25 min", "30 min"),
-    ("09:00", "Café no Gjusta", "Senha na chegada, pedido no balcão", "1h"),
-    ("10:00", "Calçadão de Venice", "Ocean Front Walk, Muscle Beach e a pista de skate", "50 min"),
-    ("10:50", "Canais de Venice", "A pé, 15 min do calçadão", "50 min"),
-    ("11:45", "Aplicativo até St. Monica", "15 min", "25 min"),
+    ("07:45", "Aplicativo do hotel até o Gjusta", "25 min", "30 min"),
+    ("08:15", "Café no Gjusta", "Abre às 7h. Senha na chegada, pedido no balcão", "45 min"),
+    ("09:00", "Calçadão de Venice", "Ocean Front Walk, Muscle Beach e a pista de skate", "50 min"),
+    ("09:50", "Aplicativo até o Getty Center", "Cerca de 30 min pela I-405. Descer na estação "
+     "do bondinho, na Getty Center Dr", "35 min"),
+    ("10:25", "Getty Center", "Entrada grátis, mas com reserva de horário (10h30) no getty.edu. "
+     "Bondinho até o topo, Central Garden, vista de LA e as galerias de pintura (Van Gogh, "
+     "Irises; Monet). Aberto das 10h às 18h30 na terça", "1h20"),
+    ("11:45", "Aplicativo até St. Monica", "20 min pela Sunset Blvd", "25 min"),
     ("12:10", "Missa em St. Monica", "", "50 min"),
     ("13:00", "Aplicativo de volta a Venice", "15 min", "15 min"),
     ("13:15", "Almoço no Gjelina", "Reservado pela agência", "1h15"),
@@ -907,7 +911,10 @@ ROTEIRO = [
     ("22:00", "Saída para o aeroporto", "", "30 min"),
     ("22:30", "Check-in internacional", "Voo UA 491 para Houston à 0h59 de 06/01", "2h30"),
   ],
-  "notas": ["Gjusta até 10h: a comunhão é por volta de 12h40, então o jejum fica cumprido."]},
+  "notas": ["Gjusta até 9h: a comunhão é por volta de 12h40, então o jejum fica cumprido.",
+            "Getty Center: reservar o horário das 10h30 (grátis) em getty.edu ou pelo (310) 440-7300. "
+            "De aplicativo não há estacionamento a pagar. Fecha às segundas; na terça abre das 10h às 18h30. "
+            "O Getty Villa, em Malibu, fecha às terças."]},
 ]
 
 # Destino de cada parada do roteiro, para o link "Rota" abrir o Google Maps
@@ -1170,7 +1177,7 @@ REFEICOES = [
     _r("2026-12-28", "Almoço", "Poke do Alicia's Market", "Comprado às 10h em Kalihi, comido no portão do HNL",
        "Alicia's Market, 267 Mokauea St, Honolulu, HI", 40,
        "Nota 4,6 no Google Maps (775 avaliações), aberto de segunda a sábado das 10h às 14h. "
-       "Mais pedidos: limu ahi poke, spicy ahi e char siu. Em 26/12 estava fechado: se estiver de novo, almoço no aeroporto."),
+       "Mais pedidos: limu ahi poke, spicy ahi e char siu. Fechado em 26/12, mas abre em 28/12 (conferido pelo Rafael). Plano B: almoço no aeroporto."),
     _r("2026-12-28", "Jantar", "Kuhio Grille", "Centro de Hilo, 5 min de carro do hotel",
        "Kuhio Grille, 80 Pauahi St, Hilo, HI", 45,
        "Comida havaiana caseira, a casa do laulau de 1 libra. Segunda das 9h às 19h30 (Google "
@@ -1270,8 +1277,8 @@ REFEICOES = [
     _r("2027-01-05", "Café da manhã", "Gjusta", "Sunset Ave, Venice, a 3 quadras da praia",
        "Gjusta, 320 Sunset Ave, Venice, CA", 50,
        "O bom de Los Angeles: padaria e delicatéssen num galpão, das 7h às 16h. Pega-se a senha "
-       "na chegada, pede-se no balcão e a mesa do pátio vem depois. Sair do hotel às 8h30, 25 min "
-       "de aplicativo. Tel. (310) 314-0320.", bom=True, hora="9h"),
+       "na chegada, pede-se no balcão e a mesa do pátio vem depois. Sair do hotel às 7h45, 25 min "
+       "de aplicativo, para chegar ao Getty às 10h30. Tel. (310) 314-0320.", bom=True, hora="8h15"),
     _r("2027-01-05", "Almoço", "Gjelina", "Abbot Kinney Blvd, Venice",
        "Gjelina, 1429 Abbot Kinney Blvd, Venice, CA", 90,
        "Pizzas de forno a lenha e pratos de legumes para dividir. Almoço das 11h30 às 14h30: "
@@ -1303,7 +1310,7 @@ PEDIR = {
     ("2026-12-27", "Lanche"): "O clássico Shrimp Scampi (camarão no alho e manteiga, suja as mãos mesmo, vale a pena!). Se gostar de pimenta, vá de Hot & Spicy.",
     ("2026-12-27", "Jantar"): "Se sobrar espaço, procure pelo Matsumoto Shave Ice (não é truck, mas é ali perto: peça com sorvete de baunilha no fundo e leite condensado por cima) ou tacos de peixe no Surf N Salsa.",
     ("2026-12-28", "Café da manhã"): "O Furikake Pan Seared Ahi (atum selado com crosta de furikake) ou os Fish Tacos. A peixaria ao lado tem ótimos pokes para olhar/provar.",
-    ("2026-12-28", "Almoço"): "Poke do Alicia's, para levar: limu ahi, spicy ahi e char siu, com gelo à parte; comer no portão até o meio-dia. O AS 1072 sai do Terminal 1 (em 25/12 saiu do portão A20). Plano B se o Alicia's estiver fechado (em 26/12 estava): no Terminal 1, Waialua Bar & Café ou Stinger Ray's.",
+    ("2026-12-28", "Almoço"): "Poke do Alicia's, para levar: limu ahi, spicy ahi e char siu, com gelo à parte; comer no portão até o meio-dia. O AS 1072 sai do Terminal 1 (em 25/12 saiu do portão A20). Plano B (o Alicia's abre em 28/12, conferido pelo Rafael): no Terminal 1, Waialua Bar & Café ou Stinger Ray's.",
     ("2026-12-28", "Jantar"): "Famoso pelo Loco Moco (enorme e tradicional) e pelo Laulau (porco e peixe cozidos no vapor em folha de taro).",
     ("2026-12-29", "Café da manhã"): "Macadamia Nut Pancakes com calda de coco (haupia) ou o Sumo Breakfast (se estiver com muita fome).",
     ("2026-12-29", "Almoço"): "Vá cedo para o Poke Bowl fresco: peça Limu Ahi (com algas) ou Shoyu Ahi.",
@@ -1702,8 +1709,8 @@ MISSAS = [
                     "não tem capela."},
     {"dia": "2027-01-05", "regiao": "ca", "liturgia": "São João Neumann",
      "rec": {"hora": "12h10", "igreja": "monica", "dist": "15 min de aplicativo, desde Venice",
-             "porque": "O dia é em Venice e Santa Monica: missa ao meio-dia em St. Monica, entre "
-                       "a manhã no calçadão e o almoço no Gjelina, às 13h15."},
+             "porque": "Missa ao meio-dia em St. Monica, entre o Getty Center (20 min) e o "
+                       "almoço no Gjelina, às 13h15."},
      "alts": [{"hora": "7h", "igreja": "monica",
                "nota": "Antes do café no Gjusta, se acordarem cedo."},
               {"hora": "8h", "igreja": "visitation",
