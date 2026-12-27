@@ -895,7 +895,7 @@ ROTEIRO = [
     ("09:00", "Calçadão de Venice", "Ocean Front Walk, Muscle Beach e a pista de skate", "50 min"),
     ("09:50", "Aplicativo até o Getty Center", "Cerca de 30 min pela I-405. Descer na estação "
      "do bondinho, na Getty Center Dr", "35 min"),
-    ("10:25", "Getty Center", "Entrada grátis, mas com reserva de horário (10h30) no getty.edu. "
+    ("10:25", "Getty Center", "Reservado: 2 entradas grátis às 10h30, ingressos no e-mail e no Wallet. "
      "Bondinho até o topo, Central Garden, vista de LA e as galerias de pintura (Van Gogh, "
      "Irises; Monet). Aberto das 10h às 18h30 na terça", "1h20"),
     ("11:45", "Aplicativo até St. Monica", "20 min pela Sunset Blvd", "25 min"),
@@ -912,7 +912,7 @@ ROTEIRO = [
     ("22:30", "Check-in internacional", "Voo UA 491 para Houston à 0h59 de 06/01", "2h30"),
   ],
   "notas": ["Gjusta até 9h: a comunhão é por volta de 12h40, então o jejum fica cumprido.",
-            "Getty Center: reservar o horário das 10h30 (grátis) em getty.edu ou pelo (310) 440-7300. "
+            "Getty Center: reservado para 2 às 10h30 (grátis), ingressos no e-mail do Rafael. "
             "De aplicativo não há estacionamento a pagar. Fecha às segundas; na terça abre das 10h às 18h30. "
             "O Getty Villa, em Malibu, fecha às terças."]},
 ]
