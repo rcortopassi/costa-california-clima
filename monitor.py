@@ -654,8 +654,10 @@ ROTEIRO = [
     ("14:30", "Liliʻuokalani Gardens e Banyan Drive", "Jardim japonês na baía, ao lado do "
      "hotel. Banho e descanso", "2h30"),
     ("17:00", "Jantar no Ken's House of Pancakes", "1730 Kamehameha Ave, 5 min de carro. Aberto até as 21h", "1h15"),
-    ("19:00", "Se houver episódio ativo: ir ao parque", "SR-11, 45 min até o mirante de "
-     "Uēkahuna. O brilho da cratera só existe em erupção", "1h30 ida e volta"),
+    ("18:20", "Compras na Target de Hilo", "391 E Makaala St, 5 min de carro do Ken's, ao lado do "
+     "Prince Kuhio Plaza. Fecha por volta das 22h ou 23h (conferir no app). Estacionamento grátis", "1h"),
+    ("19:25", "Volta ao hotel", "10 min de carro. Se houver episódio ativo do Kīlauea, trocar a "
+     "Target pelo parque: SR-11, 45 min até o mirante de Uēkahuna", "10 min"),
   ],
   "notas": [
     "Regra para toda a Big Island: se houver erupção em qualquer dia, aquele dia vira o dia "
@@ -1020,6 +1022,8 @@ DESTINOS = {
         "12:15": "Richardson Ocean Park, Hilo, HI",
         "14:30": "Liliuokalani Gardens, Hilo, HI",
         "17:00": "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI",
+        "18:20": "Target, 391 E Makaala St, Hilo, HI",
+        "19:25": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
         "19:00": "Kilauea Overlook, Hawaii Volcanoes National Park"},
     "2026-12-30": {
         "08:30": "Hawaii Tropical Bioreserve and Garden, Papaikou, HI",
