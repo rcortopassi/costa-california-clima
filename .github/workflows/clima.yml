@@ -56,13 +56,27 @@ jobs:
         run: |
           python3 monitor.py ${{ inputs.forca && '--forca' || '' }} ${{ inputs.avisar == false && '--sem-avisar' || '' }}
 
+      # Reserva do monitor do Kilauea (27/12/2026): o repositorio kilauea-monitor foi bloqueado
+      # pelo GitHub em 21/12. O principal roda no Mac a cada 5 min; este passo, UMA vez por
+      # execucao e sem laco nem encadeamento, cobre o caso de o Mac estar desligado.
+      - name: Kilauea (reserva)
+        if: always()
+        timeout-minutes: 4
+        env:
+          PA_TOKEN: ${{ secrets.PA_TOKEN }}
+          PA_USER: rafaelcortopassi
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+        run: python3 kilauea/monitor.py || echo "AVISO: monitor do Kilauea falhou"
+
       - name: Guardar o estado
         if: always()
         run: |
           git config user.name "honeymoon-bot"
           git config user.email "actions@users.noreply.github.com"
-          if ! git diff --quiet state/; then
-            git add state/
+          if ! git diff --quiet state/ kilauea/state/; then
+            git add state/ kilauea/state/
             git commit -q -m "estado: $(date -u +%Y-%m-%dT%H:%MZ)"
             git pull -q --rebase && git push -q || echo "AVISO: push do estado falhou"
           else

@@ -1,0 +1,188 @@
+[
+  {
+    "quando_unix": 1786571411,
+    "de": "YELLOW",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-08-12T21:24:42+00:00"
+  },
+  {
+    "quando_unix": 1786620610,
+    "de": "ORANGE",
+    "para": "YELLOW",
+    "notice": "DOI-USGS-HVO-2026-08-13T04:16:32+00:00"
+  },
+  {
+    "quando_unix": 1787675979,
+    "de": "YELLOW",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-08-25T16:03:58+00:00"
+  },
+  {
+    "quando_unix": 1787723524,
+    "de": "ORANGE",
+    "para": "YELLOW",
+    "notice": "DOI-USGS-HVO-2026-08-26T01:20:48+00:00"
+  },
+  {
+    "quando_unix": 1788826312,
+    "de": "YELLOW",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-09-07T20:09:10+00:00"
+  },
+  {
+    "quando_unix": 1788992283,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-09-09T16:27:18+00:00"
+  },
+  {
+    "quando_unix": 1788992665,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-09-09T16:27:18+00:00"
+  },
+  {
+    "quando_unix": 1789505364,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-09-15T17:29:36+00:00"
+  },
+  {
+    "quando_unix": 1790157191,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-09-23T08:36:47+00:00"
+  },
+  {
+    "quando_unix": 1790845465,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-10-01T08:14:21+00:00"
+  },
+  {
+    "quando_unix": 1790881547,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-10-01T01:30:09+00:00"
+  },
+  {
+    "quando_unix": 1791250345,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-10-05T18:35:40+00:00"
+  },
+  {
+    "quando_unix": 1791922149,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-10-13T18:28:47+00:00"
+  },
+  {
+    "quando_unix": 1792008459,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-10-14T18:31:19+00:00"
+  },
+  {
+    "quando_unix": 1792095275,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-10-15T19:07:17+00:00"
+  },
+  {
+    "quando_unix": 1792244724,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-10-17T13:25:52+00:00"
+  },
+  {
+    "quando_unix": 1792264577,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-10-17T19:04:00+00:00"
+  },
+  {
+    "quando_unix": 1792266922,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-10-17T15:47:29+00:00"
+  },
+  {
+    "quando_unix": 1792267269,
+    "de": "ORANGE",
+    "para": "YELLOW",
+    "notice": "DOI-USGS-HVO-2026-10-17T19:56:12+00:00"
+  },
+  {
+    "quando_unix": 1793664520,
+    "de": "YELLOW",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-11-02T22:41:59+00:00"
+  },
+  {
+    "quando_unix": 1793738430,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-11-03T17:31:38+00:00"
+  },
+  {
+    "quando_unix": 1793917981,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-11-05T21:45:43+00:00"
+  },
+  {
+    "quando_unix": 1793939093,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-11-06T04:05:40+00:00"
+  },
+  {
+    "quando_unix": 1794012921,
+    "de": "ORANGE",
+    "para": "YELLOW",
+    "notice": "DOI-USGS-HVO-2026-11-07T00:31:16+00:00"
+  },
+  {
+    "quando_unix": 1795357351,
+    "de": "YELLOW",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-11-22T13:52:55+00:00"
+  },
+  {
+    "quando_unix": 1795431732,
+    "de": "ORANGE",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-11-23T07:34:47+00:00"
+  },
+  {
+    "quando_unix": 1795450104,
+    "de": "ORANGE",
+    "para": "YELLOW",
+    "notice": "DOI-USGS-HVO-2026-11-23T12:00:58+00:00"
+  },
+  {
+    "quando_unix": 1796290356,
+    "de": "YELLOW",
+    "para": "YELLOW",
+    "notice": "DOI-USGS-HVO-2026-12-02T18:05:37+00:00"
+  },
+  {
+    "quando_unix": 1796290752,
+    "de": "YELLOW",
+    "para": "YELLOW",
+    "notice": "DOI-USGS-HVO-2026-12-02T18:05:37+00:00"
+  },
+  {
+    "quando_unix": 1796773439,
+    "de": "YELLOW",
+    "para": "ORANGE",
+    "notice": "DOI-USGS-HVO-2026-12-08T23:19:11+00:00"
+  },
+  {
+    "quando_unix": 1798438502,
+    "de": "ORANGE",
+    "para": "YELLOW",
+    "notice": "DOI-USGS-HVO-2026-12-27T18:27:31+00:00"
+  }
+]

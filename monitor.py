@@ -2851,8 +2851,13 @@ def main():
         except Exception:  # noqa: BLE001
             pass
 
-    prev = previsoes_lote(PONTOS)
-    mar = mar_lote(PONTOS)
+    # 27/12/2026, pedido do Rafael: so Big Island e Los Angeles daqui em diante (Waikiki so
+    # ate o voo de 28/12). O resto da viagem ja passou e so gastava GitHub e fontes.
+    hoje_hst_ = (datetime.now(timezone.utc) + timedelta(hours=-10)).strftime("%Y-%m-%d")
+    ATIVOS = [p for p in PONTOS if p[5] == "bi" or p[0] in ("lax", "venice")
+              or (p[0] == "waikiki" and hoje_hst_ <= "2026-12-28")]
+    prev = previsoes_lote(ATIVOS)
+    mar = mar_lote(ATIVOS)
     # Aviso do NWS vale por horas ou poucos dias: a mais de uma semana da
     # viagem e so ruido, no site e no Telegram. Volta sozinho em 13/12.
     # Silencio revogado pelo Rafael em 15/11/2026: tudo vale desde ja.
@@ -2862,7 +2867,7 @@ def main():
         print("avisos do NWS silenciados ate 13/12/2026")
     else:
         alertas = alertas_por_area()
-    vias = estradas()
+    vias = []        # Caltrans (Hwy 1 e 101): trecho de estrada da California encerrado em 24/12
     es = enso()
     kil = kilauea_status()
     print(f"kilauea: {(kil or {}).get('cor')}/{(kil or {}).get('nivel')}")
@@ -2870,7 +2875,7 @@ def main():
     fusos = {r[0]: r[3] for r in REGIOES}
     dia_ref = {"go": "2026-12-15", "ca": "2026-12-23", "oahu": "2026-12-27", "bi": "2026-12-30"}
     pontos = []
-    for (pid, nome, lat, lon, elev, reg, papel, normal, tem_mar) in PONTOS:
+    for (pid, nome, lat, lon, elev, reg, papel, normal, tem_mar) in ATIVOS:
         pr = prev.get(pid)
         if not pr:
             print(f"AVISO: {pid} sem previsao; fica fora da pagina")
