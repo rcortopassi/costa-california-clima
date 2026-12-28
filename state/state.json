@@ -1,9 +1,7 @@
 {
- "rodada_utc": "2026-12-28T16:40:49+00:00",
- "kilauea_cor": "ORANGE",
+ "rodada_utc": "2026-12-28T18:47:15+00:00",
+ "kilauea_cor": "YELLOW",
  "vistos": [
-  "urn:oid:2.49.0.1.840.0.c3126c4ccaa67bc07dfa47e9cdbf46d65f9328cf.020.1",
-  "urn:oid:2.49.0.1.840.0.c3126c4ccaa67bc07dfa47e9cdbf46d65f9328cf.020.2",
   "urn:oid:2.49.0.1.840.0.c3126c4ccaa67bc07dfa47e9cdbf46d65f9328cf.021.1",
   "urn:oid:2.49.0.1.840.0.c3126c4ccaa67bc07dfa47e9cdbf46d65f9328cf.021.2",
   "urn:oid:2.49.0.1.840.0.c3126c4ccaa67bc07dfa47e9cdbf46d65f9328cf.022.1",
@@ -113,6 +111,8 @@
   "urn:oid:2.49.0.1.840.0.cdef0e1e07a72e112d24f497a84de479aa984080.001.1",
   "urn:oid:2.49.0.1.840.0.cf3ef7b560fc1df45b5251d5d1c411a194d493fe.002.1",
   "urn:oid:2.49.0.1.840.0.d0a393e16af0c93ffe08280ebb58a932bdc0f146.001.1",
+  "urn:oid:2.49.0.1.840.0.d0ec2ef13aa7a687eb78e8abd959d36a1ac346ac.001.1",
+  "urn:oid:2.49.0.1.840.0.d0ec2ef13aa7a687eb78e8abd959d36a1ac346ac.002.1",
   "urn:oid:2.49.0.1.840.0.d19eca64743ab2634f6a22f74f126c202436e1c3.001.1",
   "urn:oid:2.49.0.1.840.0.d19eca64743ab2634f6a22f74f126c202436e1c3.001.2",
   "urn:oid:2.49.0.1.840.0.d19eca64743ab2634f6a22f74f126c202436e1c3.001.3",
@@ -411,7 +411,25 @@
   "trajeto_oahu_2712": "a2952fef41",
   "trajeto_snorkel_2912": "c2edb3d3e3",
   "trajeto_hamakua_3012": "069e263c50",
-  "trajeto_sul_3112": "b057069c8d"
+  "trajeto_sul_3112": "b057069c8d",
+  "nws_1785e99a31a4": "f6f79e7e9d",
+  "nws_bb987ad3efd7": "d2c00bef14",
+  "nws_e828c9059417": "61b7b82a2e",
+  "nws_6c43f9da89e5": "35e009cafb",
+  "nws_a0e08f6745e6": "915ddb13fd",
+  "nws_9b21a1f34977": "c7487384b1",
+  "nws_d389915ccf14": "b3d108172f",
+  "nws_71fc939a9a34": "d11d43ddfb",
+  "nws_e0e1b5ada2ff": "439c575c8d",
+  "nws_2835713c2147": "b7c51a84f6",
+  "nws_88c73af9f589": "7e528bb5bb",
+  "nws_af51533f65a8": "9041166aa3",
+  "nws_75d329bb84d7": "51f12f7eb7",
+  "nws_f4af26960ef4": "b6fc1a1577",
+  "nws_884bde6ad95e": "6fde4dd5c4",
+  "resumo_ca": "6ca3c82a89",
+  "resumo_oahu": "5c6ad12f06",
+  "resumo_bi": "a05de50b5b"
  },
- "resumo_utc": "2026-12-28T16:40:49+00:00"
+ "resumo_utc": "2026-12-28T18:47:15+00:00"
 }
