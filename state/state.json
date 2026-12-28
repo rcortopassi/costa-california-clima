@@ -1,6 +1,6 @@
 {
- "rodada_utc": "2026-12-28T06:26:51+00:00",
- "kilauea_cor": "YELLOW",
+ "rodada_utc": "2026-12-28T06:43:25+00:00",
+ "kilauea_cor": "ORANGE",
  "vistos": [
   "urn:oid:2.49.0.1.840.0.c3126c4ccaa67bc07dfa47e9cdbf46d65f9328cf.020.1",
   "urn:oid:2.49.0.1.840.0.c3126c4ccaa67bc07dfa47e9cdbf46d65f9328cf.020.2",
@@ -412,10 +412,10 @@
   "trajeto_snorkel_2912": "c2edb3d3e3",
   "trajeto_hamakua_3012": "069e263c50",
   "trajeto_sul_3112": "b057069c8d",
-  "nws_6c43f9da89e5": "35e009cafb",
-  "nws_e828c9059417": "61b7b82a2e",
-  "nws_a0e08f6745e6": "915ddb13fd",
   "nws_bb987ad3efd7": "d2c00bef14",
+  "nws_e828c9059417": "61b7b82a2e",
+  "nws_6c43f9da89e5": "35e009cafb",
+  "nws_a0e08f6745e6": "915ddb13fd",
   "nws_9b21a1f34977": "c7487384b1",
   "nws_2835713c2147": "b7c51a84f6",
   "nws_71fc939a9a34": "d11d43ddfb",
@@ -432,5 +432,5 @@
   "resumo_oahu": "c11997cc0d",
   "resumo_bi": "2447829082"
  },
- "resumo_utc": "2026-12-28T06:26:51+00:00"
+ "resumo_utc": "2026-12-28T06:43:25+00:00"
 }
