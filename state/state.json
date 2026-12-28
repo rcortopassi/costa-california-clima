@@ -1,5 +1,5 @@
 {
- "rodada_utc": "2026-12-28T06:43:25+00:00",
+ "rodada_utc": "2026-12-28T09:41:06+00:00",
  "kilauea_cor": "ORANGE",
  "vistos": [
   "urn:oid:2.49.0.1.840.0.c3126c4ccaa67bc07dfa47e9cdbf46d65f9328cf.020.1",
@@ -413,14 +413,14 @@
   "trajeto_hamakua_3012": "069e263c50",
   "trajeto_sul_3112": "b057069c8d",
   "nws_bb987ad3efd7": "d2c00bef14",
+  "nws_a0e08f6745e6": "915ddb13fd",
   "nws_e828c9059417": "61b7b82a2e",
   "nws_6c43f9da89e5": "35e009cafb",
-  "nws_a0e08f6745e6": "915ddb13fd",
+  "nws_d389915ccf14": "b3d108172f",
   "nws_9b21a1f34977": "c7487384b1",
+  "nws_e0e1b5ada2ff": "439c575c8d",
   "nws_2835713c2147": "b7c51a84f6",
   "nws_71fc939a9a34": "d11d43ddfb",
-  "nws_e0e1b5ada2ff": "439c575c8d",
-  "nws_d389915ccf14": "b3d108172f",
   "nws_88c73af9f589": "7e528bb5bb",
   "nws_317cfb2ea5b7": "5f4bdbe12a",
   "nws_3d017f575746": "11ff74b55a",
@@ -428,7 +428,7 @@
   "nws_e477db031012": "b6fc1a1577",
   "nws_7c468ee4c15e": "16ac051bcc",
   "nws_e9a5dd711a1b": "faca899010",
-  "resumo_ca": "9d23630451",
+  "resumo_ca": "1bd20b1cbb",
   "resumo_oahu": "c11997cc0d",
   "resumo_bi": "2447829082"
  },
