@@ -599,10 +599,16 @@ ROTEIRO = [
      "num posto da Nimitz antes da devolução", "35 min"),
     ("09:45", "Devolver o carro no HNL", "Alamo, 300 Rodgers Blvd. Devolução marcada para as 10h: "
      "entregar antes. É no aeroporto, não na Ala Moana, onde o carro foi retirado", "30 min"),
-    ("10:15", "Despachar as malas e passar pela segurança", "Duas malas despachadas. O AS 1072 sai "
-     "do Terminal 1", "45 min"),
-    ("11:00", "Tempo livre no portão", "Leitura e descanso; é a folga do dia", "1h"),
-    ("12:00", "Almoço no aeroporto", "Terminal 1: Waialua Bar & Café ou Stinger Ray's", "1h15"),
+    ("10:00", "Pedir o poke do Alicia's pelo DoorDash", "O Alicia's abre os pedidos às 10h. "
+     "Entrega no Terminal 1 do HNL, calçada de embarque (Departures), porta da Alaska. Dá para "
+     "deixar o pedido agendado antes, com \"order for later\"", "15 min"),
+    ("10:15", "Despachar as malas e esperar a entrega", "Duas malas despachadas no balcão da "
+     "Alaska. Não passar pela segurança ainda: o entregador só chega até a calçada", "45 min"),
+    ("11:00", "Receber o poke e passar pela segurança", "Poke passa no raio X como comida sólida; "
+     "molho e gelo derretido, não. Se a entrega atrasar além de 11h45, cancelar e almoçar no terminal", "40 min"),
+    ("11:40", "Almoço no portão: o poke do Alicia's", "Comer logo: peixe cru não deve passar de "
+     "2h fora da geladeira", "1h"),
+    ("12:40", "Tempo livre no portão", "Leitura e descanso", "1h05"),
     ("13:45", "Embarque do AS 1072", "Decola às 14h25 e pousa em Hilo às 15h21", "56 min de voo"),
     ("15:21", "Pouso em Hilo e malas", "Aeroporto pequeno, tudo a poucos passos", "35 min"),
     ("16:00", "Retirar o Jeep Wrangler 4x4", "Confirmar no balcão que o carro entregue tem "
@@ -1183,8 +1189,11 @@ REFEICOES = [
        "Depois da missa das 7h em Sts. Peter & Paul (jejum eucarístico). Clássico de Waikiki para "
        "panquecas e omeletes; costuma ter fila. Sair até 8h50 para devolver o carro antes das 10h. "
        "Tel. (808) 923-3447.", hora="7h50"),
-    _r("2026-12-28", "Almoço", "Aeroporto HNL", "Antes do voo das 14h25",
-       "Daniel K. Inouye International Airport, Honolulu, HI", 40),
+    _r("2026-12-28", "Almoço", "Poke do Alicia's Market", "Entregue pelo DoorDash no Terminal 1 do HNL, comido no portão",
+       "Alicia's Market, 267 Mokauea St, Honolulu, HI", 55,
+       "Pedido pelo DoorDash a partir das 10h (o Alicia's aceita pedidos das 10h às 13h40), entrega na "
+       "calçada de embarque do Terminal 1. Receber antes de passar pela segurança. Tel. (808) 841-1921. "
+       "Plano B: Waialua Bar & Café ou Stinger Ray's, no Terminal 1."),
     _r("2026-12-28", "Jantar", "Kuhio Grille", "Centro de Hilo, 5 min de carro do hotel",
        "Kuhio Grille, 80 Pauahi St, Hilo, HI", 45,
        "Comida havaiana caseira, a casa do laulau de 1 libra. Segunda das 9h às 19h30 (Google "
@@ -1317,7 +1326,7 @@ PEDIR = {
     ("2026-12-27", "Lanche"): "O clássico Shrimp Scampi (camarão no alho e manteiga, suja as mãos mesmo, vale a pena!). Se gostar de pimenta, vá de Hot & Spicy.",
     ("2026-12-27", "Jantar"): "Se sobrar espaço, procure pelo Matsumoto Shave Ice (não é truck, mas é ali perto: peça com sorvete de baunilha no fundo e leite condensado por cima) ou tacos de peixe no Surf N Salsa.",
     ("2026-12-28", "Café da manhã"): "Panquecas com chantilly e a calda de coco ou de goiaba da casa, ou um omelete com Portuguese sausage e arroz. Para dividir: as panquecas de macadâmia.",
-    ("2026-12-28", "Almoço"): "O AS 1072 sai do Terminal 1 (em 25/12 saiu do portão A20). Ali: Waialua Bar & Café (sanduíches, doces e bar) ou Stinger Ray's (comida local, kalua pork nachos).",
+    ("2026-12-28", "Almoço"): "Poke do Alicia's, pelo DoorDash: limu ahi, spicy ahi e char siu, sem molho à parte. Receber na calçada do Terminal 1 antes da segurança e comer no portão (o AS 1072 saiu do A20 em 25/12). Plano B no Terminal 1: Waialua Bar & Café ou Stinger Ray's.",
     ("2026-12-28", "Jantar"): "Famoso pelo Loco Moco (enorme e tradicional) e pelo Laulau (porco e peixe cozidos no vapor em folha de taro).",
     ("2026-12-29", "Café da manhã"): "Macadamia Nut Pancakes com calda de coco (haupia) ou o Sumo Breakfast (se estiver com muita fome).",
     ("2026-12-29", "Almoço"): "Vá cedo para o Poke Bowl fresco: peça Limu Ahi (com algas) ou Shoyu Ahi.",
