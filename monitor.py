@@ -613,6 +613,11 @@ ROTEIRO = [
     ("15:21", "Pouso em Hilo e malas", "Aeroporto pequeno, tudo a poucos passos", "35 min"),
     ("16:00", "Retirar o Jeep Wrangler 4x4", "Confirmar no balcão que o carro entregue tem "
      "tração 4x4 (4WD): sem ela não se sobe ao Mauna Kea", "20 min"),
+    ("16:20", "Se a fonte de lava estiver ativa: direto ao parque", "Conferir o aviso do Kīlauea "
+     "no celular ao pousar. Com fonte ativa, sair do aeroporto de Hilo pela SR-11 até o mirante de "
+     "Uēkahuna, 45 min, com as malas no Jeep: chegada por volta das 17h05. Check-in e jantar ficam "
+     "para depois (o Kuhio Grille fecha às 19h30; reserva: Ken's House of Pancakes, 24h). Levar "
+     "agasalho e lanterna à mão. Sem fonte ativa, seguir o roteiro abaixo", "45 min"),
     ("16:30", "Check-in no Hilo Hawaiian Hotel", "71 Banyan Dr, 5 min do aeroporto", "1h"),
     ("17:30", "Poente nos Liliʻuokalani Gardens", "A pé do hotel, de frente para a baía. Poente "
      "por volta de 17h50", "45 min"),
@@ -622,6 +627,9 @@ ROTEIRO = [
      "Uēkahuna. Sem erupção, dormir cedo: a missa de amanhã é às 6h", "1h30 ida e volta"),
   ],
   "notas": [
+    "Episódio 59 do Kīlauea: a atividade precursora começou em 27/12 às 20h14. Os episódios 55 a 58 "
+    "duraram cerca de 6 horas cada, e a pausa entre eles é de duas semanas ou mais. Se a fonte estiver "
+    "ativa no pouso, o parque vem antes de tudo.",
     "O Mauna Kea Summit não cabe hoje: o Jeep sai às 16h, o poente é às 17h53 e a subida pede "
     "1h15 de estrada até a VIS, meia hora de aclimatação e mais meia hora até o cume. As noites "
     "possíveis são 29/12 e 30/12, de Hilo, e 01/01, de Kona.",
