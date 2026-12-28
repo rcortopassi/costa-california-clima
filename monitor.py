@@ -221,7 +221,7 @@ ETAPAS = [
      "Lanikai, Kualoa, Turtle Bay pela areia e North Shore. Hanauma esgotou.",
      ["makapuu", "lanikai", "kualoa", "northshore", "haleiwa"], True),
     ("2026-12-28", "bi", "Oʻahu a Hilo",
-     "Carro devolvido às 10h no HNL, voo AS 1072 para Hilo às 14h25, pouso às 15h21. Jeep 4x4 "
+     "Missa às 7h e café perto do hotel. Carro devolvido antes das 10h no HNL, voo AS 1072 para Hilo às 14h25, pouso às 15h21. Jeep 4x4 "
      "às 16h no aeroporto de Hilo.",
      ["hilo"], True),
     ("2026-12-29", "bi", "Snorkel em Hilo",
@@ -583,29 +583,26 @@ ROTEIRO = [
   ]},
 
  {"dia": "2026-12-28", "regiao": "bi", "titulo": "De Waikiki a Hilo",
-  "cabecalho": "Missa e café em Honolulu, carro devolvido às 10h, voo às 14h25 e fim de tarde na baía de Hilo",
+  "cabecalho": "Missa às 7h perto do hotel, café no Eggs 'n Things, carro devolvido antes das 10h, voo às 14h25 e fim de tarde na baía de Hilo",
   "trechos": [
-    ("05:50", "Check-out do Ambassador, malas no carro", "Pedir o carro ao valet com "
-     "antecedência e sair com tudo: não se volta ao hotel. 5 km até a catedral, missa às 6h30",
-     "25 min"),
-    ("07:40", "Café da manhã no Nico's Pier 38", "Depois da missa e da oração na catedral. "
-     "5 min pela Nimitz Hwy, no caminho do aeroporto", "1h"),
-    ("08:45", "Abastecer na Nimitz Hwy", "Posto no caminho, antes da devolução. Tanque cheio "
-     "agora, para não haver parada depois do poke", "20 min"),
-    ("09:05", "Tempo livre no carro ou no Pier 38", "Folga até a abertura do Alicia's", "40 min"),
-    ("09:45", "Seguir para o Alicia's Market", "267 Mokauea St, Kalihi, 5 min do Pier 38. "
-     "Chegar antes das 10h: costuma haver fila na abertura", "10 min"),
-    ("10:00", "Poke para levar no Alicia's Market", "Abre às 10h (Google Maps, nota 4,6 com 775 "
-     "avaliações). Pedir em embalagem fechada e com gelo à parte; o poke de peixe cru não "
-     "deve ficar mais de 2h fora da geladeira, por isso o almoço é ao meio-dia", "15 min"),
-    ("10:15", "Seguir para o HNL", "10 min pela Nimitz Hwy", "10 min"),
-    ("10:25", "Devolver o carro no HNL", "A devolução marcada é às 10h: conferir no app da "
-     "Alamo a tolerância de atraso (costuma ser de 29 min) ou ajustar a hora antes. É no "
-     "aeroporto, não na Ala Moana, onde o carro foi retirado", "30 min"),
-    ("10:55", "Despachar as malas e passar pela segurança", "Duas malas despachadas. O poke "
-     "passa na segurança como comida; gelo só se estiver sólido", "45 min"),
-    ("11:40", "Tempo livre no portão", "Leitura e descanso", "20 min"),
-    ("12:00", "Almoço no portão: o poke do Alicia's", "Antes do embarque", "1h15"),
+    ("06:40", "Carro do valet até Sts. Peter & Paul", "800 Kaheka St, 1,9 km do hotel, 7 min. "
+     "Pedir o carro ao valet às 6h30. Malas ficam no quarto. A igreja tem garagem própria, com "
+     "entrada pelo prédio; não confirmei se abre para a missa das 7h. Reserva: vaga na rua, na "
+     "Kaheka St ou na Amana St", "20 min"),
+    ("07:00", "Missa em Sts. Peter & Paul", "Santos Inocentes. Termina por volta de 7h35", "35 min"),
+    ("07:35", "Volta ao hotel", "Deixar o carro no valet e ir a pé ao café", "15 min"),
+    ("07:50", "Café da manhã no Eggs 'n Things", "343 Saratoga Rd, 7 min a pé do hotel: não precisa de vaga. "
+     "Se forem de carro, há estacionamento pago no terreno do correio de Waikiki, em frente. Costuma "
+     "ter fila: se passar de 20 min, pedir para levar no balcão. Sair até 8h50", "1h"),
+    ("08:55", "Check-out do Ambassador, malas no carro", "A pé de volta; sair com tudo", "15 min"),
+    ("09:10", "Hotel até o aeroporto, com abastecimento", "25 min pela Nimitz Hwy. Encher o tanque "
+     "num posto da Nimitz antes da devolução", "35 min"),
+    ("09:45", "Devolver o carro no HNL", "Alamo, 300 Rodgers Blvd. Devolução marcada para as 10h: "
+     "entregar antes. É no aeroporto, não na Ala Moana, onde o carro foi retirado", "30 min"),
+    ("10:15", "Despachar as malas e passar pela segurança", "Duas malas despachadas. O AS 1072 sai "
+     "do Terminal 1", "45 min"),
+    ("11:00", "Tempo livre no portão", "Leitura e descanso; é a folga do dia", "1h"),
+    ("12:00", "Almoço no aeroporto", "Terminal 1: Waialua Bar & Café ou Stinger Ray's", "1h15"),
     ("13:45", "Embarque do AS 1072", "Decola às 14h25 e pousa em Hilo às 15h21", "56 min de voo"),
     ("15:21", "Pouso em Hilo e malas", "Aeroporto pequeno, tudo a poucos passos", "35 min"),
     ("16:00", "Retirar o Jeep Wrangler 4x4", "Confirmar no balcão que o carro entregue tem "
@@ -622,7 +619,7 @@ ROTEIRO = [
     "O Mauna Kea Summit não cabe hoje: o Jeep sai às 16h, o poente é às 17h53 e a subida pede "
     "1h15 de estrada até a VIS, meia hora de aclimatação e mais meia hora até o cume. As noites "
     "possíveis são 29/12 e 30/12, de Hilo, e 01/01, de Kona.",
-    "Em Hilo não há missa à tarde: por isso a de hoje é em Honolulu, às 6h30.",
+    "Em Hilo não há missa à tarde: por isso a de hoje é em Honolulu, às 7h.",
   ]},
 
  {"dia": "2026-12-29", "regiao": "bi", "titulo": "Snorkel em Hilo: Carlsmith e Richardson",
@@ -992,9 +989,9 @@ DESTINOS = {
         "11:30": "Maniniowali Beach (Kua Bay), Kailua-Kona, HI",
         "13:30": "Ellison Onizuka Kona International Airport, Kailua-Kona, HI"},
     "2026-12-28": {
-        "07:40": "Nico's Pier 38, 1129 N Nimitz Hwy, Honolulu, HI",
-        "10:00": "Alicia's Market, 267 Mokauea St, Honolulu, HI",
-        "10:25": "Daniel K. Inouye International Airport, Honolulu, HI",
+        "06:40": "Sts. Peter and Paul Catholic Church, 800 Kaheka St, Honolulu, HI",
+        "07:50": "Eggs 'n Things, 343 Saratoga Rd, Honolulu, HI",
+        "09:45": "Alamo Rent A Car, 300 Rodgers Blvd, Honolulu, HI",
         "16:00": "Hilo International Airport, Hilo, HI",
         "16:50": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
         "17:30": "Liliuokalani Gardens, Hilo, HI",
@@ -1181,16 +1178,13 @@ REFEICOES = [
        "Jantar leve no poente (17h58), antes de voltar. O Rainbow Drive-In, plano anterior, "
        "fecha às 20h no domingo, antes da chegada a Waikiki."),
     # 28/12
-    _r("2026-12-28", "Café da manhã", "Nico's Pier 38", "Pier 38, Nimitz Hwy, depois da missa",
-       "Nico's Pier 38, 1129 N Nimitz Hwy, Honolulu, HI", 40,
-       "Depois da missa das 6h30 (jejum eucarístico). Da catedral são 5 min pela Nimitz, no "
-       "caminho do aeroporto; abre às 6h30. O restaurante do porto de pesca, ao lado do leilão "
-       "de peixe: loco moco e omelete de peixe fresco. Se não quiserem: Liliha Bakery da "
-       "Nimitz Hwy (580 N Nimitz), no mesmo caminho."),
-    _r("2026-12-28", "Almoço", "Poke do Alicia's Market", "Comprado às 10h em Kalihi, comido no portão do HNL",
-       "Alicia's Market, 267 Mokauea St, Honolulu, HI", 40,
-       "Nota 4,6 no Google Maps (775 avaliações), aberto de segunda a sábado das 10h às 14h. "
-       "Mais pedidos: limu ahi poke, spicy ahi e char siu. Fechado em 26/12, mas abre em 28/12 (conferido pelo Rafael). Plano B: almoço no aeroporto."),
+    _r("2026-12-28", "Café da manhã", "Eggs 'n Things", "Saratoga Rd, 7 min a pé do hotel, depois da missa",
+       "Eggs 'n Things, 343 Saratoga Rd, Honolulu, HI", 45,
+       "Depois da missa das 7h em Sts. Peter & Paul (jejum eucarístico). Clássico de Waikiki para "
+       "panquecas e omeletes; costuma ter fila. Sair até 8h50 para devolver o carro antes das 10h. "
+       "Tel. (808) 923-3447.", hora="7h50"),
+    _r("2026-12-28", "Almoço", "Aeroporto HNL", "Antes do voo das 14h25",
+       "Daniel K. Inouye International Airport, Honolulu, HI", 40),
     _r("2026-12-28", "Jantar", "Kuhio Grille", "Centro de Hilo, 5 min de carro do hotel",
        "Kuhio Grille, 80 Pauahi St, Hilo, HI", 45,
        "Comida havaiana caseira, a casa do laulau de 1 libra. Segunda das 9h às 19h30 (Google "
@@ -1322,8 +1316,8 @@ PEDIR = {
     ("2026-12-27", "Almoço"): "Ótimo para pegar sanduíches artesanais, café e snacks para a praia. O Pastrami Reuben ou o Turkey Avocado são ótimos.",
     ("2026-12-27", "Lanche"): "O clássico Shrimp Scampi (camarão no alho e manteiga, suja as mãos mesmo, vale a pena!). Se gostar de pimenta, vá de Hot & Spicy.",
     ("2026-12-27", "Jantar"): "Se sobrar espaço, procure pelo Matsumoto Shave Ice (não é truck, mas é ali perto: peça com sorvete de baunilha no fundo e leite condensado por cima) ou tacos de peixe no Surf N Salsa.",
-    ("2026-12-28", "Café da manhã"): "O Furikake Pan Seared Ahi (atum selado com crosta de furikake) ou os Fish Tacos. A peixaria ao lado tem ótimos pokes para olhar/provar.",
-    ("2026-12-28", "Almoço"): "Poke do Alicia's, para levar: limu ahi, spicy ahi e char siu, com gelo à parte; comer no portão até o meio-dia. O AS 1072 sai do Terminal 1 (em 25/12 saiu do portão A20). Plano B (o Alicia's abre em 28/12, conferido pelo Rafael): no Terminal 1, Waialua Bar & Café ou Stinger Ray's.",
+    ("2026-12-28", "Café da manhã"): "Panquecas com chantilly e a calda de coco ou de goiaba da casa, ou um omelete com Portuguese sausage e arroz. Para dividir: as panquecas de macadâmia.",
+    ("2026-12-28", "Almoço"): "O AS 1072 sai do Terminal 1 (em 25/12 saiu do portão A20). Ali: Waialua Bar & Café (sanduíches, doces e bar) ou Stinger Ray's (comida local, kalua pork nachos).",
     ("2026-12-28", "Jantar"): "Famoso pelo Loco Moco (enorme e tradicional) e pelo Laulau (porco e peixe cozidos no vapor em folha de taro).",
     ("2026-12-29", "Café da manhã"): "Macadamia Nut Pancakes com calda de coco (haupia) ou o Sumo Breakfast (se estiver com muita fome).",
     ("2026-12-29", "Almoço"): "Vá cedo para o Poke Bowl fresco: peça Limu Ahi (com algas) ou Shoyu Ahi.",
@@ -1766,16 +1760,16 @@ MISSAS = [
              "porque": "Missa do domingo, antes de pegar o carro às 10h na Ala Moana Blvd."},
      "alts": [{"hora": "6h", "igreja": "augustine", "nota": "Se preferirem começar mais cedo."}]},
     {"dia": "2026-12-28", "regiao": "oahu", "liturgia": "Santos Inocentes",
-     "rec": {"hora": "6h30", "igreja": "catedralhnl", "dist": "5 km, já de carro e com as malas",
-             "porque": "St. Augustine não tem missa às segundas. A catedral fica no caminho do "
-                       "aeroporto, onde o carro é devolvido às 10h, e foi nela que São Damião de "
-                       "Molokai foi ordenado. Em Hilo não há missa à tarde."},
+     "rec": {"hora": "7h", "igreja": "peterpaul", "dist": "1,9 km do hotel, 7 min de carro",
+             "porque": "St. Augustine não tem missa às segundas. Sts. Peter & Paul é a mais perto do "
+                       "hotel: termina por volta de 7h35, com café no Eggs 'n Things e o carro "
+                       "devolvido antes das 10h. Em Hilo não há missa à tarde."},
      "alts": [{"hora": "6h30", "igreja": "theresa",
                "nota": "Mais perto da H-1, também no caminho do aeroporto."},
               {"hora": "6h30", "igreja": "sacredhnl",
                "nota": "A 2,5 km do hotel, mais perto que a catedral."},
-              {"hora": "7h", "igreja": "peterpaul",
-               "nota": "A 1,9 km do hotel; termina por volta de 7h35, com folga para o carro às 10h."}]},
+              {"hora": "6h30", "igreja": "catedralhnl",
+               "nota": "A 5 km, no caminho do aeroporto; onde São Damião de Molokai foi ordenado."}]},
 
     {"dia": "2026-12-29", "regiao": "bi", "liturgia": "Oitava do Natal",
      "rec": {"hora": "6h", "igreja": "joseph", "dist": "3 km do Hilo Hawaiian Hotel",
