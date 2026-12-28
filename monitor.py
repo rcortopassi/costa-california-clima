@@ -613,23 +613,23 @@ ROTEIRO = [
     ("15:21", "Pouso em Hilo e malas", "Aeroporto pequeno, tudo a poucos passos", "35 min"),
     ("16:00", "Retirar o Jeep Wrangler 4x4", "Confirmar no balcão que o carro entregue tem "
      "tração 4x4 (4WD): sem ela não se sobe ao Mauna Kea", "20 min"),
-    ("16:20", "Se a fonte de lava estiver ativa: direto ao parque", "Conferir o aviso do Kīlauea "
-     "no celular ao pousar. Com fonte ativa, sair do aeroporto de Hilo pela SR-11 até o mirante de "
-     "Uēkahuna, 45 min, com as malas no Jeep: chegada por volta das 17h05. Check-in e jantar ficam "
-     "para depois (o Kuhio Grille fecha às 19h30; reserva: Ken's House of Pancakes, 24h). Levar "
-     "agasalho e lanterna à mão. Sem fonte ativa, seguir o roteiro abaixo", "45 min"),
-    ("16:30", "Check-in no Hilo Hawaiian Hotel", "71 Banyan Dr, 5 min do aeroporto", "1h"),
-    ("17:30", "Poente nos Liliʻuokalani Gardens", "A pé do hotel, de frente para a baía. Poente "
+    ("16:30", "Check-in no Hilo Hawaiian Hotel", "71 Banyan Dr, 5 min do aeroporto", "45 min"),
+    ("17:15", "Poente nos Liliʻuokalani Gardens", "A pé do hotel, de frente para a baía. Poente "
      "por volta de 17h50", "45 min"),
-    ("18:30", "Jantar no Kuhio Grille", "80 Pauahi St, 5 min de carro. Fecha às 19h30: "
+    ("18:05", "Estátua de Kamehameha no Wailoa River State Park", "5 min de carro, no caminho do "
+     "jantar. Parada curta ao entardecer: a estátua do rei fica de frente para a baía, ao lado das "
+     "pontes da lagoa", "15 min"),
+    ("18:30", "Jantar no Kuhio Grille", "80 Pauahi St, ao lado do parque. Fecha às 19h30: "
      "não atrasar", "1h"),
-    ("19:50", "Se houver episódio ativo: ir ao parque", "SR-11, 45 min até o mirante de "
-     "Uēkahuna. Sem erupção, dormir cedo: a missa de amanhã é às 6h", "1h30 ida e volta"),
+    ("19:35", "Passeio pelo centro histórico de Hilo", "5 min de carro até a Kamehameha Ave, "
+     "com vaga na rua. Caminhar pelas fachadas antigas de frente para a baía, entre a Mamo St e o "
+     "Palace Theater (38 Haili St). A maioria das lojas já fechou: é passeio de vitrine. Para "
+     "sobremesa ou música ao vivo, o Pineapples (332 Keawe St), se estiver aberto", "45 min"),
+    ("20:25", "Volta ao hotel", "5 min de carro. Dormir cedo: a missa de amanhã é às 6h", "5 min"),
   ],
   "notas": [
-    "Episódio 59 do Kīlauea: a atividade precursora começou em 27/12 às 20h14. Os episódios 55 a 58 "
-    "duraram cerca de 6 horas cada, e a pausa entre eles é de duas semanas ou mais. Se a fonte estiver "
-    "ativa no pouso, o parque vem antes de tudo.",
+    "Kīlauea: a fonte de lava do episódio 59 começou e parou hoje de manhã, antes do voo. Por isso "
+    "o parque saiu do dia. Os episódios costumam vir com duas semanas ou mais de pausa.",
     "O Mauna Kea Summit não cabe hoje: o Jeep sai às 16h, o poente é às 17h53 e a subida pede "
     "1h15 de estrada até a VIS, meia hora de aclimatação e mais meia hora até o cume. As noites "
     "possíveis são 29/12 e 30/12, de Hilo, e 01/01, de Kona.",
@@ -1007,9 +1007,12 @@ DESTINOS = {
         "07:50": "Eggs 'n Things, 343 Saratoga Rd, Honolulu, HI",
         "09:45": "Alamo Rent A Car, 300 Rodgers Blvd, Honolulu, HI",
         "16:00": "Hilo International Airport, Hilo, HI",
-        "16:50": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
-        "17:30": "Liliuokalani Gardens, Hilo, HI",
-        "18:30": "Kuhio Grille, 80 Pauahi St, Hilo, HI"},
+        "16:30": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
+        "17:15": "Liliuokalani Gardens, Hilo, HI",
+        "18:05": "King Kamehameha Statue, Wailoa River State Park, Hilo, HI",
+        "18:30": "Kuhio Grille, 80 Pauahi St, Hilo, HI",
+        "19:35": "Palace Theater, 38 Haili St, Hilo, HI",
+        "20:25": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI"},
     "2026-12-29": {
         "07:45": "Rainbow Falls, Hilo, HI",
         "09:30": "Carlsmith Beach Park, Hilo, HI",
