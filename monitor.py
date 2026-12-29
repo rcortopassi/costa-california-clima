@@ -1234,9 +1234,10 @@ REFEICOES = [
        "dez/2026). Outras opções: Pineapples, 332 Keawe St, de terça a domingo das 11h às 22h; "
        "Cafe Pesto, 308 Kamehameha Ave (horário não conferido).", plano=True, hora="17h30"),
     # 30/12, Hamakua e Mauna Kea
-    _r("2026-12-30", "Café da manhã", "Hawaiian Style Cafe", "Hilo, Manono St, 5 min de carro",
-       "Hawaiian Style Cafe, 681 Manono St, Hilo, HI", 35,
-       "Depois da missa das 6h (jejum eucarístico). Panquecas enormes e kalua hash, onde os locais tomam café. Sair até 7h30 para Rainbow Falls e, de lá, Akaka Falls."),
+    _r("2026-12-30", "Café da manhã", "Ken's House of Pancakes", "Hilo, 5 min de carro",
+       "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 35,
+       "Depois da missa das 6h (jejum eucarístico). Abre às 6h; chegando às 6h45 ainda não deve ter fila. "
+       "Sair até 7h30 para Rainbow Falls e, de lá, Akaka Falls."),
     _r("2026-12-30", "Almoço", "Big Island Brewhaus", "Waimea",
        "Big Island Brewhaus, 64-1066 Mamalahoa Hwy, Waimea, HI", 50,
        "Rápido. Comprar lanche e água no Foodland de Waimea para o cume."),
@@ -1247,8 +1248,8 @@ REFEICOES = [
     # 31/12
     _r("2026-12-31", "Café da manhã", "Hawaiian Style Cafe", "Hilo, Manono St, 5 min de carro",
        "Hawaiian Style Cafe, 681 Manono St, Hilo, HI", 35,
-       "Depois da missa das 6h (jejum eucarístico). Outra opção é o Ken's House of Pancakes "
-       "(abre às 6h), que em 29/12 estava lotado. O Café 100 hoje só abre às 11h."),
+       "Depois da missa das 6h (jejum eucarístico). Se o Ken's de 30/12 tiver agradado, voltar lá "
+       "(abre às 6h). O Café 100 hoje só abre às 11h."),
     _r("2026-12-31", "Almoço", "Kilauea General Store", "Volcano, a 45 min de Hilo, no caminho",
        "Kilauea General Store, Volcano, HI", 30,
        "Comprar o almoço para viagem na passagem por Volcano, por volta das 8h20, e comer em "
@@ -1352,7 +1353,7 @@ PEDIR = {
     ("2026-12-29", "Café da manhã"): "Loco Moco tradicional com o ovo over easy; para algo mais leve, ovos com arroz e linguiça portuguesa ou o fried rice.",
     ("2026-12-29", "Almoço"): "Vá cedo para o Poke Bowl fresco: peça Limu Ahi (com algas) ou Shoyu Ahi.",
     ("2026-12-29", "Jantar"): "Peixe fresco do dia, sushi e pratos com ingredientes da ilha, de frente para a baía.",
-    ("2026-12-30", "Café da manhã"): "Porções descomunais. As Haupia Pancakes ou o Kalua Pig & Cabbage com arroz frito.",
+    ("2026-12-30", "Café da manhã"): "Macadamia Nut Pancakes com calda de coco (haupia) ou o Sumo Breakfast, se a fome for grande.",
     ("2026-12-30", "Almoço"): "Prove a cerveja Golden Sabbath ou a Overboard IPA. Para comer, os Nachos ou o Kalua Pork Quesadilla.",
     ("2026-12-30", "Jantar"): "A seção de Poke do Foodland é lendária (peça Spicy Ahi e Shoyu Ahi). Pegue também uma bandeja de Musubi (Spam ou frango) e algum prato pronto da rotisseria.",
     ("2026-12-31", "Almoço"): "Ótima parada para café, doces frescos (como os malasadas ou bolos locais) e sanduíches artesanais quentes para levar para o parque.",
