@@ -642,24 +642,24 @@ ROTEIRO = [
     ("10:25", "Café da manhã no Café 100", "969 Kilauea Ave. Pedido no guichê e mesas na área "
      "coberta. O Ken's estava lotado. Terminar até 11h10, por causa do jejum eucarístico", "45 min"),
     ("11:15", "Centro de Hilo e Hilo Farmers Market", "Mamo St com Kamehameha Ave, 5 min de "
-     "carro e a 5 min da igreja. Terça é dia de feira pequena. Rainbow Falls passou para amanhã "
-     "cedo, por causa do céu fechado", "45 min"),
-    ("12:15", "Missa na St. Joseph", "43 Kapiolani St, no centro. Missa de dia de semana, cerca de "
-     "35 min", "40 min"),
-    ("12:55", "Descanso no hotel", "10 min de carro. Pausa para a Ana Cecília, antes do almoço", "50 min"),
+     "carro. Terça é dia de feira pequena. Rainbow Falls passou para amanhã cedo, por causa do "
+     "céu fechado", "1h"),
+    ("12:25", "Descanso no hotel", "10 min de carro. Pausa para a Ana Cecília, antes do almoço", "1h20"),
     ("13:55", "Almoço: poke no Suisan Fish Market", "Lihiwai St, na beira da baía, 5 min de carro. "
      "Fecha às 15h. Comer na grama do Liliʻuokalani Gardens, em frente, ou no carro se chover", "45 min"),
     ("14:45", "Snorkel 1: Carlsmith Beach Park (Four Mile)", "10 min de carro. Lagoa protegida pelo "
      "recife, com tartarugas; salva-vidas até 16h45, banheiro e chuveiro; estacionar no James "
      "Kealoha. Só entrar se o salva-vidas liberar. Com chuva, trocar pelo ʻImiloa Astronomy Center "
      "(600 ʻImiloa Pl, aberto até 16h30, planetário incluído)", "1h30"),
-    ("16:15", "Volta ao hotel", "10 min de carro", "15 min"),
-    ("16:30", "Hotel: banho e descanso", "10 min de carro", "50 min"),
-    ("17:30", "Jantar no Hilo Bay Cafe", "123 Lihiwai St, 10 min a pé do hotel ou 2 min de carro. "
-     "Terça, jantar das 17h às 20h30", "1h15"),
-    ("18:50", "Compras na Target de Hilo", "391 E Makaala St, 10 min de carro, ao lado do "
+    ("16:15", "Volta ao hotel", "10 min de carro. Banho e troca de roupa", "35 min"),
+    ("16:55", "Hotel até a Malia Puka o Kalani", "326 Desha Ave, em Keaukaha, 10 min de carro", "10 min"),
+    ("17:15", "Missa na Malia Puka o Kalani", "Horário do app de missas; a página da diocese só "
+     "lista sábado e domingo. Vale ligar antes: (808) 935-9338", "40 min"),
+    ("18:05", "Jantar no Hilo Bay Cafe", "123 Lihiwai St, 10 min de carro da igreja. Terça, jantar "
+     "das 17h às 20h30", "1h15"),
+    ("19:25", "Compras na Target de Hilo", "391 E Makaala St, 10 min de carro, ao lado do "
      "Prince Kuhio Plaza. Fecha por volta das 22h ou 23h (conferir no app). Estacionamento grátis", "1h"),
-    ("19:55", "Volta ao hotel", "10 min de carro", "10 min"),
+    ("20:30", "Volta ao hotel", "10 min de carro. Amanhã a missa é às 6h", "10 min"),
   ],
   "notas": [
     "Regra para toda a Big Island: se houver erupção em qualquer dia, aquele dia vira o dia "
@@ -1022,15 +1022,15 @@ DESTINOS = {
     "2026-12-29": {
         "10:25": "Cafe 100, 969 Kilauea Ave, Hilo, HI",
         "11:15": "Hilo Farmers Market, Mamo St, Hilo, HI",
-        "12:15": "St. Joseph Catholic Church, 43 Kapiolani St, Hilo, HI",
-        "12:55": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
+        "12:25": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
         "13:55": "Suisan Fish Market, 93 Lihiwai St, Hilo, HI",
         "14:45": "Carlsmith Beach Park, Hilo, HI",
         "16:15": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
-        "16:30": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
-        "17:30": "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI",
-        "18:50": "Target, 391 E Makaala St, Hilo, HI",
-        "19:55": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI"},
+        "16:55": "Malia Puka o Kalani Church, 326 Desha Ave, Hilo, HI",
+        "17:15": "Malia Puka o Kalani Church, 326 Desha Ave, Hilo, HI",
+        "18:05": "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI",
+        "19:25": "Target, 391 E Makaala St, Hilo, HI",
+        "20:30": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI"},
     "2026-12-30": {
         "07:40": "Rainbow Falls, Hilo, HI",
         "08:30": "Akaka Falls State Park, Honomu, HI",
@@ -1223,16 +1223,16 @@ REFEICOES = [
     # 29/12, snorkel em Hilo
     _r("2026-12-29", "Café da manhã", "Café 100", "Kilauea Ave, Hilo",
        "Cafe 100, 969 Kilauea Ave, Hilo, HI", 30,
-       "Berço do loco moco, com pedido no guichê. O Ken's estava lotado. Missa às 12h15.", hora="10h25"),
+       "Berço do loco moco, com pedido no guichê. O Ken's estava lotado.", hora="10h25"),
     _r("2026-12-29", "Almoço", "Suisan Fish Market", "Lihiwai St, por volta das 13h55 (fecha às 15h)",
        "Suisan Fish Market, 93 Lihiwai St, Hilo, HI", 35,
        "Poke do peixe do dia, no tradicional mercado de peixe da baía de Hilo. Terça das 9h às 15h "
        "(site oficial); fecha domingo e quarta. Comer no Liliʻuokalani Gardens, em frente."),
-    _r("2026-12-29", "Jantar", "Hilo Bay Cafe", "Na baía, 10 min a pé do hotel",
+    _r("2026-12-29", "Jantar", "Hilo Bay Cafe", "Na baía, depois da missa das 17h15",
        "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI", 80,
        "Cozinha local contemporânea de frente para a baía. Terça, jantar das 17h às 20h30 (Yelp, "
        "dez/2026). Outras opções: Pineapples, 332 Keawe St, de terça a domingo das 11h às 22h; "
-       "Cafe Pesto, 308 Kamehameha Ave (horário não conferido).", plano=True, hora="17h30"),
+       "Cafe Pesto, 308 Kamehameha Ave (horário não conferido).", plano=True, hora="18h05"),
     # 30/12, Hamakua e Mauna Kea
     _r("2026-12-30", "Café da manhã", "Ken's House of Pancakes", "Hilo, 5 min de carro",
        "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 35,
@@ -1803,11 +1803,9 @@ MISSAS = [
                "nota": "A 5 km, no caminho do aeroporto; onde São Damião de Molokai foi ordenado."}]},
 
     {"dia": "2026-12-29", "regiao": "bi", "liturgia": "Oitava do Natal",
-     "rec": {"hora": "12h15", "igreja": "joseph", "dist": "3 km do Hilo Hawaiian Hotel",
-             "porque": "Manhã sem despertador, para descansar da gripe. Café às 8h30 e almoço depois da missa."},
-     "alts": [{"hora": "17h15", "igreja": "maliapuka",
-               "nota": "Horário do app; a página da diocese só lista sábado e domingo. Ligar antes: (808) 935-9338."},
-              {"hora": "6h", "igreja": "joseph", "nota": "Se acordarem cedo."}]},
+     "rec": {"hora": "17h15", "igreja": "maliapuka", "dist": "4,5 km do Hilo Hawaiian Hotel",
+             "porque": "Escolha de vocês para hoje. Horário do app; a página da diocese só lista sábado "
+                       "e domingo, então vale ligar antes: (808) 935-9338."}},
     {"dia": "2026-12-30", "regiao": "bi", "liturgia": "Oitava do Natal",
      "rec": {"hora": "6h", "igreja": "joseph", "dist": "3 km",
              "porque": "É o único horário que cabe no dia mais longo: Hamakua Coast, Waimea e "
