@@ -645,8 +645,9 @@ ROTEIRO = [
      "carro. Terça é dia de feira pequena. Rainbow Falls passou para amanhã cedo, por causa do "
      "céu fechado", "1h"),
     ("12:25", "Descanso no hotel", "10 min de carro. Pausa para a Ana Cecília, antes do almoço", "1h20"),
-    ("13:55", "Almoço: poke no Suisan Fish Market", "Lihiwai St, na beira da baía, 5 min de carro. "
-     "Fecha às 15h. Comer na grama do Liliʻuokalani Gardens, em frente, ou no carro se chover", "45 min"),
+    ("13:55", "Almoço no Ken's House of Pancakes", "1730 Kamehameha Ave, 5 min de carro. No "
+     "almoço de dia de semana a fila é menor. O poke do Suisan passou para 31/12, na saída para "
+     "Kona", "50 min"),
     ("14:45", "Snorkel 1: Carlsmith Beach Park (Four Mile)", "10 min de carro. Lagoa protegida pelo "
      "recife, com tartarugas; salva-vidas até 16h45, banheiro e chuveiro; estacionar no James "
      "Kealoha. Só entrar se o salva-vidas liberar. Com chuva, trocar pelo ʻImiloa Astronomy Center "
@@ -658,7 +659,8 @@ ROTEIRO = [
     ("18:05", "Jantar no Hilo Bay Cafe", "123 Lihiwai St, 10 min de carro da igreja. Terça, jantar "
      "das 17h às 20h30", "1h15"),
     ("19:25", "Compras na Target de Hilo", "391 E Makaala St, 10 min de carro, ao lado do "
-     "Prince Kuhio Plaza. Fecha por volta das 22h ou 23h (conferir no app). Estacionamento grátis", "1h"),
+     "Prince Kuhio Plaza. Fecha por volta das 22h ou 23h (conferir no app). Estacionamento grátis. Comprar uma bolsa "
+     "térmica e gelo para o poke do Suisan de 31/12", "1h"),
     ("20:30", "Volta ao hotel", "10 min de carro. Amanhã a missa é às 6h", "10 min"),
   ],
   "notas": [
@@ -737,26 +739,34 @@ ROTEIRO = [
   ]},
 
  {"dia": "2026-12-31", "regiao": "bi", "titulo": "Hilo a Kona pelo parque dos vulcões",
-  "cabecalho": "260 km com o Hawaii Volcanoes National Park no caminho, cerca de 9h30 com paradas",
+  "cabecalho": "260 km com o Hawaii Volcanoes National Park no caminho, com o poke do Suisan para o almoço",
   "trechos": [
-    ("07:40", "Sair de Hilo", "Depois da missa das 6h e do café. SR-11 sudoeste; "
-     "parada de 10 min em Volcano, na Kilauea General Store, para comprar o almoço",
-     "47 km, 50 min"),
-    ("08:30", "Crater Rim Drive e os mirantes", "Uēkahuna, Kīlauea Overlook e Steam Vents, de "
+    ("06:45", "Café da manhã sem pressa e check-out", "Depois da missa das 6h. Fechar as malas e "
+     "sair do hotel até 8h40", "1h55"),
+    ("08:40", "Liliʻuokalani Gardens", "Em frente ao Suisan, 2 min do hotel. Volta curta pelo "
+     "jardim enquanto o mercado não abre", "20 min"),
+    ("09:00", "Poke do Suisan Fish Market, para viagem", "93 Lihiwai St. Abre às 9h (horário "
+     "normal de quinta, no site oficial; sem aviso de fim de ano). Véspera de Ano-Novo costuma "
+     "ter fila para sashimi: chegar na abertura. Guardar na bolsa térmica com gelo. Se estiver "
+     "fechado, o almoço volta a ser da Kilauea General Store, em Volcano. Tel. (808) 935-9349", "15 min"),
+    ("09:15", "Sair de Hilo", "SR-11 sudoeste até o parque", "47 km, 45 min"),
+    ("10:00", "Crater Rim Drive e os mirantes", "Uēkahuna, Kīlauea Overlook e Steam Vents, de "
      "frente para Halemaʻumaʻu, o palco dos episódios. O lado de Keanakākoʻi está fechado "
      "desde out/2026", "1h30"),
-    ("10:00", "Nāhuku (Thurston Lava Tube)", "O estacionamento lota no fim da manhã", "45 min"),
-    ("10:45", "Chain of Craters Road até o mar", "60 km ida e volta, descendo 1.100 m até o "
+    ("11:30", "Nāhuku (Thurston Lava Tube)", "O estacionamento lota no fim da manhã", "45 min"),
+    ("12:15", "Almoço: o poke do Suisan", "No carro ou numa mesa de piquenique do parque, antes "
+     "de descer a Chain of Craters", "30 min"),
+    ("12:45", "Chain of Craters Road até o mar", "60 km ida e volta, descendo 1.100 m até o "
      "Hōlei Sea Arch. Sem posto, sem água, sem sinal. Se o dia apertar, é o trecho que sai",
-     "2h30"),
-    ("13:15", "Parque até Punaluʻu", "SR-11 sul por Pāhala", "50 km, 50 min"),
-    ("14:05", "Punaluʻu Black Sand Beach", "Areia vulcânica preta. Tartarugas verdes "
+     "2h15"),
+    ("15:00", "Parque até Punaluʻu", "SR-11 sul por Pāhala", "50 km, 50 min"),
+    ("15:50", "Punaluʻu Black Sand Beach", "Areia vulcânica preta. Tartarugas verdes "
      "descansando ao sol são comuns, e é proibido tocar ou chegar perto. O parque do condado "
      "está fechado desde 29/08/2026: a areia segue acessível, mas pode não haver "
-     "estacionamento oficial nem banheiro. Almoço na praia", "45 min"),
-    ("14:50", "Punaluʻu até Keauhou", "SR-11 por Nāʻālehu, Ocean View e os cafezais de "
-     "Captain Cook e Kealakekua", "150 km, 2h15"),
-    ("17:05", "Check-in no Outrigger Kona, em Keauhou", "Jantar de réveillon no PIKO às "
+     "estacionamento oficial nem banheiro", "30 min"),
+    ("16:20", "Punaluʻu até Keauhou", "SR-11 por Nāʻālehu, Ocean View e os cafezais de "
+     "Captain Cook e Kealakekua. O poente é às 17h55: os últimos 40 min são no escuro", "150 km, 2h15"),
+    ("18:35", "Check-in no Outrigger Kona, em Keauhou", "Jantar de réveillon no PIKO às "
      "20h30, confirmação OpenTable 214390", "chegada"),
   ],
   "notas": [
@@ -1023,7 +1033,7 @@ DESTINOS = {
         "10:25": "Cafe 100, 969 Kilauea Ave, Hilo, HI",
         "11:15": "Hilo Farmers Market, Mamo St, Hilo, HI",
         "12:25": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
-        "13:55": "Suisan Fish Market, 93 Lihiwai St, Hilo, HI",
+        "13:55": "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI",
         "14:45": "Carlsmith Beach Park, Hilo, HI",
         "16:15": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
         "16:55": "Malia Puka o Kalani Church, 326 Desha Ave, Hilo, HI",
@@ -1043,12 +1053,13 @@ DESTINOS = {
         "17:53": "Mauna Kea Summit, HI",
         "19:30": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI"},
     "2026-12-31": {
-        "07:40": "Kilauea General Store, Volcano, HI",
-        "08:30": "Kilauea Overlook, Hawaii Volcanoes National Park",
-        "10:00": "Nahuku Thurston Lava Tube, Hawaii Volcanoes National Park",
-        "10:45": "Holei Sea Arch, Hawaii Volcanoes National Park",
-        "14:05": "Punaluu Black Sand Beach, HI",
-        "17:05": "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI"},
+        "08:40": "Liliuokalani Gardens, Hilo, HI",
+        "09:00": "Suisan Fish Market, 93 Lihiwai St, Hilo, HI",
+        "10:00": "Kilauea Overlook, Hawaii Volcanoes National Park",
+        "11:30": "Nahuku Thurston Lava Tube, Hawaii Volcanoes National Park",
+        "12:45": "Holei Sea Arch, Hawaii Volcanoes National Park",
+        "15:50": "Punaluu Black Sand Beach, HI",
+        "18:35": "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI"},
 }
 for _p in ROTEIRO:
     _p["destinos"] = DESTINOS.get(_p["dia"], {})
@@ -1224,10 +1235,9 @@ REFEICOES = [
     _r("2026-12-29", "Café da manhã", "Café 100", "Kilauea Ave, Hilo",
        "Cafe 100, 969 Kilauea Ave, Hilo, HI", 30,
        "Berço do loco moco, com pedido no guichê. O Ken's estava lotado.", hora="10h25"),
-    _r("2026-12-29", "Almoço", "Suisan Fish Market", "Lihiwai St, por volta das 13h55 (fecha às 15h)",
-       "Suisan Fish Market, 93 Lihiwai St, Hilo, HI", 35,
-       "Poke do peixe do dia, no tradicional mercado de peixe da baía de Hilo. Terça das 9h às 15h "
-       "(site oficial); fecha domingo e quarta. Comer no Liliʻuokalani Gardens, em frente."),
+    _r("2026-12-29", "Almoço", "Ken's House of Pancakes", "Hilo, 5 min de carro do hotel",
+       "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 45,
+       "O diner clássico de Hilo, das 6h às 21h. De manhã estava lotado; no almoço costuma ser mais tranquilo.", hora="13h55"),
     _r("2026-12-29", "Jantar", "Hilo Bay Cafe", "Na baía, depois da missa das 17h15",
        "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI", 80,
        "Cozinha local contemporânea de frente para a baía. Terça, jantar das 17h às 20h30 (Yelp, "
@@ -1250,11 +1260,11 @@ REFEICOES = [
        "Hawaiian Style Cafe, 681 Manono St, Hilo, HI", 35,
        "Depois da missa das 6h (jejum eucarístico). Se o Ken's de 30/12 tiver agradado, voltar lá "
        "(abre às 6h). O Café 100 hoje só abre às 11h."),
-    _r("2026-12-31", "Almoço", "Kilauea General Store", "Volcano, a 45 min de Hilo, no caminho",
-       "Kilauea General Store, Volcano, HI", 30,
-       "Comprar o almoço para viagem na passagem por Volcano, por volta das 8h20, e comer em "
-       "Punaluʻu. A Punaluʻu Bake Shop está fechada por tempo indeterminado (danos do furacão "
-       "Lala, em agosto de 2026)."),
+    _r("2026-12-31", "Almoço", "Poke do Suisan Fish Market", "Comprado às 9h em Hilo, comido no parque",
+       "Suisan Fish Market, 93 Lihiwai St, Hilo, HI", 35,
+       "Para viagem, na bolsa térmica com gelo, e comido por volta das 12h15 no parque dos vulcões. "
+       "Quinta das 9h às 15h (site oficial, sem aviso de fim de ano). Se estiver fechado, comprar o "
+       "almoço na Kilauea General Store, em Volcano.", hora="12h15"),
     _r("2026-12-31", "Jantar", "Aha ʻAina, réveillon no PIKO", "Outrigger Kona",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 370,
        "US$ 149 por pessoa com vinhos. O menu tem chowder: pedir troca.",
@@ -1351,12 +1361,12 @@ PEDIR = {
     ("2026-12-28", "Almoço"): "Poke do Alicia's, pelo DoorDash: limu ahi, spicy ahi e char siu, sem molho à parte. Receber na calçada do Terminal 1 antes da segurança e comer no portão (o AS 1072 saiu do A20 em 25/12). Plano B no Terminal 1: Waialua Bar & Café ou Stinger Ray's.",
     ("2026-12-28", "Jantar"): "Famoso pelo Loco Moco (enorme e tradicional) e pelo Laulau (porco e peixe cozidos no vapor em folha de taro).",
     ("2026-12-29", "Café da manhã"): "Loco Moco tradicional com o ovo over easy; para algo mais leve, ovos com arroz e linguiça portuguesa ou o fried rice.",
-    ("2026-12-29", "Almoço"): "Vá cedo para o Poke Bowl fresco: peça Limu Ahi (com algas) ou Shoyu Ahi.",
+    ("2026-12-29", "Almoço"): "Kalua pig com repolho, mahi-mahi ou frango katsu, com arroz e salada de macarrão. De sobremesa, torta de creme de macadâmia ou de lilikoi.",
     ("2026-12-29", "Jantar"): "Peixe fresco do dia, sushi e pratos com ingredientes da ilha, de frente para a baía.",
     ("2026-12-30", "Café da manhã"): "Macadamia Nut Pancakes com calda de coco (haupia) ou o Sumo Breakfast, se a fome for grande.",
     ("2026-12-30", "Almoço"): "Prove a cerveja Golden Sabbath ou a Overboard IPA. Para comer, os Nachos ou o Kalua Pork Quesadilla.",
     ("2026-12-30", "Jantar"): "A seção de Poke do Foodland é lendária (peça Spicy Ahi e Shoyu Ahi). Pegue também uma bandeja de Musubi (Spam ou frango) e algum prato pronto da rotisseria.",
-    ("2026-12-31", "Almoço"): "Ótima parada para café, doces frescos (como os malasadas ou bolos locais) e sanduíches artesanais quentes para levar para o parque.",
+    ("2026-12-31", "Almoço"): "Poke bowl do peixe do dia: Limu Ahi (com algas) ou Shoyu Ahi, com arroz. Pedir os molhos à parte para aguentar a viagem.",
     ("2026-12-31", "Jantar"): "Aproveite o menu especial da virada, mas foque nos clássicos havaianos que costumam brilhar lá: Poi, Kalua Pig, Lomi Salmon e peixes locais frescos.",
     ("2027-01-01", "Almoço"): "Leve bastante água e frutas/sanduíches comprados cedo (o acesso é por trilha/4x4, não tem estrutura lá).",
     ("2027-01-01", "Jantar"): "O Brand-New-Style Poke (servido sobre arroz e chips de taro), os Umekes Nachos (com atum e molho de wasabi) ou o Ahi Katsu.",
@@ -1812,7 +1822,7 @@ MISSAS = [
                        "Mauna Kea Summit, com volta a Hilo por volta de 20h."}},
     {"dia": "2026-12-31", "regiao": "bi", "liturgia": "Oitava do Natal",
      "rec": {"hora": "6h", "igreja": "joseph", "dist": "3 km",
-             "porque": "Antes da saída para Kona pelo parque dos vulcões, às 7h40."}},
+             "porque": "Antes do café, do Suisan às 9h e da saída para Kona pelo parque dos vulcões."}},
     {"dia": "2027-01-01", "regiao": "bi", "liturgia": "Santa Maria, Mãe de Deus",
      "confirmar": True,
      "rec": {"hora": "17h", "igreja": "immaculate", "dist": "20 min do Outrigger, na encosta",
