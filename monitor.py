@@ -225,8 +225,8 @@ ETAPAS = [
      "às 16h no aeroporto de Hilo.",
      ["hilo"], True),
     ("2026-12-29", "bi", "Snorkel em Hilo",
-     "Rainbow Falls cedo, snorkel em Carlsmith Beach Park e em Richardson Ocean Park, poke no "
-     "Suisan. Com erupção, o parque dos vulcões vem para hoje e o snorkel vai para 31/12.",
+     "Rainbow Falls cedo, poke no Suisan e snorkel na lagoa de Carlsmith Beach Park (Richardson "
+     "saiu por causa do mar alto). Com erupção, o parque dos vulcões vem para hoje e o snorkel vai para 31/12.",
      ["carlsmith", "richardson"], True),
     ("2026-12-30", "bi", "Hamakua Coast e Mauna Kea",
      "Jardim tropical (ingressos comprados), Akaka Falls, Waipiʻo Valley Lookout. À noite, o "
@@ -636,8 +636,8 @@ ROTEIRO = [
     "Em Hilo não há missa à tarde: por isso a de hoje é em Honolulu, às 7h.",
   ]},
 
- {"dia": "2026-12-29", "regiao": "bi", "titulo": "Snorkel em Hilo: Carlsmith e Richardson",
-  "cabecalho": "Dois snorkels a 10 minutos do hotel, com a cachoeira de manhã e o poke no almoço",
+ {"dia": "2026-12-29", "regiao": "bi", "titulo": "Snorkel em Hilo: Carlsmith",
+  "cabecalho": "Snorkel na lagoa de Carlsmith, a 10 minutos do hotel, com a cachoeira de manhã e o poke no almoço",
   "trechos": [
     ("08:30", "Café da manhã no Ken's House of Pancakes", "1730 Kamehameha Ave, 5 min de carro. "
      "Manhã sem despertador, para a Ana Cecília descansar da gripe", "1h"),
@@ -649,13 +649,12 @@ ROTEIRO = [
      "35 min", "40 min"),
     ("13:05", "Almoço: poke no Suisan Fish Market", "Lihiwai St, na beira da baía. Terça das 9h "
      "às 15h. Comer na grama do Liliʻuokalani Gardens, em frente", "45 min"),
-    ("14:00", "Snorkel 1: Carlsmith Beach Park (Four Mile)", "Lagoa protegida pelo recife, "
+    ("14:00", "Snorkel: Carlsmith Beach Park (Four Mile)", "Lagoa protegida pelo recife, "
      "fundo de areia, entrada por escada e tartarugas. Salva-vidas das 9h30 às 16h45, banheiro e "
      "chuveiro; estacionar no James Kealoha. Os bolsões de água fria de nascente são normais. "
-     "Só entrar se o salva-vidas liberar", "1h15"),
-    ("15:20", "Snorkel 2: Richardson Ocean Park", "No fim da Kalanianaʻole Ave, 5 min adiante. "
-     "Mais peixe e coral, areia preta, salva-vidas e chuveiro. É mais aberto que Carlsmith: "
-     "perguntar ao salva-vidas antes de entrar", "1h"),
+     "Só entrar se o salva-vidas liberar, e ficar na parte de dentro da lagoa, longe das "
+     "aberturas do recife. Richardson saiu do roteiro por causa do mar alto de norte: o tempo "
+     "dela ficou aqui, sem pressa, com descanso na grama", "2h20"),
     ("16:30", "Hotel: banho e descanso", "10 min de carro", "50 min"),
     ("17:30", "Jantar no Hilo Bay Cafe", "123 Lihiwai St, 10 min a pé do hotel ou 2 min de carro. "
      "Terça, jantar das 17h às 20h30", "1h15"),
@@ -674,9 +673,9 @@ ROTEIRO = [
     "O painel avisa no Telegram.",
     "Sem erupção, o parque fica para 31/12, no caminho de Hilo a Kona.",
     "Máscaras: as trazidas do Brasil, na mala.",
-    "Os dois dependem do mar. Com onda acima de 1,5 m ou aviso de mar alto, pular Richardson "
-    "e ficar em Carlsmith, que é protegida; chuva forte turva a água nos dois. O painel "
-    "avisa na véspera. Coconut Island está fechada desde nov/2025 (ponte).",
+    "O snorkel depende do mar. Hoje a ondulação de norte está alta, e por isso Richardson, "
+    "mais aberta, saiu do roteiro; fica só Carlsmith, que é protegida. Chuva forte turva a "
+    "água. Se o salva-vidas não liberar, trocar por passeio no Liliʻuokalani Gardens. Coconut Island está fechada desde nov/2025 (ponte).",
     "Hilo chove em 72% dos dias desta janela. Chuva fraca não atrapalha o snorkel.",
   ]},
 

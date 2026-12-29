@@ -11,4 +11,11 @@ MAR = {
                  "passeio pela areia, no mesmo horário. No North Shore, ver as ondas de longe: não "
                  "entrar na água nem ficar na areia molhada ou nas pedras.",
         "avaliado": "26/12, 20h no Havaí"},
+    "2026-12-29": {
+        "nivel": "atencao",
+        "texto": "Ondulação de norte ainda alta em Hilo: 2,2 m no mar aberto e arrebentação de 8 a 12 pés "
+                 "nas costas voltadas ao norte, que é o caso das duas praias. Richardson, mais aberta, "
+                 "saiu do roteiro; fica só Carlsmith, das 14h às 16h20, com a maré baixa ajudando o recife. "
+                 "Entrar só se o salva-vidas liberar e ficar dentro da lagoa, longe das aberturas do recife.",
+        "avaliado": "28/12, 20h no Havaí"},
 }
