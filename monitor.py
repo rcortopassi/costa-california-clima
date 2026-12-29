@@ -641,13 +641,12 @@ ROTEIRO = [
   "trechos": [
     ("10:25", "Café da manhã no Café 100", "969 Kilauea Ave. Pedido no guichê e mesas na área "
      "coberta. O Ken's estava lotado. Terminar até 11h10, por causa do jejum eucarístico", "45 min"),
-    ("11:15", "Rainbow Falls", "10 min de carro. Mirante ao lado do estacionamento; sem os Boiling "
-     "Pots, para chegar à missa com folga", "30 min"),
-    ("11:50", "Rainbow Falls até a St. Joseph", "5 min de carro, estacionamento da igreja", "10 min"),
+    ("11:15", "Centro de Hilo e Hilo Farmers Market", "Mamo St com Kamehameha Ave, 5 min de "
+     "carro e a 5 min da igreja. Terça é dia de feira pequena. Rainbow Falls passou para amanhã "
+     "cedo, por causa do céu fechado", "45 min"),
     ("12:15", "Missa na St. Joseph", "43 Kapiolani St, no centro. Missa de dia de semana, cerca de "
      "35 min", "40 min"),
-    ("12:55", "Centro de Hilo e Hilo Farmers Market", "Mamo St com Kamehameha Ave, 5 min da "
-     "igreja. Terça é dia de feira pequena. Se a Ana Cecília preferir, trocar por descanso no hotel", "50 min"),
+    ("12:55", "Descanso no hotel", "10 min de carro. Pausa para a Ana Cecília, antes do almoço", "50 min"),
     ("13:55", "Almoço: poke no Suisan Fish Market", "Lihiwai St, na beira da baía, 5 min de carro. "
      "Fecha às 15h. Comer na grama do Liliʻuokalani Gardens, em frente, ou no carro se chover", "45 min"),
     ("14:45", "Snorkel 1: Carlsmith Beach Park (Four Mile)", "10 min de carro. Lagoa protegida pelo "
@@ -682,6 +681,8 @@ ROTEIRO = [
  {"dia": "2026-12-30", "regiao": "bi", "titulo": "Hamakua Coast de dia, Mauna Kea de noite",
   "cabecalho": "o cume a 4.207 m, poente às 17:53, e 4x4 obrigatório acima da VIS",
   "trechos": [
+    ("07:40", "Rainbow Falls", "10 min de carro do café, pela Waianuenue Ave. Mirante ao lado do "
+     "estacionamento, grátis. O arco-íris aparece com sol de manhã cedo", "20 min"),
     ("08:05", "Hilo até Akaka Falls", "SR-19 norte até Honomū e subir", "25 min"),
     ("08:30", "Akaka Falls", "Abre às 8h30. US$ 5 por pessoa mais US$ 10 de "
      "estacionamento, só no cartão. Trilha de 600 m em laço", "40 min"),
@@ -1020,10 +1021,9 @@ DESTINOS = {
         "20:25": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI"},
     "2026-12-29": {
         "10:25": "Cafe 100, 969 Kilauea Ave, Hilo, HI",
-        "11:15": "Rainbow Falls, Hilo, HI",
-        "11:50": "St. Joseph Catholic Church, 43 Kapiolani St, Hilo, HI",
+        "11:15": "Hilo Farmers Market, Mamo St, Hilo, HI",
         "12:15": "St. Joseph Catholic Church, 43 Kapiolani St, Hilo, HI",
-        "12:55": "Hilo Farmers Market, Mamo St, Hilo, HI",
+        "12:55": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
         "13:55": "Suisan Fish Market, 93 Lihiwai St, Hilo, HI",
         "14:45": "Carlsmith Beach Park, Hilo, HI",
         "16:15": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
@@ -1032,6 +1032,7 @@ DESTINOS = {
         "18:50": "Target, 391 E Makaala St, Hilo, HI",
         "19:55": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI"},
     "2026-12-30": {
+        "07:40": "Rainbow Falls, Hilo, HI",
         "08:30": "Akaka Falls State Park, Honomu, HI",
         "10:00": "Hawaii Tropical Bioreserve and Garden, Papaikou, HI",
         "12:40": "Waipio Valley Lookout, Honokaa, HI",
@@ -1235,7 +1236,7 @@ REFEICOES = [
     # 30/12, Hamakua e Mauna Kea
     _r("2026-12-30", "Café da manhã", "Hawaiian Style Cafe", "Hilo, Manono St, 5 min de carro",
        "Hawaiian Style Cafe, 681 Manono St, Hilo, HI", 35,
-       "Depois da missa das 6h (jejum eucarístico). Panquecas enormes e kalua hash, onde os locais tomam café. Sair até 8h05 para Akaka Falls."),
+       "Depois da missa das 6h (jejum eucarístico). Panquecas enormes e kalua hash, onde os locais tomam café. Sair até 7h30 para Rainbow Falls e, de lá, Akaka Falls."),
     _r("2026-12-30", "Almoço", "Big Island Brewhaus", "Waimea",
        "Big Island Brewhaus, 64-1066 Mamalahoa Hwy, Waimea, HI", 50,
        "Rápido. Comprar lanche e água no Foodland de Waimea para o cume."),
