@@ -639,22 +639,22 @@ ROTEIRO = [
  {"dia": "2026-12-29", "regiao": "bi", "titulo": "Snorkel em Hilo: Carlsmith",
   "cabecalho": "Snorkel na lagoa de Carlsmith, a 10 minutos do hotel, com a cachoeira de manhã e o poke no almoço",
   "trechos": [
-    ("08:30", "Café da manhã no Ken's House of Pancakes", "1730 Kamehameha Ave, 5 min de carro. "
-     "Manhã sem despertador, para a Ana Cecília descansar da gripe", "1h"),
-    ("09:45", "Rainbow Falls e Boiling Pots", "10 min de carro. O arco-íris aparece com o sol da "
-     "manhã", "45 min"),
-    ("10:45", "Centro de Hilo e Hilo Farmers Market", "Mamo St com Kamehameha Ave, a 5 min da "
-     "igreja. Terça é dia de feira pequena. Se ela preferir, trocar por descanso no hotel", "1h15"),
+    ("10:25", "Café da manhã no Café 100", "969 Kilauea Ave. Pedido no guichê e mesas na área "
+     "coberta. O Ken's estava lotado. Terminar até 11h10, por causa do jejum eucarístico", "45 min"),
+    ("11:15", "Rainbow Falls", "10 min de carro. Mirante ao lado do estacionamento; sem os Boiling "
+     "Pots, para chegar à missa com folga", "30 min"),
+    ("11:50", "Rainbow Falls até a St. Joseph", "5 min de carro, estacionamento da igreja", "10 min"),
     ("12:15", "Missa na St. Joseph", "43 Kapiolani St, no centro. Missa de dia de semana, cerca de "
      "35 min", "40 min"),
-    ("13:05", "Almoço: poke no Suisan Fish Market", "Lihiwai St, na beira da baía. Terça das 9h "
-     "às 15h. Comer na grama do Liliʻuokalani Gardens, em frente", "45 min"),
-    ("14:00", "Snorkel: Carlsmith Beach Park (Four Mile)", "Lagoa protegida pelo recife, "
-     "fundo de areia, entrada por escada e tartarugas. Salva-vidas das 9h30 às 16h45, banheiro e "
-     "chuveiro; estacionar no James Kealoha. Os bolsões de água fria de nascente são normais. "
-     "Só entrar se o salva-vidas liberar, e ficar na parte de dentro da lagoa, longe das "
-     "aberturas do recife. Richardson saiu do roteiro por causa do mar alto de norte: o tempo "
-     "dela ficou aqui, sem pressa, com descanso na grama", "2h20"),
+    ("12:55", "Centro de Hilo e Hilo Farmers Market", "Mamo St com Kamehameha Ave, 5 min da "
+     "igreja. Terça é dia de feira pequena. Se a Ana Cecília preferir, trocar por descanso no hotel", "50 min"),
+    ("13:55", "Almoço: poke no Suisan Fish Market", "Lihiwai St, na beira da baía, 5 min de carro. "
+     "Fecha às 15h. Comer na grama do Liliʻuokalani Gardens, em frente, ou no carro se chover", "45 min"),
+    ("14:45", "Snorkel 1: Carlsmith Beach Park (Four Mile)", "10 min de carro. Lagoa protegida pelo "
+     "recife, com tartarugas; salva-vidas até 16h45, banheiro e chuveiro; estacionar no James "
+     "Kealoha. Só entrar se o salva-vidas liberar. Com chuva, trocar pelo ʻImiloa Astronomy Center "
+     "(600 ʻImiloa Pl, aberto até 16h30, planetário incluído)", "1h30"),
+    ("16:15", "Volta ao hotel", "10 min de carro", "15 min"),
     ("16:30", "Hotel: banho e descanso", "10 min de carro", "50 min"),
     ("17:30", "Jantar no Hilo Bay Cafe", "123 Lihiwai St, 10 min a pé do hotel ou 2 min de carro. "
      "Terça, jantar das 17h às 20h30", "1h15"),
@@ -1019,13 +1019,14 @@ DESTINOS = {
         "19:35": "Palace Theater, 38 Haili St, Hilo, HI",
         "20:25": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI"},
     "2026-12-29": {
-        "08:30": "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI",
-        "09:45": "Rainbow Falls, Hilo, HI",
-        "10:45": "Hilo Farmers Market, Mamo St, Hilo, HI",
+        "10:25": "Cafe 100, 969 Kilauea Ave, Hilo, HI",
+        "11:15": "Rainbow Falls, Hilo, HI",
+        "11:50": "St. Joseph Catholic Church, 43 Kapiolani St, Hilo, HI",
         "12:15": "St. Joseph Catholic Church, 43 Kapiolani St, Hilo, HI",
-        "13:05": "Suisan Fish Market, 93 Lihiwai St, Hilo, HI",
-        "14:00": "Carlsmith Beach Park, Hilo, HI",
-        "15:20": "Richardson Ocean Park, Hilo, HI",
+        "12:55": "Hilo Farmers Market, Mamo St, Hilo, HI",
+        "13:55": "Suisan Fish Market, 93 Lihiwai St, Hilo, HI",
+        "14:45": "Carlsmith Beach Park, Hilo, HI",
+        "16:15": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
         "16:30": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI",
         "17:30": "Hilo Bay Cafe, 123 Lihiwai St, Hilo, HI",
         "18:50": "Target, 391 E Makaala St, Hilo, HI",
@@ -1219,10 +1220,10 @@ REFEICOES = [
        "Comida havaiana caseira, a casa do laulau de 1 libra. Segunda das 9h às 19h30 (Google "
        "Maps, 17/12/2026): chegar às 18h30 em ponto. Fecha às terças, por isso é hoje.", plano=True),
     # 29/12, snorkel em Hilo
-    _r("2026-12-29", "Café da manhã", "Ken's House of Pancakes", "Hilo, 5 min de carro",
-       "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 35,
-       "Instituição de Hilo, das 6h às 21h. A missa hoje é às 12h15, então o café é sem pressa, às 8h30. Rainbow Falls fica a 10 min.", hora="8h30"),
-    _r("2026-12-29", "Almoço", "Suisan Fish Market", "Lihiwai St, depois da missa das 12h15",
+    _r("2026-12-29", "Café da manhã", "Café 100", "Kilauea Ave, Hilo",
+       "Cafe 100, 969 Kilauea Ave, Hilo, HI", 30,
+       "Berço do loco moco, com pedido no guichê. O Ken's estava lotado. Missa às 12h15.", hora="10h25"),
+    _r("2026-12-29", "Almoço", "Suisan Fish Market", "Lihiwai St, por volta das 13h55 (fecha às 15h)",
        "Suisan Fish Market, 93 Lihiwai St, Hilo, HI", 35,
        "Poke do peixe do dia, no tradicional mercado de peixe da baía de Hilo. Terça das 9h às 15h "
        "(site oficial); fecha domingo e quarta. Comer no Liliʻuokalani Gardens, em frente."),
@@ -1245,8 +1246,8 @@ REFEICOES = [
     # 31/12
     _r("2026-12-31", "Café da manhã", "Hawaiian Style Cafe", "Hilo, Manono St, 5 min de carro",
        "Hawaiian Style Cafe, 681 Manono St, Hilo, HI", 35,
-       "Depois da missa das 6h (jejum eucarístico). Se o Ken's de 29/12 tiver agradado, voltar lá "
-       "(abre às 6h). O Café 100 hoje só abre às 11h."),
+       "Depois da missa das 6h (jejum eucarístico). Outra opção é o Ken's House of Pancakes "
+       "(abre às 6h), que em 29/12 estava lotado. O Café 100 hoje só abre às 11h."),
     _r("2026-12-31", "Almoço", "Kilauea General Store", "Volcano, a 45 min de Hilo, no caminho",
        "Kilauea General Store, Volcano, HI", 30,
        "Comprar o almoço para viagem na passagem por Volcano, por volta das 8h20, e comer em "
@@ -1347,7 +1348,7 @@ PEDIR = {
     ("2026-12-28", "Café da manhã"): "Panquecas com chantilly e a calda de coco ou de goiaba da casa, ou um omelete com Portuguese sausage e arroz. Para dividir: as panquecas de macadâmia.",
     ("2026-12-28", "Almoço"): "Poke do Alicia's, pelo DoorDash: limu ahi, spicy ahi e char siu, sem molho à parte. Receber na calçada do Terminal 1 antes da segurança e comer no portão (o AS 1072 saiu do A20 em 25/12). Plano B no Terminal 1: Waialua Bar & Café ou Stinger Ray's.",
     ("2026-12-28", "Jantar"): "Famoso pelo Loco Moco (enorme e tradicional) e pelo Laulau (porco e peixe cozidos no vapor em folha de taro).",
-    ("2026-12-29", "Café da manhã"): "Macadamia Nut Pancakes com calda de coco (haupia) ou o Sumo Breakfast (se estiver com muita fome).",
+    ("2026-12-29", "Café da manhã"): "Loco Moco tradicional com o ovo over easy; para algo mais leve, ovos com arroz e linguiça portuguesa ou o fried rice.",
     ("2026-12-29", "Almoço"): "Vá cedo para o Poke Bowl fresco: peça Limu Ahi (com algas) ou Shoyu Ahi.",
     ("2026-12-29", "Jantar"): "Peixe fresco do dia, sushi e pratos com ingredientes da ilha, de frente para a baía.",
     ("2026-12-30", "Café da manhã"): "Porções descomunais. As Haupia Pancakes ou o Kalua Pig & Cabbage com arroz frito.",
