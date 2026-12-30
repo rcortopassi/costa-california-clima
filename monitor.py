@@ -683,40 +683,58 @@ ROTEIRO = [
  {"dia": "2026-12-30", "regiao": "bi", "titulo": "Hamakua Coast de dia, Mauna Kea de noite",
   "cabecalho": "o cume a 4.207 m, poente às 17:53, e 4x4 obrigatório acima da VIS",
   "trechos": [
-    ("07:40", "Rainbow Falls", "10 min de carro do café, pela Waianuenue Ave. Mirante ao lado do "
-     "estacionamento, grátis. O arco-íris aparece com sol de manhã cedo", "20 min"),
-    ("08:05", "Hilo até Akaka Falls", "SR-19 norte até Honomū e subir", "25 min"),
-    ("08:30", "Akaka Falls", "Abre às 8h30. US$ 5 por pessoa mais US$ 10 de "
-     "estacionamento, só no cartão. Trilha de 600 m em laço", "40 min"),
-    ("09:10", "Akaka Falls até o jardim", "Descer a Honomū e pegar a Scenic Route de "
-     "Onomea", "25 min, com folga"),
-    ("10:00", "Hawaii Tropical Bioreserve Garden", "Abre às 10h (última entrada às 17h). "
-     "Ingressos comprados (USD 35 por pessoa, entrada geral, sem hora marcada), no Meu Agente",
-     "1h30"),
-    ("11:30", "Jardim até Waipiʻo Valley Lookout", "SR-19 até Honokaʻa e SR-240. A "
-     "descida do vale está fechada a quem não mora lá desde 2022: o mirante é o destino",
-     "75 km, 1h10"),
-    ("12:40", "Waipiʻo Valley Lookout", "Mirante sobre o vale e o mar", "25 min"),
-    ("13:05", "Waipiʻo até Waimea", "SR-240 e SR-19 oeste. Em vez de voltar a Hilo, "
-     "seguir para o lado de lá da montanha", "36 km, 40 min"),
-    ("13:45", "Almoço e posto em Waimea", "Último posto de gasolina antes da Saddle "
-     "Road. Comer e beber água: subir ao cume desidratado e de estômago vazio é "
-     "como a altitude derruba as pessoas. Comprar no Foodland o jantar para viagem", "1h"),
-    ("14:45", "Waimea até a Mauna Kea VIS", "HI 190 (Mamalahoa Highway) por 22 km, HI 200 "
-     "(Daniel K. Inouye Highway, a Saddle Road) por 38 km e Mauna Kea Access Road",
-     "70 km, 1h15"),
-    ("16:00", "Aclimatação na VIS, a 2.804 m", "Meia hora parado é o mínimo e é regra; "
-     "com a folga do almoço dá para ficar 50 minutos", "50 min"),
-    ("16:50", "Mauna Kea VIS até o Mauna Kea Summit", "13 km, os primeiros 7 sem asfalto "
+    ("06:30", "Oferecimento de obras e oração da manhã", "No quarto, meia hora de oração mental. "
+     "Antes de sair, pôr no carro os casacos, as calças compridas e a lanterna do Mauna Kea: "
+     "o dia não volta ao hotel antes da noite", "35 min"),
+    ("07:05", "Rainbow Falls", "10 min de carro do hotel, pela Waianuenue Ave. Mirante ao lado do "
+     "estacionamento, grátis. Nada a comprar", "15 min"),
+    ("07:35", "Café da manhã no Ken's House of Pancakes", "10 min de Rainbow Falls. Comer bem: "
+     "é a última refeição antes da missa. Comprar: só o café (cerca de US$ 35)", "40 min"),
+    ("08:15", "Hilo até Akaka Falls", "SR-19 norte até Honomū e subir. No carro, quem não "
+     "dirige lê o Evangelho do dia em voz alta", "25 min"),
+    ("08:40", "Akaka Falls", "Aberto desde 8h30. Trilha de 600 m em laço. Comprar: entrada de "
+     "US$ 5 por pessoa mais US$ 10 de estacionamento, só no cartão", "40 min"),
+    ("09:20", "Akaka Falls até o jardim", "Descer a Honomū e pegar a Scenic Route de "
+     "Onomea. Chegando antes das 10h, esperar no mirante de Onomea Bay", "25 min, com folga"),
+    ("10:00", "Hawaii Tropical Bioreserve Garden", "Abre às 10h. Ingressos já comprados "
+     "(entrada geral, sem hora marcada), no Meu Agente: nada a comprar. Sair às 11h10 em ponto, "
+     "que a missa não espera", "1h10"),
+    ("11:10", "Jardim até Hilo", "SR-19 sul. Jejum eucarístico: nada de comer depois de 11h40", "20 min"),
+    ("11:30", "Compras do dia em Hilo: posto, KTA e Taco Bell", "Tudo na região da Puainako St. "
+     "Comprar: (1) gasolina, tanque cheio, porque não haverá posto em Waimea; (2) no KTA Super "
+     "Stores, o almoço (dois poke bowls), o jantar para comer na VIS (bentô, musubi ou "
+     "sanduíche), 3 litros de água e um doce; (3) no Taco Bell, o lanche da estrada "
+     "(burritos, que viajam melhor que tacos). Endereços e horários não conferidos", "30 min"),
+    ("12:00", "Ângelus e ida à St. Joseph", "Rezar o Ângelus no carro. 43 Kapiolani St, "
+     "estacionamento da igreja", "10 min"),
+    ("12:15", "Missa na St. Joseph", "Missa, comunhão, ação de graças de 10 minutos e visita "
+     "ao Santíssimo antes de sair", "45 min"),
+    ("13:00", "Almoço no carro", "Os poke bowls do KTA, com o carro parado no estacionamento, "
+     "antes de pegar a estrada", "15 min"),
+    ("13:15", "Hilo até Waipiʻo Valley Lookout", "SR-19 norte até Honokaʻa e SR-240. Rezar o "
+     "terço no caminho. Se a Ana Cecília não estiver bem, pular este trecho: subir direto pela "
+     "Saddle Road dá 1h30 de descanso no hotel", "80 km, 1h15"),
+    ("14:30", "Waipiʻo Valley Lookout", "Mirante sobre o vale e o mar. A descida do vale está "
+     "fechada a quem não mora lá desde 2022. Grátis, nada a comprar", "20 min"),
+    ("14:50", "Waipiʻo até a Mauna Kea VIS, por Waimea", "SR-240, SR-19 até Waimea, HI 190 e "
+     "HI 200 (Saddle Road), sem parar. Leitura espiritual em voz alta e o lanche do Taco Bell "
+     "no caminho. Beber água: subir desidratado é como a altitude derruba as pessoas. "
+     "Só parar em Waimea se faltar algo (Foodland)", "105 km, 1h40"),
+    ("16:30", "Aclimatação na VIS, a 2.804 m, e oração da tarde", "Meia hora parado é o "
+     "mínimo e é regra. Fazer aqui a meia hora de oração mental da tarde. Vestir os casacos. "
+     "Nada a comprar", "40 min"),
+    ("17:10", "Mauna Kea VIS até o Mauna Kea Summit", "13 km, os primeiros 7 sem asfalto "
      "e em rampa de 15%. Tração nas quatro rodas exigida, e o Wrangler da reserva "
      "atende", "30 min"),
     ("17:53", "Poente no cume", "Acima das nuvens, com a sombra da montanha se "
      "projetando no mar de nuvens a leste", "30 min"),
     ("18:20", "Descer para a VIS, jantar e olhar estrelas", "O cume tem de ser desocupado "
      "até meia hora depois do poente, ou seja, 18h23. A observação de estrelas é na VIS "
-     "(aberta até 21h), não lá em cima; o jantar é o que veio de Waimea", "1h10"),
+     "(aberta até 21h), não lá em cima; o jantar é o que veio do KTA", "1h10"),
     ("19:30", "Volta a Hilo", "HI 200 (Saddle Road) leste, no escuro e sem iluminação",
      "73 km, 1h30"),
+    ("21:00", "Hotel: exame de consciência e três Ave-Marias", "Fechar o dia e dormir: "
+     "amanhã tem check-out e estrada para Kona", "15 min"),
   ],
   "notas": [
     "O que fecha a estrada do cume é gelo, e gelo se antecipa: o painel vigia o "
@@ -1042,14 +1060,16 @@ DESTINOS = {
         "19:25": "Target, 391 E Makaala St, Hilo, HI",
         "20:30": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI"},
     "2026-12-30": {
-        "07:40": "Rainbow Falls, Hilo, HI",
-        "08:30": "Akaka Falls State Park, Honomu, HI",
+        "07:05": "Rainbow Falls, Hilo, HI",
+        "07:35": "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI",
+        "08:40": "Akaka Falls State Park, Honomu, HI",
         "10:00": "Hawaii Tropical Bioreserve and Garden, Papaikou, HI",
-        "12:40": "Waipio Valley Lookout, Honokaa, HI",
-        "13:45": "Waimea, HI",
-        "14:45": "Mauna Kea Visitor Information Station, HI",
-        "16:00": "Mauna Kea Visitor Information Station, HI",
-        "16:50": "Mauna Kea Summit, HI",
+        "11:30": "KTA Super Stores Puainako, Hilo, HI",
+        "12:15": "St. Joseph Catholic Church, 43 Kapiolani St, Hilo, HI",
+        "14:30": "Waipio Valley Lookout, Honokaa, HI",
+        "14:50": "Mauna Kea Visitor Information Station, HI",
+        "16:30": "Mauna Kea Visitor Information Station, HI",
+        "17:10": "Mauna Kea Summit, HI",
         "17:53": "Mauna Kea Summit, HI",
         "19:30": "Hilo Hawaiian Hotel, 71 Banyan Dr, Hilo, HI"},
     "2026-12-31": {
@@ -1244,18 +1264,19 @@ REFEICOES = [
        "dez/2026). Outras opções: Pineapples, 332 Keawe St, de terça a domingo das 11h às 22h; "
        "Cafe Pesto, 308 Kamehameha Ave (horário não conferido).", plano=True, hora="18h05"),
     # 30/12, Hamakua e Mauna Kea
-    _r("2026-12-30", "Café da manhã", "Ken's House of Pancakes", "Hilo, 5 min de carro",
+    _r("2026-12-30", "Café da manhã", "Ken's House of Pancakes", "Hilo, 10 min de Rainbow Falls",
        "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 35,
-       "Depois da missa das 6h (jejum eucarístico). Abre às 6h; chegando às 6h45 ainda não deve ter fila. "
-       "Sair até 7h30 para Rainbow Falls e, de lá, Akaka Falls."),
-    _r("2026-12-30", "Almoço", "Big Island Brewhaus", "Waimea",
-       "Big Island Brewhaus, 64-1066 Mamalahoa Hwy, Waimea, HI", 50,
-       "Rápido. Comprar lanche e água no Foodland de Waimea para o cume."),
-    _r("2026-12-30", "Jantar", "Para viagem, do Foodland de Waimea", "Para comer na VIS, vendo as estrelas",
-       "Foodland Waimea, 67-1185 Mamalahoa Hwy, Waimea, HI", 35,
-       "Comprar o jantar (poke, bentô, sanduíches) junto com o lanche e a água, depois do "
-       "almoço em Waimea. A volta a Hilo é perto das 21h, quando o Ken's fecha."),
-    # 31/12
+       "Às 7h35, depois de Rainbow Falls. Sair até 8h15 para Akaka Falls. É a última "
+       "refeição antes da missa das 12h15.", hora="7h35"),
+    _r("2026-12-30", "Almoço", "Poke do KTA Super Stores, para viagem", "Hilo, Puainako St",
+       "KTA Super Stores Puainako, Hilo, HI", 30,
+       "Comprar às 11h30 e comer no carro às 13h, depois da missa (jejum eucarístico). "
+       "O Suisan fecha às quartas. Horário do KTA não conferido.", hora="13h"),
+    _r("2026-12-30", "Jantar", "Para viagem, do KTA de Hilo", "Para comer na VIS, vendo as estrelas",
+       "KTA Super Stores Puainako, Hilo, HI", 30,
+       "Comprar junto com o almoço, às 11h30: bentô, musubi ou sanduíche, mais a água. "
+       "O lanche da estrada é do Taco Bell de Hilo. A volta a Hilo é perto das 21h, quando o Ken's fecha.",
+       hora="18h50"),
     _r("2026-12-31", "Café da manhã", "Hawaiian Style Cafe", "Hilo, Manono St, 5 min de carro",
        "Hawaiian Style Cafe, 681 Manono St, Hilo, HI", 35,
        "Depois da missa das 6h (jejum eucarístico). Se o Ken's de 30/12 tiver agradado, voltar lá "
@@ -1364,8 +1385,8 @@ PEDIR = {
     ("2026-12-29", "Almoço"): "Kalua pig com repolho, mahi-mahi ou frango katsu, com arroz e salada de macarrão. De sobremesa, torta de creme de macadâmia ou de lilikoi.",
     ("2026-12-29", "Jantar"): "Peixe fresco do dia, sushi e pratos com ingredientes da ilha, de frente para a baía.",
     ("2026-12-30", "Café da manhã"): "Macadamia Nut Pancakes com calda de coco (haupia) ou o Sumo Breakfast, se a fome for grande.",
-    ("2026-12-30", "Almoço"): "Prove a cerveja Golden Sabbath ou a Overboard IPA. Para comer, os Nachos ou o Kalua Pork Quesadilla.",
-    ("2026-12-30", "Jantar"): "A seção de Poke do Foodland é lendária (peça Spicy Ahi e Shoyu Ahi). Pegue também uma bandeja de Musubi (Spam ou frango) e algum prato pronto da rotisseria.",
+    ("2026-12-30", "Almoço"): "Dois poke bowls do balcão de peixe: Spicy Ahi e Shoyu Ahi, com arroz. Pedir talheres e guardanapos.",
+    ("2026-12-30", "Jantar"): "Bentô ou Spam Musubi do balcão de pratos prontos, que se comem frios na VIS. Levar também 3 litros de água e um doce. No Taco Bell, para o lanche: burritos (Bean Burrito, Burrito Supreme).",
     ("2026-12-31", "Almoço"): "Poke bowl do peixe do dia: Limu Ahi (com algas) ou Shoyu Ahi, com arroz. Pedir os molhos à parte para aguentar a viagem.",
     ("2026-12-31", "Jantar"): "Aproveite o menu especial da virada, mas foque nos clássicos havaianos que costumam brilhar lá: Poi, Kalua Pig, Lomi Salmon e peixes locais frescos.",
     ("2027-01-01", "Almoço"): "Leve bastante água e frutas/sanduíches comprados cedo (o acesso é por trilha/4x4, não tem estrutura lá).",
@@ -1817,9 +1838,10 @@ MISSAS = [
              "porque": "Escolha de vocês para hoje. Horário do app; a página da diocese só lista sábado "
                        "e domingo, então vale ligar antes: (808) 935-9338."}},
     {"dia": "2026-12-30", "regiao": "bi", "liturgia": "Oitava do Natal",
-     "rec": {"hora": "6h", "igreja": "joseph", "dist": "3 km",
-             "porque": "É o único horário que cabe no dia mais longo: Hamakua Coast, Waimea e "
-                       "Mauna Kea Summit, com volta a Hilo por volta de 20h."}},
+     "rec": {"hora": "12h15", "igreja": "joseph", "dist": "3 km",
+             "porque": "Missa do meio-dia para a Ana Cecília dormir mais. A manhã fica com Rainbow "
+                       "Falls, Akaka Falls e o jardim; Waipiʻo e o Mauna Kea vêm depois da missa."},
+     "alts": [{"hora": "6h", "igreja": "joseph", "nota": "A opção anterior, antes do café."}]},
     {"dia": "2026-12-31", "regiao": "bi", "liturgia": "Oitava do Natal",
      "rec": {"hora": "6h", "igreja": "joseph", "dist": "3 km",
              "porque": "Antes do café, do Suisan às 9h e da saída para Kona pelo parque dos vulcões."}},
@@ -1913,7 +1935,7 @@ ROTAS = {
     "hamakua_3012": {
         "dia": "2026-12-30", "regiao": "bi", "trajeto": True,
         "titulo": "Hamakua Coast e Mauna Kea Summit",
-        "resumo": "SR 19 pela Hamakua Coast, almoço em Waimea, HI 190, Saddle Road (HI 200) e Mauna Kea Access Road",
+        "resumo": "SR 19 pela Hamakua Coast, missa em Hilo, Waipiʻo, Waimea sem parada, HI 190, Saddle Road (HI 200) e Mauna Kea Access Road",
         "paradas": [_HILO, (19.8547, -155.1536, "Akaka Falls State Park"),
                     (20.1180, -155.5844, "Waipiʻo Valley Lookout"), (20.0230, -155.6718, "Waimea"),
                     (19.7607, -155.4563, "Mauna Kea VIS"), (19.8207, -155.4681, "Mauna Kea Summit"), _HILO]},
