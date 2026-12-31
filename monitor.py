@@ -766,24 +766,27 @@ ROTEIRO = [
     ("07:45", "St. Joseph até o Ken's", "Kamehameha Ave", "10 min"),
     ("07:55", "Café da manhã no Ken's House of Pancakes", "Direto da missa. Comprar: só o café "
      "(cerca de US$ 35)", "45 min"),
-    ("08:40", "Hotel: fechar as malas e check-out", "5 min do Ken's. Pôr gelo na bolsa térmica "
+    ("09:05", "Hotel: fechar as malas e check-out", "Pôr gelo na bolsa térmica "
      "para o poke", "25 min"),
-    ("09:05", "Liliʻuokalani Gardens", "Em frente ao Suisan, 2 min do hotel. Fazer aqui a meia "
+    ("09:30", "Liliʻuokalani Gardens", "O jardim japonês ao lado do hotel. Fazer aqui a meia "
      "hora de oração da manhã", "30 min"),
-    ("09:35", "Poke do Suisan Fish Market, para viagem", "93 Lihiwai St. Aberto desde 9h (horário "
-     "normal de quinta, no site oficial; sem aviso de fim de ano). Véspera de Ano-Novo costuma "
-     "ter fila para sashimi. Comprar: dois poke bowls, na bolsa térmica com gelo. Se estiver "
-     "fechado, o almoço é da Kilauea General Store, em Volcano. Tel. (808) 935-9349", "15 min"),
-    ("09:50", "Sair de Hilo", "Comprar: gasolina, tanque cheio, na saída. SR-11 sudoeste até o "
-     "parque", "47 km, 45 min"),
-    ("10:35", "Kīlauea: só a cratera", "Kīlauea Overlook e Uēkahuna, de frente para "
-     "Halemaʻumaʻu, e os Steam Vents no caminho. Entrada com o passe já comprado: nada a pagar", "1h"),
-    ("11:35", "Almoço: o poke do Suisan", "Numa mesa de piquenique do Kīlauea Overlook ou no "
-     "carro. Ângelus ao meio-dia, antes de pegar a estrada", "30 min"),
-    ("12:05", "Parque até Keauhou, direto", "SR-11 por Pāhala, Nāʻālehu, Ocean View e os "
+    ("10:00", "Poke do Suisan Fish Market, para viagem", "93 Lihiwai St, em frente ao jardim. "
+     "Aberto desde 9h. Véspera de Ano-Novo costuma ter fila para sashimi. Comprar: dois poke "
+     "bowls, na bolsa térmica com gelo. Se estiver fechado, o almoço é da Kilauea General "
+     "Store, em Volcano. Tel. (808) 935-9349", "15 min"),
+    ("10:15", "Malia Puka o Kalani (Our Lady, Gate of Heaven)", "326 Desha Ave, em Keaukaha, "
+     "5 min do Suisan. Visita ao Santíssimo. Pode estar fechada fora do horário de missa", "20 min"),
+    ("10:35", "Abastecer e sair de Hilo", "Comprar: gasolina, tanque cheio. SR-11 sudoeste até o "
+     "parque", "47 km, 55 min"),
+    ("11:30", "Kīlauea: só a cratera", "Kīlauea Overlook e Uēkahuna, de frente para "
+     "Halemaʻumaʻu, e os Steam Vents no caminho. Ângelus ao meio-dia. Entrada com o passe já "
+     "comprado: nada a pagar", "1h"),
+    ("12:30", "Almoço: o poke do Suisan", "Numa mesa de piquenique do Kīlauea Overlook ou no "
+     "carro, antes de pegar a estrada", "30 min"),
+    ("13:00", "Parque até Keauhou, direto", "SR-11 por Pāhala, Nāʻālehu, Ocean View e os "
      "cafezais de Captain Cook, sem paradas. Terço e leitura espiritual no caminho", "155 km, 2h15"),
-    ("14:20", "Outrigger Kona, em Keauhou: check-in, piscina e descanso", "Se o quarto ainda não "
-     "estiver pronto, deixar as malas e ir para a piscina. Oração da tarde antes de se arrumar. "
+    ("15:15", "Outrigger Kona, em Keauhou: check-in, piscina e descanso", "Oração da tarde antes "
+     "de se arrumar. "
      "Jantar de réveillon no PIKO às 20h30, confirmação OpenTable 214390", "chegada"),
   ],
   "notas": [
@@ -1071,10 +1074,11 @@ DESTINOS = {
     "2026-12-31": {
         "07:00": "St. Joseph Catholic Church, 43 Kapiolani St, Hilo, HI",
         "07:55": "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI",
-        "09:05": "Liliuokalani Gardens, Hilo, HI",
-        "09:35": "Suisan Fish Market, 93 Lihiwai St, Hilo, HI",
-        "10:35": "Kilauea Overlook, Hawaii Volcanoes National Park",
-        "14:20": "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI"},
+        "09:30": "Liliuokalani Gardens, Hilo, HI",
+        "10:00": "Suisan Fish Market, 93 Lihiwai St, Hilo, HI",
+        "10:15": "Malia Puka O Kalani Catholic Church, 326 Desha Ave, Hilo, HI",
+        "11:30": "Kilauea Overlook, Hawaii Volcanoes National Park",
+        "15:15": "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI"},
 }
 for _p in ROTEIRO:
     _p["destinos"] = DESTINOS.get(_p["dia"], {})
@@ -1275,11 +1279,11 @@ REFEICOES = [
     _r("2026-12-31", "Café da manhã", "Ken's House of Pancakes", "Hilo, 10 min da St. Joseph",
        "Ken's House of Pancakes, 1730 Kamehameha Ave, Hilo, HI", 35,
        "Direto da missa das 7h (jejum eucarístico), às 7h55. Sair até 8h40 para o check-out.", hora="7h55"),
-    _r("2026-12-31", "Almoço", "Poke do Suisan Fish Market", "Comprado às 9h35 em Hilo, comido no parque",
+    _r("2026-12-31", "Almoço", "Poke do Suisan Fish Market", "Comprado às 10h em Hilo, comido no parque",
        "Suisan Fish Market, 93 Lihiwai St, Hilo, HI", 35,
-       "Para viagem, na bolsa térmica com gelo, e comido por volta das 11h35 no Kīlauea Overlook. "
+       "Para viagem, na bolsa térmica com gelo, e comido por volta das 12h30 no Kīlauea Overlook. "
        "Quinta das 9h às 15h (site oficial, sem aviso de fim de ano). Se estiver fechado, comprar o "
-       "almoço na Kilauea General Store, em Volcano.", hora="11h35"),
+       "almoço na Kilauea General Store, em Volcano.", hora="12h30"),
     _r("2026-12-31", "Jantar", "Aha ʻAina, réveillon no PIKO", "Outrigger Kona",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 370,
        "US$ 149 por pessoa com vinhos. O menu tem chowder: pedir troca.",
@@ -2718,9 +2722,9 @@ def decisoes(prev, mar, kil):
         J("richardson", "2026-12-29", 9, 15), av_snorkel_hilo,
         "Carlsmith é lagoa protegida pelo recife; Richardson é mais aberta, com mais peixe.")
 
-    add("parque_vulcao", "Hawaii Volcanoes National Park, na ida a Kona", "2026-12-31", "10h30 às 12h",
+    add("parque_vulcao", "Hawaii Volcanoes National Park, na ida a Kona", "2026-12-31", "11h30 às 13h",
         "Mais de 15 mm no parque encurta a parada na cratera.",
-        J("kilauea", "2026-12-31", 10, 12),
+        J("kilauea", "2026-12-31", 11, 13),
         chuva_dia(15, 5, "Chuva forte no parque.", "Pancadas no parque: capa e seguir.",
                   "Parque com tempo firme."),
         "Hilo chove em 72% dos dias desta janela. Chuva moderada não é motivo para desistir.")
