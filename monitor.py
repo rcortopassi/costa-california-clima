@@ -1382,7 +1382,7 @@ PEDIR = {
     ("2026-12-30", "Almoço"): "Dois poke bowls do balcão de peixe: Spicy Ahi e Shoyu Ahi, com arroz. Pedir talheres e guardanapos.",
     ("2026-12-30", "Jantar"): "Bentô ou Spam Musubi do balcão de pratos prontos, que se comem frios na VIS. Levar também 3 litros de água e um doce. No Taco Bell, para o lanche: burritos (Bean Burrito, Burrito Supreme).",
     ("2026-12-31", "Almoço"): "Poke bowl do peixe do dia: Limu Ahi (com algas) ou Shoyu Ahi, com arroz. Pedir os molhos à parte para aguentar a viagem.",
-    ("2026-12-31", "Jantar"): "Aproveite o menu especial da virada, mas foque nos clássicos havaianos que costumam brilhar lá: Poi, Kalua Pig, Lomi Salmon e peixes locais frescos.",
+    ("2026-12-31", "Jantar"): "Menu fechado de quatro tempos: Aliʻi Ahi Poke de entrada; chowder de polvo e barriga de porco (é sopa: pedir a troca ao garçom); principal à escolha entre costeleta de porco com osso, kampachi grelhado ou raízes assadas; e tiramisù de banana bread de sobremesa.",
     ("2027-01-01", "Almoço"): "Leve bastante água e frutas/sanduíches comprados cedo (o acesso é por trilha/4x4, não tem estrutura lá).",
     ("2027-01-01", "Jantar"): "O Brand-New-Style Poke (servido sobre arroz e chips de taro), os Umekes Nachos (com atum e molho de wasabi) ou o Ahi Katsu.",
     ("2027-01-02", "Almoço"): "Aproveite para provar um poke diferente do dia anterior, como o Hawaiian Style (com limu e inamona) ou o Fisherman’s Platter.",
