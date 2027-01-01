@@ -18,4 +18,11 @@ MAR = {
                  "saiu do roteiro; fica só Carlsmith, das 14h às 16h20, com a maré baixa ajudando o recife. "
                  "Entrar só se o salva-vidas liberar e ficar dentro da lagoa, longe das aberturas do recife.",
         "avaliado": "28/12, 20h no Havaí"},
+    "2027-01-01": {
+        "nivel": "atencao",
+        "texto": "Mar pequeno em Kona: arrebentação de 1 a 3 pés na costa oeste, sem alerta, vento fraco e "
+                 "ondulação de norte de 0,7 a 1 m no mar aberto, já em queda. Kahaluʻu, abrigada do norte, está boa. "
+                 "Mahaiʻula pega um resto dessa ondulação de norte: roteiro mantido, mas olhar o mar antes e só "
+                 "entrar se estiver liso, ficando junto às pedras do lado abrigado, sem salva-vidas.",
+        "avaliado": "31/12, 20h no Havaí"},
 }
