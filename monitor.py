@@ -851,9 +851,9 @@ ROTEIRO = [
     ("12:35", "Banho e roupa de missa", "O dia não volta ao hotel antes da noite", "30 min"),
     ("13:05", "KTA do Keauhou Shopping Center: café para presente", "5 min do hotel. Comprar só "
      "pacotes com 100% Kona Coffee no rótulo; Kona Blend tem apenas 10% de Kona", "25 min"),
-    ("13:35", "Keauhou até o Umekes", "Kailua-Kona, 20 min", "20 min"),
-    ("13:55", "Almoço no Umekes", "Terminar até 15h: a comunhão é por volta de 16h30", "1h05"),
-    ("15:05", "Umekes até St. Michael", "5 min; estacionar na igreja", "15 min"),
+    ("13:30", "Almoço no Los Habaneros", "Mexicano, no mesmo Keauhou Shopping Center do KTA. "
+     "Terminar até 14h40", "1h10"),
+    ("14:45", "Keauhou até St. Michael", "Aliʻi Drive norte até Kailua-Kona; estacionar na igreja", "25 min"),
     ("15:40", "Missa das 16h em St. Michael", "Visita ao Santíssimo antes", "1h20"),
     ("17:30", "Jantar no Broke Da Mouth Grindz", "74-5565 Luhia St, 10 min de St. Michael. Fecha às 19h30", "1h"),
     ("19:00", "Volta ao Outrigger", "15 min. Noite livre: do deck do resort dá para ver as "
@@ -1016,7 +1016,7 @@ DESTINOS = {
     "2027-01-02": {
         "08:15": "Kahaluu Beach Park, Kailua-Kona, HI",
         "13:05": "KTA Super Stores Keauhou, 78-6831 Alii Dr, Kailua-Kona, HI",
-        "13:55": "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI",
+        "13:30": "Los Habaneros, 78-6831 Alii Dr, Kailua-Kona, HI",
         "15:40": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI",
         "17:30": "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI"},
     "2027-01-03": {
@@ -1302,10 +1302,11 @@ REFEICOES = [
     # 02/01
     _r("2027-01-02", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
-    _r("2027-01-02", "Almoço", "Umekes Fish Market Bar & Grill", "Kailua-Kona, 15 min do hotel",
-       "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 60,
-       "O bom de Kona: o poke dos locais, com pratos quentes, peixe grelhado e lugar para "
-       "sentar. Aberto todo dia das 11h às 21h. Às 13h55, depois do KTA e antes da missa.", bom=True, hora="13h55"),
+    _r("2027-01-02", "Almoço", "Los Habaneros", "Keauhou Shopping Center, 5 min do hotel",
+       "Los Habaneros, 78-6831 Alii Dr, Kailua-Kona, HI", 40,
+       "Mexicano barato, de porções grandes, ao lado do KTA. Às 13h30, depois do KTA e antes da "
+       "missa. Horário de sábado diverge entre as fontes (10h às 21h ou 11h às 19h); não "
+       "conferido no Google Maps.", hora="13h30"),
     _r("2027-01-02", "Jantar", "Broke Da Mouth Grindz", "Kailua-Kona, 10 min de St. Michael",
        "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI", 40,
        "Prato feito local muito bem avaliado: frango com alho e furikake, costela kalbi. Sábado "
@@ -1382,7 +1383,7 @@ PEDIR = {
     ("2026-12-31", "Jantar"): "Menu fechado de quatro tempos: Aliʻi Ahi Poke de entrada; chowder de polvo e barriga de porco (é sopa: pedir a troca ao garçom); principal à escolha entre costeleta de porco com osso, kampachi grelhado ou raízes assadas; e tiramisù de banana bread de sobremesa.",
     ("2027-01-01", "Almoço"): "Leve bastante água e frutas/sanduíches comprados cedo (o acesso é por trilha/4x4, não tem estrutura lá).",
     ("2027-01-01", "Jantar"): "O Brand-New-Style Poke (servido sobre arroz e chips de taro), os Umekes Nachos (com atum e molho de wasabi) ou o Ahi Katsu.",
-    ("2027-01-02", "Almoço"): "Aproveite para provar um poke diferente do dia anterior, como o Hawaiian Style (com limu e inamona) ou o Fisherman’s Platter.",
+    ("2027-01-02", "Almoço"): "Burritos e tacos; as porções são grandes, dá para dividir um prato e pedir um acompanhamento.",
     ("2027-01-02", "Jantar"): "O Garlic Furikake Chicken é o carro-chefe e inesquecível. O Kalbi (costela coreana) e o Pork Adobo também são excelentes.",
     ("2027-01-03", "Almoço"): "Perfeito para um plate lunch autêntico. Peça o Mochiko Chicken, o Teriyaki Beef ou o Ahi Katsu.",
     ("2027-01-04", "Almoço"): "Chegue cedo (antes do meio-dia) porque acaba rápido. Os melhores são o Shack Special (molho cremoso apimentado) e o Wet Hawaiian (shoyu e óleo de gergelim).",

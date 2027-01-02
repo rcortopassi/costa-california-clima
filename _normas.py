@@ -170,7 +170,7 @@ NORMAS = {
         ("07:00", _OF + ", " + _LE, "No lanai, antes do café."),
         ("09:35", _OM, "Na piscina do resort, depois do snorkel em Kahaluʻu."),
         ("12:00", "Angelus", ""),
-        ("13:35", "Terço", "No carro, a caminho do Umekes."),
+        ("14:45", "Terço", "No carro, a caminho de St. Michael."),
         ("15:40", _VI, "Antes da missa das 16h."),
         ("16:55", _OT, "Na igreja, logo depois da missa."),
         ("22:00", _EX, ""),
