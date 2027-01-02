@@ -841,21 +841,19 @@ ROTEIRO = [
     "KTA do Keauhou Shopping Center, ao lado do hotel, está aberto.",
   ]},
 
- {"dia": "2027-01-02", "regiao": "bi", "titulo": "Kahaluʻu, piscina e o café de Kona",
-  "cabecalho": "Manhã de snorkel em Kahaluʻu e piscina no resort; à tarde, fazenda de café, missa às 16h e jantar em Kona",
+ {"dia": "2027-01-02", "regiao": "bi", "titulo": "Kahaluʻu, piscina e missa em Kona",
+  "cabecalho": "Manhã de snorkel em Kahaluʻu e piscina no resort; à tarde, café para presente no KTA, missa às 16h e jantar em Kona",
   "trechos": [
     ("07:30", "Café da manhã no Outrigger", "Sem pressa", "40 min"),
     ("08:15", "Snorkel em Kahaluʻu Bay", "A praia ao lado do resort, 2 km. Entrada pela areia, água "
      "rasa, tartarugas e muito peixe; fundo de pedra, usar sapatilha. Cedo o mar é mais calmo", "1h15"),
-    ("09:35", "Piscina do resort", "Descanso. Fazer aqui a oração da manhã", "1h40"),
-    ("11:15", "Banho e roupa de missa", "O dia não volta ao hotel antes da noite", "25 min"),
-    ("11:40", "Hotel até o Umekes", "Kailua-Kona, 15 min", "15 min"),
-    ("11:55", "Almoço no Umekes", "Abre às 11h. Terminar até 12h50 para pegar o tour", "55 min"),
-    ("12:50", "Umekes até a Greenwell Farms", "Hwy 11 sul até Kealakekua, na Mamalahoa Highway", "35 min"),
-    ("13:30", "Tour na fazenda de café Greenwell", "Gratuito, guiado e sem reserva: cafezal e "
-     "beneficiamento. Sai um a cada 30 min, das 8h30 às 14h; o das 14h é o último", "1h"),
-    ("14:30", "Degustação e loja da fazenda", "Provar os cafés e comprar para levar", "20 min"),
-    ("14:50", "Greenwell até St. Michael", "Hwy 11 norte até Kailua-Kona; estacionar na igreja", "30 min"),
+    ("09:35", "Piscina do resort", "Descanso. Fazer aqui a oração da manhã", "3h"),
+    ("12:35", "Banho e roupa de missa", "O dia não volta ao hotel antes da noite", "30 min"),
+    ("13:05", "KTA do Keauhou Shopping Center: café para presente", "5 min do hotel. Comprar só "
+     "pacotes com 100% Kona Coffee no rótulo; Kona Blend tem apenas 10% de Kona", "25 min"),
+    ("13:35", "Keauhou até o Umekes", "Kailua-Kona, 20 min", "20 min"),
+    ("13:55", "Almoço no Umekes", "Terminar até 15h: a comunhão é por volta de 16h30", "1h05"),
+    ("15:05", "Umekes até St. Michael", "5 min; estacionar na igreja", "15 min"),
     ("15:40", "Missa das 16h em St. Michael", "Visita ao Santíssimo antes", "1h20"),
     ("17:30", "Jantar no Broke Da Mouth Grindz", "74-5565 Luhia St, 10 min de St. Michael. Fecha às 19h30", "1h"),
     ("19:00", "Volta ao Outrigger", "15 min. Noite livre: do deck do resort dá para ver as "
@@ -863,7 +861,7 @@ ROTEIRO = [
   ],
   "notas": [
     "Nada de comer depois de 15h30: a comunhão é por volta de 16h30.",
-    "Se perder o tour das 13h30, o das 14h ainda cabe, cortando a loja.",
+    "A fazenda Greenwell saiu: o café para presente vem do KTA.",
     "O Two Step passou para domingo, 03/01, depois da missa das 8h na Painted Church.",
     "Levar máscara, snorkel e sapatilha para Kahaluʻu.",
   ]},
@@ -1018,8 +1016,8 @@ DESTINOS = {
         "18:30": "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI"},
     "2027-01-02": {
         "08:15": "Kahaluu Beach Park, Kailua-Kona, HI",
-        "11:55": "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI",
-        "13:30": "Greenwell Farms, 81-6581 Mamalahoa Hwy, Kealakekua, HI",
+        "13:05": "KTA Super Stores Keauhou, 78-6831 Alii Dr, Kailua-Kona, HI",
+        "13:55": "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI",
         "15:40": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI",
         "17:30": "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI"},
     "2027-01-03": {
@@ -1308,7 +1306,7 @@ REFEICOES = [
     _r("2027-01-02", "Almoço", "Umekes Fish Market Bar & Grill", "Kailua-Kona, 15 min do hotel",
        "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 60,
        "O bom de Kona: o poke dos locais, com pratos quentes, peixe grelhado e lugar para "
-       "sentar. Aberto todo dia das 11h às 21h. Às 11h55, antes da fazenda de café.", bom=True, hora="11h55"),
+       "sentar. Aberto todo dia das 11h às 21h. Às 13h55, depois do KTA e antes da missa.", bom=True, hora="13h55"),
     _r("2027-01-02", "Jantar", "Broke Da Mouth Grindz", "Kailua-Kona, 10 min de St. Michael",
        "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI", 40,
        "Prato feito local muito bem avaliado: frango com alho e furikake, costela kalbi. Sábado "
