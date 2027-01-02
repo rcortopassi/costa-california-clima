@@ -841,70 +841,67 @@ ROTEIRO = [
     "KTA do Keauhou Shopping Center, ao lado do hotel, está aberto.",
   ]},
 
- {"dia": "2027-01-02", "regiao": "bi", "titulo": "Two Step e o café de Kona",
-  "cabecalho": "O melhor snorkel da viagem, no Two Step em Hōnaunau, cedo; fazenda de café, missa às 16h e noite livre no resort",
+ {"dia": "2027-01-02", "regiao": "bi", "titulo": "Kahaluʻu, piscina e o café de Kona",
+  "cabecalho": "Manhã de snorkel em Kahaluʻu e piscina no resort; à tarde, fazenda de café, missa às 16h e jantar em Kona",
   "trechos": [
-    ("08:00", "Café da manhã no Outrigger", "Sem demorar", "40 min"),
-    ("08:40", "Estrada até o Two Step", "Hōnaunau Bay, cerca de 40 min ao sul pela Hwy 11. Levar "
-     "roupa seca e sapato fechado para a fazenda", "40 min"),
-    ("09:20", "Snorkel no Two Step", "O melhor snorkel da viagem. Entrada pelos dois degraus de lava, água cristalina e "
-     "coral logo na saída. Não há areia e a água já começa funda: entrar com calma e ficar "
-     "perto da borda", "1h30"),
-    ("10:50", "Trocar de roupa e estrada até a Greenwell Farms", "Cerca de 20 min ao norte, em "
-     "Kealakekua, na Mamalahoa Highway", "30 min"),
-    ("11:30", "Tour na fazenda de café Greenwell", "Gratuito, guiado e sem reserva: cafezal e "
-     "beneficiamento. Sai um a cada 30 min, das 8h30 às 14h", "1h"),
-    ("12:30", "Degustação e loja da fazenda", "Provar os cafés e comprar para levar", "20 min"),
-    ("12:50", "Estrada até o hotel", "Cerca de 25 min", "25 min"),
-    ("13:15", "Hotel: banho", "Roupa de missa", "35 min"),
-    ("14:05", "Almoço no Umekes", "Kailua-Kona, 15 min do hotel e 5 min de St. Michael", "1h10"),
-    ("15:20", "Carro até St. Michael", "5 min; estacionar na igreja", "20 min"),
+    ("07:30", "Café da manhã no Outrigger", "Sem pressa", "40 min"),
+    ("08:15", "Snorkel em Kahaluʻu Bay", "A praia ao lado do resort, 2 km. Entrada pela areia, água "
+     "rasa, tartarugas e muito peixe; fundo de pedra, usar sapatilha. Cedo o mar é mais calmo", "1h15"),
+    ("09:35", "Piscina do resort", "Descanso. Fazer aqui a oração da manhã", "1h40"),
+    ("11:15", "Banho e roupa de missa", "O dia não volta ao hotel antes da noite", "25 min"),
+    ("11:40", "Hotel até o Umekes", "Kailua-Kona, 15 min", "15 min"),
+    ("11:55", "Almoço no Umekes", "Abre às 11h. Terminar até 12h50 para pegar o tour", "55 min"),
+    ("12:50", "Umekes até a Greenwell Farms", "Hwy 11 sul até Kealakekua, na Mamalahoa Highway", "35 min"),
+    ("13:30", "Tour na fazenda de café Greenwell", "Gratuito, guiado e sem reserva: cafezal e "
+     "beneficiamento. Sai um a cada 30 min, das 8h30 às 14h; o das 14h é o último", "1h"),
+    ("14:30", "Degustação e loja da fazenda", "Provar os cafés e comprar para levar", "20 min"),
+    ("14:50", "Greenwell até St. Michael", "Hwy 11 norte até Kailua-Kona; estacionar na igreja", "30 min"),
     ("15:40", "Missa das 16h em St. Michael", "Visita ao Santíssimo antes", "1h20"),
     ("17:30", "Jantar no Broke Da Mouth Grindz", "74-5565 Luhia St, 10 min de St. Michael. Fecha às 19h30", "1h"),
     ("19:00", "Volta ao Outrigger", "15 min. Noite livre: do deck do resort dá para ver as "
      "arraias-manta na água iluminada, sem entrar no mar", "livre"),
   ],
   "notas": [
-    "Terminar o almoço até 15h15 e nada depois: a comunhão é por volta de 16h30.",
-    "Se perder o tour das 11h30, o das 12h ainda cabe, encurtando a loja.",
-    "Com mar grande, o Two Step sai: o painel avisa, e a manhã vira Kahaluʻu (parte rasa) ou piscina.",
-    "Levar máscara e snorkel: no Two Step não há aluguel na beira da água.",
+    "Nada de comer depois de 15h30: a comunhão é por volta de 16h30.",
+    "Se perder o tour das 13h30, o das 14h ainda cabe, cortando a loja.",
+    "O Two Step passou para domingo, 03/01, depois da missa das 8h na Painted Church.",
+    "Levar máscara, snorkel e sapatilha para Kahaluʻu.",
   ]},
 
- {"dia": "2027-01-03", "regiao": "bi", "titulo": "Kaunaʻoa e Waialea",
-  "cabecalho": "Duas baías abrigadas de areia branca em Kohala, com snorkel, baleias-jubarte no mirante "
-                "de Puʻukoholā e missa às 16h em Kona",
+ {"dia": "2027-01-03", "regiao": "bi", "titulo": "Painted Church, Two Step e Waialea",
+  "cabecalho": "Missa das 8h na Painted Church, o melhor snorkel da viagem no Two Step e a tarde em "
+                "Kohala, com baleias-jubarte no mirante de Puʻukoholā",
   "trechos": [
-    ("07:00", "Café da manhã no Outrigger", "Cedo: as vagas de Kaunaʻoa acabam antes das 9h", "40 min"),
-    ("07:45", "Hotel até o Mauna Kea Beach Hotel", "Hwy 19 norte, passando o aeroporto e Waikoloa",
-     "65 km, 1h10"),
-    ("08:55", "Passe de acesso público na guarita", "Pedir na guarita do hotel o passe de praia: "
-     "são poucas vagas. Se já acabaram, seguir para Waialea, a 10 min, e ficar lá a manhã toda", "5 min"),
-    ("09:00", "Kaunaʻoa (Mauna Kea Beach): praia e snorkel", "Meia-lua de areia branca, mar em geral calmo; "
-     "snorkel nas pedras das pontas. Chuveiro e banheiro públicos. De frente para a baía de "
-     "Kawaihae: entre um snorkel e outro, olhar o horizonte atrás de borrifos de baleia", "2h"),
-    ("11:10", "Almoço em Kawaihae", "Porto a 10 min. Lanche simples; conferir no dia o que está "
-     "aberto", "40 min"),
-    ("11:55", "Mirante de Puʻukoholā Heiau", "Baleias-jubarte: a 2 min do porto, de graça. "
+    ("06:15", "Café da manhã no Outrigger", "Abre às 6h. Terminar até 7h: a comunhão é por volta "
+     "de 8h30. Levar roupa de banho, toalhas, máscara e snorkel no carro", "40 min"),
+    ("07:05", "Hotel até a Painted Church", "Hwy 11 sul e Painted Church Rd, em Hōnaunau", "40 min"),
+    ("08:00", "Missa na St. Benedict's Painted Church", "Epifania, de preceito. 84-5140 Painted "
+     "Church Rd. Horário de boletim de 2025: confirmar pelo (808) 328-2227", "1h"),
+    ("09:05", "Painted Church até o Two Step", "Descer até Hōnaunau Bay; trocar de roupa", "10 min"),
+    ("09:15", "Snorkel no Two Step", "O melhor snorkel da viagem. Entrada pelos dois degraus de lava, água cristalina e "
+     "coral logo na saída. Não há areia e a água já começa funda: entrar com calma e ficar "
+     "perto da borda", "1h30"),
+    ("10:45", "Two Step até o Pine Tree Cafe", "Hwy 11 norte, passando Kailua-Kona, até perto do "
+     "aeroporto", "50 km, 1h10"),
+    ("11:55", "Almoço no Pine Tree Cafe", "73-4040 Hulikoa Dr, no caminho de Kohala", "50 min"),
+    ("12:45", "Pine Tree até Puʻukoholā Heiau", "Hwy 19 norte", "45 km, 40 min"),
+    ("13:25", "Mirante de Puʻukoholā Heiau", "Baleias-jubarte, de graça. "
      "Do centro de visitantes, trilha curta até o heiau e o mirante sobre a baía de Kawaihae. "
-     "Na temporada há voluntários do santuário das baleias ajudando a avistar. Levar o binóculo", "25 min"),
-    ("12:35", "Waialea Bay (Beach 69): praia e snorkel", "Baía abrigada com árvores até a areia, 5 min ao sul "
-     "de Hāpuna. Snorkel junto às pedras dos dois lados. Estacionamento do parque estadual. "
-     "Puakō também é ponto de baleia: ficar de olho no mar", "1h40"),
-    ("14:15", "Chuveiro e roupa de missa", "Trocar em Waialea: não há tempo de passar no hotel", "15 min"),
-    ("14:30", "Waialea até St. Michael", "Hwy 19 sul até Kailua-Kona", "50 km, 1h"),
-    ("16:00", "Missa em St. Michael", "Epifania, de preceito. Chegar 15h30 para a oração", "1h10"),
-    ("17:30", "Jantar no Pine Tree Cafe", "73-4040 Hulikoa Dr, 15 min ao norte da igreja. Fecha às 19h", "1h"),
+     "Na temporada há voluntários do santuário das baleias ajudando a avistar. Levar o binóculo", "30 min"),
+    ("14:10", "Waialea Bay (Beach 69): praia e snorkel", "15 min ao sul do mirante. Baía abrigada com "
+     "árvores até a areia. Snorkel junto às pedras dos dois lados. Estacionamento do parque estadual. "
+     "Puakō também é ponto de baleia: ficar de olho no mar", "2h"),
+    ("16:10", "Chuveiro e volta ao Outrigger", "Hwy 19 sul. O poente, às 17h56, é na estrada", "1h20"),
+    ("17:30", "Hotel: descanso e malas", "Amanhã é dia de devolver o carro e voar", "1h"),
+    ("18:30", "Jantar perto do hotel", "Ainda a escolher, em Keauhou ou no resort", "1h"),
   ],
   "notas": [
-    "Hāpuna, a praia grande entre as duas, fica como reserva: tem salva-vidas, mas é praia "
-    "de onda, sem snorkel.",
-    "Levar máscara e snorkel: não há aluguel em Kaunaʻoa nem em Waialea.",
-    "Kaunaʻoa e Waialea são a alternativa quando o mar está grande em Makalawena e Kua Bay, e "
-    "vice-versa: o painel compara a onda dos dois trechos e sugere a troca com 01/01.",
-    "Almoço até 13h: a comunhão é por volta de 16h30.",
+    "Kaunaʻoa saiu: as vagas de lá acabam antes das 9h, hora em que vocês estarão saindo da missa.",
+    "Se o cansaço pedir, a tarde em Kohala é o que sai: do Two Step, almoçar e voltar ao resort.",
+    "Levar máscara e snorkel: não há aluguel no Two Step nem em Waialea.",
+    "Com mar grande, o Two Step sai: o painel avisa.",
     "Baleias-jubarte: Kohala é a melhor costa da ilha para vê-las (temporada de dezembro a abril, "
-    "pico em janeiro e fevereiro). Mais avistamentos pela manhã, com o mar calmo. Puʻukoholā abre "
+    "pico em janeiro e fevereiro). Puʻukoholā abre "
     "das 8h30 às 16h30; o estacionamento fecha às 16h.",
   ]},
 
@@ -1020,17 +1017,18 @@ DESTINOS = {
         "08:20": "Kahaluu Beach Park, Kailua-Kona, HI",
         "18:30": "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI"},
     "2027-01-02": {
-        "09:20": "Two Step, Honaunau Bay, Captain Cook, HI",
-        "11:30": "Greenwell Farms, 81-6581 Mamalahoa Hwy, Kealakekua, HI",
+        "08:15": "Kahaluu Beach Park, Kailua-Kona, HI",
+        "11:55": "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI",
+        "13:30": "Greenwell Farms, 81-6581 Mamalahoa Hwy, Kealakekua, HI",
         "15:40": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI",
         "17:30": "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI"},
     "2027-01-03": {
-        "09:00": "Kaunaoa Beach, Mauna Kea Beach Hotel, Waimea, HI",
-        "11:10": "Kawaihae Harbor, Kawaihae, HI",
-        "11:55": "Puukohola Heiau National Historic Site, Kawaihae, HI",
-        "12:35": "Waialea Beach, Puako, HI",
-        "16:00": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI",
-        "17:30": "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI"},
+        "08:00": "St. Benedict's Painted Church, 84-5140 Painted Church Rd, Captain Cook, HI",
+        "09:15": "Two Step, Honaunau Bay, Captain Cook, HI",
+        "11:55": "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI",
+        "13:25": "Puukohola Heiau National Historic Site, Kawaihae, HI",
+        "14:10": "Waialea Beach, Puako, HI",
+        "17:30": "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI"},
     "2027-01-04": {
         "10:15": "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI",
         "11:30": "Maniniowali Beach (Kua Bay), Kailua-Kona, HI",
@@ -1310,7 +1308,7 @@ REFEICOES = [
     _r("2027-01-02", "Almoço", "Umekes Fish Market Bar & Grill", "Kailua-Kona, 15 min do hotel",
        "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI", 60,
        "O bom de Kona: o poke dos locais, com pratos quentes, peixe grelhado e lugar para "
-       "sentar. Aberto todo dia das 11h às 21h. Às 14h05, depois do tour e do banho.", bom=True),
+       "sentar. Aberto todo dia das 11h às 21h. Às 11h55, antes da fazenda de café.", bom=True, hora="11h55"),
     _r("2027-01-02", "Jantar", "Broke Da Mouth Grindz", "Kailua-Kona, 10 min de St. Michael",
        "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI", 40,
        "Prato feito local muito bem avaliado: frango com alho e furikake, costela kalbi. Sábado "
@@ -1319,15 +1317,13 @@ REFEICOES = [
     # 03/01
     _r("2027-01-03", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
-    _r("2027-01-03", "Almoço", "Kawaihae, perto de Kaunaʻoa", "Kohala",
-       "Kawaihae Harbor, HI", 40,
-       "Lanche simples no porto de Kawaihae, a 10 min de Kaunaʻoa. Conferir no dia o que está "
-       "aberto; plano B: Foodland de Waimea."),
-    _r("2027-01-03", "Jantar", "Pine Tree Cafe", "Kailua-Kona, 15 min ao norte de St. Michael",
+    _r("2027-01-03", "Almoço", "Pine Tree Cafe", "Perto do aeroporto, no caminho de Kohala",
        "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI", 35,
-       "Prato feito dos locais, perto do aeroporto. Todo dia das 6h às 19h (Google Maps, "
-       "17/12/2026): chegar até as 17h45. Fica na direção contrária do hotel, 35 min de volta.",
-       plano=True, hora="17h30"),
+       "Prato feito dos locais. Todo dia das 6h às 19h (Google Maps, "
+       "17/12/2026). Às 11h55, vindo do Two Step.", plano=True, hora="11h55"),
+    _r("2027-01-03", "Jantar", "A escolher, perto do Outrigger", "Keauhou ou o resort",
+       "Keauhou Shopping Center, Kailua-Kona, HI", 50,
+       "Ainda sem restaurante escolhido. Por volta das 18h30, depois da volta de Kohala."),
     _r("2027-01-04", "Café da manhã", "No Outrigger Kona", "Incluído na diária, para os dois",
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0,
        "Depois da missa das 7h (jejum eucarístico)."),
@@ -1391,8 +1387,7 @@ PEDIR = {
     ("2027-01-01", "Jantar"): "O Brand-New-Style Poke (servido sobre arroz e chips de taro), os Umekes Nachos (com atum e molho de wasabi) ou o Ahi Katsu.",
     ("2027-01-02", "Almoço"): "Aproveite para provar um poke diferente do dia anterior, como o Hawaiian Style (com limu e inamona) ou o Fisherman’s Platter.",
     ("2027-01-02", "Jantar"): "O Garlic Furikake Chicken é o carro-chefe e inesquecível. O Kalbi (costela coreana) e o Pork Adobo também são excelentes.",
-    ("2027-01-03", "Almoço"): "Recomendo muito o Blue Dragon Restaurant (ambiente legal, pizzas no forno a lenha e pratos locais) ou o Harbor Grill & Seafood Bar (mais rústico, focado em peixe fresco e fish & chips).",
-    ("2027-01-03", "Jantar"): "Perfeito para um plate lunch autêntico. Peça o Mochiko Chicken, o Teriyaki Beef ou o Ahi Katsu.",
+    ("2027-01-03", "Almoço"): "Perfeito para um plate lunch autêntico. Peça o Mochiko Chicken, o Teriyaki Beef ou o Ahi Katsu.",
     ("2027-01-04", "Almoço"): "Chegue cedo (antes do meio-dia) porque acaba rápido. Os melhores são o Shack Special (molho cremoso apimentado) e o Wet Hawaiian (shoyu e óleo de gergelim).",
     ("2027-01-04", "Jantar"): "O Stinger Ray's (a unidade ao ar livre é bem agradável) serve bons tacos de peixe e bebidas locais antes de embarcar.",
     ("2027-01-05", "Café da manhã"): "A padaria/deli definitiva. Peça o Smoked Fish Plate (ou o bagel de salmão defumado), o sanduíche de Porchetta ou o Baklava Croissant.",
@@ -1864,11 +1859,10 @@ MISSAS = [
                "nota": "Em Kealakekua, perto da Kealakekua Bay."}],
      "descartadas": "A das 7h na St. Michael, que só existe de segunda a sexta."},
     {"dia": "2027-01-03", "regiao": "bi", "liturgia": "Epifania do Senhor", "preceito": True,
-     "rec": {"hora": "16h", "igreja": "michael", "dist": "12 km",
-             "porque": "Praia de manhã, com luz melhor e mar mais calmo. A missa é no centro "
-                       "histórico de Kailua-Kona, onde o roteiro já fecha o dia, com o pôr do sol "
-                       "e o jantar na Aliʻi Drive em seguida."},
-     "alts": [{"hora": "7h ou 9h", "igreja": "michael", "nota": "Antes de ir para a praia."}]},
+     "rec": {"hora": "8h", "igreja": "benedict", "dist": "30 km, 40 min ao sul",
+             "porque": "A Painted Church fica a 10 min do Two Step: missa primeiro, snorkel em "
+                       "seguida. Horário de boletim de 2025; confirmar pelo (808) 328-2227."},
+     "alts": [{"hora": "16h", "igreja": "michael", "nota": "Em Kailua-Kona, se a das 8h falhar."}]},
     {"dia": "2027-01-04", "regiao": "bi", "liturgia": "Santa Isabel Ana Seton",
      "rec": {"hora": "7h", "igreja": "michael", "dist": "12 km",
              "porque": "Café depois e a manhã livre até entregar o carro às 14h no aeroporto de Kona."}},
@@ -2657,9 +2651,9 @@ def decisoes(prev, mar, kil):
             return "atencao", "Mar mexido. Entrada pelos degraus fica difícil e a água turva.", num
         return "bom", "Mar calmo na costa de Kona: bom para o Two Step.", num
 
-    add("snorkel", "Snorkel no Two Step", "2027-01-02", "9h às 11h",
+    add("snorkel", "Snorkel no Two Step", "2027-01-03", "9h às 11h",
         "Mar acima de 2 m fecha a janela de visibilidade.",
-        J("kahaluu", "2027-01-02", 9, 11), av_snorkel,
+        J("kahaluu", "2027-01-03", 9, 11), av_snorkel,
         "Two Step, em Hōnaunau Bay: entrada pelos degraus de lava, sem areia. A leitura de "
         "mar é a de Kahaluʻu, 25 km ao norte, na mesma costa.")
 
