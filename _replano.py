@@ -38,10 +38,10 @@ PLANO_B = {
                    "tarde, Hanauma só se a reserva já estiver feita."},
     "northshore": {},
     "snorkel": {
-        "ruim": "Sem Two Step hoje: sair direto para o tour de café às 11h30, ou tentar a parte "
-                "rasa de Kahaluʻu, ao lado do hotel, antes de sair.",
+        "ruim": "Sem Two Step hoje: depois da missa, seguir direto para o almoço e Kohala, ou "
+                "voltar ao resort e tentar a parte rasa de Kahaluʻu.",
         "atencao": "Olhar o mar na chegada ao Two Step: se a entrada pelos degraus estiver "
-                   "batendo, não entrar e seguir para a fazenda de café."},
+                   "batendo, não entrar e seguir para o almoço e Kohala."},
     "mk_cume": {
         "ruim": "Não subir ao cume nesta semana pela estrada fechada: ficar na VIS, a "
                 "2.804 m, para as estrelas, ou trocar pela noite que o painel indicar.",
@@ -154,12 +154,12 @@ PLANO_VULCAO_DIA = {
     "2027-01-02": "Hoje vira o dia do parque, saindo de Kona (2h15 pela SR-11, tanque cheio): "
                   "Crater Rim, Nāhuku e o mirante enquanto a fonte durar. Missa: a das 18h em "
                   "St. John the Baptist, em Kealakekua, que fica no caminho da volta (sair do "
-                  "parque até 15h45). O Two Step e o tour de "
-                  "café ficam para trás.",
+                  "parque até 15h45). Kahaluʻu e a piscina "
+                  "ficam para trás.",
     "2027-01-03": "Hoje vira o dia do parque, saindo de Kona (2h15 pela SR-11, tanque cheio): "
                   "Crater Rim, Nāhuku e o mirante enquanto a fonte durar. Missa de preceito antes "
-                  "de sair: a das 7h na St. Michael, com saída às 8h. Kaunaʻoa e "
-                  "Waialea passam para 01/01, se ainda não passou; senão, ficam para trás.",
+                  "de sair: a das 7h na St. Michael, com saída às 8h. O Two Step e "
+                  "Waialea ficam para trás.",
     "2027-01-04": "Hoje não dá para ir: o carro volta às 14h no aeroporto de Kona e o parque fica "
                   "a 2h15. Ver pela câmera ao vivo.",
 }

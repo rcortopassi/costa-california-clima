@@ -240,12 +240,12 @@ ETAPAS = [
      "Missa às 7h, café no resort e a praia mais bonita da ilha, Makalawena, por trilha de 25 "
      "minutos. Com mar grande, Kua Bay ou o resort.", ["kona"], True),
     ("2027-01-02", "bi", "Mar e vida marinha em Kona",
-     "Snorkel no Two Step, em Hōnaunau, 40 min ao sul; tour na fazenda de café Greenwell "
-     "na volta, almoço, missa às 16h e jantar cedo, com a noite livre no resort.",
+     "Snorkel em Kahaluʻu, ao lado do resort, e piscina de manhã; café para presente no KTA, "
+     "almoço, missa às 16h e jantar cedo, com a noite livre no resort.",
      ["kahaluu", "kona"], False),
     ("2027-01-03", "bi", "Praias de Kona e Kohala",
-     "Kaunaʻoa (Mauna Kea Beach) cedo e Waialea (Beach 69) em seguida, duas baías abrigadas "
-     "de areia branca em Kohala, com snorkel. Volta para a missa das 16h.", ["hapuna", "kona"], True),
+     "Missa das 8h na Painted Church e snorkel no Two Step, em Hōnaunau; à tarde, baleias em "
+     "Puʻukoholā e Waialea (Beach 69), em Kohala.", ["hapuna", "kona"], True),
     ("2027-01-04", "ca", "Kona a Los Angeles",
      "Kua Bay de manhã, a 10 minutos do aeroporto, com poke para viagem. "
      "Carro de volta às 14h em Kona, voo AA 58 às 16h30, pouso em Los Angeles às 23h59. "
@@ -861,7 +861,6 @@ ROTEIRO = [
   ],
   "notas": [
     "Nada de comer depois de 15h30: a comunhão é por volta de 16h30.",
-    "A fazenda Greenwell saiu: o café para presente vem do KTA.",
     "O Two Step passou para domingo, 03/01, depois da missa das 8h na Painted Church.",
     "Levar máscara, snorkel e sapatilha para Kahaluʻu.",
   ]},
