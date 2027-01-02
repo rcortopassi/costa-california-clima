@@ -80,13 +80,15 @@ FIXOS = {
         ("Punaluʻu", "Punaluu Black Sand Beach, Pahala, HI"), _KONA])],
     "2027-01-02": [("", [
         _KONA, ("Kahaluʻu Bay", "Kahaluu Beach Park, 78-6710 Alii Dr, Kailua-Kona, HI"),
-        ("Umekes", "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI"),
+        ("KTA Keauhou", "KTA Super Stores Keauhou, 78-6831 Alii Dr, Kailua-Kona, HI"),
+        ("Los Habaneros", "Los Habaneros, 78-6831 Alii Dr, Kailua-Kona, HI"),
         _STMICHAEL, ("Broke Da Mouth Grindz", "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI"), _KONA])],
     "2027-01-03": [("", [
-        _KONA, ("Hāpuna Beach", "Hapuna Beach State Recreation Area, Waimea, HI"),
-        ("Almoço em Kawaihae", "Kawaihae Harbor, HI"),
-        ("Puʻukoholā Heiau", "Puukohola Heiau National Historic Site, Kawaihae, HI"), _STMICHAEL,
-        ("Pine Tree Cafe", "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI"), _KONA])],
+        _KONA, ("Painted Church", "St. Benedict's Painted Church, 84-5140 Painted Church Rd, Captain Cook, HI"),
+        ("Two Step", "Two Step, Honaunau Bay, Captain Cook, HI"),
+        ("Pine Tree Cafe", "Pine Tree Cafe, 73-4040 Hulikoa Dr, Kailua-Kona, HI"),
+        ("Puʻukoholā Heiau", "Puukohola Heiau National Historic Site, Kawaihae, HI"),
+        ("Waialea Bay", "Waialea Beach, Puako, HI"), _KONA])],
     "2027-01-04": [("Kona", [
         _KONA, _STMICHAEL, ("Da Poke Shack", "Da Poke Shack, 76-6246 Alii Dr, Kailua-Kona, HI"),
         ("Devolver o Jeep", "Ellison Onizuka Kona International Airport, Kailua-Kona, HI")])],
