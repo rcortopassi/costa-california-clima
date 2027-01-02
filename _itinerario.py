@@ -79,10 +79,11 @@ FIXOS = {
         ("Hōlei Sea Arch", "Holei Sea Arch, Hawaii Volcanoes National Park, HI"),
         ("Punaluʻu", "Punaluu Black Sand Beach, Pahala, HI"), _KONA])],
     "2027-01-02": [("", [
+        _KONA, ("Immaculate Conception", "Immaculate Conception Church, 76-5960 Mamalahoa Hwy, Holualoa, HI"),
         _KONA, ("Kahaluʻu Bay", "Kahaluu Beach Park, 78-6710 Alii Dr, Kailua-Kona, HI"),
         ("KTA Keauhou", "KTA Super Stores Keauhou, 78-6831 Alii Dr, Kailua-Kona, HI"),
         ("Los Habaneros", "Los Habaneros, 78-6831 Alii Dr, Kailua-Kona, HI"),
-        _STMICHAEL, ("Broke Da Mouth Grindz", "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI"), _KONA])],
+        _KONA, ("Broke Da Mouth Grindz", "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI"), _KONA])],
     "2027-01-03": [("", [
         _KONA, ("Painted Church", "St. Benedict's Painted Church, 84-5140 Painted Church Rd, Captain Cook, HI"),
         ("Two Step", "Two Step, Honaunau Bay, Captain Cook, HI"),

@@ -240,8 +240,8 @@ ETAPAS = [
      "Missa às 7h, café no resort e a praia mais bonita da ilha, Makalawena, por trilha de 25 "
      "minutos. Com mar grande, Kua Bay ou o resort.", ["kona"], True),
     ("2027-01-02", "bi", "Mar e vida marinha em Kona",
-     "Snorkel em Kahaluʻu, ao lado do resort, e piscina de manhã; café para presente no KTA, "
-     "almoço, missa às 16h e jantar cedo, com a noite livre no resort.",
+     "Missa às 7h na Immaculate Conception, em Holualoa; café no resort, snorkel em Kahaluʻu "
+     "e piscina; café para presente no KTA, almoço, tarde livre e jantar cedo em Kona.",
      ["kahaluu", "kona"], False),
     ("2027-01-03", "bi", "Praias de Kona e Kohala",
      "Missa das 8h na Painted Church e snorkel no Two Step, em Hōnaunau; à tarde, baleias em "
@@ -841,26 +841,31 @@ ROTEIRO = [
     "KTA do Keauhou Shopping Center, ao lado do hotel, está aberto.",
   ]},
 
- {"dia": "2027-01-02", "regiao": "bi", "titulo": "Kahaluʻu, piscina e missa em Kona",
-  "cabecalho": "Manhã de snorkel em Kahaluʻu e piscina no resort; à tarde, café para presente no KTA, missa às 16h e jantar em Kona",
+ {"dia": "2027-01-02", "regiao": "bi", "titulo": "Missa em Holualoa, Kahaluʻu e piscina",
+  "cabecalho": "Missa às 7h na Immaculate Conception; depois café, snorkel em Kahaluʻu e piscina no resort; café para presente no KTA, tarde livre e jantar em Kona",
   "trechos": [
-    ("07:30", "Café da manhã no Outrigger", "Sem pressa", "40 min"),
-    ("08:15", "Snorkel em Kahaluʻu Bay", "A praia ao lado do resort, 2 km. Entrada pela areia, água "
+    ("06:10", "Acordar e oferecimento de obras", "Sair em jejum: o café é depois da missa", "25 min"),
+    ("06:35", "Outrigger até a Immaculate Conception", "Holualoa, na encosta, pela Kamehameha III Rd "
+     "e Mamalahoa Hwy; o mesmo caminho de ontem", "20 min"),
+    ("07:00", "Missa das 7h na Immaculate Conception", "76-5960 Mamalahoa Hwy. Horário confirmado "
+     "com o pároco em 01/01. Ação de graças na igreja depois da missa", "50 min"),
+    ("07:50", "Volta ao Outrigger", "20 min de descida", "20 min"),
+    ("08:15", "Café da manhã no Outrigger", "Sem pressa", "45 min"),
+    ("09:05", "Snorkel em Kahaluʻu Bay", "A praia ao lado do resort, 2 km. Entrada pela areia, água "
      "rasa, tartarugas e muito peixe; fundo de pedra, usar sapatilha. Cedo o mar é mais calmo", "1h15"),
-    ("09:35", "Piscina do resort", "Descanso. Fazer aqui a oração da manhã", "3h"),
-    ("12:35", "Banho e roupa de missa", "O dia não volta ao hotel antes da noite", "30 min"),
+    ("10:25", "Piscina do resort", "Descanso. Fazer aqui a oração da manhã", "2h15"),
+    ("12:40", "Banho e troca de roupa", "", "25 min"),
     ("13:05", "KTA do Keauhou Shopping Center: café para presente", "5 min do hotel. Comprar só "
      "pacotes com 100% Kona Coffee no rótulo; Kona Blend tem apenas 10% de Kona", "25 min"),
-    ("13:30", "Almoço no Los Habaneros", "Mexicano, no mesmo Keauhou Shopping Center do KTA. "
-     "Terminar até 14h40", "1h10"),
-    ("14:45", "Keauhou até St. Michael", "Aliʻi Drive norte até Kailua-Kona; estacionar na igreja", "25 min"),
-    ("15:40", "Missa das 16h em St. Michael", "Visita ao Santíssimo antes", "1h20"),
-    ("17:30", "Jantar no Broke Da Mouth Grindz", "74-5565 Luhia St, 10 min de St. Michael. Fecha às 19h30", "1h"),
-    ("19:00", "Volta ao Outrigger", "15 min. Noite livre: do deck do resort dá para ver as "
+    ("13:30", "Almoço no Los Habaneros", "Mexicano, no mesmo Keauhou Shopping Center do KTA", "1h10"),
+    ("14:45", "Tarde livre no resort", "Piscina, descanso e leitura; o terço pode ser no lanai", "2h15"),
+    ("17:05", "Keauhou até o Broke Da Mouth Grindz", "Aliʻi Drive norte até Kailua-Kona", "25 min"),
+    ("17:30", "Jantar no Broke Da Mouth Grindz", "74-5565 Luhia St. Fecha às 19h30", "1h"),
+    ("19:00", "Volta ao Outrigger", "20 min. Noite livre: do deck do resort dá para ver as "
      "arraias-manta na água iluminada, sem entrar no mar", "livre"),
   ],
   "notas": [
-    "Nada de comer depois de 15h30: a comunhão é por volta de 16h30.",
+    "Missa de manhã: sair do hotel às 6h35, em jejum. A tarde fica livre, sem a ida a St. Michael.",
     "O Two Step passou para domingo, 03/01, depois da missa das 8h na Painted Church.",
     "Levar máscara, snorkel e sapatilha para Kahaluʻu.",
   ]},
@@ -1014,10 +1019,10 @@ DESTINOS = {
         "08:20": "Kahaluu Beach Park, Kailua-Kona, HI",
         "18:30": "Umekes Fish Market Bar and Grill, 74-5599 Pawai Pl, Kailua-Kona, HI"},
     "2027-01-02": {
-        "08:15": "Kahaluu Beach Park, Kailua-Kona, HI",
+        "07:00": "Immaculate Conception Church, 76-5960 Mamalahoa Hwy, Holualoa, HI",
+        "09:05": "Kahaluu Beach Park, Kailua-Kona, HI",
         "13:05": "KTA Super Stores Keauhou, 78-6831 Alii Dr, Kailua-Kona, HI",
         "13:30": "Los Habaneros, 78-6831 Alii Dr, Kailua-Kona, HI",
-        "15:40": "St. Michael the Archangel Church, 75-5769 Alii Dr, Kailua-Kona, HI",
         "17:30": "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI"},
     "2027-01-03": {
         "08:00": "St. Benedict's Painted Church, 84-5140 Painted Church Rd, Captain Cook, HI",
@@ -1304,10 +1309,9 @@ REFEICOES = [
        "Outrigger Kona Resort and Spa, 78-128 Ehukai St, Kailua-Kona, HI", 0),
     _r("2027-01-02", "Almoço", "Los Habaneros", "Keauhou Shopping Center, 5 min do hotel",
        "Los Habaneros, 78-6831 Alii Dr, Kailua-Kona, HI", 40,
-       "Mexicano barato, de porções grandes, ao lado do KTA. Às 13h30, depois do KTA e antes da "
-       "missa. Horário de sábado diverge entre as fontes (10h às 21h ou 11h às 19h); não "
+       "Mexicano barato, de porções grandes, ao lado do KTA. Às 13h30, depois do KTA. Horário de sábado diverge entre as fontes (10h às 21h ou 11h às 19h); não "
        "conferido no Google Maps.", hora="13h30"),
-    _r("2027-01-02", "Jantar", "Broke Da Mouth Grindz", "Kailua-Kona, 10 min de St. Michael",
+    _r("2027-01-02", "Jantar", "Broke Da Mouth Grindz", "Kailua-Kona, 20 min do Outrigger",
        "Broke Da Mouth Grindz, 74-5565 Luhia St, Kailua-Kona, HI", 40,
        "Prato feito local muito bem avaliado: frango com alho e furikake, costela kalbi. Sábado "
        "das 11h às 14h30 e das 16h às 19h30 (Google Maps, 17/12/2026). Às 17h30, depois da missa "
@@ -1622,7 +1626,7 @@ IGREJAS = {
     "immaculate": {
         "nome": "Immaculate Conception", "lugar": "Holualoa, 20 min do Outrigger",
         "horarios": "segunda, terça, quinta e sexta 17h · quarta 18h em espanhol (igreja da "
-                    "paróquia St. Michael)",
+                    "paróquia St. Michael) · sábado 02/01 às 7h, confirmado com o pároco",
         "busca": "Immaculate Conception Church, 76-5960 Mamalahoa Hwy, Holualoa, HI",
         "fonte": "https://saintmichaelparishkona.org/our-parish/mass-times-and-locations/"},
     "rose": {
@@ -1850,12 +1854,13 @@ MISSAS = [
               {"hora": "7h", "igreja": "benedict",
                "nota": "Horário regular de terça a sexta, com vista para a Kealakekua Bay."}]},
     {"dia": "2027-01-02", "regiao": "bi", "liturgia": "São Basílio e São Gregório",
-     "rec": {"hora": "16h", "igreja": "michael", "dist": "12 km pela Aliʻi Drive",
-             "porque": "É a vigília da Epifania, às 16h. A manhã fica livre para a "
-                       "praia."},
-     "alts": [{"hora": "18h", "igreja": "johnbaptist",
-               "nota": "Em Kealakekua, perto da Kealakekua Bay."}],
-     "descartadas": "A das 7h na St. Michael, que só existe de segunda a sexta."},
+     "rec": {"hora": "7h", "igreja": "immaculate", "dist": "20 min do Outrigger, na encosta",
+             "porque": "Missa do dia, confirmada com o pároco em 01/01. O café fica para depois "
+                       "e a tarde fica livre."},
+     "alts": [{"hora": "16h", "igreja": "michael",
+               "nota": "Vigília da Epifania, em Kailua-Kona."},
+              {"hora": "18h", "igreja": "johnbaptist",
+               "nota": "Em Kealakekua, perto da Kealakekua Bay."}]},
     {"dia": "2027-01-03", "regiao": "bi", "liturgia": "Epifania do Senhor", "preceito": True,
      "rec": {"hora": "8h", "igreja": "benedict", "dist": "30 km, 40 min ao sul",
              "porque": "A Painted Church fica a 10 min do Two Step: missa primeiro, snorkel em "

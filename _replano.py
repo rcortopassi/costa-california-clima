@@ -152,9 +152,8 @@ PLANO_VULCAO_DIA = {
                   "pela SR-11, tanque cheio antes. Missa das 7h na Painted Church, que fica no "
                   "caminho. Nada se perde: hoje era o dia livre.",
     "2027-01-02": "Hoje vira o dia do parque, saindo de Kona (2h15 pela SR-11, tanque cheio): "
-                  "Crater Rim, Nāhuku e o mirante enquanto a fonte durar. Missa: a das 18h em "
-                  "St. John the Baptist, em Kealakekua, que fica no caminho da volta (sair do "
-                  "parque até 15h45). Kahaluʻu e a piscina "
+                  "Crater Rim, Nāhuku e o mirante enquanto a fonte durar. Missa: mantém a das 7h na "
+                  "Immaculate Conception, antes de pegar a estrada. Kahaluʻu e a piscina "
                   "ficam para trás.",
     "2027-01-03": "Hoje vira o dia do parque, saindo de Kona (2h15 pela SR-11, tanque cheio): "
                   "Crater Rim, Nāhuku e o mirante enquanto a fonte durar. Missa de preceito antes "

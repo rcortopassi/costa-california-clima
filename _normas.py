@@ -167,12 +167,13 @@ NORMAS = {
         ("21:30", _EX, ""),
     ],
     "2027-01-02": [
-        ("07:00", _OF + ", " + _LE, "No lanai, antes do café."),
-        ("09:35", _OM, "Na piscina do resort, depois do snorkel em Kahaluʻu."),
+        ("06:10", _OF, "Ao acordar, antes de sair para a missa."),
+        ("06:50", _VI, "Na Immaculate Conception, antes da missa das 7h."),
+        ("07:35", _LE, "Na igreja, na ação de graças depois da missa."),
+        ("10:25", _OM, "Na piscina do resort, depois do snorkel em Kahaluʻu."),
         ("12:00", "Angelus", ""),
-        ("14:45", "Terço", "No carro, a caminho de St. Michael."),
-        ("15:40", _VI, "Antes da missa das 16h."),
-        ("16:55", _OT, "Na igreja, logo depois da missa."),
+        ("14:45", "Terço", "No lanai, na tarde livre."),
+        ("16:30", _OT, "No lanai, antes de sair para o jantar."),
         ("22:00", _EX, ""),
     ],
     "2027-01-03": [
