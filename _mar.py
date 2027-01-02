@@ -25,4 +25,11 @@ MAR = {
                  "Mahaiʻula pega um resto dessa ondulação de norte: roteiro mantido, mas olhar o mar antes e só "
                  "entrar se estiver liso, ficando junto às pedras do lado abrigado, sem salva-vidas.",
         "avaliado": "31/12, 20h no Havaí"},
+    "2027-01-02": {
+        "nivel": "bom",
+        "texto": "Mar calmo em Kona: arrebentação de 1 a 3 pés na costa oeste, sem alerta, quase sem vento e "
+                 "ondulação de norte de 0,6 m no mar aberto, que não entra em Kahaluʻu. A baía está boa para o "
+                 "snorkel das 9h05 e o roteiro não mudou. Maré baixa perto das 8h15, com água rasa: usar sapatilha, "
+                 "não pisar no coral e ficar dentro da baía, sem passar da linha do recife.",
+        "avaliado": "01/01, 20h no Havaí"},
 }
